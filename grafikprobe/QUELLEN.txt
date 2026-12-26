@@ -1,0 +1,7 @@
+Grafikprobe Nachtsiegel
+Alle fremden Bausteine sind gemeinfrei (CC0) oder frei lizenziert:
+Koerper, Haare, Augen, Hose, Stiefel: MakeHuman Community (CC0)
+Stoffe, Steine, Tuer, Statue, Kerzenstaender: Poly Haven (CC0)
+Bewegungen: Quaternius, Universal Animation Library (CC0)
+3D-Bibliothek: three.js (MIT, siehe teile/three/LICENSE-three.txt)
+Mantel, Weste, Umhang, Raum, Licht, Blut: eigens fuer Nachtsiegel gebaut
