@@ -1,12 +1,12 @@
 // Natur: Bäume, Wiese, Farne, Pilze, Steine und Glühwürmchen. Ersetzt die Pflanzen aus bauten.js und bepflanzt jeden Ort im Freien.
 window.baueNatur = function (THREE, W, BT) {
-  const { Bau, SPH, cyl, LM, rr } = W.bauzeug, U = W.U, merk = {}, fest = (n, f) => merk[n] || (merk[n] = f()), teil = g => { g.userData.teil = 1; return g; };
+  const { Bau, SPH, cyl, LM, laubM, laubT, rr } = W.bauzeug, U = W.U, merk = {}, fest = (n, f) => merk[n] || (merk[n] = f()), teil = g => { g.userData.teil = 1; return g; };
   const C = h => new THREE.Color(h), glatt = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 
   // Sammelt Dreiecke mit eigenen weichen Normalen und Farbverläufen. Laub sieht nur so weich aus, wenn es wie eine Kugel beleuchtet wird.
   class Netz {
-    constructor() { this.p = []; this.n = []; this.c = []; this.a = []; }
-    ecke(p, n, c, art) { this.p.push(p[0], p[1], p[2]); const l = Math.hypot(...n) || 1; this.n.push(n[0] / l, n[1] / l, n[2] / l); this.c.push(c.r, c.g, c.b); this.a.push(art); }
+    constructor() { this.p = []; this.n = []; this.c = []; this.a = []; this.u = []; }
+    ecke(p, n, c, art, u = -1, v = -1) { this.u.push(u, v); this.p.push(p[0], p[1], p[2]); const l = Math.hypot(...n) || 1; this.n.push(n[0] / l, n[1] / l, n[2] / l); this.c.push(c.r, c.g, c.b); this.a.push(art); }
     // Kegelstumpf zwischen zwei Punkten, ohne Deckel
     ast(p, q, r0, r1, seiten, c0, c1, art, knorr = 0) {
       const d = new THREE.Vector3(q[0] - p[0], q[1] - p[1], q[2] - p[2]).normalize(), u = new THREE.Vector3(Math.abs(d.y) > .9 ? 1 : 0, Math.abs(d.y) > .9 ? 0 : 1, 0).cross(d).normalize(), v = d.clone().cross(u);
@@ -14,23 +14,22 @@ window.baueNatur = function (THREE, W, BT) {
       const A = ring(p, r0, p[1]), B = ring(q, r1, q[1]);
       for (let i = 0; i < seiten; i++) { const j = (i + 1) % seiten; for (const [e, c] of [[A[i], c0], [A[j], c0], [B[i], c1], [A[j], c0], [B[j], c1], [B[i], c1]]) this.ecke(e[0], e[1], c, art); }
     }
-    geo() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); g.setAttribute('art', new THREE.Float32BufferAttribute(this.a, 1)); return teil(g); }
+    geo() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); g.setAttribute('art', new THREE.Float32BufferAttribute(this.a, 1)); if (this.laub) g.setAttribute('uv', new THREE.Float32BufferAttribute(this.u, 2)); return teil(g); }
+    // Blattkarte: Viereck o + a*[0..1] + b*[-1..1], Bildhälfte bi (0 Tannenzweig, .5 Blätter). f: Farbe am Ansatz und an der Spitze
+    karte(o, a, b, n0, n1, f0, f1, bi, knick = 0) { this.laub = 1; const P = (s, t, k) => [o[0] + a[0] * s + b[0] * t, o[1] + a[1] * s + b[1] * t + k, o[2] + a[2] * s + b[2] * t]; const T = knick ? [0, .5, 1] : [0, 1]; for (let i = 0; i < T.length - 1; i++) { const s = T[i], e = T[i + 1], ks = knick * 4 * s * (1 - s), ke = knick * 4 * e * (1 - e), m = q => n0.map((v, j) => v + (n1[j] - v) * q), c = q => f0.clone().lerp(f1, q), E = (q, t, k) => this.ecke(P(q, t, k), m(q), c(q), 10.25, bi + .002 + q * .496, .5 + t * .5); E(s, -1, ks); E(e, -1, ke); E(e, 1, ke); E(s, -1, ks); E(e, 1, ke); E(s, 1, ks); } }
   }
 
   // Tanne: hängende, ausgefranste Zweigkränze. fein: für den Waldrand, grob: für die Reihen dahinter
   const tanne = (fein = true, v = 0) => fest('tanne' + fein + v, () => {
-    const b = new Netz(), rinde0 = C(0x1c1410), rinde1 = C(0x4a3a2c), H = 8.6, lagen = fein ? 9 : 6, zack = fein ? 15 : 9;
-    b.ast([0, -.3, 0], [.05, 3, 0], .34, .20, fein ? 7 : 4, rinde0, rinde1, 3.25, .2); b.ast([.05, 3, 0], [0, H, 0], .20, .03, fein ? 5 : 3, rinde1, rinde1, 3.25);
-    if (fein) for (let i = 0; i < 5; i++) { const a = i * 1.26 + v; b.ast([Math.sin(a) * .2, .35, Math.cos(a) * .2], [Math.sin(a) * .75, -.12, Math.cos(a) * .75], .13, .03, 4, rinde0, rinde0, 3.25); }
-    for (let i = 0; i < lagen; i++) {
-      const t = i / (lagen - 1), y = 1.5 + t * (H - 2.1), r = (2.35 * (1 - t) ** .85 + .30) * rr(.88, 1.1), h = 1.55 - t * .75, haengt = .75 * (1 - t * .6), ph = rr(0, 6), sx = rr(-.12, .12), sz = rr(-.12, .12), innen = C([0x07120f, 0x081410, 0x0a1512][i % 3]), mitte = C([0x173026, 0x1a3428, 0x1f3a2a][i % 3]), spitze = C([0x3d6248, 0x47684a, 0x365a48][i % 3]);
-      for (let k = 0; k < zack; k++) {
-        const a0 = ph + k / zack * 6.2832, a1 = ph + (k + 1) / zack * 6.2832, am = (a0 + a1) / 2, la = r * rr(.78, 1.12), P = (a, q, yy) => [sx + Math.sin(a) * q, y + yy, sz + Math.cos(a) * q], N = (a, u) => [Math.sin(a), u, Math.cos(a)];
-        const o = [sx, y + h, sz], m0 = P(a0, r * .5, h * .30), m1 = P(a1, r * .5, h * .30), sp = P(am + rr(-.08, .08), la, -haengt * rr(.55, 1.1));
-        for (const [p, n, c] of [[o, [0, 1, 0], mitte], [m0, N(a0, .9), mitte], [m1, N(a1, .9), mitte], [m0, N(a0, .7), innen], [sp, N(am, .35), spitze], [m1, N(a1, .7), mitte]]) b.ecke(p, n, c, 10.25);
-        if (fein) for (const [p, n, c] of [[m1, N(a1, -.4), innen], [sp, N(am, .0), mitte], [m0, N(a0, -.4), innen]]) b.ecke(p, n, c, 10.25);
-      }
-    }
+    const b = new Netz(), rinde0 = C(0x1c1410), rinde1 = C(0x4a3a2c), H = 8.6, lagen = fein ? 11 : 6, dunkel = C(0x0a1712), spitzen = [0x3f6248, 0x486a48, 0x385a4a].map(C);
+    b.ast([0, -.3, 0], [.05, 3, 0], .34, .20, fein ? 9 : 5, rinde0, rinde1, 3.25, .12); b.ast([.05, 3, 0], [0, H - .2, 0], .20, .02, fein ? 6 : 3, rinde1, rinde1, 3.25);
+    if (fein) for (let i = 0; i < 5; i++) { const a = i * 1.26 + v; b.ast([Math.sin(a) * .2, .35, Math.cos(a) * .2], [Math.sin(a) * .75, -.12, Math.cos(a) * .75], .13, .03, 5, rinde0, rinde0, 3.25); }
+    for (let i = 0; i < lagen; i++) { const t = i / (lagen - 1), y = 1.35 + t * (H - 1.75), r = 2.45 * (1 - t) ** .9 + .32, n = fein ? Math.round(8 - t * 3) : 5;
+      for (let k = 0; k < n; k++) { const w = (k + rr(-.22, .22)) / n * 6.2832 + i * 1.9 + v, l = r * rr(.82, 1.14), fall = -l * (.34 - t * .30) * rr(.7, 1.25), sx = Math.sin(w), sz = Math.cos(w), br = l * (fein ? .48 : .56), neig = rr(-.35, .35), f = spitzen[(i + k) % 3];
+        b.karte([sx * .06, y + .16, sz * .06], [sx * l, fall, sz * l], [sz * br, neig * br, -sx * br], [sx * .5, .9, sz * .5], [sx, .55, sz], dunkel, f, 0, fein ? l * .10 : 0);
+        // Darunter hängende Zweige geben Tiefe, von der Seite sieht man nicht nur Kanten
+        if (k % 2) b.karte([sx * l * .18, y - .02 + fall * .1, sz * l * .18], [sx * l * .70, fall * 1.15 - .12, sz * l * .70], [sz * br * .25, br * .62, -sx * br * .25], [sx * .8, .2, sz * .8], [sx, .15, sz], dunkel, f.clone().multiplyScalar(.62), 0); } }
+    b.karte([0, H - 1, 0], [0, 1.25, 0], [.2, 0, 0], [0, .5, .8], [0, 1, .3], dunkel, spitzen[0], 0); b.karte([0, H - 1, 0], [0, 1.25, 0], [0, 0, .2], [.8, .5, 0], [.3, 1, 0], dunkel, spitzen[1], 0);
     return b.geo();
   });
 
@@ -40,10 +39,10 @@ window.baueNatur = function (THREE, W, BT) {
     b.ast([0, -.3, 0], knie, .50, .32, 8, r0, r1, 3.25, .18);
     for (let i = 0; i < 6; i++) { const a = i * 1.05 + rr(-.2, .2), l = rr(.8, 1.35); b.ast([Math.sin(a) * .3, .45, Math.cos(a) * .3], [Math.sin(a) * l, -.12, Math.cos(a) * l], .19, .04, 4, r0, r0, 3.25); }
     for (let i = 0; i < 5; i++) { const a = i * 1.257 + rr(-.3, .3), l = i ? rr(1.3, 2.1) : .3, q = [knie[0] + Math.sin(a) * l, 2.1 + rr(1.2, 2.3) + (i ? 0 : 1), knie[2] + Math.cos(a) * l]; b.ast(knie, q, .20, .07, 5, r1, r1, 3.25); kr.push([q, rr(1.15, 1.6)]); }
-    for (const [q, r] of kr) for (let i = 0; i < 74; i++) {
-      const y = 1 - 2 * (i + .5) / 74, w = i * 2.39996, s = Math.sqrt(1 - y * y), n = [Math.cos(w) * s, y, Math.sin(w) * s], k = r * rr(.72, 1.06), z = [q[0] + n[0] * k, q[1] + n[1] * k * .72, q[2] + n[2] * k], g = rr(.24, .42), hell = glatt(-.5, .95, y + rr(-.2, .2)), c = C(0x0c1710).lerp(C(v % 2 ? 0x4d5c34 : 0x3f6144), hell), c2 = c.clone().multiplyScalar(.62);
-      const t1 = new THREE.Vector3(rr(-1, 1), rr(-1, 1), rr(-1, 1)).cross(new THREE.Vector3(...n)).normalize(), t2 = new THREE.Vector3(...n).cross(t1), E = (u, w_) => [z[0] + (t1.x * u + t2.x * w_) * g, z[1] + (t1.y * u + t2.y * w_) * g - Math.abs(u) * .05, z[2] + (t1.z * u + t2.z * w_) * g], no = [n[0], n[1] + .35, n[2]];
-      for (const e of [[E(-1, -.35), c2], [E(1, -.45), c], [E(.1, 1.1), c]]) b.ecke(e[0], no, e[1], 10.25); for (const e of [[E(.1, 1.1), c2], [E(1, -.45), c2], [E(-1, -.35), c2]]) b.ecke(e[0], [n[0], n[1] * .6, n[2]], e[1], 10.25);
+    for (const [q, r] of kr) for (let i = 0; i < 30; i++) {
+      const y = 1 - 2 * (i + .5) / 30, w = i * 2.39996, s = Math.sqrt(1 - y * y), n = [Math.cos(w) * s, y, Math.sin(w) * s], k = r * rr(.55, .98), z = new THREE.Vector3(q[0] + n[0] * k, q[1] + n[1] * k * .74, q[2] + n[2] * k), g = rr(.62, .88), hell = glatt(-.6, .95, y + rr(-.2, .2)), c = C(0x0c1710).lerp(C(v % 2 ? 0x5f7040 : 0x4d774f), hell);
+      const nv = new THREE.Vector3(n[0] + rr(-.6, .6), n[1] + rr(-.5, .5), n[2] + rr(-.6, .6)).normalize(), t1 = new THREE.Vector3(rr(-1, 1), rr(-1, 1), rr(-1, 1)).cross(nv).normalize(), t2 = nv.clone().cross(t1), no = [n[0], n[1] + .35, n[2]]; z.addScaledVector(t1, -g);
+      b.karte(z.toArray(), t1.multiplyScalar(2 * g).toArray(), t2.multiplyScalar(g).toArray(), no, no, c.clone().multiplyScalar(.8), c, .5);
     }
     return b.geo();
   });
@@ -79,7 +78,7 @@ window.baueNatur = function (THREE, W, BT) {
     return b.geo();
   });
 
-  const stein = v => fest('stein' + v, () => { const g = new THREE.IcosahedronGeometry(1, 2), p = g.attributes.position, m = new Map(); for (let i = 0; i < p.count; i++) { const k = [p.getX(i), p.getY(i), p.getZ(i)].map(q => q.toFixed(3)).join(), f = m.get(k) ?? (m.set(k, 1 + .22 * Math.sin(p.getX(i) * 3.1 + v * 2) * Math.cos(p.getZ(i) * 2.7 + v) + rr(-.07, .07)), m.get(k)); p.setXYZ(i, p.getX(i) * f, p.getY(i) * f * .68, p.getZ(i) * f); } g.computeVertexNormals(); const c = new Float32Array(p.count * 3), f = C(0x6b6d6a); for (let i = 0; i < p.count; i++) f.toArray(c, i * 3); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setAttribute('art', new THREE.Float32BufferAttribute(new Float32Array(p.count).fill(1), 1)); g.deleteAttribute('uv'); return teil(g); });
+  const stein = v => fest('stein' + v, () => { const g = new THREE.IcosahedronGeometry(1, 2), p = g.attributes.position, m = new Map(); for (let i = 0; i < p.count; i++) { const k = [p.getX(i), p.getY(i), p.getZ(i)].map(q => q.toFixed(3)).join(), f = m.get(k) ?? (m.set(k, 1 + .22 * Math.sin(p.getX(i) * 3.1 + v * 2) * Math.cos(p.getZ(i) * 2.7 + v) + rr(-.07, .07)), m.get(k)); p.setXYZ(i, p.getX(i) * f, p.getY(i) * f * .68, p.getZ(i) * f); } g.computeVertexNormals(); const c = new Float32Array(p.count * 3), f = C(0x6b6d6a); for (let i = 0; i < p.count; i++) f.toArray(c, i * 3); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setAttribute('art', new THREE.Float32BufferAttribute(new Float32Array(p.count).fill(1.1), 1)); g.deleteAttribute('uv'); return teil(g); });
 
   // Gestrüpp: Bögen aus Ranken mit Blättern. ton 0 grün, 1 trocken (brennt), 2 feucht. dorn: mannshoher Dornenwall mit roten Beeren
   const ranke = (ton, v) => fest('ranke' + ton + v, () => {
@@ -112,7 +111,7 @@ window.baueNatur = function (THREE, W, BT) {
   // Viele Gleiche, in Kacheln zerlegt: was hinter der Kamera liegt, wird nicht gezeichnet
   function kacheln(geo, l, { schatten = false, mat = LM, gr = 18, farbe } = {}) {
     const k = new Map(), g = new THREE.Group(), o = new THREE.Object3D(), c = new THREE.Color(); for (const q of l) { const n = Math.floor(q[0] / gr) + ',' + Math.floor(q[2] / gr); (k.get(n) || (k.set(n, []), k.get(n))).push(q); }
-    for (const t of k.values()) { const im = new THREE.InstancedMesh(geo, mat, t.length); t.forEach(([x, y, z, s, a = rr(0, 6.28), sy = s], i) => { o.position.set(x, y, z); o.rotation.set(0, a, 0); o.scale.set(s, sy, s); o.updateMatrix(); im.setMatrixAt(i, o.matrix); if (farbe) { farbe(c, x, z); im.setColorAt(i, c); } }); im.castShadow = schatten; im.receiveShadow = true; im.computeBoundingSphere(); im.boundingSphere.radius += 3; g.add(im); }
+    for (const t of k.values()) { const im = new THREE.InstancedMesh(geo, mat, t.length); t.forEach(([x, y, z, s, a = rr(0, 6.28), sy = s], i) => { o.position.set(x, y, z); o.rotation.set(0, a, 0); o.scale.set(s, sy, s); o.updateMatrix(); im.setMatrixAt(i, o.matrix); if (farbe) { farbe(c, x, z); im.setColorAt(i, c); } }); im.castShadow = schatten; im.receiveShadow = true; if (mat === laubM && schatten) im.customDepthMaterial = laubT; im.computeBoundingSphere(); im.boundingSphere.radius += 3; g.add(im); }
     return g;
   }
 
@@ -139,9 +138,9 @@ window.baueNatur = function (THREE, W, BT) {
       if (A.schilf && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, d]) => Z(i + a, j + d) === '~') && '.",'.includes(c)) for (let k = 0; k < 3; k++) schilf.push([x + z_(90 + k), 0, z + z_(94 + k), 1 + zufall(i, j, 98) * .4, undefined, 1.1 + zufall(i, j, 97 + k) * .6]);
     }
     const ton = (c, x, z) => { const f = fleck(x * .7, z * .7); c.setRGB(.62 + f * .50, .70 + f * .36, .60 + f * .22).multiplyScalar(stil === 'moor' ? .75 : .92); };
-    gr.add(kacheln(halm(), wiese, { farbe: ton })); if (schilf.length) gr.add(kacheln(halm(1), schilf)); if (farne.length) gr.add(kacheln(farn(), farne)); if (pilze.length) gr.add(kacheln(pilz(), pilze, { mat: GLIMM }));
-    for (const k of [0, 1]) { if (steine[k].length) gr.add(kacheln(stein(k), steine[k])); gr.add(kacheln(tanne(true, k), nah[k], { schatten: true, gr: 24 })); if (laub[k].length) gr.add(kacheln(eiche(k), laub[k], { schatten: true, gr: 24 })); if (tote[k].length) gr.add(kacheln(tot(k * 2), tote[k], { schatten: true, gr: 24 })); }
-    gr.add(kacheln(tanne(false), fern, { gr: 30 }));
+    gr.add(kacheln(halm(), wiese, { farbe: ton, mat: laubM })); if (schilf.length) gr.add(kacheln(halm(1), schilf, { mat: laubM })); if (farne.length) gr.add(kacheln(farn(), farne, { mat: laubM })); if (pilze.length) gr.add(kacheln(pilz(), pilze, { mat: GLIMM }));
+    for (const k of [0, 1]) { if (steine[k].length) gr.add(kacheln(stein(k), steine[k])); gr.add(kacheln(tanne(true, k), nah[k], { schatten: true, gr: 24, mat: laubM })); if (laub[k].length) gr.add(kacheln(eiche(k), laub[k], { schatten: true, gr: 24, mat: laubM })); if (tote[k].length) gr.add(kacheln(tot(k * 2), tote[k], { schatten: true, gr: 24 })); }
+    gr.add(kacheln(tanne(false), fern, { gr: 30, mat: laubM }));
     return pilze;
   }
 

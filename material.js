@@ -57,23 +57,56 @@ window.baueMaterial = function (THREE, U, R) {
     if(uFrei>1.5&&fract(art)>.2){vec2 hd=uHeld.xz-cameraPosition.xz,oc=mw[3].xz-cameraPosition.xz;float hl=length(hd);hd/=hl;float ht=dot(oc,hd);if(ht<hl+.3&&ht>-5.)transformed*=smoothstep(0.,.5,abs(oc.x*hd.y-oc.y*hd.x)-mix(3.4,1.5,clamp(ht/hl,0.,1.)));}
     ${tuch ? 'vWP=ruhe;vWN=normal;' : lokal ? 'vWP=position;vWN=normal;' : 'vWP=pw;vWN=normalize(mat3(mw)*normal);'}`;
 
-  const KOPF_F = asche => `#include <common>
-    ${asche ? 'uniform float uAsche;' : ''}
+  const KOPF_F = (asche, raum) => `#include <common>
+    ${asche ? 'uniform float uAsche;' : ''}${raum ? 'precision highp sampler2DArray;uniform sampler2DArray tWelt,tWeltR;uniform float uWeltAn,uZeit;uniform sampler2D tPlan;uniform vec4 uPlan;' : ''}
     varying float vK;varying vec3 vWP,vWN;
     uniform sampler2D tDet,tPinsel;uniform float uNass,uFrei,uMoosM,uDecke;uniform vec3 uHeld,uFig,uRand,uMond,uMoos;
     float gK=0.,gGlanz=0.,gHart=20.,gNass=0.,gHoehe=1.;vec3 gBeule=vec3(0.);`;
 
+  // Räume und Orte aus echten Fotos (oberflaeche.js): Lage nach "art", Ausrichtung nach der Fläche. Runde Teile wechseln die Seite im Korn, ohne Naht.
+  // Holz trägt seine Faserrichtung im Bruchteil: 3 hoch, 3.06 quer (x), 3.12 längs (z). 3.25 und 10.25 sind Baumrinde. 1.1 ist roher Fels.
+  const FOTO = `
+      if(uWeltAn>.5&&k>.5&&k<5.5){
+        float fr=vK-k;vec3 px=dFdx(vWP),py=dFdy(vWP),N=n,aN=abs(n);vec3 fw=fwidth(n);
+        float ko=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+        if(fw.x+fw.y+fw.z>.0012){vec3 g=aN*aN*(1.+vec3(ko,fract(ko+.33),fract(ko+.67))*.7);N=g.y>g.x&&g.y>g.z?vec3(0.,sign(n.y),0.):g.x>g.z?vec3(sign(n.x),0.,0.):vec3(0.,0.,sign(n.z));}
+        vec3 A=abs(N.y)>.93?vec3(0.,0.,-1.):vec3(0.,1.,0.);bool rinde=k==3.&&fr>.2;
+        if(k==3.&&!rinde){vec3 L=fr<.03?vec3(0.,1.,0.):fr<.09?vec3(1.,0.,0.):vec3(0.,0.,1.);if(abs(dot(L,N))<.8)A=L;}
+        B=normalize(A-N*dot(A,N));T=cross(B,N);q=vec2(dot(vWP,T),dot(vWP,B));
+        float boden=smoothstep(.55,.9,n.y);float gross=texture2D(tDet,q*.085+.3).a;vec4 fl=texture2D(tDet,q*.31+.7);
+        float lage,sc,kraft=1.;vec3 vc=diffuseColor.rgb;
+        if(k==1.){if(fr>.05){lage=2.;sc=.42;kraft=1.3;}else if(n.y>.7){lage=1.;sc=.46;}else{lage=0.;sc=.36;kraft=1.2;}}
+        else if(k==2.){lage=3.;sc=.34;}
+        else if(k==3.){lage=rinde?5.:4.;sc=rinde?.75:.62;}
+        else if(k==4.){lage=6.;sc=.30;}
+        else{float gr=vc.g/max(max(vc.r,vc.b),.001);lage=gr+(gross-.5)*.55+(fl.a-.5)*.22>1.0?8.:7.;sc=lage>7.5?.33:.38;}
+        vec2 dx=vec2(dot(px,T),dot(px,B))*sc,dy=vec2(dot(py,T),dot(py,B))*sc;vec3 uv=vec3(q*sc,lage);
+        vec3 fo=textureGrad(tWelt,uv,dx,dy).rgb*5.55;vec3 re=textureGrad(tWeltR,uv,dx,dy).xyz;
+        float h=dot(fo,vec3(.3,.59,.11));gHoehe=h;
+        diffuseColor.rgb=vc*fo*mix(.72,1.22,gross)*mix(vec3(.93,1.,1.09),vec3(1.06,1.,.91),clamp(gross*1.3-.15,0.,1.));
+        gBeule=((re.x*2.-1.)*T+(re.y*2.-1.)*B)*kraft;float rau=re.z;
+        // Unten feucht und dunkel, oben und in den Fugen Moos
+        float unten=smoothstep(1.3,.0,vWP.y)*(1.-boden);if(k<4.5)diffuseColor.rgb*=1.-unten*.36;
+        float mo=k!=2.?uMoosM*smoothstep(k==5.?.36:.50,k==5.?1.08:.92,n.y*.55+(gross-.5)*1.25+(fl.a-.5)*.45+(.75-h)*.22+unten*.42+(k==5.?-.12:0.)):0.;
+        diffuseColor.rgb=mix(diffuseColor.rgb,uMoos*mix(.5,1.6,fl.a)*mix(.55,1.35,h),mo*.9);rau=mix(rau,.95,mo);
+        float lache=k==5.||k==1.?smoothstep(.45,.33,gross+(h-.8)*(k==1.?.10:.05))*boden:0.;
+        gNass=uNass*mix(.45,1.,max(boden*.8,lache))*(1.-mo*.7)*(k==2.?.4:1.);
+        diffuseColor.rgb*=1.-gNass*.40;diffuseColor.rgb*=1.-uNass*lache*.4;
+        rau=mix(rau,mix(rau*.55,.06,lache),gNass);gBeule*=1.-lache*uNass*.9;
+        gHart=clamp(1.6/(rau*rau*rau*rau+.004),3.,220.);gGlanz=mix(.018,.05,1.-rau)+gNass*.05+lache*uNass*.10;
+      }else`;
+
   // Farbe und Struktur je Material
-  const FARBE = (lokal, bild, tuch, asche) => `#include <color_fragment>
+  const FARBE = (lokal, bild, tuch, asche, laub) => `#include <color_fragment>
     ${tuch ? 'if(vWP.y<.46+.10*sin(vWP.x*31.)+.05*sin(vWP.x*83.)||(vWP.y<.75&&texture2D(tDet,vWP.xy*vec2(1.6,.5)).a<.30))discard;' : ''}
     ${asche ? 'float aN=texture2D(tDet,vWP.xy*.55+vWP.z*.3).a+(1.-vWP.y*.4)*.25;float aR=aN-uAsche*1.6+.12;if(aR<0.)discard;' : ''}
     ${lokal || bild ? '' : `{vec3 hd=uHeld-cameraPosition;float hl=length(hd);hd/=hl;float ht=dot(vWP-cameraPosition,hd);float hw=.86+.14*sin(vWP.x*9.+vWP.y*7.+vWP.z*8.);
-      if(uFrei>1.5&&vWP.y>.3&&length(vWP.xz-cameraPosition.xz)<2.5)discard;
+      if(uFrei>1.5&&vWP.y>.32+.2*sin(vWP.x*5.+vWP.z*3.)*sin(vWP.z*4.)&&length(vWP.xz-cameraPosition.xz)<2.5)discard;
       if(uFrei>.5&&vWP.y>.3&&ht<hl-.9&&(length(vWP-cameraPosition-hd*ht)<mix(.55,1.35,ht/hl)*hw))discard;}`}
     {
       vec3 n=normalize(vWN);vec3 T=abs(n.y)>.93?vec3(1.,0.,0.):normalize(vec3(n.z,0.,-n.x));vec3 B=cross(n,T);vec2 q=${lokal ? 'abs(n.y)>.8?vWP.xz:vec2(abs(n.z)>abs(n.x)?vWP.x:vWP.z,vWP.y)' : 'vec2(dot(vWP,T),dot(vWP,B))'};
       float k=floor(vK+.5);gK=k;
-      ${bild ? 'gGlanz=.05;gHart=18.;' : `
+${laub ? 'if(k>8.5){gGlanz=.03;gHart=14.;}else' : ''}${lokal || bild ? '' : FOTO}      ${bild ? 'gGlanz=.05;gHart=18.;' : `{
       float sc=k==1.?.3:k==3.?.62:k==4.?.36:k==5.?.27:k==7.?1.1:.6;${lokal ? 'sc*=2.6;' : ''}
       vec4 x=texture2D(tDet,q*sc);float gross=texture2D(tDet,q*.085+.3).a;float pin=texture2D(tPinsel,q*${lokal ? '1.9' : '.42'}).r;
       vec4 wahl=k==1.?vec4(1.,0.,0.,0.):(k==3.||k==7.)?vec4(0.,1.,0.,0.):k==4.?vec4(0.,0.,1.,0.):vec4(0.,0.,0.,1.);
@@ -101,7 +134,7 @@ window.baueMaterial = function (THREE, U, R) {
       float flach=smoothstep(.55,.95,n.y);float lache=k==5.||k==1.?smoothstep(.47,.36,gross+(h-.5)*(k==1.?.35:.12))*flach:0.;
       gNass=uNass*mix(.45,1.,max(flach,lache))*(1.-mo*.7);
       diffuseColor.rgb*=1.-gNass*.42*(k<5.5?1.:.3);diffuseColor.rgb*=1.-uNass*lache*.45;
-      gGlanz+=gNass*(k<5.5?.16:.05)+uNass*lache*.30;gHart=mix(gHart,mix(60.,190.,lache),gNass);gBeule*=1.-lache*uNass*.92;`}`}
+      gGlanz+=gNass*(k<5.5?.16:.05)+uNass*lache*.30;gHart=mix(gHart,mix(60.,190.,lache),gNass);gBeule*=1.-lache*uNass*.92;`}}`}
     }`;
 
   // Gesicht: oben blinzeln, unten sprechen (siehe gesicht.js)
@@ -109,6 +142,12 @@ window.baueMaterial = function (THREE, U, R) {
 
   const NORMALE = lokal => lokal ? '#include <normal_fragment_maps>' : '#include <normal_fragment_maps>\nnormal=normalize(normal+mat3(viewMatrix)*gBeule);';
   const GLANZ = '#include <lights_phong_fragment>\nmaterial.specularColor=vec3(gGlanz)*mix(vec3(1.),diffuseColor.rgb*3.,gK==8.?.6:gK==7.?.7:0.);material.specularShininess=gHart;material.specularStrength=1.;';
+
+  // Lichtplan (oberflaeche.js): Eckenschatten auf das Grundlicht, dazu der weiche Schein aller Kerzen, auch derer, die keine echte Lampe mehr haben
+  const PLAN = `{vec3 wn=normalize(vWN);vec4 pl=texture2D(tPlan,(vWP.xz+wn.xz*.55-uPlan.xy)*uPlan.zw);
+      float hoch_=max(vWP.y-1.8,0.);float ec=mix(pl.a,1.,min(1.,.12*hoch_+(gK>8.5?.5:0.)));reflectedLight.indirectDiffuse*=ec*ec;reflectedLight.directDiffuse*=mix(1.,ec,.55);
+      reflectedLight.indirectDiffuse+=diffuseColor.rgb*pl.rgb*pl.rgb*1.35*ec*(1.+dot(gBeule,vec3(.5,.9,.4))*.9)/(1.+.10*hoch_*hoch_);}
+      `;
 
   // Nach dem Licht: Haut lässt Rot durch, Stoff hat Flaum, Figuren bekommen den Mondrand, Laub leuchtet im Gegenlicht
   const AUS = (lokal, bild, tuch, asche) => `{
@@ -121,6 +160,7 @@ window.baueMaterial = function (THREE, U, R) {
       float oben=smoothstep(-.15,.75,normal.y*.55+normal.x*.62+.12);
       outgoingLight+=(al*.85+.035)*uRand*smoothstep(.22,.85,fr)*oben*1.7;
       ${tuch ? 'outgoingLight+=al*uRand*1.3*smoothstep(.60,.85,dot(normal,normalize(vec3(.62,.18,.72))));' : ''}` : `
+      if(gK==0.&&vK>.04&&vK<.2)outgoingLight=vColor*(2.6+.5*sin(uZeit*13.+vWP.x*7.)+.3*sin(uZeit*29.+vWP.z*9.));   // .1: leuchtet selbst (Kerzenflamme)
       if(gK>8.5){vec3 sr=normalize(vWP-cameraPosition);float g=max(dot(sr,vec3(.225,.39,-.89)),0.);outgoingLight+=al*uMond*(g*g*2.6+.10)*mix(.55,1.35,smoothstep(0.,1.1,vWP.y));}
       #ifdef USE_FOG
       outgoingLight+=fogColor*gNass*smoothstep(60.,190.,gHart)*pow(1.-nv,3.)*1.6;
@@ -128,18 +168,41 @@ window.baueMaterial = function (THREE, U, R) {
     }
     #include <opaque_fragment>${asche ? '\nif(aR<.07)gl_FragColor.rgb=mix(vec3(1.9,.25,.05),gl_FragColor.rgb,smoothstep(.02,.07,aR));' : ''}`;
 
-  // lokal: Figuren (Struktur klebt am Körper). bild: gemaltes Gesicht. tuch: wehender Umhang. asche: zerfällt.
-  return function stoffM(lokal, bild, tuch, asche) {
-    const paar = !!bild?.userData?.paar, m = new THREE.MeshPhongMaterial({ vertexColors: !bild, map: bild || null, shininess: 20, specular: 0x222222 });
+  // laub: Bäume, deren Blätter und Nadeln aus einem Bild geschnitten werden (uv kleiner 0 = Stamm). lokal: Figuren (Struktur klebt am Körper). bild: gemaltes Gesicht. tuch: wehender Umhang. asche: zerfällt.
+  return function stoffM(lokal, bild, tuch, asche, laub) {
+    const paar = !!bild?.userData?.paar, m = new THREE.MeshPhongMaterial({ side: laub ? THREE.DoubleSide : THREE.FrontSide, vertexColors: !bild, map: bild || null, shininess: 20, specular: 0x222222 });
     if (paar) { m.userData.rede = { value: 0 }; m.userData.lid = { value: 1 }; }
     m.onBeforeCompile = s => {
       Object.assign(s.uniforms, U, asche ? { uAsche: m.userData.asche = { value: 0 } } : null);
       if (paar) { Object.assign(s.uniforms, { uRede: m.userData.rede, uLid: m.userData.lid, uWer: { value: R() * 9 }, uZeit: U.uZeit }); s.fragmentShader = 'uniform float uRede,uLid,uWer,uZeit;\n' + s.fragmentShader.replace('#include <map_fragment>', PAAR); }
       s.vertexShader = s.vertexShader.replace('#include <common>', KOPF_V(bild, tuch)).replace('#include <begin_vertex>', LEIB_V(lokal, tuch));
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', KOPF_F(asche)).replace('#include <color_fragment>', FARBE(lokal, bild, tuch, asche))
-        .replace('#include <normal_fragment_maps>', NORMALE(lokal)).replace('#include <lights_phong_fragment>', GLANZ).replace('#include <opaque_fragment>', AUS(lokal, bild, tuch, asche)).replace('#include <fog_fragment>', '#include <fog_fragment>' + (lokal || bild ? '' : '\ngl_FragColor.rgb*=smoothstep(uDecke,uDecke*.42,vWP.y);'));
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', KOPF_F(asche, !lokal && !bild)).replace('#include <color_fragment>', FARBE(lokal, bild, tuch, asche, laub))
+        .replace('#include <normal_fragment_maps>', NORMALE(lokal)).replace('#include <lights_phong_fragment>', GLANZ).replace('#include <aomap_fragment>', lokal || bild ? '#include <aomap_fragment>' : PLAN).replace('#include <opaque_fragment>', AUS(lokal, bild, tuch, asche)).replace('#include <fog_fragment>', '#include <fog_fragment>' + (lokal || bild ? '' : '\ngl_FragColor.rgb*=smoothstep(uDecke,uDecke*.42,vWP.y);'));
+      // Laub und Gras: Grundlicht und Kerzen je Eckpunkt, nur der Mondschatten je Bildpunkt. Viele Blätter liegen übereinander, das muss billig sein
+      if (laub) { s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec2 vLa;varying vec3 vLi;\n#include <lights_pars_begin>\nvoid main() {').replace('mat4 mw=modelMatrix;', 'mat4 mw=modelMatrix;vLa=uv;')
+        .replace('#include <project_vertex>', `#include <project_vertex>
+          {vec3 nL=normalize(transformedNormal);vLi=ambientLightColor;
+          #if NUM_HEMI_LIGHTS>0
+          vLi+=getHemisphereLightIrradiance(hemisphereLights[0],nL);
+          #endif
+          #if NUM_POINT_LIGHTS>0
+          IncidentLight pL;
+          #pragma unroll_loop_start
+          for(int i=0;i<NUM_POINT_LIGHTS;i++){getPointLightInfo(pointLights[i],mvPosition.xyz,pL);vLi+=saturate(dot(nL,pL.direction)*.75+.25)*pL.color;}
+          #pragma unroll_loop_end
+          #endif
+          }`);
+        s.fragmentShader = s.fragmentShader.replace('uniform sampler2D tDet,tPinsel;', 'uniform sampler2D tDet,tPinsel,tLaub;varying vec2 vLa;varying vec3 vLi;').replace('#include <color_fragment>', '#include <color_fragment>\nif(vLa.x>=0.){vec4 la=texture2D(tLaub,vLa);if(la.a<.36)discard;diffuseColor.rgb*=la.r*la.r*4.2;}').replace('normal=normalize(normal+mat3(viewMatrix)*gBeule);', 'normal=normalize(vNormal+mat3(viewMatrix)*gBeule);')
+          .replace('#include <lights_fragment_begin>', `reflectedLight.indirectDiffuse=vLi*diffuseColor.rgb*RECIPROCAL_PI;
+          #if NUM_DIR_LIGHTS>0
+          {float sh=1.;
+          #if defined(USE_SHADOWMAP)&&NUM_DIR_LIGHT_SHADOWS>0
+          vec3 sc=vDirectionalShadowCoord[0].xyz/vDirectionalShadowCoord[0].w;if(receiveShadow&&sc.x>0.&&sc.x<1.&&sc.y>0.&&sc.y<1.&&sc.z<1.)sh=texture2DCompare(directionalShadowMap[0],sc.xy,sc.z+directionalLightShadows[0].shadowBias);
+          #endif
+          reflectedLight.directDiffuse=saturate(dot(normal,directionalLights[0].direction))*directionalLights[0].color*sh*diffuseColor.rgb*RECIPROCAL_PI;}
+          #endif`).replace('#include <lights_fragment_maps>', '').replace('#include <lights_fragment_end>', ''); }
     };
-    m.customProgramCacheKey = () => 'stoff7' + lokal + !!bild + !!tuch + !!asche + paar;
+    m.customProgramCacheKey = () => (laub ? 'laub' : '') + 'stoff8' + lokal + !!bild + !!tuch + !!asche + paar;
     return m;
   };
 };

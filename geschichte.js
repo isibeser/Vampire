@@ -176,7 +176,7 @@ window.baueGeschichte = function (A) {
   // Drei Schlucke. Mit jedem wird sein Blut lauter und das eigene Herz langsamer
   function trink(n) {
     const GED = ['Es ist kalt. Es bewegt sich. Es weiß, wo es hinwill.', 'Dann brennt es. Den Hals hinunter, bis in die Fingerspitzen.', 'Und dann, ganz kurz, schmeckt es nach mehr. Das ist das Schlimmste.'], f = m.fremd;
-    A.finster(.12); K.schluck(); A.rot(1); A.weh(.8); puls([.62, .85, 1.3][n]); m.trinkt = 1; faeden(1); A.zustand('adern', [.62, .82, 1][n], .8); A.zustand('bleich', [.3, .6, .85][n], .5); K.dumpf([.15, .35, .55][n], .6); K.rau([70, 82, 98][n], [66, 70, 60][n], 2.2, .16, 28); if (!m.mund) m.mund = klecks(P.fig.kn[4], [[0x7a0412, 0, .012, .108, .026, .006, .008], [0x6a0210, .014, -.03, .1, .0036, .042, .005, .06], [0x6a0210, -.018, -.018, .1, .003, .030, .005, -.06], [0x5c020e, .003, -.05, .088, .004, .05, .006]]); m.mund.scale.setScalar([.9, 1.1, 1.3][n]);
+    A.finster(.12); K.schluck(); A.rot(1); A.weh(.8); puls([.62, .85, 1.3][n]); m.trinkt = 1; faeden(1); A.zustand('adern', [.62, .82, 1][n], .8); A.zustand('bleich', [.3, .6, .85][n], .5); K.dumpf([.15, .35, .55][n], .6); K.rau([70, 82, 98][n], [66, 70, 60][n], 2.2, .16, 28); if (P.fig.modell) P.fig.modell.blut([.5, 1.3, 2.6][n]); else if (!m.mund) m.mund = klecks(P.fig.kn[4], [[0x7a0412, 0, .012, .108, .026, .006, .008], [0x6a0210, .014, -.03, .1, .0036, .042, .005, .06], [0x6a0210, -.018, -.018, .1, .003, .030, .005, -.06], [0x5c020e, .003, -.05, .088, .004, .05, .006]]); m.mund?.scale.setScalar([.9, 1.1, 1.3][n]);
     kamera({ p: () => teil(P.fig, 4, [1.1, -.95, .62][n], [.3, .42, .10][n], [-.95, -.72, -.66][n]), z: () => teil(P.fig, 4, 0, .05, -.14), f: [32, 32, 24][n], atem: .010 });
     for (let i = 0; i < 4; i++) spaeter(.1 + i * .45, () => { K.schluck(); A.kick(.3); A.wort('GLUCK', [38 + Math.random() * 26, 34 + Math.random() * 30], { g: .7 + n * .2, cls: 'rot' }); }); denkt(GED[n], 2.2);
     spaeter(2.1, () => n === 0 ? A.tat('Schlucken', () => trink(1), true) : n === 1 ? seinBlut() : lauf());
@@ -204,7 +204,7 @@ window.baueGeschichte = function (A) {
   }
   // Was man hört, wenn man tot ist
   function begraben() {
-    A.finsterJetzt(1); weg(m.fremd); weg(m.mira); m.mund?.parent?.remove(m.mund); m = {}; P.fig.los(); K.bell(1);
+    A.finsterJetzt(1); weg(m.fremd); weg(m.mira); m.mund?.parent?.remove(m.mund); P.fig.modell?.blut(0); m = {}; P.fig.los(); K.bell(1);
     spaeter(.8, () => szene([sp('Ansgar', 'Ein Unfall. Schreibt: ein Unfall.'), sp('Walburga', 'Und du, Kind? Du weinst ja gar nicht.'), sp('Mira', 'Das kommt später. Es kommt immer später.'), ged('Erde fällt auf Holz. Dann, ich bin fast sicher, eine Rübe.', () => { K.erde(1); spaeter(.6, () => K.erde(.7)); spaeter(1.2, () => K.thud()); }), ged('Dann ist es still. So still, dass mir auffällt: Ich höre noch zu.', () => { K.stille(0); K.heart(.4); })], () => erwachen()));
   }
 
@@ -401,6 +401,7 @@ window.baueGeschichte = function (A) {
   window.baueRabenfurt(A, G, { szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, wahl, bild, gehen, auf, pos, teil, mk });
   window.baueWahrheit(A, G, { szene, ged, du, innen, KAS, kamera, kasimir, fundBlatt, spaeter, folge, wahl, bild, denkt, sag, fig, weg, mk, auf, gehen });
   window.baueStimmung(A, G, { szene, ged, KAS, kasimir, fundBlatt, spaeter });
+  window.baueHandel(A, G, { szene, ged, KAS, kasimir, spaeter, pos, mk });
   window.baueErinnerungen(A, G, { szene, ged, KAS, kamera, folge, kasimir, fundBlatt, spaeter, wahl, fig, weg, mk });
   window.baueSchreine(A, G, { szene, ged, KAS, kamera, folge, hinaus, kasimir, fundBlatt, spaeter, wahl });
   Object.assign(G, { auf, erwachen, get m() { return m; }, hunger, ueberfall, finale, abkuerzung });

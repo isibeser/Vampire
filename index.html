@@ -222,6 +222,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 @media(max-height:520px){#rede{font-size:19px;padding:17px 26px 13px}#mini{width:84px;height:84px;top:58px}#rat{right:104px;top:58px}#erz{font-size:18px}}
 @media(max-width:520px){#mini{width:88px;height:88px}#rat{top:156px;right:12px}#sicher{top:204px}}
 #vor{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));min-height:44px;padding:8px 18px;background:#07080dcc;color:#e6e4dc;border:1px solid #d8b56a55;border-radius:22px;font-size:17px;font-family:inherit;pointer-events:auto;z-index:30}#rede[hidden]~#vor{display:none}
+/* Handel */
+.beutel{display:flex;align-items:baseline;gap:7px;margin:4px 0 6px;font-size:17px}.beutel b{font-size:30px;line-height:1;color:#ffe2b0}.beutel span{color:var(--dim)}.beutel span:first-of-type{margin-left:auto}
+.opt em{float:right;font-style:normal;font-weight:700;color:#ffe2b0;margin-left:10px}.opt i{font-style:normal}.opt .hoch{color:#9be08a}.opt .tief{color:#ff9aa4}.opt .warn{color:#ffd98a;font-weight:600}.opt.silber{box-shadow:inset 3px 0 0 #d4e2ea}
+.mass{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0 4px}.mass i{height:9px;border-radius:2px;background:#000a;box-shadow:0 0 0 1px #ffffff30}.mass i.an{background:#d4e2ea;box-shadow:0 0 10px #d4e2ea88}#sheet .mass+.sub{margin:0 0 6px}
+.opt.bleib{position:sticky;bottom:0;background:#0b1116;box-shadow:inset 0 0 0 1px var(--edge),0 18px 0 #0b1116}
+#abend{position:absolute;left:50%;top:46%;transform:translateX(-50%);width:max-content;max-width:min(86vw,420px);padding:9px 16px;border-radius:5px;background:#0a1015d9;box-shadow:0 0 0 1px var(--edge);text-align:center;font-size:16px;line-height:1.45;opacity:0;transition:opacity .5s}#abend.an{opacity:1}#hud.szene #abend,#hud.krieg #abend{display:none}
 </style>
 </head>
 <body>
@@ -287,30 +293,34 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
     <p style="font-size:14px;color:#c9c5b4">Am besten im Dunkeln mit Kopfhörern. Enthält Jumpscares, Blut und kurze Lichtblitze.</p>
   </div>
 </div>
-<script src="./texte.js?v=8"></script>
-<script src="./klang.js?v=8"></script>
-<script src="./effekt.js?v=8"></script>
-<script src="./material.js?v=8"></script>
-<script src="./gesicht.js?v=8"></script>
-<script src="./koerper.js?v=8"></script>
-<script src="./zeug.js?v=8"></script>
-<script src="./karten.js?v=8"></script>
-<script src="./bauten.js?v=8"></script>
-<script src="./natur.js?v=8"></script>
-<script src="./rindenbild.js?v=8"></script>
-<script src="./wuchs.js?v=8"></script>
-<script src="./kampf.js?v=8"></script>
-<script src="./bilder.js?v=8"></script>
-<script src="./comic.js?v=8"></script>
-<script src="./ort.js?v=8"></script>
-<script src="./speichern.js?v=8"></script>
-<script src="./schreine.js?v=8"></script>
-<script src="./erinnerung.js?v=8"></script>
-<script src="./stimmung.js?v=8"></script>
-<script src="./geschichte.js?v=8"></script>
-<script src="./rabenfurt.js?v=8"></script>
-<script src="./wahrheit.js?v=8"></script>
-<script src="./burg.js?v=8"></script>
-<script src="./spiel.js?v=8"></script>
+<script>window.FIGURFASSUNG='?v=9'</script>
+<script src="./texte.js?v=9"></script>
+<script src="./klang.js?v=9"></script>
+<script src="./effekt.js?v=9"></script>
+<script src="./oberflaeche.js?v=9"></script>
+<script src="./material.js?v=9"></script>
+<script src="./gesicht.js?v=9"></script>
+<script src="./modell.js?v=9"></script>
+<script src="./koerper.js?v=9"></script>
+<script src="./zeug.js?v=9"></script>
+<script src="./karten.js?v=9"></script>
+<script src="./bauten.js?v=9"></script>
+<script src="./natur.js?v=9"></script>
+<script src="./rindenbild.js?v=9"></script>
+<script src="./wuchs.js?v=9"></script>
+<script src="./kampf.js?v=9"></script>
+<script src="./bilder.js?v=9"></script>
+<script src="./comic.js?v=9"></script>
+<script src="./ort.js?v=9"></script>
+<script src="./speichern.js?v=9"></script>
+<script src="./schreine.js?v=9"></script>
+<script src="./erinnerung.js?v=9"></script>
+<script src="./stimmung.js?v=9"></script>
+<script src="./geschichte.js?v=9"></script>
+<script src="./rabenfurt.js?v=9"></script>
+<script src="./wahrheit.js?v=9"></script>
+<script src="./handel.js?v=9"></script>
+<script src="./burg.js?v=9"></script>
+<script src="./spiel.js?v=9"></script>
 </body>
 </html>
