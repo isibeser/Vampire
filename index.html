@@ -221,6 +221,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 #comic.ruck{animation:ruck .3s}@keyframes ruck{0%{transform:translate(6px,-4px)}40%{transform:translate(-5px,3px)}100%{transform:none}}
 @media(max-height:520px){#rede{font-size:19px;padding:17px 26px 13px}#mini{width:84px;height:84px;top:58px}#rat{right:104px;top:58px}#erz{font-size:18px}}
 @media(max-width:520px){#mini{width:88px;height:88px}#rat{top:156px;right:12px}#sicher{top:204px}}
+#vor{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));min-height:44px;padding:8px 18px;background:#07080dcc;color:#e6e4dc;border:1px solid #d8b56a55;border-radius:22px;font-size:17px;font-family:inherit;pointer-events:auto;z-index:30}#rede[hidden]~#vor{display:none}
 </style>
 </head>
 <body>
@@ -259,6 +260,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
   </div>
   <div id="raum"></div><div id="boss" hidden><span></span><i><b></b></i></div>
   <div id="rede" hidden><div id="wer"></div><div id="satz" role="status"></div></div>
+  <button id="vor" aria-label="Gespräch überspringen">Überspringen</button>
 </div>
 <div id="ring" hidden></div>
 <div id="biss" hidden>
@@ -285,30 +287,30 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
     <p style="font-size:14px;color:#c9c5b4">Am besten im Dunkeln mit Kopfhörern. Enthält Jumpscares, Blut und kurze Lichtblitze.</p>
   </div>
 </div>
-<script src="./texte.js?v=7"></script>
-<script src="./klang.js?v=7"></script>
-<script src="./effekt.js?v=7"></script>
-<script src="./material.js?v=7"></script>
-<script src="./gesicht.js?v=7"></script>
-<script src="./koerper.js?v=7"></script>
-<script src="./zeug.js?v=7"></script>
-<script src="./karten.js?v=7"></script>
-<script src="./bauten.js?v=7"></script>
-<script src="./natur.js?v=7"></script>
-<script src="./rindenbild.js?v=7"></script>
-<script src="./wuchs.js?v=7"></script>
-<script src="./kampf.js?v=7"></script>
-<script src="./bilder.js?v=7"></script>
-<script src="./comic.js?v=7"></script>
-<script src="./ort.js?v=7"></script>
-<script src="./speichern.js?v=7"></script>
-<script src="./schreine.js?v=7"></script>
-<script src="./erinnerung.js?v=7"></script>
-<script src="./stimmung.js?v=7"></script>
-<script src="./geschichte.js?v=7"></script>
-<script src="./rabenfurt.js?v=7"></script>
-<script src="./wahrheit.js?v=7"></script>
-<script src="./burg.js?v=7"></script>
-<script src="./spiel.js?v=7"></script>
+<script src="./texte.js?v=8"></script>
+<script src="./klang.js?v=8"></script>
+<script src="./effekt.js?v=8"></script>
+<script src="./material.js?v=8"></script>
+<script src="./gesicht.js?v=8"></script>
+<script src="./koerper.js?v=8"></script>
+<script src="./zeug.js?v=8"></script>
+<script src="./karten.js?v=8"></script>
+<script src="./bauten.js?v=8"></script>
+<script src="./natur.js?v=8"></script>
+<script src="./rindenbild.js?v=8"></script>
+<script src="./wuchs.js?v=8"></script>
+<script src="./kampf.js?v=8"></script>
+<script src="./bilder.js?v=8"></script>
+<script src="./comic.js?v=8"></script>
+<script src="./ort.js?v=8"></script>
+<script src="./speichern.js?v=8"></script>
+<script src="./schreine.js?v=8"></script>
+<script src="./erinnerung.js?v=8"></script>
+<script src="./stimmung.js?v=8"></script>
+<script src="./geschichte.js?v=8"></script>
+<script src="./rabenfurt.js?v=8"></script>
+<script src="./wahrheit.js?v=8"></script>
+<script src="./burg.js?v=8"></script>
+<script src="./spiel.js?v=8"></script>
 </body>
 </html>
