@@ -18,7 +18,7 @@ window.baueZeug = function (THREE, canvas) {
       const sz = Math.floor(y * 8), sy = y * 8 - sz, sx = x * 10 + (sz % 2) * .5, si = Math.floor(sx), sf = Math.min(sx - si, 1 - sx + si); d[k + 2] = 255 * Math.min(1, smooth(sf * 10) * (.3 + .55 * (1 - sy)) * (.75 + .5 * wert((si % 10 + .5) / 10, (sz + .5) / 8, 32)) + .12 * f);
       d[k + 3] = 255 * Math.max(0, Math.min(1, (f - .5) * 1.7 + .5)); }
     const t = new THREE.DataTexture(d, n, n); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 4; t.needsUpdate = true; U.tDet.value = t; }
-  const oberflaeche = window.baueOberflaeche(THREE, U);
+  const oberflaeche = window.baueOberflaeche(THREE, U), kulisse = window.baueKulisse(THREE, U);
   const stoffM = window.baueMaterial(THREE, U, R); U.tStrich = U.tPinsel;
   const LM = stoffM(false), laubM = stoffM(false, null, false, false, true), laubT = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: U.tLaub.value, alphaTest: .4, side: THREE.DoubleSide }), FM = stoffM(true), tuchM = stoffM(true, null, true), ascheM = Array.from({ length: 6 }, () => stoffM(true, null, false, true));
   const ARTEN = {}; [[1, [0x6d6a62, 0x5a6064, 0x4a5054, 0x7d7f7b, 0x868883, 0x6f716d, 0x74736c, 0x6a6d6b, 0x55504a, 0x5e5a54, 0x3a3f44, 0x2c3035, 0x4a4f55]], [2, [0xb9ac91, 0xa79a86, 0xbda58a, 0x9fa198]], [3, [0x35261e, 0x4a2f1f, 0x3b2a1f, 0x4e3a28, 0x2b211b, 0x5a4029, 0x231610, 0x2a1c14, 0x4b3524, 0x553c29, 0x43301f, 0x2c1f17, 0x6a4a2a, 0x3b2b1f, 0x4a3322]], [4, [0x4b2f2a, 0x3a3d40, 0x54382c, 0x34393d, 0x2e3438, 0x2a2f35, 0x52575a]], [5, [0x7b7f7c, 0x777267, 0x26343a, 0x4a3d30]]].forEach(([k, l]) => l.forEach(c => ARTEN[c] = k));
@@ -213,5 +213,5 @@ window.baueZeug = function (THREE, canvas) {
   const pool = Array.from({ length: 4 }, () => { const l = new THREE.PointLight(0xffffff, 0, 15, 1.6); scene.add(l); return l; });
 
   tinte(scene);
-  return { modelle, oberflaeche, CLIP, waffeM, ascheM, bauzeug: { Bau, BOX, SPH, CON, CYL, PRISM, cyl, ringe, wend, LM, laubM, laubT, FM, KOPF, rr }, TYP, lampe, skK, tinte, scene, ren, lampen, neu, schein, flug, himmel, skyU, sterne, mond, hof, hemi, sonne, pool, schreck, sk, skCam, hofbau, spur, regen, asche, U, cam, smooth };
+  kulisse.richte(ren, scene); return { modelle, oberflaeche, kulisse, CLIP, waffeM, ascheM, bauzeug: { Bau, BOX, SPH, CON, CYL, PRISM, cyl, ringe, wend, LM, laubM, laubT, FM, KOPF, rr }, TYP, lampe, skK, tinte, scene, ren, lampen, neu, schein, flug, himmel, skyU, sterne, mond, hof, hemi, sonne, pool, schreck, sk, skCam, hofbau, spur, regen, asche, U, cam, smooth };
 };

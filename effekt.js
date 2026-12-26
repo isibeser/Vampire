@@ -31,7 +31,7 @@ window.baueEffekt = function (THREE, ren) {
       for(int i=0;i<22;i++){vec4 c=texture2D(t,clamp(q,0.,1.));s+=min(c.rgb,vec3(1.6))*smoothstep(.020,.006,c.a)*g;g*=.955;q+=d;}
       float r=length((u-mond.xy)*vec2(1.,.8));gl_FragColor=vec4(s/14.*mond.z*smoothstep(1.35,.05,r),1.);}`, { t: tx(), mond: { value: new THREE.Vector3() } });
 
-  const end = mat(`uniform sampler2D t,g,g2,un,st,ec;uniform float zeit,hunger,angst,schreck,belicht,saett,asp,rot,balken,sepia,bleich,doppel,negativ,adern,enge,scharf,fokus,ecke,strahlen,weiss;uniform vec2 px;uniform vec3 mitte,licht;varying vec2 u;
+  const end = mat(`uniform sampler2D t,g,g2,un,st,ec;uniform float zeit,hunger,angst,schreck,belicht,saett,asp,rot,balken,sepia,bleich,doppel,negativ,adern,enge,scharf,fokus,ecke,strahlen,weiss,probe;uniform vec2 px;uniform vec3 mitte,licht;varying vec2 u;
   float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
   float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+1.),f.x),f.y);}
   float ast(vec2 p,float w,float sd){p.x+=sin(p.y*5.+sd*7.)*.05+sin(p.y*13.+sd*3.)*.022+(ns(p*vec2(3.,9.)+sd)-.5)*.10;return smoothstep(w,w*.2,abs(p.x));}
@@ -40,6 +40,9 @@ window.baueEffekt = function (THREE, ren) {
   vec3 hol(vec2 q,float ab,vec2 va){vec4 m=texture2D(t,q);vec3 k=vec3(texture2D(t,q+va*ab).r,m.g,texture2D(t,q-va*ab).b);
     if(scharf>.01){float d=1./max(m.a,.0005)/fokus;float f=max(smoothstep(1.25,2.8,d),smoothstep(.62,.30,d))*scharf;k=mix(k,texture2D(un,q).rgb,min(1.,f));}
     return k;}
+  // Filmkurve und Farben der Grafikprobe (Räume mit ausgerechnetem Licht)
+  vec3 aces(vec3 v){v=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777)*v;v=(v*(v+.0245786)-.000090537)/(v*(.983729*v+.4329510)+.238081);return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*v,0.,1.);}
+  vec3 probeBild(vec3 k,vec2 c){vec2 q=c*vec2(min(1.25,asp),1.);k*=1.-.85*smoothstep(.12,.95,dot(q,q)*1.6);k=aces(k*1.55);float l=dot(k,vec3(.3,.59,.11));k=mix(k,k*mix(vec3(.86,.95,1.16),vec3(1.05,1.,.93),smoothstep(.03,.42,l)),.75);k=pow(k,vec3(1./2.2));return mix(k,k*k*(3.-2.*k),.22);}
   void main(){
     vec2 c=u-.5;float r=dot(c,c),puls=.5+.5*sin(zeit*5.2);vec2 q=u;
     // Hunger und Schreck ziehen das Bild zusammen, Taumel lässt es schwimmen
@@ -50,23 +53,23 @@ window.baueEffekt = function (THREE, ren) {
     k*=mix(vec3(ao),vec3(1.),vec3(.10,.03,.0)*(1.-ao));
     if(doppel>.01){vec2 dv=vec2(sin(zeit*.9)*.035,cos(zeit*.7)*.018)*doppel;k=mix(k,texture2D(t,q+dv).rgb*vec3(1.15,.7,.7),.42*min(1.,doppel*1.5));}
     k+=texture2D(g,q).rgb*.34+texture2D(g2,q).rgb*.42;k+=texture2D(st,q).rgb*strahlen;
-    k*=belicht;k+=vec3(.55,.72,1.)*weiss*(.25+.75*smoothstep(.05,.01,al));k=film(k);k=pow(max(k,0.),vec3(1./2.2));
+    float warm=0.,l;if(probe>.5){k=probeBild(k+vec3(.55,.72,1.)*weiss*.25,c);l=dot(k,vec3(.3,.55,.15));warm=smoothstep(.04,.26,k.r-k.b)*smoothstep(.10,.30,k.r);}else{k*=belicht;k+=vec3(.55,.72,1.)*weiss*(.25+.75*smoothstep(.05,.01,al));k=film(k);k=pow(max(k,0.),vec3(1./2.2));
     // Farbe des Ortes: kalte Tiefen, eigene Lichter. Feuer und Blut behalten ihre Farbe.
-    float l=dot(k,vec3(.3,.55,.15));float warm=smoothstep(.04,.26,k.r-k.b)*smoothstep(.10,.30,k.r);
+    l=dot(k,vec3(.3,.55,.15));warm=smoothstep(.04,.26,k.r-k.b)*smoothstep(.10,.30,k.r);
     vec3 ton=mix(mitte,licht,smoothstep(.10,.62,l));vec3 kg=mix(vec3(l),k,saett)*mix(vec3(1.),ton,.62);kg+=mitte*.010*(1.-smoothstep(0.,.25,l));
     k=mix(kg,k*vec3(1.05,.98,.92),warm*.80);
-    k=mix(k,k*k*(3.-2.*k),.16);
+    k=mix(k,k*k*(3.-2.*k),.16);}
     l=dot(k,vec3(.3,.55,.15));k=mix(k,vec3(l)*vec3(.94,.98,1.03),bleich*(1.-warm*.9));
     k=mix(k,vec3(l*1.45,l*.10,l*.10),clamp(rot,0.,1.)*.85);
     k=mix(k,l*vec3(1.22,.98,.66)*1.12,sepia*.92);k*=1.-sepia*smoothstep(.10,.42,r)*.7;
-    float vg=smoothstep(.66-.30*hunger-.14*angst-.30*enge,.06,r*(asp>1.?1.02:1.2));k*=mix(.14,1.,vg);k*=mix(vec3(1.),vec3(.62,.60,.72),enge*(1.-vg)*.8);k.r+=(1.-vg)*hunger*.20*puls;
+    float vg=smoothstep((probe>.5?1.1:.66)-.30*hunger-.14*angst-.30*enge,.06,r*(asp>1.?1.02:1.2));k*=mix(.14,1.,vg);k*=mix(vec3(1.),vec3(.62,.60,.72),enge*(1.-vg)*.8);k.r+=(1.-vg)*hunger*.20*puls;
     if(adern>.005){float ad=ader(c+vec2(ns(u*7.)-.5,ns(u*7.+9.)-.5)*.02,adern*(1.+.06*puls));k=mix(k,vec3(.05,.0,.006)+vec3(.30,.0,.02)*puls*.5,ad);}
     k+=(hs(floor(gl_FragCoord.xy)+floor(zeit*24.))-.5)*(.016+.05*angst+.09*schreck)*(1.-.6*smoothstep(.2,.8,l));
     // Der Augenblick des Schlags: alles wird Umriss vor weißem Himmel
     if(negativ>.5){float f=smoothstep(.16,.03,al);k=negativ>1.5?vec3(f):mix(vec3(.02,.03,.05),vec3(.80,.90,1.),f*.8+l*.35);}
     k*=smoothstep(.0,.002,.5-balken*.105-abs(c.y));gl_FragColor=vec4(max(k,vec3(0.)),1.);}`,
     { t: tx(), g: tx(), g2: tx(), un: tx(), st: tx(), ec: tx(), px: v2(), balken: { value: 0 }, sepia: { value: 0 }, zeit: { value: 0 }, hunger: { value: 0 }, angst: { value: 0 }, schreck: { value: 0 }, belicht: { value: 1.5 }, saett: { value: 1 }, asp: { value: 1 }, rot: { value: 0 },
-      bleich: { value: 0 }, doppel: { value: 0 }, negativ: { value: 0 }, adern: { value: 0 }, enge: { value: 0 }, scharf: { value: 0 }, fokus: { value: 4 }, ecke: { value: 1 }, strahlen: { value: 0 }, weiss: { value: 0 }, mitte: { value: new THREE.Vector3(.8, .95, 1.1) }, licht: { value: new THREE.Vector3(1.05, 1, .92) } });
+      bleich: { value: 0 }, doppel: { value: 0 }, negativ: { value: 0 }, adern: { value: 0 }, enge: { value: 0 }, scharf: { value: 0 }, fokus: { value: 4 }, ecke: { value: 1 }, strahlen: { value: 0 }, weiss: { value: 0 }, probe: { value: 0 }, mitte: { value: new THREE.Vector3(.8, .95, 1.1) }, licht: { value: new THREE.Vector3(1.05, 1, .92) } });
   const lauf = (m, z) => { quad.material = m; ren.setRenderTarget(z); ren.render(sc, cam); };
   const weich = (x, y, m, k0 = 1) => { for (let i = 0; i < m; i++) { const k = k0 + i; blur.uniforms.t.value = x.texture; blur.uniforms.d.value.set(k / x.width, 0); lauf(blur, y); blur.uniforms.t.value = y.texture; blur.uniforms.d.value.set(0, k / x.height); lauf(blur, x); } };
   const E = end.uniforms;
@@ -81,10 +84,10 @@ window.baueEffekt = function (THREE, ren) {
     },
     beginn() { ren.setRenderTarget(bild); ren.clear(); },
     ende() {
-      const t = bild.texture; hell.uniforms.t.value = t; hell.uniforms.grenze.value = 1.05 / E.belicht.value; lauf(hell, a); weich(a, b, 1); kopie.uniforms.t.value = a.texture; kopie.uniforms.p.value.set(1.5 / a.width, 1.5 / a.height); lauf(kopie, a2); weich(a2, b2, 2);
+      const t = bild.texture; hell.uniforms.t.value = t; hell.uniforms.grenze.value = E.probe.value ? .7 : 1.05 / E.belicht.value; lauf(hell, a); weich(a, b, 1); kopie.uniforms.t.value = a.texture; kopie.uniforms.p.value.set(1.5 / a.width, 1.5 / a.height); lauf(kopie, a2); weich(a2, b2, 2);
       const s = stufe > 0 && strahl.uniforms.mond.value.z > .01; E.strahlen.value = s ? 1 : 0; if (s) { strahl.uniforms.t.value = t; lauf(strahl, str); weich(str, str2, 1); }
       if (E.scharf.value > .01 && stufe > 0) { kopie.uniforms.t.value = t; kopie.uniforms.p.value.set(1.5 * E.px.value.x, 1.5 * E.px.value.y); lauf(kopie, un); weich(un, un2, 2); E.un.value = un.texture; } else E.un.value = t;
-      const e = stufe > 1; E.ecke.value = e ? 1 : 0; if (e) { ecken.uniforms.t.value = t; lauf(ecken, eck); }
+      const e = stufe > 1 && !E.probe.value; E.ecke.value = e ? 1 : 0; if (e) { ecken.uniforms.t.value = t; lauf(ecken, eck); }
       E.t.value = t; E.g.value = a.texture; E.g2.value = a2.texture; E.st.value = str.texture; E.ec.value = eck.texture; lauf(end, null);
     }
   };

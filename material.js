@@ -173,11 +173,11 @@ ${laub ? 'if(k>8.5){gGlanz=.03;gHart=14.;}else' : ''}${lokal || bild ? '' : FOTO
     const paar = !!bild?.userData?.paar, m = new THREE.MeshPhongMaterial({ side: laub ? THREE.DoubleSide : THREE.FrontSide, vertexColors: !bild, map: bild || null, shininess: 20, specular: 0x222222 });
     if (paar) { m.userData.rede = { value: 0 }; m.userData.lid = { value: 1 }; }
     m.onBeforeCompile = s => {
-      Object.assign(s.uniforms, U, asche ? { uAsche: m.userData.asche = { value: 0 } } : null);
+      Object.assign(s.uniforms, U, U.kUni, asche ? { uAsche: m.userData.asche = { value: 0 } } : null);
       if (paar) { Object.assign(s.uniforms, { uRede: m.userData.rede, uLid: m.userData.lid, uWer: { value: R() * 9 }, uZeit: U.uZeit }); s.fragmentShader = 'uniform float uRede,uLid,uWer,uZeit;\n' + s.fragmentShader.replace('#include <map_fragment>', PAAR); }
       s.vertexShader = s.vertexShader.replace('#include <common>', KOPF_V(bild, tuch)).replace('#include <begin_vertex>', LEIB_V(lokal, tuch));
       s.fragmentShader = s.fragmentShader.replace('#include <common>', KOPF_F(asche, !lokal && !bild)).replace('#include <color_fragment>', FARBE(lokal, bild, tuch, asche, laub))
-        .replace('#include <normal_fragment_maps>', NORMALE(lokal)).replace('#include <lights_phong_fragment>', GLANZ).replace('#include <aomap_fragment>', lokal || bild ? '#include <aomap_fragment>' : PLAN).replace('#include <opaque_fragment>', AUS(lokal, bild, tuch, asche)).replace('#include <fog_fragment>', '#include <fog_fragment>' + (lokal || bild ? '' : '\ngl_FragColor.rgb*=smoothstep(uDecke,uDecke*.42,vWP.y);'));
+        .replace('#include <normal_fragment_maps>', NORMALE(lokal)).replace('#include <lights_phong_fragment>', GLANZ).replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n' + (laub ? '' : U.kGlsl.kopf + U.kGlsl.schatten)).replace('#include <aomap_fragment>', laub ? PLAN : `#define DINGKRAFT ${lokal || bild ? '1.7' : '1.0'}\n` + U.kGlsl.ding + (lokal || bild ? '' : 'else ' + PLAN)).replace('#include <opaque_fragment>', AUS(lokal, bild, tuch, asche)).replace('#include <fog_fragment>', '#include <fog_fragment>' + (lokal || bild ? '' : '\ngl_FragColor.rgb*=smoothstep(uDecke,uDecke*.42,vWP.y);'));
       // Laub und Gras: Grundlicht und Kerzen je Eckpunkt, nur der Mondschatten je Bildpunkt. Viele Blätter liegen übereinander, das muss billig sein
       if (laub) { s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec2 vLa;varying vec3 vLi;\n#include <lights_pars_begin>\nvoid main() {').replace('mat4 mw=modelMatrix;', 'mat4 mw=modelMatrix;vLa=uv;')
         .replace('#include <project_vertex>', `#include <project_vertex>
@@ -202,7 +202,7 @@ ${laub ? 'if(k>8.5){gGlanz=.03;gHart=14.;}else' : ''}${lokal || bild ? '' : FOTO
           reflectedLight.directDiffuse=saturate(dot(normal,directionalLights[0].direction))*directionalLights[0].color*sh*diffuseColor.rgb*RECIPROCAL_PI;}
           #endif`).replace('#include <lights_fragment_maps>', '').replace('#include <lights_fragment_end>', ''); }
     };
-    m.customProgramCacheKey = () => (laub ? 'laub' : '') + 'stoff8' + lokal + !!bild + !!tuch + !!asche + paar;
+    m.customProgramCacheKey = () => (laub ? 'laub' : '') + 'stoff9' + lokal + !!bild + !!tuch + !!asche + paar;
     return m;
   };
 };
