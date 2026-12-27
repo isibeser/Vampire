@@ -102,6 +102,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - `spiel/geflecht.js` (`G.geflecht`, `S.gf`): **Fünf Mächte** mit Haltung, Kraft und Wissen. Jede macht jeden Abend einen Zug, der Spieler hat einen je Nacht. Fadentisch in der Halle, Überfall im Wald, Zeichen im Dorf und im Hof, Folgen am zwölften Schlag.
 - `spiel/wagen.js` (`G.wagen`, `S.gf.wagen`, `S.gf.lug`): Gläser an Florentin Beer verkaufen, er fragt nach der Herkunft. Eigene Wagen über vier Straßen schicken, jede gehört einer Macht.
 - Neuer Test: `node tests/geflechttest.js` rechnet 60 Nächte in vier Spielweisen durch und probiert jeden Zug.
+- Behoben: Ein durch Ausweichen abgebrochener Hieb schob die Figur endlos weiter, bis sie irgendwo feststeckte (auch in Fassung 22 online). Raumwechsel beenden jetzt jeden Hieb und Sprung. Neuer Test: `node tests/haengertest.js`.
 - Vom Plan weggelassen: der Kerker mit zwei Wegen (kommt mit den Gefangenen in 29) und Schulden als Waffe.
 - Geprüft am 27.12.2026: Testspieler von Aufgabe 0 bis 20 (in Abschnitten), 76 Räume, Speichern, 17 alte Spielstände, Einstellungen, Handel, 60 Nächte Geflecht. Bilder hoch und quer angesehen. Nicht geprüft: ein echtes Handy.
 

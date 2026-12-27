@@ -17,6 +17,7 @@ Ergebnisse landen in `ausgabe/`.
 | `node schlachten.js <was> <skelette> <krieger> <vampire> <läufe>` | Schlachten: `ueberfall`, `kraehenfels`, `moorwacht`, `hohenfahl`. Hier kann der Testspieler verlieren | wenige Sekunden je Lauf |
 | `node handeltest.js [bildordner]` | Handel: Einkommen, Preise, Silberfolgen, Bauen mit Münzen, Speichern. Mit Ordner legt er elf Bilder im Handyformat ab | unter 1 Minute |
 | `node geflechttest.js [nächte]` | Die fünf Mächte über viele Nächte in vier Spielweisen, jeder eigene Zug, Überfälle, Wagen und Lügen | unter 1 Minute |
+| `node haengertest.js [sekunden]` | Bricht Kämpfe mittendrin ab, wechselt den Raum und prüft, ob der Held noch laufen kann | 1 Minute |
 | `node kampfprobe.js "knecht;ghul,ghul" 3 .7` | Kampf gegen einzelne Gegner: Gruppen, Läufe, Können von 0 bis 1 | Sekunden |
 | `node szenen.js <name> szenen/<datei>.js [breite höhe]` | Spielt eine Szene und legt einen Bilderbogen nach `ausgabe/<name>_0.jpg` | unter 1 Minute |
 | `node nachschlagewerk.js` | Schreibt `wissen/nachschlagewerk.md` neu | Sekunden |
@@ -26,10 +27,10 @@ Ergebnisse landen in `ausgabe/`.
 - Der Testspieler der Geschichte (`bot6.js`, `plan6.js`) **kann nicht sterben** und bekommt für die Burgkämpfe genug Diener. Er beweist, dass alles schaffbar ist, nicht dass es richtig schwer ist.
 - Die ganze Geschichte läuft am besten in Abschnitten: `0 2`, `3 8`, `9 11`, `12 13`, `14 14`, `15 16`, `17 18`. Am 26. Dezember 2026 kam der Testspieler in allen durch. Steht am Ende `klar 1`, hat alles geklappt. `klar 0` heißt, er kam nicht weiter, der Grund steht darüber.
 - Abschnitte `0 4`, `5 8`, `9 11`, `12 13`, `14 14`, `15 16`, `17 18` liefen am 27. Dezember 2026 (Fassung 24) alle mit `klar 1` durch, auch die vier Särge. `20 30` (freies Spiel nach dem Ende) kennt der Testspieler noch nicht.
-- `15 16` und `17 18` scheitern manchmal am Zufall, weil Gegner den Weg versperren (`KAMPF UNENTSCHIEDEN`, `ZU LANGE`). Dann denselben Abschnitt noch einmal laufen lassen. Erst wenn er zweimal an derselben Stelle stehen bleibt, ist es ein Fehler im Spiel.
+- `15 16` und `17 18` scheitern manchmal am Zufall, weil Gegner den Weg versperren (`KAMPF UNENTSCHIEDEN`, `ZU LANGE`). Dann denselben Abschnitt noch einmal laufen lassen. Steht `HAENGT` im Protokoll, zeigt die Zeile, was die Figur festhalten könnte. Erst wenn er zweimal an derselben Stelle stehen bleibt, ist es ein Fehler im Spiel.
 - Bleibt `12 13` sofort stehen („Verlies schon fertig“), ist der Stand `ausgabe/st6_12.json` erst im Verlies gespeichert worden. Datei löschen, dann nimmt der Test den aus `staende/`. Das neue Ritual kennt der Testspieler, er tippt im Takt.
 - Der Testspieler gibt dem Browser keine Zeit zum Laden. Szenen, die auf eine Kulisse warten, dauern bei ihm darum bis zu 30 Spielsekunden länger.
-- Hohenfahl verliert der Testspieler oft mehrmals, bevor er gewinnt. Das ist normal.
+- Hohenfahl verliert der Testspieler oft mehrmals, bevor er gewinnt. Das ist normal. Mit dem kleinsten Heer (4 Skelette, 2 Krieger) gewann er am 27. Dezember 2026 nur 4 von 50 Schlachten (Fassung 23: 1 von 50). Steht am Ende `ZU LANGE … feld … steht 7,22` nach mehreren verlorenen Schlachten, ist das kein Hänger.
 - `staende/st6_<q>.json` sind Stände aus Version 6 am Anfang jeder Aufgabe, `st6_9…` die Unterschritte von Kapitel 5, `st5_<q>.json` stammen aus Version 5. Selbst erspielte Stände in `ausgabe/` haben Vorrang.
 - Im Speichertest zeigt die Zeile „erwartet B“ den Stand A. Das ist kein Fehler: Im Dorf läuft in diesem Augenblick eine Szene, und mitten in einer Szene speichert das Spiel nicht von selbst (`sicherJetzt` in `spiel.js`).
 - `w5_gruft.js`, `w5_mine.js`, `w5_brunnen.js`, `w5_altar.js` sind die Lösungswege der Verliese. Sie sind zugleich die Komplettlösung.

@@ -29,11 +29,13 @@ Was man nicht aus dem Code lesen kann.
 - **Namen an `G` vorher suchen.** Eine neue Funktion `G.gabe` überschrieb eine alte aus `schreine.js` und brach vier Kapitel später das Spiel.
 - **Szenen, die ein Ort von selbst startet,** platzen in andere hinein. Vor dem Raumwechsel einen Merker setzen, nicht danach.
 - **Bei Sätzen, die jede Nacht kommen können,** braucht es zwei bis drei Fassungen. Über 60 Nächte simuliert fällt sofort auf, was sich wiederholt.
+- **Ein seltener Hänger ist selten Zufall.** Brach man einen Hieb durch Ausweichen ab, schob sein Schwung die Figur endlos weiter. Der Testspieler blieb nur in einem von fünf Läufen stehen, der Fehler war aber in jedem Kampf möglich. `haengertest.js` findet so etwas in einer Minute.
 - **Tests sind langsam,** weil ohne Grafikkarte gerechnet wird. Kurze Skripte schreiben, zwei bis drei gleichzeitig. Spiegel im Test abschalten (`spiegel.male = () => {}`).
 
 ## Bekannte Schwächen
 
 - Für den Feinschliff notiert: Holzbrett neben dem Helden und eckige Tellerunterseite beim Festmahl, rotes Altarlicht füllt im Burghof das ganze Bild, wenn die Kamera darin steht, sehr heller Fleck auf dem Dach neben der Kapelle, die Fahne der Mächte ist flach.
+- Hohenfahl ist mit kleinem Heer kaum zu gewinnen (Testspieler: 4 von 50). Prüfen, ob das Spiel vorher deutlich genug sagt, dass mehr Diener nötig sind.
 - Die Halle hat 760.000 Dreiecke, mehr als jeder andere Ort (Grenze im Bauplan: 550.000).
 - Harz im Wurzelverlies sieht wie Lava aus. Kasimir hat noch die grobe alte Form.
 - Vorbereitet, aber ohne Folgen: `S.tu.weg.stunde`, `S.f.miraUhr`, `S.f.bolzen`, `S.f.zettel`, `S.f.rabanZu`, Diener `verrat` und `verziehen`.
