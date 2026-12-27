@@ -52,7 +52,7 @@ window.baueBrut = function (A, G, H) {
     kamera({ p: () => [x + 1.5, 2.3, z + 2.1], z: () => [x, .35, z - .3], f: 42, atem: .01 });
     const auf = () => { K.gasp(); K.stille(1); A.rot(.6); e.fig.los('liegen'); e.fig.spiel('aufsetzen', { neu: 1 }); kamera({ p: () => [x + .7, 1.0, z + 1.75], z: () => [x, .62, z], f: 42, weich: 3, atem: .012 }); };
     sag('', .01); bereit(() => spaeter(1.1, () => szene([
-      ged('Ich zähle bis elf. Bei zwölf atmet jemand ein, der nicht mehr atmen muss.', () => K.heart(1)),
+      ged('Bei zwölf atmet jemand ein, der nicht mehr atmen muss.', () => K.heart(1)),
       X(c ? 'Ich habe mich hingelegt, damit der Lärm aufhört.' : WESEN[d.w].auf, auf),
       X('Du hast etwas gesagt. Dein Mund war zu.'),
       du('Was habe ich gesagt?'),
