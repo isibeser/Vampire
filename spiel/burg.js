@@ -3,7 +3,7 @@ window.baueBurg = function (A) {
   const { W, K, P, cv, sag, spaeter, szene, blatt, opt, zu, wahl, fundBlatt, kasimir, clamp, lerp, rnd, dist, wd } = A, S = () => A.S, O = () => A.ort, THREE = A.THREE;
   const BAU = {
     garten: { n: 'Knochengarten', t: 'Jede Nacht wachsen Knochen nach. Je Stufe 3.', k: { stein: 4, knochen: 2 } }, gruft: { n: 'Gruft', t: 'Betten für 3 weitere Diener je Stufe.', k: { stein: 8 } },
-    brunnen: { n: 'Blutbrunnen', t: 'Der Sarg füllt dein Blut ganz auf, und jeden dritten Tag gibt es eine Phiole.', k: { stein: 10, seelen: 1 } }, kraehe: { n: 'Krähenturm', t: 'Krähen streuen Gerüchte. Der Verdacht sinkt jeden Tag.', k: { stein: 10, knochen: 5 } },
+    brunnen: { n: 'Blutbrunnen', t: 'Der Sarg füllt dein Blut ganz auf. Jeden dritten Tag gibt es eine Phiole.', k: { stein: 10, seelen: 1 } }, kraehe: { n: 'Krähenturm', t: 'Krähen streuen Gerüchte. Der Verdacht sinkt jeden Tag.', k: { stein: 10, knochen: 5 } },
     schmiede: { n: 'Schmiede', t: 'Deine Truppen schlagen je Stufe ein Viertel härter zu. Erlaubt Skelettkrieger.', k: { stein: 12, eisen: 4 } }, kapelle: { n: 'Schwarze Kapelle', t: 'Jeden Tag eine Seele je Stufe.', k: { stein: 16, eisen: 5, seelen: 2 } } };
   // Truppen: Leben, Schaden, Tempo, Reichweite, Rufkosten, Abklingzeit
   const TRUPP = { skelett: ['Skelett', 34, 8, 2.6, 1.5, 2, 4, 'skelett'], krieger: ['Skelettkrieger', 80, 13, 2.1, 1.6, 4, 9, 'krieger'], vkrieger: ['Vampirkrieger', 105, 18, 3, 1.6, 4, 11, 'vampirkrieger'], vmagier: ['Vampirmagier', 60, 20, 2.3, 8, 5, 12, 'vampirmagier'], vfuerst: ['Vampirfürst', 210, 28, 2.7, 1.9, 7, 22, 'vampirfuerst'], daemon: ['Dämon', 260, 34, 2.3, 2.2, 8, 26, 'daemon'] };
