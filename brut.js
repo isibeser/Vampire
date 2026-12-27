@@ -208,5 +208,5 @@ window.baueBrut = function (A, G, H) {
   // ---------- Schnellstart ----------
   G.brutStart = () => { HF(); spaeter(1.2, () => szene([KAS('Eine volle Schenke, und keiner sieht dich an. Such dir jemanden aus.'), KAS('Nicht zum Essen. Zum Behalten.')])); };
   function schnell() { const v = vam(); wahl('Und dann?', 'So beginnt dein Hof. Im Spiel wachsen Treue und Zweifel über viele Nächte.', [['Vorspulen: Du kümmerst dich nicht', 'Zwölf Nächte später.', 'red', !v.length || !!S().f.torverrat], ['Selbst weiterspielen', 'Die Halle gehört dir.'], ['Zum Titelbild', '', 'quiet']], k => { if (k === 2) return location.reload(); if (k) return; const d = v[0], s = S(); s.tag += 12; d.tr = 14; d.du = 95; d.z = d.zs = 3; d.gr.fern = 9; s.phase = 'nacht'; s.t = 0; A.schwarz(1.6); A.banner('Zwölf Nächte später', 'Du hattest viel zu tun.'); A.neuLaden(); HF().post = []; spaeter(6, () => { if (O().rid === 'halle' && !G.fest) tor(d); else HF().tor = d.name; }); }); }
-  G.brut = { get n() { return n; }, erwachen, hunger, jagd, tor, nachts, torKampf, urteil, pflege, vam, hofRing, luege, reden, stellen, geben, schnell };
+  G.brut = { treu, treueWort, get n() { return n; }, erwachen, hunger, jagd, tor, nachts, torKampf, urteil, pflege, vam, hofRing, luege, reden, stellen, geben, schnell };
 };

@@ -10,6 +10,9 @@ window.KUENSTE = {
   schlaf: { n: 'Schlafnebel', p: ['frost', 'schatten'], t: 'Wer ihn atmet, schläft ein. Menschen vergessen, was geschehen ist.', wo: 'In Moorbach singt jemand, den es nicht mehr gibt.', ab: 15, plus: 'Der Schlaf hält länger.' },
   schritt: { n: 'Schattenschritt', p: ['schatten', 'eisen'], t: 'Du verschwindest und stehst hinter deinem Gegner. Dein nächster Hieb trifft doppelt so hart. Ohne Gegner springst du nach vorn.', wo: 'Jemand sitzt auf deinem Thron und weiß, wie es geht.', ab: 9, plus: 'Du bleibst länger im Schatten.' },
   gefolge: { n: 'Ruf des Herrn', p: ['blut', 'blut'], t: 'Dein treuester Vampir steigt aus deinem Schatten und kämpft zwanzig Sekunden an deiner Seite. Es kommt nur, wer kommen will.', wo: 'Dein eigenes Blut kennt den Weg zu dir.', ab: 12, plus: 'Er bleibt länger und schlägt härter.' },
+  speer: { n: 'Blutspeer', p: ['blut', 'eisen'], t: 'Halte den Zauberknopf, bis der Speer glüht, dann lass los. Voll geladen fliegt er durch drei Gegner. Gefrorene zerspringen.', wo: 'Jemand mit deinem Blut übt nachts im Hof.', ab: 12, plus: 'Er trifft härter.' },
+  halt: { n: 'Stillstand', p: ['schatten', 'glut'], t: 'Drei Sekunden steht alles still, nur du nicht. Deine Treffer sammeln sich und schlagen danach auf einmal ein.', wo: 'Es fehlt noch eine Uhr.', ab: 12, plus: 'Die Zeit steht länger.' },
+  wappen: { n: 'Blutwappen', p: ['blut', 'frost'], t: 'Ein Schild aus Blut fängt den nächsten Schlag, Bolzen oder Zauber und wirft ihn zurück.', wo: 'Über dem Tor von Krähenfels hängt ein leeres Wappen.', ab: 14, plus: 'Es hält länger.' },
   spiegel: { n: 'Mondspiegel', p: null, t: 'Wirft Mondlicht zurück und zeigt, was verborgen ist.', wo: 'Sidonie hatte einen, bevor sie ertrank.', ab: 15, plus: '' }
 };
 // Jeder Schrein gehört einem Menschen, den Aurel geholt hat. Zusammen erzählen sie, wer er ist.
@@ -37,7 +40,7 @@ window.baueSchreine = function (A, G, H) {
   G.namen = namen;
   G.schreinWach = k => S().q >= SR[k].ab && !S().mensch;
   // Eine Kunst bekommen, ganz gleich woher
-  function lerne(z, f) { const s = S(); s.werk[z] = 1; s.wz = z; K.macht(); A.ruettel(.4); fundBlatt(KU[z].n, `<p class="mittig">${paar(z)}</p><p>${KU[z].t}</p><p class="sub">${z === 'spiegel' ? '' : 'Zauberknopf oder Taste K, ' + kosten(z) + '. '}Im Menü unter Künste steht alles, was du kannst.</p>`, () => { A.speichern(); f?.(); }); A.speichern(); A.hud(); }
+  function lerne(z, f) { const s = S(); s.werk[z] = 1; s.wz = z; K.macht(); A.ruettel(.4); fundBlatt(KU[z].n, `<p class="mittig">${paar(z)}</p><p>${KU[z].t}</p><p class="sub">${z === 'spiegel' ? '' : 'Zauberknopf oder Taste Q, ' + kosten(z) + '. '}Im Menü unter Künste steht alles, was du kannst.</p>`, () => { A.speichern(); f?.(); }); A.speichern(); A.hud(); }
   G.lerne = lerne;
   // Hand in den Altar: Blut läuft durch die Rinnen, und jemand erinnert sich
   function hand(o) {
