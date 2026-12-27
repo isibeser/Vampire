@@ -13,7 +13,7 @@ window.baueStimmen = function (A, G, H) {
     schuld: { n: 'Schuld', f: '#c08cff', hoert: ['Zwei Schläge. Einer davon klingt gelogen.', 'Es stolpert, sobald du den Namen sagst.'], trinkt: '', wirkt: 'Du kennst jetzt ein Geheimnis. Es ist etwas wert.', heer: 'krieger' }
   }, ALLE = Object.keys(ST);
   const NULL = () => Object.fromEntries(ALLE.map(k => [k, 0]));
-  const VOR = { im: '', kl: '', wissen: 0, zunge: 0, grau: 0, tag: -1, offen: 0 };
+  const VOR = { im: '', kl: '', klN: 0, wissen: 0, zunge: 0, grau: 0, tag: -1, offen: 0 };
   const BS = () => { const s = S(), b = s.bs ||= {}; b.glas = { ...NULL(), ...b.glas }; b.rez ||= {}; b.ex ||= {}; b.el ||= {}; for (const k in VOR) b[k] ??= VOR[k]; return b; };
   const da = () => { const s = S(); return !!s && !s.mensch && s.q >= 9; }, zahl = () => ALLE.reduce((a, k) => a + BS().glas[k], 0), platz = () => 5 + (G.raumWeg?.('brunnen') === 'a' ? 7 : 0);
   const im = k => da() && BS().im === k, el = k => da() && !!BS().el[k];
@@ -99,7 +99,7 @@ window.baueStimmen = function (A, G, H) {
   G.blutRache = (n, von) => { if (el('mass') && von?.hp > 0 && !von.tot && von !== O().boss) O().trifft(von, n * 1.5, false, true, { stoss: 6 }); };
   G.kopfFrei = () => { const b = BS(); if (!(b.zunge > 0)) return false; b.zunge--; S().geheim++; b.wissen++; return true; };
   const HAT_GETOETET = ['wache', 'jaeger', 'soldat', 'ritter', 'kutte', 'lichtpriester', 'silberner', 'gloeckner', 'vorarbeiter', 'raban'];
-  G.klingeStimme = (e, n, o) => { const k = da() ? BS().kl : ''; if (!k || o.rueck) return n;
+  G.klingeStimme = (e, n, o) => { if (G.raumWeg?.('schmiede') === 'a') n *= 1.15; const k = da() ? BS().kl : ''; if (!k || o.rueck) return n;
     if (k === 'zorn' && e !== O().boss) e.feuer = Math.max(e.feuer || 0, 2.4); else if (k === 'liebe') A.heil(2.2); else if (k === 'schuld' && (HAT_GETOETET.includes(e.art) || e === O().boss)) n *= 1.7; else if (k === 'angst' && e !== O().boss) { e.bange = (e.bange || 0) + 1; if (e.bange % 4 === 0) { e.schlaf = 1.4; K.stoehnen?.(e); FX()?.funken(e.x, 1.3, e.z, 8, 'eis'); } } return n; };
   G.klingeDurch = () => da() && BS().kl === 'trauer';
   const farbe = new THREE.Color(); G.klingeFarbe = () => { const k = da() ? BS().kl : ''; return k ? farbe.set(ST[k].f) : null; };
@@ -123,16 +123,21 @@ window.baueStimmen = function (A, G, H) {
   const glaeser = (an = []) => `<div class="glaeser">${ALLE.map(k => `<button data-k="g_${k}" class="${an.includes(k) ? 'an' : ''}" style="--st:${ST[k].f}" ${BS().glas[k] > 0 ? '' : 'disabled'}><i style="--v:${Math.min(1, BS().glas[k] / 3)}"></i>${ST[k].n}<small>${BS().glas[k]}</small></button>`).join('')}</div>`;
   function labor(an = [], t = '') {
     const b = BS(), n = an.filter(Boolean), r = n.length === 2 ? REZ[paar(...n)] : null, kn = r && b.rez[r[0]], l = Object.values(REZ).filter(q => b.rez[q[0]]), genug = n.length === 2 && (n[0] !== n[1] || b.glas[n[0]] > 1);
-    A.blatt(`<h2>Das Labor</h2><p class="sub">${t || 'Such zwei Stimmen aus. Oder eine für die Klinge.'}</p>${glaeser(n)}<div class="zwei">` + A.opt('misch', n.length === 2 ? `Mischen: ${n.map(k => ST[k].n).join(' und ')}` : 'Mischen', r ? kn ? `${r[1]}. ${r[2]}` : 'Das hat hier noch keiner versucht.' : 'Zwei verschiedene Stimmen.', 'red', !genug) + A.opt('klinge', n.length === 1 ? `Die Klinge tränken: ${ST[n[0]].n}` : 'Die Klinge tränken', n.length === 1 ? KLINGE[n[0]] : b.kl ? `Sie trägt ${ST[b.kl].n}, bis es hell wird.` : 'Eine Stimme. Sie hält bis zum Morgen.', '', n.length !== 1) + '</div>' + (l.length ? `<h3>Gefunden: ${l.length} von 10</h3>${l.map(q => `<div class="auf"><b>${q[1]}${b.ex[q[0]] ? ' × ' + b.ex[q[0]] : ''}</b><small>${rezept(q[0])}. ${q[2]}</small></div>`).join('')}` : '') + A.opt('x', 'Weitergehen', '', 'quiet bleib'), k => {
+    A.blatt(`<h2>Das Labor</h2><p class="sub">${t || 'Such zwei Stimmen aus. Oder eine für die Klinge.'}</p>${glaeser(n)}<div class="zwei">` + A.opt('misch', n.length === 2 ? `Mischen: ${n.map(k => ST[k].n).join(' und ')}` : 'Mischen', r ? kn ? `${r[1]}. ${r[2]}` : 'Das hat hier noch keiner versucht.' : 'Zwei verschiedene Stimmen.', 'red', !genug) + A.opt('klinge', n.length === 1 ? `Die Klinge tränken: ${ST[n[0]].n}` : 'Die Klinge tränken', n.length === 1 ? KLINGE[n[0]] : b.kl ? b.klN > 1 ? `Sie trägt ${ST[b.kl].n}. Noch ${b.klN} Nächte.` : `Sie trägt ${ST[b.kl].n}, bis es hell wird.` : lang() > 1 ? 'Eine Stimme. Sie hält drei Nächte.' : 'Eine Stimme. Sie hält bis zum Morgen.', '', n.length !== 1) + '</div>' + (l.length ? `<h3>Gefunden: ${l.length} von 10</h3>${l.map(q => `<div class="auf"><b>${q[1]}${b.ex[q[0]] ? ' × ' + b.ex[q[0]] : ''}</b><small>${rezept(q[0])}. ${q[2]}</small></div>`).join('')}` : '') + A.opt('x', 'Weitergehen', '', 'quiet bleib'), k => {
       if (k === 'x') return A.zu(); if (k.startsWith('g_')) { const q = k.slice(2), i = n.indexOf(q); if (i >= 0) n.splice(i, 1); else { if (n.length > 1) n.shift(); n.push(q); } return labor(n); }
-      if (k === 'klinge') { b.glas[n[0]]--; b.kl = n[0]; K.klinge?.(1); K.schluck?.(); A.speichern(); return labor([], `Die Klinge trinkt es aus. ${KLINGE[n[0]]}`); }
+      if (k === 'klinge') { b.glas[n[0]]--; b.kl = n[0]; b.klN = lang(); K.klinge?.(1); K.schluck?.(); A.speichern(); return labor([], `Die Klinge trinkt es aus. ${KLINGE[n[0]]}`); }
       if (k === 'misch') { b.glas[n[0]]--; b.glas[n[1]]--; const neu = !b.rez[r[0]]; b.rez[r[0]] = 1; b.ex[r[0]] = (b.ex[r[0]] || 0) + (G.raumWeg?.('brunnen') === 'a' ? 2 : 1); K.klirr?.(P); K.schluck?.(); if (neu) K.macht(); A.speichern(); return labor([], `${neu ? 'Neu: ' : ''}${r[1]}. ${r[2]}`); } });
   }
+  const lang = () => G.raumWeg?.('schmiede') === 'a' ? 3 : 1;
+  // Ein geschenktes Glas, wenn noch Platz ist
+  const schenke = (k, n = 1) => { const b = BS(); if (!da() || zahl() >= platz()) return false; b.glas[k] += Math.min(n, platz() - zahl()); A.hud(); return true; };
+  // Sternwarte: wer heute welche Stimme trägt
+  function sterne() { if (G.raumWeg?.('kraehe') !== 'b') return ''; const s = S(), l = {}; for (const p in s.leute) if (s.leute[p].lebt && T.leute[p]) (l[stimme(s.leute[p], p)] ||= []).push(T.leute[p].n); for (const q of s.neu) if (q.lebt) (l[stimme(q)] ||= []).push(q.name); return `<h3>Heute über dem Dorf</h3>${ALLE.filter(k => l[k]).map(k => `<div class="auf"><b>${punkt(k)}${ST[k].n}</b><small>${l[k].join(', ')}</small></div>`).join('')}`; }
   const rezept = k => Object.keys(REZ).find(q => REZ[q][0] === k).split('+').map(q => ST[q].n).join(' und ');
   const KLINGE = { zorn: 'Was sie trifft, brennt.', angst: 'Jeder vierte Treffer lähmt.', trauer: 'Schilde halten sie nicht auf.', liebe: 'Jeder Treffer heilt dich.', schuld: 'Wer getötet hat, spürt sie doppelt.' };
   // Seite „Blut“ im Menü: was man bei sich trägt
   G.blutBlatt = zurueck => { const b = BS(), l = Object.keys(b.ex).filter(k => b.ex[k] > 0), wi = [b.im && `In dir: ${ST[b.im].n}`, b.kl && `An der Klinge: ${ST[b.kl].n}`, ...Object.keys(b.el).map(k => NACH[k]?.[1])].filter(Boolean);
-    return [`<h2>Blut</h2><p class="sub">${wi.length ? wi.join('. ') + '. Bis zum Morgen.' : 'Fünf Stimmen. Was jemand zuletzt gefühlt hat, trinkst du mit.'}</p>${glaeser()}<p class="sub">${zahl()} von ${platz()} Gläsern voll. ${b.wissen ? `Du kennst ${b.wissen} ${b.wissen > 1 ? 'Geheimnisse' : 'Geheimnis'}, für das jemand zahlen würde.`.replace('Geheimnisse, für das', 'Geheimnisse, für die') : ''}</p>${l.map(k => A.opt('e_' + k, `${NACH[k][1]}<em>${b.ex[k]}</em>`, NACH[k][2] + ' Jetzt trinken.')).join('')}${!l.length ? '<p class="sub">Keine Elixiere. Das Labor steht in der Halle, links neben dem Regal.</p>' : ''}`, k => { if (k.startsWith('g_')) return zurueck(); if (k.startsWith('e_')) { A.zu(); trinkEl(k.slice(2)); } }]; };
+    return [`<h2>Blut</h2><p class="sub">${wi.length ? wi.join('. ') + '. Bis zum Morgen.' : 'Fünf Stimmen. Was jemand zuletzt gefühlt hat, trinkst du mit.'}</p>${glaeser()}<p class="sub">${zahl()} von ${platz()} Gläsern voll. ${b.wissen ? `Du kennst ${b.wissen} ${b.wissen > 1 ? 'Geheimnisse' : 'Geheimnis'}, für das jemand zahlen würde.`.replace('Geheimnisse, für das', 'Geheimnisse, für die') : ''}</p>${l.map(k => A.opt('e_' + k, `${NACH[k][1]}<em>${b.ex[k]}</em>`, NACH[k][2] + ' Jetzt trinken.')).join('')}${!l.length ? '<p class="sub">Keine Elixiere. Das Labor steht in der Halle, links neben dem Regal.</p>' : ''}${sterne()}`, k => { if (k.startsWith('g_')) return zurueck(); if (k.startsWith('e_')) { A.zu(); trinkEl(k.slice(2)); } }]; };
 
   // Der Labortisch in der Halle. Volle Gläser leuchten
   const LAB = [2.35, 1.5]; let gl = null;
@@ -183,9 +188,9 @@ window.baueStimmen = function (A, G, H) {
   G.kraftVon = d => (hatG(d, 'zorn') ? 1.25 : 1) * (d.zornT >= S().tag ? 1.2 : 1);
 
   // ---------- Haken ----------
-  { const a = G.phaseNeu; G.phaseNeu = () => { a?.(); if (!da()) return; const b = BS(); if (S().phase === 'tag') { b.im = b.kl = ''; b.el = {}; b.grau = 0; } else nachts(); }; }
+  { const a = G.phaseNeu; G.phaseNeu = () => { a?.(); if (!da()) return; const b = BS(); if (S().phase === 'tag') { b.im = ''; if (--b.klN <= 0) { b.kl = ''; b.klN = 0; } b.el = {}; b.grau = 0; } else nachts(); }; }
   { const a = G.bevoelkern; G.bevoelkern = k => { a(k); gl = null; if (k === 'halle' && O().rid === k && O().id === 'welt' && da() && (S().f.glas || S().q > 11)) tisch(); }; }
   { const a = G.schritt; let g = 0; G.schritt = dt => { a(dt); g += dt; if (gl) for (const [m, i] of gl.l) m.material.opacity = .28 + .12 * Math.sin(g * 1.7 + i * 1.3); }; }
   { const a = G.lade; G.lade = () => { if (S()) { BS().grau = 0; } a(); }; }
-  G.stimmen = { ST, ALLE, BS, stimme, grund, setze, zahl, platz, labor, trinkEl, REZ, nachts, tisch, hatG, punkt };
+  G.stimmen = { ST, ALLE, BS, stimme, grund, setze, zahl, platz, labor, trinkEl, REZ, nachts, tisch, hatG, punkt, schenke };
 };

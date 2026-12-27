@@ -304,11 +304,13 @@ window.baueGeschichte = function (A) {
   window.baueSchreine(A, G, { szene, ged, KAS, kamera, folge, hinaus, kasimir, fundBlatt, spaeter, wahl });
   window.baueDornhag(A, G, { geladen, szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, folge, wahl, fig, weg, mk, auf, gehen, pos });
   window.baueBrut(A, G, { geladen, szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, folge, wahl, fig, weg, mk, auf, gehen, pos });
+  window.baueWege(A, G, { szene, KAS, kamera, kasimir, spaeter, folge, wahl, mk });
   window.baueStimmen(A, G, { szene, ged, KAS, kasimir, spaeter, folge, wahl, mk, pos, kamera });
   window.baueMagie(A, G, { szene, ged, KAS, kasimir, spaeter });
   window.baueKrieg(A, G, { szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, folge, wahl, fig, weg, mk, auf, gehen, pos });
   window.baueReich(A, G, { szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueRudel(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
+  window.baueGeflecht(A, G, { szene, ged, KAS, kamera, kasimir, spaeter, wahl, weg, mk, pos });
   window.baueTurm(A, G, { szene, ged, du, KAS, kamera, spaeter, wahl, weg, mk, pos });
   window.baueBesuch(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueJagd(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });

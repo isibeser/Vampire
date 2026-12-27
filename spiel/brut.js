@@ -38,8 +38,8 @@ window.baueBrut = function (A, G, H) {
   const gestalt = (d, schwert) => (schwert ? '+' : '~') + (d.eigen === 'jorinde' ? 'jorinde' : d.p ? T.leute[d.p].typ || d.p : d.sex), nr = d => d.p || d.eigen ? 0 : d.i;
   const treueWort = d => d.tr >= 85 ? 'würde für dich brennen' : d.tr >= 65 ? 'treu' : d.tr >= 45 ? 'zufrieden' : d.tr >= 28 ? 'still geworden' : 'sieht an dir vorbei', durstWort = d => d.wund ? 'verwundet' : d.du >= 75 ? 'sehr durstig' : d.du >= 45 ? 'durstig' : 'satt';
   // Zwei Zuwendungen je Nacht, mehr nicht. Darum zählt, wem man sie gibt
-  const uebrig = () => { const h = HF(); if (h.tag !== S().tag) { h.tag = S().tag; h.n = 2; } return h.n; };
-  const zuwenden = d => { if (uebrig() < 1) { K.falsch(); sag('Mehr als zwei von ihnen schaffe ich in einer Nacht nicht. Morgen wieder.', 3.5); return false; } HF().n--; d.ge = S().tag; return true; };
+  const uebrig = () => { const h = HF(); if (h.tag !== S().tag) { h.tag = S().tag; h.n = jeNacht(); } return h.n; }, jeNacht = () => G.raumWeg?.('gruft') === 'a' ? 3 : 2;
+  const zuwenden = d => { if (uebrig() < 1) { K.falsch(); sag(`Mehr als ${jeNacht() > 2 ? 'drei' : 'zwei'} von ihnen schaffe ich in einer Nacht nicht.`, 3.5); return false; } HF().n--; d.ge = S().tag; return true; };
   // Erst sprechen, wenn der Raum wirklich da ist, sonst redet jemand im Dunkeln
   const bereit = (f, t = 0) => spaeter(.15, () => { const k = O().kul; t > 9 || k && !k.wart ? f() : bereit(f, t + .15); });
   const rede = (d, e) => (t, f) => ({ w: d.name, an: e, t, f });
@@ -110,7 +110,7 @@ window.baueBrut = function (A, G, H) {
   G.hofWahl = e => [e.n, () => hofRing(e.diener, e)];
   function hofRing(d, e) {
     if (d.z < 1) e.blick = P; const o = [['reden', 'Reden', ''], ['trinken', 'Dein Blut geben', '20 Blut', 'trinken'], ['geschenk', 'Beschenken', '15 Münzen'], ['amt', 'Ein Amt', B().ROLLEN[d.rolle][0]]]; if (G.glasDa()) o.push(['glas', 'Ein Glas geben', '', 'trinken']); if (d.z) o.push(['stellen', 'Zur Rede stellen', '']);
-    A.ringAuf(o, `${d.name}<small>${WESEN[d.w].wort}, ${treueWort(d)}<br>${durstWort(d)}. Noch ${uebrig()} von 2${G.gabenText(d) ? '<br>' + G.gabenText(d) : ''}</small>`, k => { ({ reden: () => reden(d, e), trinken: () => geben(d, e), geschenk: () => schenken(d, e), amt: () => amt(d, e), glas: () => G.glasGeben(d, (k, f) => { if (!zuwenden(d)) return; f(); K.schluck?.(); e.fig.spiel('trinkt', { neu: 1 }); spaeter(1.6, () => e.fig.los('trinkt')); szene([rede(d, e)({ zorn: 'Wen soll ich dafür schlagen?', angst: 'Wer steht da hinter dir?', trauer: 'Bleib noch. Nur bis die Kerze unten ist.', liebe: 'Danach habe ich gesucht. Es war die ganze Zeit hier.', schuld: 'Gib mir etwas zu tun. Irgendetwas.' }[k])], () => { if (d.z) A.neuLaden(); }); }), stellen: () => stellen(d, e) })[k]?.(); });
+    A.ringAuf(o, `${d.name}<small>${WESEN[d.w].wort}, ${treueWort(d)}<br>${durstWort(d)}. Noch ${uebrig()} von ${jeNacht()}${G.gabenText(d) ? '<br>' + G.gabenText(d) : ''}</small>`, k => { ({ reden: () => reden(d, e), trinken: () => geben(d, e), geschenk: () => schenken(d, e), amt: () => amt(d, e), glas: () => G.glasGeben(d, (k, f) => { if (!zuwenden(d)) return; f(); K.schluck?.(); e.fig.spiel('trinkt', { neu: 1 }); spaeter(1.6, () => e.fig.los('trinkt')); szene([rede(d, e)({ zorn: 'Wen soll ich dafür schlagen?', angst: 'Wer steht da hinter dir?', trauer: 'Bleib noch. Nur bis die Kerze unten ist.', liebe: 'Danach habe ich gesucht. Es war die ganze Zeit hier.', schuld: 'Gib mir etwas zu tun. Irgendetwas.' }[k])], () => { if (d.z) A.neuLaden(); }); }), stellen: () => stellen(d, e) })[k]?.(); });
   }
   const B = () => A.B;
   function reden(d, e) { const X = rede(d, e), L = d.eigen === 'jorinde' ? JORINDE : WESEN[d.w].rede, q = L[d.rn]; if (d.z) return szene([X(['', 'Ist etwas?', 'Du bist ja da. Das ist neu.', 'Ich habe nichts zu sagen. Wirklich gar nichts.'][d.z])]); if (!q || d.rt === S().tag || uebrig() < 1) return szene([X(pick(WESEN[d.w].klein))]);
