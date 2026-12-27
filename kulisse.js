@@ -3,10 +3,12 @@
 // Dateien je Raum: kulissen/<ort>_<raum>.kul (Netz, Lampen, Flammen) und .webp (Lichtkarte). Fehlt eine Datei, baut ort.js den Raum auf die alte Art.
 window.baueKulisse = function (THREE, U) {
   const ORT = 'kulissen/', NL = 10, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), W2E = 1 / (4 * Math.PI * Math.PI), warm = [1, .54, .24], FARBEN = [warm, [.55, .72, 1], [1, .30, .12], [.45, .75, 1]];
+  // Manche Orte sind so dunkel gerechnet, dass man auf dem Telefon nichts sieht: dort das Licht anheben
+  const hellFuer = n => n.startsWith('mine') ? 2.4 : n.startsWith('schrein') ? 2 : n.startsWith('brunnen') ? 1.4 : 1;
   const vielV = n => ({ value: Array.from({ length: n }, () => V()) });
   Object.assign(U, {
     kAn: { value: 0 }, lOrt: vielV(NL), lFarbe: vielV(NL), lFlack: { value: new Float32Array(NL).fill(1) }, lDyn: { value: new Float32Array(NL) }, lSchl: { value: 0 }, mondR: { value: V(0, 1, 0) }, mondF: { value: V() },
-    fO: { value: V(0, 0, 0) }, fN: { value: new THREE.Vector2(0, 1) }, fM: { value: new THREE.Vector4(.9, 2, 4, 1.5) }, fV: { value: V() }, fA: { value: 0 }, fuss: vielV(6), leib: vielV(3), umgeb: { value: V(.03, .04, .062) }, umgebU: { value: V(.016, .015, .018) }, tLicht: { value: null }, kZeit: { value: 0 }, kNass: { value: 1 }, mondT: { value: V(.34, .50, .85) }, kTag: { value: 0 }, kStab: { value: 1 }, kPuls: { value: 1 },
+    fO: { value: V(0, 0, 0) }, fN: { value: new THREE.Vector2(0, 1) }, fM: { value: new THREE.Vector4(.9, 2, 4, 1.5) }, fV: { value: V() }, fA: { value: 0 }, fuss: vielV(6), leib: vielV(3), umgeb: { value: V(.03, .04, .062) }, umgebU: { value: V(.016, .015, .018) }, tLicht: { value: null }, kHell: { value: 1 }, kZeit: { value: 0 }, kNass: { value: 1 }, mondT: { value: V(.34, .50, .85) }, kTag: { value: 0 }, kStab: { value: 1 }, kPuls: { value: 1 },
     kAus: { value: 0 }, tOrt: { value: null }, ortU: { value: new THREE.Vector4(0, 0, 1, 1) }, himmelF: { value: V() }, kHeld: { value: V() }, kLampe: { value: 1 }, dunstK: { value: new THREE.Vector2(.02, .02) }
   });
   // ---------- Schattierer ----------
@@ -37,7 +39,7 @@ for(int i=0;i<NL;i++){vec3 d=lOrt[i]-vWelt;float r2=dot(d,d),e=1./(r2+.05),w=e*l
 float relief=clamp(b_/a_,.25,1.7),flack=f_/a_,anteil=k_/a_;
 vec3 Lw=vec3(0.);float mo=mond(vWelt+Ng*.02)*max(0.,dot(Ng,mondR));
 #ifdef LICHTKARTE
-vec3 lk=texture2D(tLicht,vLicht).rgb;Lw=lk*lk*lk*7.8;Lw/=1.+max(Lw.r,Lw.b)*.22;float kalt=max(0.,Lw.b-.27*Lw.r)*kTag;
+vec3 lk=texture2D(tLicht,vLicht).rgb;Lw=lk*lk*lk*7.8*kHell;Lw/=1.+max(Lw.r,Lw.b)*.22;float kalt=max(0.,Lw.b-.27*Lw.r)*kTag;
 float mn=mix(1.,clamp(max(0.,dot(Nw,mondR))/max(.2,dot(Ng,mondR)),.4,1.6),step(.2,mo));float waerme=smoothstep(.0,.5,(Lw.r-Lw.b)/(Lw.r+.001));
 Lw*=mix(mn,relief,max(waerme,.35))*mix(1.,flack,waerme)*(1.-(1.-fs)*anteil*.92*waerme);Lw+=dyn_+vec3(3.2,3.1,2.9)*kalt/(1.+kalt*1.2);
 #else
@@ -109,7 +111,7 @@ vLi=(kD*kLampe*.9+himmelF*(.45+.55*kN.y)*ol.y*smoothstep(-.35,1.6,vWP.y+.5*ol.y)
   const LAUB_F = /* glsl */`if(kAn>.5){float kG=dot(diffuseColor.rgb,vec3(.3,.55,.15));diffuseColor.rgb=mix(vec3(kG),diffuseColor.rgb,.42)*vec3(.92,.96,.88);vec3 kW=vWP,kN=inverseTransformDirection(normal,viewMatrix),kR=normalize(kW-cameraPosition);float sh=vMo>.01?mix(1.,figurSchatten(),smoothstep(12.5,9.5,length(kW.xz-kHeld.xz))):0.;
 reflectedLight.indirectDiffuse=vLi*diffuseColor.rgb*RECIPROCAL_PI;float ge=max(0.,dot(kR,mondR));reflectedLight.directDiffuse=diffuseColor.rgb*mondF*vMo*sh*(abs(dot(kN,mondR))*.55+.12+.9*ge*ge*ge)/3.14159;}
 `;
-  U.kUni = Object.fromEntries(['kAn', 'lOrt', 'lFarbe', 'lFlack', 'lDyn', 'lSchl', 'mondR', 'mondF', 'fO', 'fN', 'fM', 'fV', 'fA', 'fuss', 'leib', 'umgeb', 'umgebU', 'tLicht', 'kZeit', 'kNass', 'kTag', 'kStab', 'kPuls', 'mondT', 'kAus', 'tOrt', 'ortU', 'himmelF', 'kHeld', 'kLampe'].map(n => [n, U[n]]));
+  U.kUni = Object.fromEntries(['kAn', 'lOrt', 'lFarbe', 'lFlack', 'lDyn', 'lSchl', 'mondR', 'mondF', 'fO', 'fN', 'fM', 'fV', 'fA', 'fuss', 'leib', 'umgeb', 'umgebU', 'tLicht', 'kHell', 'kZeit', 'kNass', 'kTag', 'kStab', 'kPuls', 'mondT', 'kAus', 'tOrt', 'ortU', 'himmelF', 'kHeld', 'kLampe'].map(n => [n, U[n]]));
   U.kGlsl = { kopf: KOPF, schatten: SCHATTEN, figur: FIGUR, ding: DING, laubV: LAUB_V, laubF: LAUB_F };
   const ASCHE = 'float aN=0.;if(uAsche>0.){aN=fract(sin(dot(floor(vRuhe*46.),vec3(12.9,78.2,37.7)))*43758.5)*.45+.55*(.5+.5*sin(vRuhe.x*31.+sin(vRuhe.y*23.))*sin(vRuhe.y*27.+vRuhe.z*19.))+(1.-vRuhe.y*.4)*.25-uAsche*1.6+.12;if(aN<0.)discard;}', GLIMM = '\nif(uAsche>0.&&aN<.07)gl_FragColor.rgb=mix(vec3(1.9,.25,.05),gl_FragColor.rgb,smoothstep(.02,.07,aN));';
   function licht(m, o = {}) {
@@ -119,7 +121,7 @@ reflectedLight.indirectDiffuse=vLi*diffuseColor.rgb*RECIPROCAL_PI;float ge=max(0
       s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vWelt;${o.karte ? 'attribute vec2 uv1;varying vec2 vLicht;' : o.ao ? 'attribute vec2 uv1;varying vec2 vAo;' : ''}${o.asche ? 'varying vec3 vRuhe;' : ''}`)
         .replace('#include <project_vertex>', `#include <project_vertex>\n{vec4 w_=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nw_=instanceMatrix*w_;\n#endif\nvWelt=(modelMatrix*w_).xyz;${o.karte ? 'vLicht=uv1;' : o.ao ? 'vAo=uv1;' : ''}${o.asche ? 'vRuhe=position;' : ''}}`);
       let f = s.fragmentShader;
-      f = f.replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\nvarying vec3 vWelt;' + (o.karte ? '\n#define LICHTKARTE\nuniform sampler2D tLicht;varying vec2 vLicht;' : o.ao ? '\nvarying vec2 vAo;' : '') + KOPF + SCHATTEN + (o.kopf || ''));
+      f = f.replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\nvarying vec3 vWelt;' + (o.karte ? '\n#define LICHTKARTE\nuniform sampler2D tLicht;uniform float kHell;varying vec2 vLicht;' : o.ao ? '\nvarying vec2 vAo;' : '') + KOPF + SCHATTEN + (o.kopf || ''));
       if (o.nr) f = f.replace('#include <normal_fragment_maps>', '{vec3 mapN=vec3(texture2D(normalMap,vNormalMapUv).xy*2.-1.,0.);mapN.z=sqrt(max(.05,1.-dot(mapN.xy,mapN.xy)));mapN.xy*=normalScale;normal=normalize(tbn*mapN);}\n' + (o.normal || '')), o = { ...o, normal: '' };
       f = f.replace('#include <color_fragment>', '#include <color_fragment>\n' + (o.farbe || '')).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + (o.rau || '')).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (o.normal || ''));
       f = f.replace('#include <lights_fragment_maps>', '').replace('#include <lights_fragment_end>', '').replace('#include <lights_fragment_begin>', `float glanz=${(o.glanz ?? 1).toFixed(2)};\n` + (o.beide ? 'if(kAn>.5){' + RAUM + '}else{\n#include <lights_fragment_begin>\n#include <lights_fragment_maps>\n#include <lights_fragment_end>\n}' : (o.aussen ? RAUM_A : RAUM).replace('#include <lights_fragment_maps>', '').replace('#include <lights_fragment_end>', '')));
@@ -244,7 +246,7 @@ float D=distance(vW,cameraPosition);k=mix(k,nebelF,1.-exp(-pow(D/nebelK.y*1.7,1.
       if (!k.aussen) { g.computeBoundingBox(); const b = g.boundingBox, n = 300, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { p[i * 3] = b.min.x + Math.random() * (b.max.x - b.min.x); p[i * 3 + 1] = Math.random() * 4.5; p[i * 3 + 2] = b.min.z + Math.random() * (b.max.z - b.min.z); } const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.BufferAttribute(p, 3)); const s = new THREE.Points(q, staubM); s.frustumCulled = false; s.renderOrder = 7; gr.add(s); }
       // nahe Kerzen zu Gruppen zusammenfassen
       const lampen = []; for (const [x, y, z, w, f] of k.lampen) { const g = lampen.find(g => g.f === f && Math.hypot(g.p.x - x, g.p.z - z) < 1.3); if (g) { g.p.multiplyScalar(g.w).add(V(x, y, z).multiplyScalar(w)).divideScalar(g.w + w); g.w += w; } else lampen.push({ p: V(x, y, z), w, f }); }
-      return { n, k, gr, karte, plan: k.aussen ? await bild(n + '_plan.webp', 0, 1) : null, lampen: lampen.map(l => ({ p: l.p, c: V(...FARBEN[l.f]).multiplyScalar(l.w * W2E), kalt: l.f === 1 })) }; })();
+      return { n, k, gr, karte, plan: k.aussen ? await bild(n + '_plan.webp', 0, 1) : null, lampen: lampen.map(l => ({ p: l.p, c: V(...FARBEN[l.f]).multiplyScalar(l.w * W2E * Math.sqrt(hellFuer(n))), kalt: l.f === 1 })) }; })();
     fertig.set(n, p); p.catch(() => fertig.delete(n));
     // Nicht mehr als sechs Räume im Speicher
     if (fertig.size > 6) for (const [a, q] of fertig) { if (a === n || a === an?.n) continue; fertig.delete(a); q.then(e => { e.gr.traverse(m => { if (m.isInstancedMesh) m.dispose(); else m.geometry?.dispose(); }); e.karte.dispose(); e.plan?.dispose(); }).catch(() => 0); break; } return p;
@@ -260,7 +262,7 @@ float D=distance(vW,cameraPosition);k=mix(k,nebelF,1.-exp(-pow(D/nebelK.y*1.7,1.
     dornM, puls(v) { U.kPuls.value = v; },
     set tag(v) { stelleTag(v); },
     da: n => window.KULISSEN?.[n], lade, U, flammen, licht, netz, hole: bild, STOFF, viereck, get an() { return an; }, richte(r, s) { ren = r; szene = s; },
-    zeige(e, vater, held) { an = e; vater.add(e.gr); U.kAn.value = 1; U.tLicht.value = e.karte; const f = e.k.mond, au = e.k.aussen; U.kAus.value = au ? 1 : 0; if (au) { const [x, z, b, h] = e.k.plan; U.tOrt.value = e.plan; U.ortU.value.set(x, z, 1 / b, 1 / h); U.mondR.value.copy(HIMMEL_R); jetzt.neu = 1; API.zeit(API.art || 'nacht', 1, 1); } else { U.kLampe.value = 1; U.kNass.value = 1; } U.fA.value = f ? f.loch ? -1 : f.v.length : 0; U.kStab.value = e.k.stab ?? 1; const mf = e.k.mondfarbe || [1, 1, 1]; U.mondT.value.set(.34 * mf[0], .50 * mf[1], .85 * mf[2]); if (f?.loch) { U.fO.value.set(f.x, 0, f.z); U.fN.value.set(f.gitter ? 1 : 0, 0); U.fM.value.set(f.r0, f.y, 0, 0); U.mondR.value.set(...f.r); U.mondF.value.set(.55, .72, 1).multiplyScalar(5.5); } else if (f) { U.fO.value.set(f.x, 0, f.z); U.fN.value.set(f.nx, f.nz); U.fM.value.set(f.b, f.u, f.k, f.h); U.fV.value.set(f.v[0], f.v[1] ?? 0, f.v[2] ?? 0); U.mondR.value.set(...f.r); U.mondF.value.set(.55 * mf[0], .72 * mf[1], mf[2]).multiplyScalar(5.5); } else if (!au) U.mondF.value.set(0, 0, 0); if (!au) { const v = tag; tag = -1; stelleTag(Math.max(0, v)); } API.lampen(held, []); spiegelung(held); },
+    zeige(e, vater, held) { an = e; vater.add(e.gr); U.kAn.value = 1; U.tLicht.value = e.karte; U.kHell.value = hellFuer(e.n); const f = e.k.mond, au = e.k.aussen; U.kAus.value = au ? 1 : 0; if (au) { const [x, z, b, h] = e.k.plan; U.tOrt.value = e.plan; U.ortU.value.set(x, z, 1 / b, 1 / h); U.mondR.value.copy(HIMMEL_R); jetzt.neu = 1; API.zeit(API.art || 'nacht', 1, 1); } else { U.kLampe.value = 1; U.kNass.value = 1; } U.fA.value = f ? f.loch ? -1 : f.v.length : 0; U.kStab.value = e.k.stab ?? 1; const mf = e.k.mondfarbe || [1, 1, 1]; U.mondT.value.set(.34 * mf[0], .50 * mf[1], .85 * mf[2]); if (f?.loch) { U.fO.value.set(f.x, 0, f.z); U.fN.value.set(f.gitter ? 1 : 0, 0); U.fM.value.set(f.r0, f.y, 0, 0); U.mondR.value.set(...f.r); U.mondF.value.set(.55, .72, 1).multiplyScalar(5.5); } else if (f) { U.fO.value.set(f.x, 0, f.z); U.fN.value.set(f.nx, f.nz); U.fM.value.set(f.b, f.u, f.k, f.h); U.fV.value.set(f.v[0], f.v[1] ?? 0, f.v[2] ?? 0); U.mondR.value.set(...f.r); U.mondF.value.set(.55 * mf[0], .72 * mf[1], mf[2]).multiplyScalar(5.5); } else if (!au) U.mondF.value.set(0, 0, 0); if (!au) { const v = tag; tag = -1; stelleTag(Math.max(0, v)); } API.lampen(held, []); spiegelung(held); },
     // Trugwände: im Mondspiegel nicht da
     trug(an) { if (an === trugAn) return; trugAn = an; for (const m of trugStoff) m.visible = an; },
     weg() { if (!an) return; U.kPuls.value = 1; an.gr.parent?.remove(an.gr); an = null; U.kAn.value = 0; U.kAus.value = 0; U.fA.value = 0; if (szene) szene.environmentIntensity = 0; },

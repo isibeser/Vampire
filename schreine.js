@@ -8,6 +8,7 @@ window.KUENSTE = {
   licht: { n: 'Seelenlicht', p: ['glut', 'seele'], t: 'Zeigt dir eine Weile unsichtbare Wege und falsche Wände.', wo: 'Sechs Steine im Wald würden dafür gern ein Lied hören.', ab: 9, plus: 'Es leuchtet länger.' },
   schwarm: { n: 'Fledermäuse', p: ['blut', 'schatten'], t: 'Fünf kleine Mäuler finden ihr Ziel selbst und bringen dir einen Schluck zurück.', wo: 'Im Osten des Friedhofs gurrt es nachts unter der Erde.', ab: 12, plus: 'Sie beißen fester zu.' },
   schlaf: { n: 'Schlafnebel', p: ['frost', 'schatten'], t: 'Wer ihn atmet, schläft ein. Menschen vergessen, was geschehen ist.', wo: 'In Moorbach singt jemand, den es nicht mehr gibt.', ab: 15, plus: 'Der Schlaf hält länger.' },
+  schritt: { n: 'Schattenschritt', p: ['schatten', 'eisen'], t: 'Du verschwindest und stehst hinter deinem Gegner. Dein nächster Hieb trifft doppelt so hart. Ohne Gegner springst du nach vorn.', wo: 'Jemand sitzt auf deinem Thron und weiß, wie es geht.', ab: 9, plus: 'Du bleibst länger im Schatten.' },
   spiegel: { n: 'Mondspiegel', p: null, t: 'Wirft Mondlicht zurück und zeigt, was verborgen ist.', wo: 'Sidonie hatte einen, bevor sie ertrank.', ab: 15, plus: '' }
 };
 // Jeder Schrein gehört einem Menschen, den Aurel geholt hat. Zusammen erzählen sie, wer er ist.

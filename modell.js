@@ -122,6 +122,7 @@ const MANN = { haut: 'haut_m', satt: .92, ton: [1, .95, .90], ring: .25, auge: 1
     mensch: { ...MANN, netz: 'mensch', satt: .85, ton: [1.03, .97, .93], ring: .3, auge: 0, blick: [.9, .95, 1.1], braue: 0, haar: [.035, .022, .015], bfarbe: [.03, .02, .015] },
     frau: { ...FRAU, netz: 'frau', auge: 2, haarbild: 'haar_lang' }, fremder: { ...MANN, netz: 'fremder', haut: 'haut_mm', satt: .22, ton: [1.12, 1.12, 1.18], ring: .85, auge: 3, braue: 3, haar: [.010, .009, .011], bfarbe: [.012, .010, .012], haarbild: 'haar_kurz4', stoffe: { ...MANN.stoffe, Hemd: ['leinen', .30, .29, .28], Stiefel: ['stiefel', .10, .09, .09] } },
     mira: { ...FRAU, netz: 'mira', auge: 2, haarbild: 'haar_lang', spaeter: 1 },
+    raban: { ...MANN, netz: 'mann1', haarbild: 'haar_kurz2', braue: 3, auge: 0 },
     mann1: { ...MANN, netz: 'mann1', haarbild: 'haar_kurz2', spaeter: 1 }, mann2: { ...MANN, netz: 'mann2', haut: 'haut_mm', haarbild: 'haar_kurz1', bartbild: 'bart_schnurr', braue: 2, spaeter: 1 }, mann3: { ...MANN, netz: 'mann3', haut: 'haut_am', haarbild: 'haar_kurz4', bartbild: 'bart_kurz', braue: 2, auge: 3, spaeter: 1 },
     bauer1: { ...MANN, netz: 'bauer1', haarbild: 'haar_kurz2', spaeter: 1 }, bauer2: { ...MANN, netz: 'bauer2', haut: 'haut_mm', haarbild: 'haar_kurz1', bartbild: 'bart_schnurr', braue: 2, spaeter: 1 },
     frau1: { ...FRAU, netz: 'frau1', spaeter: 1 }, frau2: { ...FRAU, netz: 'frau2', haut: 'haut_mw', spaeter: 1 }, frau3: { ...FRAU, netz: 'frau3', haut: 'haut_aw', braue: 2, auge: 3, spaeter: 1 },
