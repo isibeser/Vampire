@@ -93,12 +93,16 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - Großer Prompt für Fassung 21 bis 24 fertig (`PROMPT.md`). Er ist der Arbeitsplan.
 - `spiel/blut.js`: neues flüssiges Blut für das ganze Spiel (`W.blut`). Runde Tropfen, Fäden (`faden`), hängende Tropfen (`reift`), Lachen, Wandspritzer, Funken, Staub. Dazu Blut auf der Haut (`rinnsal`, `stelle`, `biss`), das noch nicht im Bild geprüft ist.
 - Bühnenlicht: `A.buehne({karte, lampe, mond, umgeb}, tempo, jetzt)` dimmt das gebackene Licht je Szene, `A.buehne()` setzt zurück. `A.finster(v)` wirkt jetzt auch in gebackenen Räumen.
+- `spiel/schreck.js` (`W.sk`): fünf echte Schreckgesichter aus den 3D-Figuren (fremder, mira, bleich, stein, tot). Aufruf weiter über `A.schreck(art, ...)`. `W.sk.grausig(fig)` verzerrt eine Figur, `W.sk.miene(fig, {...})` steuert Kiefer, Lächeln, Lider. Die gezeichneten Fratzen sind weg.
+- `spiel/klang.js`: neue raue Schreckklänge (Schrei, Glas, Laden, Riegel, Zunder, Flamme). Prüfen mit `node tests/klangprobe.js`.
+- `spiel/erstenacht.js`: die erste Nacht ist ganz neu inszeniert, vom Abendessen bis „Ihr nach!“. Jede Szene lässt sich einzeln starten: `G.ersteNacht.abend()`, `.fenster()`, `.amGlas()`, `.umdrehen()`, `.klopfen()`, `.gast()`, `.tisch()`, `.leererStuhl()`, `.leer()`. Bilder quer und hoch geprüft. Ablauftests: `tests/szenen/nacht_ablauf.js` und `nacht_fenster.js` (hilf.js davor, `node tests/szenen.js`).
+- `spiel/modell.js`: lange Frauenhaare haben jetzt Strähnen und Glanz statt einer glatten Haube (`straehnen`, `haarM`).
+- `spiel/kulisse.js`: `W.kulisse.flamme` ist eine einzelne Kerze mit eigener Helligkeit. Szenenlampen gehen bei gedimmtem Bühnenlicht vor.
 
 ### Als Nächstes
 
-1. Erste Nacht in `geschichte.js` neu inszenieren (`abend`, `nachtwache`, `offen`, `herein`), Drehbuch in `PROMPT.md` Abschnitt 4. Echtes Fenster statt gemalter Scheibe, echte Nacht statt gemalter Tür.
-2. Schreckköpfe `W.skK` (Comic-Fratzen in `zeug.js`) durch echte Figuren aus `modell.js` ersetzen, raue Schreckklänge (30 bis 150 Hz) in `klang.js`.
-3. Verwandlung (`griff`, `trink`, `seinBlut`) in neun Einstellungen neu bauen.
-4. Danach Kampf, alte Spielstände und Seite testen, `FASSUNG` auf 21, hochladen.
-5. Danach Dialoge (22), Mechanik (23), Feinschliff (24), siehe `PROMPT.md`.
+1. Verwandlung in `geschichte.js` (`griff`, `trink`, `seinBlut`, `lauf`, `boden`) in neun Einstellungen neu bauen, mit `W.blut.faden/reift/rinnsal/biss`. Drehbuch in `PROMPT.md`. Alte Teile raus: `faeden`, `klecks`, Comicwörter, `A.comic`.
+2. Dann Ott (erster Biss), Schwelle, Erwachen im Sarg genauso prüfen: keine Comicseiten, keine Comicwörter mehr.
+3. Kampf, alte Spielstände (`tests/alte-staende.js`) und Seite testen, `FASSUNG` auf 21, hochladen.
+4. Danach Dialoge (22), Mechanik (23), Feinschliff (24), siehe `PROMPT.md`.
 
