@@ -6,7 +6,7 @@ window.Bot=()=>{const n=nachtsiegel,V=n.V,P=n.P,L=[],B={L,gott:true,t:0,tode:0,m
   {const q=r('#tat');if(q&&!q.hidden&&n.modus==='spiel'&&!n.sz){log('  <'+q.textContent+'>');q.click()}}
   if(n.modus==='ring'){const b=[...document.querySelectorAll('#ring button')].filter(b=>!b.disabled&&!b.classList.contains('weg'));const w=b.find(q=>(B.ringw||/Reden/).test(q.textContent))||b[0];log('  (Ring) '+w?.textContent);w?w.click():r('#ring .weg').click()}
   if(n.biss){const z=n.biss;if(!z.an&&!z.los)n.bissAn();else{const g=r('#biss').className;if(/gold/.test(g)||B.gier&&0)n.bissAus()}}
-  if(n.balz){if((B.balzT=(B.balzT||0)+1)>30){const z=n.balz;let a=0,ok=0;for(const[q,w]of z.st){if(q!=='tot'&&z.p>a&&z.p<a+w&&q==='fuerst')ok=1;a+=w}if(ok){log('  (Wandlung) fürst');n.balzStopp();B.balzT=0}}}
+  if(n.balz){const z=n.balz;if(z.i<z.z.length&&z.t>=z.z[z.i]-.03){n.balzStopp();if(!n.balz||z.i>=z.z.length)log('  (Ritual) '+z.p+' von '+z.z.length)}}
   if(n.sz){const q='  '+(r('#wer').textContent||'—')+': '+(n.sz.q?.t||'');if(B.sl&&q!==lz)log(q);lz=q;n.weiter();n.weiter()}
   if(n.S){if(B.gott)n.S.hp=Math.max(n.S.hp,n.S.herzen*20*.8);else if(n.S.hp<8&&!n.B.schlacht){B.tode++;log('   GESTORBEN '+V.rid);n.S.hp=n.S.herzen*20}if(B.satt)n.S.blut=n.S.maxBlut;B.min=Math.min(B.min,n.S.hp)}
   n.schritt(.05);B.t+=.05;if(B.t%(B.takt||12)<.05)n.bild(.05)}};

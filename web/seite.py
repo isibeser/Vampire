@@ -23,7 +23,7 @@ from pathlib import Path
 
 FASSUNG = 23
 FASSUNG_SCHRIFT = 7  # ebenso, wenn sich schrift.css aendert
-ANZAHL = 49          # so viele Skripte stehen in index.html, bei einer neuen Datei erhoehen
+ANZAHL = 50          # so viele Skripte stehen in index.html, bei einer neuen Datei erhoehen
 
 WEB = Path(__file__).resolve().parent
 SPIEL = WEB.parent / 'spiel'
