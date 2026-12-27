@@ -105,10 +105,11 @@ void main(){vec2 p=(u-vec2(.5,.36))*vec2(2.4,1.5);float a=exp(-dot(p,p)*3.2)*(.6
       for (let i = 0; i < 13; i++) b.add(new THREE.IcosahedronGeometry(1, 0), 0x9a6a38, A.rnd(-.07, .07), .799, .24 + A.rnd(-.07, .07), i, i, 0, A.rnd(.003, .007)); b.k(8).box(0x8d8f8c, .20, .776, -.24, .016, .004, .20).box(0x8d8f8c, .19, .776, .25, .016, .004, .20, 0, .5); b.k(6).add(new THREE.CylinderGeometry(.018, .020, .12, 14), 0xb9ab86, -.36, .83, 0); });
     const g = W.schein?.(0xffa040, .34, .9); if (g) { W.tinte(g); dazu(g, -.36, .92, 0); } lampe(0, -.34, 1.02, .02, 4.2, 0xffa24f, 3); K.strich?.(); ka([.10, 1.66, .66], [-.04, .79, -.02], 38); denkt('Sie hat nie etwas gegessen.', 2.1);
   }
+  // Ein kleiner Wandspiegel unter einem Laken. Unten sieht man noch einen Streifen Glas und den Rahmen
   function tuch() {
-    bau(b => { b.k(2).box(0xa79a86, 0, 1.6, -.22, 5, 3.4, .2); b.k(3).box(0x3a2415, 0, -.05, 1.5, 5, .1, 3.4); for (const d of [-1, 1]) b.box(0x2f2016, d * .58, 1.3, 0, .11, 2.0, .10); b.box(0x2f2016, 0, 2.33, 0, 1.28, .13, .12); });
-    const c = new THREE.PlaneGeometry(1.24, 1.9, 48, 20), a = c.attributes.position; for (let i = 0; i < a.count; i++) { const x = a.getX(i), y = .5 - a.getY(i) / 1.9; a.setZ(i, .10 + (.018 + .030 * y) * Math.sin(x * 21 + y * 1.4) + .016 * Math.sin(x * 47 + 2)); a.setX(i, x * (1 - .05 * y)); } c.computeVertexNormals(); dazu(new THREE.Mesh(c, W.kulisse.licht(new THREE.MeshStandardMaterial({ name: 'spiegeltuch', color: 0x9a927e, roughness: .95, side: THREE.DoubleSide }), { beide: 1 })), 0, 1.36, 0);
-    lampe(0, -.35, 1.7, 1.5, 12, 0xffa24f, 5); K.kratzen(P); ka([.55, 1.50, 3.1], [0, 1.30, 0], 38); denkt('Sie hat den Spiegel zugedeckt.', 2.1);
+    bau(b => { b.k(2).box(0x8f8370, 0, 1.6, -.22, 5, 3.4, .2); b.k(3); for (const d of [-1, 1]) b.box(0x3a2616, d * .40, 1.46, -.07, .07, 1.12, .06); for (const y of [.90, 2.02]) b.box(0x3a2616, 0, y, -.07, .87, .07, .06); b.k(8).box(0x2c3a44, 0, 1.46, -.09, .76, 1.06, .02); });
+    const c = new THREE.PlaneGeometry(1.0, .98, 60, 40), a = c.attributes.position; for (let i = 0; i < a.count; i++) { const x = a.getX(i), v = .5 - a.getY(i) / .98, fall = Math.max(0, v - .06), schief = .10 * x; let y = 2.075 - v * .98 - schief * v * 1.6; const z = v < .06 ? -.10 + v * 2.3 : .045 + (.010 + .030 * fall) * Math.sin(x * 24 + fall * 2.2) + .012 * Math.sin(x * 51 + 1.3 + fall * 3); a.setXYZ(i, x * (1 - .07 * fall) + .012 * Math.sin(v * 9), y - .02 * Math.cos(x * 6.2) * fall, z); } c.computeVertexNormals(); dazu(new THREE.Mesh(c, W.kulisse.licht(new THREE.MeshStandardMaterial({ name: 'spiegeltuch', color: 0xd9d0bb, roughness: .95, side: THREE.DoubleSide }), { beide: 1 })), 0, 0, 0);
+    lampe(0, -1.05, 1.75, .75, 13, 0xffa24f, 5); K.kratzen(P); ka([.34, 1.46, 2.55], [0, 1.44, 0], 40); denkt('Sie hat den Spiegel zugedeckt.', 2.1);
   }
   function haustuer(weiter) {
     tuer({ wand: 0xb9ac91, art: 2, sie: 'frau' }); n.sie.hin = null; vorDerHand(); ka([-.55, 1.62, -2.1], [.72, 1.25, -.2], 36); K.knarren?.(P); denkt('Sie stand schon an der Tür.', 2);
@@ -146,7 +147,7 @@ void main(){vec2 p=(u-vec2(.5,.36))*vec2(2.4,1.5);float a=exp(-dot(p,p)*3.2)*(.6
     const k = ganz ? 1 : 0; if (gemalt[k]) return fertig(gemalt[k]); if (modell) return; const x = P.x, y = 40, z = P.z, l = [];
     const stell = (typ, i, dx, dz, ry, clip = 'hypnose') => { const f = W.neu(typ, i); f.g.position.set(x + dx, y, z + dz); f.g.rotation.y = ry; f.spiel(clip, { neu: 1, ein: .01 }); f.tuch?.neu(); l.push(f); return f; };
     stell('m', 4, -1.02, -.12, .22); stell('fremder', 0, -.38, .02, .10); stell('braut', 0, .26, .10, 1.15); const e = stell('magd', 0, 1.06, -.10, -.18); haube(e); W.sk.miene(e, { laecheln: .1 });
-    const la = [[-1.5, 42.3, 2.0, 26, 0xffc890], [1.6, 42.0, 1.7, 17, 0xffb878]].map(([a, b, c, i, f]) => { const q = O().lampe(x + a, b, z + c, f, i, 7, 0); q.wichtig = 9; return q; }); A.lichtNeu(); modell = { l, la, t: 0, gr: O().gr, k, fertig, x, y, z };
+    const la = [[-1.5, 42.3, 2.0, 26, 0xffc890], [1.6, 42.0, 1.7, 17, 0xffb878]].map(([a, b, c, i, f]) => { const q = O().lampe(x + a, b, z + c, f, i, 7, 0); q.wichtig = 9; return q; }); A.lichtNeu(); modell = { l, la, t: 0, bild: W.ren.info.render.frame, gr: O().gr, k, fertig, x, y, z };
   }
   function abmalen() {
     const m = modell; modell = null; const B = 1536, H = 1092, R = W.ren, a = new THREE.WebGLRenderTarget(B, H, { samples: 4 }), b = new THREE.WebGLRenderTarget(B, H, { samples: 0, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), c = new THREE.PerspectiveCamera(27, B / H, .1, 14), rt = R.getRenderTarget(), sch = R.shadowMap.autoUpdate, farbe = R.getClearColor(new THREE.Color()), al = R.getClearAlpha();
@@ -155,7 +156,7 @@ void main(){vec2 p=(u-vec2(.5,.36))*vec2(2.4,1.5);float a=exp(-dot(p,p)*3.2)*(.6
     const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { b: { value: a.texture }, k: { value: new THREE.Vector2(v.x * .5 + .5, v.y * .5 + .5) }, g: { value: m.k } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `uniform sampler2D b;uniform vec2 k;uniform float g;varying vec2 u;const vec2 px=vec2(1./1536.,1./1092.);
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float r(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
 vec3 grund(vec2 p){float n=r(p*vec2(5.,4.))*.5+r(p*vec2(13.,9.))*.3+r(p*vec2(60.,22.))*.2;return mix(vec3(.030,.018,.010),vec3(.17,.105,.055),n*smoothstep(1.1,.1,length((p-vec2(.46,.62))*vec2(1.1,1.3))));}
-vec3 hol(vec2 p){vec4 t=texture2D(b,p);vec3 c=t.rgb*2.6;c=c/(c+.60)*1.35+vec3(.012,.008,.005);return mix(grund(p),c,step(.004,t.a));}
+vec3 hol(vec2 p){vec4 t=texture2D(b,p);vec3 c=t.rgb*.62;c=c/(c+.62)*1.22+vec3(.012,.008,.005);return mix(grund(p),c,step(.004,t.a));}
 float riss(vec2 p){vec2 i=floor(p);float a=9.,c=9.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 o=i+vec2(x,y);float d=length(o+vec2(h(o),h(o+7.3))-p);if(d<a){c=a;a=d;}else c=min(c,d);}return smoothstep(.0,.045,c-a);}
 void main(){vec2 p=u+(vec2(r(u*70.),r(u*70.+9.))-.5)*.004;vec3 m[4];float s[4];for(int i=0;i<4;i++){m[i]=vec3(0.);s[i]=0.;}for(int i=0;i<4;i++){vec2 o=vec2(i==0||i==2?-1.:1.,i<2?-1.:1.);for(int y=0;y<5;y++)for(int x=0;x<5;x++){vec3 c=hol(p+o*vec2(x,y)*px*1.45);m[i]+=c;s[i]+=dot(c,c);}m[i]/=25.;s[i]=s[i]/25.-dot(m[i],m[i]);}
  vec3 c=m[0];float w=s[0];for(int i=1;i<4;i++)if(s[i]<w){w=s[i];c=m[i];}
@@ -167,7 +168,7 @@ void main(){vec2 p=u+(vec2(r(u*70.),r(u*70.+9.))-.5)*.004;vec3 m[4];float s[4];f
 
   // ---------- Jeder Augenblick ----------
   function schritt(dt, zeit) {
-    t = zeit; if (modell) { const m = modell; if (O().gr !== m.gr) { for (const f of m.l) f.weg(); modell = null; } else { for (const f of m.l) f.anim(dt, 0, t); if ((m.t += dt) > .9) abmalen(); } } if (hs) { if (hs.g.parent !== O().gr) hs.weg(); else hs.schritt(dt, t); } if (!n) return;
+    t = zeit; if (modell) { const m = modell; if (O().gr !== m.gr) { for (const f of m.l) f.weg(); modell = null; } else { for (const f of m.l) f.anim(dt, 0, t); const v_ = m.t; if ((m.t += dt) > .4 && v_ <= .4) A.lichtNeu(); if (m.t > .9 && W.ren.info.render.frame - m.bild > 60) abmalen(); /* Lampen gehen erst mit dem Zeichnen an */ } } if (hs) { if (hs.g.parent !== O().gr) hs.weg(); else hs.schritt(dt, t); } if (!n) return;
     if (n.gr !== O().gr) { for (const f of n.leute) f.weg(); G.pWeg = 0; G.ohneKasimir = false; n = null; return; } // anderer Raum: der Film ist vorbei
     P.x = n.x; P.z = n.z; // sonst schiebt der Raum den Helden zurück, und die Lampen hier gehen aus
     n.w += (n.wz - n.w) * Math.min(1, dt * 2.4); if (n.tuer) n.tuer.rotation.y = -n.w; if (n.fz && n.fahrt < 1) n.fahrt = Math.min(1, n.fahrt + dt / 1.5); if (n.sie?.hin?.R && n.tuer) { const c = Math.cos(n.w), s = Math.sin(n.w), h = Math.min(1, n.w * 1.6); if (h >= 1) n.sie.hin = null; else n.sie.hin.R.o = ort(.80 * c, 1.135, -.175 + .80 * s); }

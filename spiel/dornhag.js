@@ -1,7 +1,7 @@
 // Raban Scharlach, der Lehrer auf dem Thron, und die Nacht von Dornhag: Übungskampf, Schattenschritt, das Fest,
 // vier Wege durch die Nacht, Jorinde und der Heimweg ohne Karte. Der Stand liegt in S.dh.
 window.baueDornhag = function (A, G, H) {
-  const { szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, folge, wahl, bild, fig, weg, mk, auf, gehen, pos } = H, { K, P, cv, W, THREE, clamp, rnd, pick, dist, wd, sag, denkt } = A;
+  const { szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, folge, wahl, fig, weg, mk, auf, gehen, pos } = H, { K, P, cv, W, THREE, clamp, rnd, pick, dist, wd, sag, denkt } = A;
   const S = () => A.S, O = () => A.ort, FX = () => A.fx, D = () => S().dh, F = f => ({ ...f });
   let n = {}; // Dinge, die nur gelten, solange der Raum steht
 

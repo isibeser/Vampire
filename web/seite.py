@@ -23,7 +23,7 @@ from pathlib import Path
 
 FASSUNG = 23
 FASSUNG_SCHRIFT = 7  # ebenso, wenn sich schrift.css aendert
-ANZAHL = 51          # so viele Skripte stehen in index.html, bei einer neuen Datei erhoehen
+ANZAHL = 49          # so viele Skripte stehen in index.html, bei einer neuen Datei erhoehen
 
 WEB = Path(__file__).resolve().parent
 SPIEL = WEB.parent / 'spiel'
@@ -70,7 +70,7 @@ assert (n1, n2, n3) == (1, 1, ANZAHL), (n1, n2, n3)
 if a.higgsfield:
     # Der Anbieter zeigt unten rechts ein eigenes Zeichen (etwa 165 x 28 Punkte, 12 vom Rand). Knoepfe und Texte bleiben darueber.
     h, n = re.subn(r'</head>', """<style>
-#acts{bottom:62px}#tat{bottom:66px}#comic .weiter_{bottom:52px}#tat:not([hidden])~#hud #erz{bottom:152px}#rede,#rede.ged{bottom:52px}#panel{padding-bottom:50px}#title{padding-bottom:50px}#biss{padding-bottom:54px}#balz{padding-bottom:64px}
+#acts{bottom:62px}#tat{bottom:66px}#tat:not([hidden])~#hud #erz{bottom:152px}#rede,#rede.ged{bottom:52px}#panel{padding-bottom:50px}#title{padding-bottom:50px}#biss{padding-bottom:54px}#balz{padding-bottom:64px}
 @media(max-height:520px){#acts{bottom:48px}#tat{bottom:50px}#tat:not([hidden])~#hud #erz{bottom:112px}#rede,#rede.ged{bottom:46px}#panel{padding-bottom:46px}#title{padding-bottom:12px}#biss{padding-bottom:46px}#balz{padding-bottom:50px}#title .low>p:last-child,#go:has(+#cont[hidden]),#cont{margin-right:170px}#cont{font-size:15px;line-height:1.15}}
 </style>
 </head>""", h, count=1)

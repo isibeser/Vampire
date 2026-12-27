@@ -1,7 +1,7 @@
 // Rabenfurt: der Lauf vor der Sonne, die Hängebrücke, der verschüttete Hof, der Keller, der erste Diener.
 // Und alles, was Burg und Dorf aneinander bindet: Nachtbericht, Befehle, Geburten, Hunde, Fieber, Bauten im Dorf.
 window.baueRabenfurt = function (A, G, H) {
-  const { K, P, cv, W, THREE, sag, denkt, rnd, pick } = A, { szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, wahl, bild, gehen, auf, pos, teil, mk } = H, { geladen, folge } = H, S = () => A.S, O = () => A.ort, B = () => A.B, r = {};
+  const { K, P, cv, W, THREE, sag, denkt, rnd, pick } = A, { szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, wahl, gehen, auf, pos, teil, mk } = H, { geladen, folge } = H, S = () => A.S, O = () => A.ort, B = () => A.B, r = {};
   const stein = (b, x, z, g, n = 7) => { b.k(1); for (let i = 0; i < n; i++) { const a = i / n * 6.28 + rnd(.6), d = rnd(.15, 1) * g, s = rnd(.16, .42) * g; b.add(new THREE.DodecahedronGeometry(s), [0x5a5e66, 0x4a4e56, 0x6a6e74][i % 3], x + Math.cos(a) * d, s * .55 + (1 - d / g) * .3, z + Math.sin(a) * d, rnd(3), rnd(3), 0); } };
 
   // ---------- Der Lauf vor der Sonne ----------

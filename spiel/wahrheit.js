@@ -1,7 +1,7 @@
 // Miras Geheimnis: was man früh sehen kann, was man später versteht, und was sie daraus macht.
 // 1612 hat eine Magd die Hintertür geöffnet. Seitdem öffnet sie Türen. Einmal wollte sie nicht mehr.
 window.baueWahrheit = function (A, G, H) {
-  const { THREE, W, K, P } = A, O = () => A.ort, S = () => A.S, { szene, ged, du, innen, KAS, kamera, kasimir, fundBlatt, spaeter, folge, wahl, bild, denkt, sag, fig, weg, mk, auf, gehen } = H;
+  const { THREE, W, K, P } = A, O = () => A.ort, S = () => A.S, { szene, ged, du, innen, KAS, kamera, kasimir, fundBlatt, spaeter, folge, wahl, denkt, sag, fig, weg, mk, auf, gehen } = H;
   const nacht = () => S().phase === 'nacht', weiss = () => !!S().f.wahr; let braut = null;
   G.weiss = weiss;
 

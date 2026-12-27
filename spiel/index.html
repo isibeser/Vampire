@@ -174,7 +174,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 #lage{display:flex;gap:7px;margin-top:8px;align-items:center;font-size:17px}#lage[hidden]{display:none}#lage span{display:flex;gap:5px;align-items:center;background:#0b0a0dcc;border:2px solid #e9dfc660;border-radius:8px 11px 7px 12px/11px 7px 12px 8px;padding:1px 9px 2px 7px}#lage svg{width:23px;height:19px;flex:none}#lage .auge{--auf:.25;color:#cfc6ae}#lage .auge.wach{color:#ffb84d;border-color:#ffb84d}#lage .auge.jagd{color:#ff4a5e;border-color:#ff4a5e;animation:tick .7s steps(2) infinite}#lage .auge.an{background:#4a2c06}@keyframes tick{50%{background:#4a0812}}#lage .warn{color:#ff8896}
 #hud.szene #lage,#hud.verlies #lage,#hud.krieg #lage,#hud.pro #lage{display:none}#hud>#bSusp{display:none!important}
 @media(max-height:520px){#rede{min-height:70px;font-size:19px;padding:13px 20px 12px}#rede.stimme{font-size:24px}#erz{font-size:18px;width:auto;max-width:min(calc(100vw - 380px),540px)}#quest{font-size:16px}#title h1{font-size:46px}#title button{font-size:18px;min-height:44px}#title #go{font-size:22px}#tat{font-size:21px;min-height:52px}#tat.rot{font-size:26px}#msg{width:auto;max-width:clamp(250px,calc(100vw - 510px),520px)}}
-@media(max-width:520px) and (min-height:521px){#erz{top:200px}}
+@media(max-width:520px) and (min-height:521px){#erz{top:200px}#hud.szene #erz{top:auto;bottom:max(19%,132px)}}
 
 /* Version 7: ruhige Anzeige. Dunkles Glas, dünne Goldlinie, eine Schrift. Das Bild gehört der Welt */
 :root{--gold:#d8b56a;--glas:#0a0c12c4;--rund:14px}
@@ -199,13 +199,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 .bote{border:0;transform:none;background:radial-gradient(#e2d5b0,#c2ae80);border-radius:6px;box-shadow:0 6px 24px #000a}
 #mini{position:absolute;right:12px;top:62px;width:100px;height:100px;border-radius:50%;overflow:hidden;background:radial-gradient(#cbb98c,#9d875a 70%,#5a4a30);box-shadow:0 0 0 2px #2a2016,0 0 0 3px #d8b56a88,0 4px 18px #000a;opacity:.86}#mini canvas{position:static;width:100%;height:100%}#mini[hidden]{display:none}
 #hud.szene #mini,#hud.krieg #mini,#hud.boss #mini{display:none}#sicher{top:170px}
-#comic{position:fixed;inset:0;background:radial-gradient(#1a120e,#050407 75%);z-index:6;touch-action:none;cursor:pointer;overflow:hidden;animation:auf_ .7s}@keyframes auf_{from{opacity:0}}
-#comic .stange_{position:absolute;left:-2%;right:-2%;top:3.2%;height:12px;border-radius:6px;background:linear-gradient(#6a4a2c,#2a1a10);box-shadow:0 6px 14px #000}
-#comic .bahn_{position:absolute;left:0;top:calc(3.2% + 9px);height:80%;display:flex;transition:transform 1.5s cubic-bezier(.5,.05,.25,1);filter:drop-shadow(0 14px 20px #000)}#comic canvas{position:static;inset:auto;height:100%;flex:none;display:block}
-#comic .wort_{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));height:13%;display:grid;align-content:center;justify-items:center;padding:0 48px;text-align:center}#comic .wort_ p{margin:0;max-width:760px;font:500 clamp(18px,2.6vmin + 9px,25px)/1.3 "Nacht Sans",sans-serif;color:#efe4c8;opacity:0;animation:auf2_ 1s forwards;text-shadow:0 1px 3px #000}@keyframes auf2_{to{opacity:1}}#comic .wort_ b{position:fixed;inset:0;display:grid;place-content:center;font:600 clamp(60px,16vw,150px)/1 "Grenze Gotisch",serif;color:#f3ead6;text-shadow:0 0 60px #a00018,0 4px 20px #000}
-@media(orientation:portrait){#comic .bahn_{height:58%;top:calc(9% + 9px)}#comic .stange_{top:9%}#comic .wort_{height:28%;padding:0 26px}}
-#comic .weiter_{position:absolute;right:18px;bottom:max(16px,env(safe-area-inset-bottom));border:9px solid transparent;border-top-color:var(--gold);border-bottom:0;opacity:0}#comic.fertig .weiter_{opacity:1;animation:wippt 1.2s ease-in-out infinite}@keyframes wippt{50%{transform:translateY(5px)}}
-#comic.ruck{animation:ruck .3s}@keyframes ruck{0%{transform:translate(6px,-4px)}40%{transform:translate(-5px,3px)}100%{transform:none}}
 @media(max-height:520px){#rede{font-size:19px;padding:17px 26px 13px}#mini{width:84px;height:84px;top:58px}#rat{right:104px;top:58px}#erz{font-size:18px}}
 @media(max-width:520px){#mini{width:88px;height:88px}#rat{top:156px;right:12px}#sicher{top:204px}}
 #rede.antwort{width:max-content;min-width:min(76vw,240px);max-width:min(92vw,600px);min-height:0;padding:15px 30px 16px;text-align:center;background:var(--glas);color:#fff6e2;border:1px solid var(--gold);border-radius:32px;box-shadow:0 0 30px #d8b56a33,0 6px 30px #000b;font-weight:700;animation:tat 2.2s ease-in-out infinite}#rede.antwort:after{display:none}@media(prefers-reduced-motion:reduce){#rede.antwort{animation:none}}
@@ -290,7 +283,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 </div>
 <div id="balz" hidden><p id="balzText"></p><div id="balzBand"></div><p class="klein_">Tippe irgendwo.</p></div>
 <div id="karte"></div>
-<div id="comic" hidden></div>
 <div id="panel" hidden><div id="sheet"></div></div>
 <div id="title">
   <h1>Nachtsiegel</h1>
@@ -335,8 +327,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 <script src="rindenbild.js"></script>
 <script src="wuchs.js"></script>
 <script src="kampf.js"></script>
-<script src="bilder.js"></script>
-<script src="comic.js"></script>
 <script src="ort.js"></script>
 <script src="speichern.js"></script>
 <script src="schreine.js"></script>
