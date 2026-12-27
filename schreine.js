@@ -9,6 +9,7 @@ window.KUENSTE = {
   schwarm: { n: 'Fledermäuse', p: ['blut', 'schatten'], t: 'Fünf kleine Mäuler finden ihr Ziel selbst und bringen dir einen Schluck zurück.', wo: 'Im Osten des Friedhofs gurrt es nachts unter der Erde.', ab: 12, plus: 'Sie beißen fester zu.' },
   schlaf: { n: 'Schlafnebel', p: ['frost', 'schatten'], t: 'Wer ihn atmet, schläft ein. Menschen vergessen, was geschehen ist.', wo: 'In Moorbach singt jemand, den es nicht mehr gibt.', ab: 15, plus: 'Der Schlaf hält länger.' },
   schritt: { n: 'Schattenschritt', p: ['schatten', 'eisen'], t: 'Du verschwindest und stehst hinter deinem Gegner. Dein nächster Hieb trifft doppelt so hart. Ohne Gegner springst du nach vorn.', wo: 'Jemand sitzt auf deinem Thron und weiß, wie es geht.', ab: 9, plus: 'Du bleibst länger im Schatten.' },
+  gefolge: { n: 'Ruf des Herrn', p: ['blut', 'blut'], t: 'Dein treuester Vampir steigt aus deinem Schatten und kämpft zwanzig Sekunden an deiner Seite. Es kommt nur, wer kommen will.', wo: 'Dein eigenes Blut kennt den Weg zu dir.', ab: 12, plus: 'Er bleibt länger und schlägt härter.' },
   spiegel: { n: 'Mondspiegel', p: null, t: 'Wirft Mondlicht zurück und zeigt, was verborgen ist.', wo: 'Sidonie hatte einen, bevor sie ertrank.', ab: 15, plus: '' }
 };
 // Jeder Schrein gehört einem Menschen, den Aurel geholt hat. Zusammen erzählen sie, wer er ist.

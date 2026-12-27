@@ -405,6 +405,7 @@ window.baueGeschichte = function (A) {
   window.baueErinnerungen(A, G, { szene, ged, KAS, kamera, folge, kasimir, fundBlatt, spaeter, wahl, fig, weg, mk });
   window.baueSchreine(A, G, { szene, ged, KAS, kamera, folge, hinaus, kasimir, fundBlatt, spaeter, wahl });
   window.baueDornhag(A, G, { szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, folge, wahl, bild, fig, weg, mk, auf, gehen, pos });
+  window.baueBrut(A, G, { szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, folge, wahl, bild, fig, weg, mk, auf, gehen, pos });
   Object.assign(G, { auf, erwachen, get m() { return m; }, hunger, ueberfall, finale, abkuerzung });
   return G;
 };

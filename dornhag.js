@@ -210,5 +210,5 @@ window.baueDornhag = function (A, G, H) {
   // Stirbt der Held in Dornhag oder unterwegs, geht es dort weiter und nicht in der Halle
   G.tot = () => { const d = D(); if (!d || d.st > 5) return false; if (d.st === 1) { O().starte('welt', 'halle', [6, 8, Math.PI]); return true; } O().starte('welt', d.st === 5 ? 'heimweg' : 'dornhag', d.st === 5 ? [12, 26, Math.PI] : [12.5, 13, Math.PI]); if (d.st === 5) d.sonne = Math.max(d.sonne, 80); return true; };
   const erstes = G.erstesHaus10; G.erstesHaus10 = () => S().dh?.st === 6 || S().f.raban ? erstes() : start();
-  G.dornStart = start; G.dorn = { get n() { return n; }, ende, flug, daheim, start };
+  G.feuerzungen = feuerzungen; G.dornStart = start; G.dorn = { get n() { return n; }, ende, flug, daheim, start };
 };
