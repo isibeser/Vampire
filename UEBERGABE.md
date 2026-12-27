@@ -22,9 +22,12 @@ node tuercheck.js                # schneller Test, baut alle Räume
 
 Danach lesen: `CLAUDE.md` (Regeln), `PROMPT.md` (der große Bauauftrag, daran wird gerade gearbeitet), `wissen/code.md` (Aufbau des Codes), `tests/LIESMICH.md`.
 
+Weiteres Wissen: `wissen/bauplan.md` (der ganze Bauplan, zwölf Teile, **enthält alle Auflösungen der Geschichte**), `wissen/wuensche.md` (alle Wünsche und was daraus wurde), `wissen/verlauf.md` (Entscheidungen, Lehren, Schwächen), `werkzeug/LIESMICH.md` (wie Räume und Figuren entstehen), `tests/werkbank/` (schnelle Bildproben).
+
 ## Was der Auftraggeber will
 
-1. **Neuester Auftrag (27.12.2026, gilt vor allem anderen):** das ganze Spiel noch einmal stark aufwerten.
+0. **Das Ziel über allem (27.12.2026, 13:41 Uhr):** eine Vampir-Version von Zelda mit echter Freiheit, in der man auch ein böser Vampir sein darf, der jagt und seine Macht missbraucht. Ausgearbeitet in `PROMPT.md`, Abschnitt „Die große Vision“ (Fassungen 25 bis 29). Gebaut wird das **nach** den Fassungen 21 bis 24.
+1. **Laufender Auftrag (27.12.2026):** das ganze Spiel noch einmal stark aufwerten.
    - Grafik in **allen** Sequenzen hervorragend. Beispiel für schlecht: beim erzwungenen Bluttrinken waren die Tropfen Dreiecke.
    - Atmosphäre, Dialoge und Geschichte wie ein Vampir-Horror-Kinofilm.
    - Mechanik mit großer Tiefe: Vampire erschaffen, Zusammenhänge der Parteien (Menschen, Werwölfe, Vampire, Heiliger Krieg), Ausbau, Handel, Erschaffen.
@@ -35,7 +38,7 @@ Danach lesen: `CLAUDE.md` (Regeln), `PROMPT.md` (der große Bauauftrag, daran wi
 4. **Vorbilder nur im Geist:** Vampires Dawn 2 und 3, die Urvampir-Familie aus Vampire Diaries, Zelda (Ocarina of Time, Breath of the Wild). Nichts kopieren, nur eigene Namen, Figuren, Bilder und Klänge.
 5. Kamera hinter der Figur. Keine Krallen, der Held kämpft mit der Blutklinge.
 6. Nach dem Ende der Geschichte muss man weiterspielen können.
-7. Blut ja. Keine Folter, nichts Sexuelles, keine Gewalt an Kindern, keine Tierquälerei.
+7. Blut ja, keine Gewalt an Kindern, keine Tierquälerei. Seit dem 27.12.2026 gewünscht: Gefangene und Verhör, Verführung, freie Jagd, ein böser Weg. Wie weit das geht, steht in `PROMPT.md` unter „Feste Grenzen“ (Schmerz und Nähe werden angedeutet, das Bild blendet vorher aus, alle Beteiligten sind erwachsen).
 8. Gespräche mit ihm: Deutsch, einfache ganze Sätze, Ergebnis zuerst. Keine Wendungen der Geschichte im Chat verraten. Er spielt meistens im Safari auf dem Handy.
 
 ## Eine neue Fassung veröffentlichen
@@ -99,10 +102,20 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - `spiel/modell.js`: lange Frauenhaare haben jetzt Strähnen und Glanz statt einer glatten Haube (`straehnen`, `haarM`).
 - `spiel/kulisse.js`: `W.kulisse.flamme` ist eine einzelne Kerze mit eigener Helligkeit. Szenenlampen gehen bei gedimmtem Bühnenlicht vor.
 
-### Als Nächstes
+### Hier genau weitermachen
 
-1. Verwandlung in `geschichte.js` (`griff`, `trink`, `seinBlut`, `lauf`, `boden`) in neun Einstellungen neu bauen, mit `W.blut.faden/reift/rinnsal/biss`. Drehbuch in `PROMPT.md`. Alte Teile raus: `faeden`, `klecks`, Comicwörter, `A.comic`.
-2. Dann Ott (erster Biss), Schwelle, Erwachen im Sarg genauso prüfen: keine Comicseiten, keine Comicwörter mehr.
-3. Kampf, alte Spielstände (`tests/alte-staende.js`) und Seite testen, `FASSUNG` auf 21, hochladen.
-4. Danach Dialoge (22), Mechanik (23), Feinschliff (24), siehe `PROMPT.md`.
+Letzter Stand: 27.12.2026, etwa 14 Uhr deutscher Zeit. Der Quellcode läuft, die erste Nacht wurde von Anfang bis Ende durchgespielt. **Online steht noch Fassung 20**, die neue Arbeit (21) ist noch nicht hochgeladen.
+
+1. **Verwandlung neu bauen.** In `spiel/geschichte.js` die Funktionen `griff`, `trink`, `seinBlut`, `lauf`, `boden`. Am besten eine neue Datei `spiel/verwandlung.js` nach dem Muster von `spiel/erstenacht.js` (eigenes Modul, Aufruf aus `inGruft`). Drehbuch: `PROMPT.md`, „Die Verwandlung in neun Bildern“.
+   - Raus: `faeden`, `klecks`, `m.wunde`, `m.mund`, die Wörter KRRK, GLUCK, KNRSCH, KRACK, alle `A.comic`-Seiten in diesem Teil.
+   - Rein: Wunde am Handgelenk und Bisse mit `W.blut.stelle`, `rinnsal`, `biss`, der hängende Tropfen mit `W.blut.reift`, der Faden zum Mund mit `W.blut.faden`, Gesichter mit `W.sk.miene`, Licht mit `A.buehne` und einer Lampe nah am Gesicht.
+   - Adern (`A.zustand('adern', …)`) nur für einen Herzschlag beim Schluck, nicht dauerhaft.
+   - Der Spieler bestimmt selbst, wann er schluckt.
+   - Neue Datei in `spiel/index.html` eintragen und `ANZAHL` in `web/einzeln.py` und `web/seite.py` von 45 auf 46 erhöhen.
+   - Die Haut-Blut-Funktionen (`rinnsal`, `stelle`, `biss`) wurden noch nie in Nahaufnahme geprüft. Beim Menschen verdeckt der Schal den Hals.
+2. **Danach die übrigen alten Stellen:** `erwachen` (Sarg, Comicseite am Anfang, dort soll einmal jemand von außen zurückklopfen), `ottBiss`, `schwelle`, `aufstieg`. Suche nach `A.comic(` und `A.wort(`.
+3. Der gezeichnete Vorspann (`SAGE` in `G.beginn`) sollte eine gefilmte Einstellung werden: Blick des Fremden von draußen auf das beleuchtete Haus im Regen.
+4. **Prüfen:** `node tests/tuercheck.js`, `node tests/speichertest.js`, `node tests/alte-staende.js 5 12 15 18 20`, `node tests/kampfprobe.js "knecht;ghul,ghul" 3 .7`, `node tests/leistung.js`, danach die Szenen als Bild (`tests/werkbank/`).
+5. **Hochladen als Fassung 21** (`FASSUNG` in `web/seite.py`), siehe „Eine neue Fassung veröffentlichen“.
+6. Dann 22 (Dialoge und Film), 23 (Das Blut erinnert sich), 24 (Feinschliff), danach **25 bis 29 aus „Die große Vision“** in `PROMPT.md`.
 

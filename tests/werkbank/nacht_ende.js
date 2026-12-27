@@ -1,0 +1,1 @@
+go(); await warte(700); weg(); const e=G.ersteNacht; G.szenen.nachtwache(); await warte(400); n.warte.length=0; weg(); G.fest=true; n.warte.length=0; e.leer(); S(1.2); await B('leer1'); bis(()=>!document.getElementById('tat').hidden,14); S(.3); await B('leer tat'); T(); S(1.2); await B('frei'); L.push(G.fest+' '+n.modus);

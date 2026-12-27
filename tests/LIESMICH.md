@@ -28,3 +28,7 @@ Ergebnisse landen in `ausgabe/`.
 - Im Speichertest zeigt die Zeile „erwartet B“ den Stand A. Das ist kein Fehler: Im Dorf läuft in diesem Augenblick eine Szene, und mitten in einer Szene speichert das Spiel nicht von selbst (`sicherJetzt` in `spiel.js`).
 - `w5_gruft.js`, `w5_mine.js`, `w5_brunnen.js`, `w5_altar.js` sind die Lösungswege der Verliese. Sie sind zugleich die Komplettlösung.
 - `szenen/`: r1b Abend und Nacht, r2b Fenster, r3b erzwungenes Blut, r4b Erwachen, r5b Grab und Ott, r6b Sonne und Brücke, r7b Burg und Bernd, r8 Spiegel und Tante, r9 Enthüllung und Wiedersehen, r10 bis r12 Finale, r13 Handyformat, r14 Dorfbrett und Hunde.
+
+## Werkbank: eine Szene schnell als Bild ansehen
+
+`tests/werkbank/lauf.sh nacht_gast 480 320 3 640` startet eine einzelne Szene und legt die Bilder als Bogen nach `ausgabe/bogen_nacht_gast.jpg`. Hochformat: `lauf.sh nacht_gast 400 700 4 700`. In den Skripten heißt `S(1.5)` anderthalb Sekunden weiter, `B('titel')` Bild, `bis(f)` warten bis f wahr ist, `T()` die große Taste drücken, `K(0)` erste Antwort wählen. Dazu gibt es `haare`, `schreck_quer`, `schreck_hoch` und die ganze erste Nacht in acht Teilen (`nacht_*`). Ohne Grafikkarte dauert ein Lauf ein bis zwei Minuten.

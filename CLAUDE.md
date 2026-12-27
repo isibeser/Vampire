@@ -8,7 +8,7 @@
 
 - Antworte auf Deutsch, in einfachen, ganzen Sätzen, das Ergebnis zuerst.
 - Nur eigene Namen, Figuren, Bilder, Klänge und Musik. Nichts aus Zelda, Vampires Dawn oder anderen Spielen übernehmen. Ideen und Spielprinzipien sind in Ordnung.
-- Kinder können nicht gebissen oder verwandelt werden. Blut ja, Folter und Sexuelles nein.
+- Kinder können nicht gebissen oder verwandelt werden. Blut ja. Verhör, Verführung und böser Weg sind erlaubt, aber nur innerhalb der „Festen Grenzen“ in `PROMPT.md`.
 - Tempo (Isi, 26.12.2026): Die Handlung läuft immer auf Hochtouren. Höchstens vier Sätze, dann steuert oder antwortet man wieder. Keine Botengänge. `PROMPT.md` gilt vor älteren Plänen.
 - Kamera hinter der Figur. Das hat Isi so entschieden.
 - Keine Krallen. Der Held kämpft mit der Blutklinge.

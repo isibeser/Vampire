@@ -1,0 +1,33 @@
+# Entscheidungen, Lehren, Schwächen
+
+Was man nicht aus dem Code lesen kann.
+
+## Entscheidungen
+
+- **Kein Unreal, kein Baukasten.** Three.js 0.170, reine Skripte, kein Bauschritt.
+- **Echte Menschen statt gebauter Puppen:** MakeHuman-Figuren an den alten 17 Knochen (`modell.js`). Dadurch passen alle alten Bewegungen weiter.
+- **Licht wird vorher ausgerechnet** (Blender, `werkzeug/kulisse.py`) und als Lichtkarte geladen. Lampen im Spiel kommen obendrauf.
+- **Szenen dimmen das gebackene Licht** mit `A.buehne(...)`. Regel: eine Lichtquelle mit Grund, zwei Drittel des Bildes dunkel.
+- **Eigene Namen:** Raban Scharlach (Lehrer), Jorinde Kern, Abel Zwölf, Theoderich, Adelgund, Runa Grauwinter, Thekla Amsel, Florentin Beer. Dörfer Rabenfurt, Dornhag, Salzbrunn, Moorbach.
+
+## Lehren aus der Arbeit
+
+- **Bilder ansehen, nicht nur Tests laufen lassen.** Fast alle groben Fehler (Dreiecke, verdeckte Gesichter, Requisite vor der Kamera) sah man nur im Bild. Immer quer und hoch prüfen.
+- **Das Textfeld verdeckt im Querformat das untere Drittel.** In Dialogen das Blickziel der Kamera etwa 15 cm unter das Gesicht legen.
+- **Kopffreiheit:** Kamera knapp unter Augenhöhe, dann stehen Gesicht und Fenster dahinter auf gleicher Höhe.
+- **Eine Figur wirkt am stärksten als Umriss.** Der Fremde in der offenen Tür funktioniert, weil hinter ihm Nebel und Blitz liegen und auf ihm nichts.
+- **Stille vor dem Schreck** (`K.stille(0)`), der Schrei mit rauer Lautstärke zwischen 30 und 150 Hz und hart abgeschnitten.
+- **`G.stelle(...)`** braucht die Raumkennung `rid`. Seit 27.12. wird sie von selbst gesetzt.
+- **Lampen mit `O().lampe`** gelten nur, solange der Raum steht. Beleuchtet werden höchstens zehn gleichzeitig. Mehr Kraft als gedacht nehmen: 8 bis 9 für ein Gesicht aus 1,5 Metern.
+- **Farbwerte in eigenen Shadern** laufen durch die Nachbearbeitung. Zu dunkel gewählte Werte verschwinden ganz.
+- **Durchsichtige Ebenen hinter Türen** müssen vor x = 7 liegen, dahinter steht eine unsichtbare Sperre.
+- **Tests sind langsam,** weil ohne Grafikkarte gerechnet wird. Kurze Skripte schreiben, zwei bis drei gleichzeitig. Spiegel im Test abschalten (`spiegel.male = () => {}`).
+
+## Bekannte Schwächen
+
+- Verwandlung in der Gruft: noch alte Bänder, Kugelwunden und Comicwörter (nächster Schritt).
+- Reste im Comicstil: alle Aufrufe von `A.comic` und `A.wort` in `geschichte.js` und den Kapiteldateien.
+- Harz im Wurzelverlies sieht wie Lava aus. Kasimir hat noch die grobe alte Form.
+- Vorbereitet, aber ohne Folgen: `S.tu.weg.stunde`, `S.f.miraUhr`, `S.f.bolzen`, `S.f.zettel`, `S.f.rabanZu`, Diener `verrat` und `verziehen`.
+- Kampf und alte Spielstände sind nach dem neuen Blut noch nicht neu geprüft.
+- Geschwindigkeit auf echten Handys nur geschätzt. `node tests/leistung.js` zählt Zeichenaufrufe und Dreiecke.

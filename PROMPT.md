@@ -15,7 +15,7 @@ Was das im Einzelnen heißt:
 - **Spiel:** Jede Entscheidung verändert mindestens zwei Mächte im Tal. Was man baut, handelt und erschafft, hängt zusammen und kommt später zurück.
 - **Tempo:** Höchstens vier Sätze, bevor der Spieler wieder etwas tut. Langsam ist nur die Angst, nie die Handlung.
 
-Was bleibt, wie es ist: der Held und seine Geschichte, die Blutklinge statt Krallen, die Kamera hinter der Figur, die 3D-Figuren und die gebackenen Räume der Grafikprobe, alle Spielstände ab Fassung 5, Handy und Computer. Alle Namen, Bilder, Klänge und Texte sind eigene. Kindern geschieht nichts, Tiere werden nicht gequält, Folter und Sexuelles kommen nicht vor.
+Was bleibt, wie es ist: der Held und seine Geschichte, die Blutklinge statt Krallen, die Kamera hinter der Figur, die 3D-Figuren und die gebackenen Räume der Grafikprobe, alle Spielstände ab Fassung 5, Handy und Computer. Alle Namen, Bilder, Klänge und Texte sind eigene. Kindern geschieht nichts, Tiere werden nicht gequält. Für Verhör und Verführung gelten die festen Grenzen im Abschnitt „Die große Vision“.
 
 ## Was die Durchsicht gefunden hat
 
@@ -263,9 +263,331 @@ Die zwölf Schläge der Uhr bleiben. Neu ist, dass jede Macht am zwölften Schla
 
 Die Tiefe kommt Schritt für Schritt. Blutstimmen ab dem ersten Biss, Phiolen ab der Burg, das Geflecht ab dem ersten Besuch einer fremden Macht. Jede Mechanik wird in einer Szene gezeigt, nicht in einem Text erklärt.
 
+## Die große Vision: Jetzt bist du das, was am Fenster stand
+
+Dieser Teil kam am 27.12.2026 um 13:41 Uhr dazu und gilt für alles nach Fassung 22. Er ersetzt nichts, er gibt dem Ganzen das Ziel.
+
+### Notizen des Auftraggebers
+
+So übernommen, wie sie gemeint sind, nur geglättet:
+
+- Man kann Gegner und Menschen **gefangen nehmen, foltern und so versuchen, Informationen zu bekommen**. (Vermutung: Das geht auch in Vampires Dawn. Vor dem Bauen kurz nachschlagen, nur das Prinzip übernehmen.)
+- Auch **eigene Vampire können gefangen genommen werden**, damit Feinde über sie an den Spieler herankommen.
+- **Verführung und Jagd nach eigenem Geschmack:** Wer zum Beispiel lieber Frauen jagt, darf sie umgarnen und verführen, draußen jagen, mit ihnen spielen, sie aussaugen, verwandeln oder töten, ihre Gedanken lesen und sie manipulieren.
+- Fehlen zu viele Frauen, glauben die Menschen zum Beispiel an einen **Serienmörder**. Andere Erklärungen sind genauso möglich.
+- Wer Lust hat, ein **böser Vampir zu sein, der gern jagt und seine Macht missbraucht**, darf das.
+- Ziel ist eine **Vampir-Version von Zelda mit echter Freiheit**, bei der Freiheit auch nach Art von GTA. Die Vision soll man nicht nur treffen, sondern **übertreffen**.
+
+### Der Satz, an dem sich alles misst
+
+> In der ersten Nacht hattest du Angst vor dem, was am Fenster steht. Ab der zehnten Nacht bist du es.
+
+Das ist der Kern, und er macht das Spiel einmalig. Jedes Mittel, mit dem das Spiel dem Spieler in der ersten Nacht Angst gemacht hat (`spiel/erstenacht.js`), bekommt er später selbst in die Hand: der Atem auf dem Glas, der Laden, der schlägt, die Kerze, die ausgeht, die Stimme vor der Tür, der leere Stuhl. Er führt Regie über die Angst der anderen.
+
+**Vier Säulen**
+
+1. **Jede Nacht gehört dir.** Keine Mission zwingt einen Weg. Jedes Ziel lässt sich auf mindestens vier Arten erreichen: Gewalt, List, Umgarnen, Herrschaft.
+2. **Die Welt ist eine Maschine.** Feuer, Nebel, Silber, Blut, Geruch und Glocken folgen festen Regeln, die man lernt und verbindet, wie in Zelda.
+3. **Alle merken sich alles.** Menschen haben Namen, Tagesabläufe, Freunde und ein Gedächtnis. Was du tust, wird zum Lied, zum Gerücht, zur Falle.
+4. **Böse sein darf Spaß machen, und es hat Antworten.** Das Spiel hebt nie den Zeigefinger. Es schickt jemanden.
+
+### Feste Grenzen
+
+Diese Grenzen gelten für jede Figur und jede Fassung. Sie machen das Spiel nicht zahmer, sondern klüger.
+
+| Thema | Im Spiel | Nicht im Spiel |
+| --- | --- | --- |
+| Verführung | Erwachsene jeden Geschlechts, Blicke, Tanz, Spannung, der Kuss am Hals. Danach blendet das Bild aus | Nacktheit, Sexszenen, alles mit Minderjährigen |
+| Hypnose | Befehle, Vergessen, Türen öffnen, falsche Erinnerungen | Hypnose, um Nähe zu erzwingen. Wer es versucht, bekommt nur eine leere Puppe, und der Versuch bricht ab |
+| Verhör | Angst, Hunger, Täuschung, Handel. Schmerz wird angedeutet: Tür zu, Kerze flackert, Schnitt | Folter als Bild oder Geschicklichkeitsspiel, Verstümmelung |
+| Töten | Jeder Erwachsene kann Beute sein, jeder kann sich wehren, jeder fehlt danach jemandem | Sexuelle Gewalt, sexualisierte Leichen, Gewalt an Kindern, Tierquälerei |
+| Vorlieben | Der Spieler wählt frei, wen er jagt oder umwirbt. Das Spiel fragt nie, es bemerkt es | Eine Mechanik, die nur eine Gruppe zur Beute macht |
+
+### 1. Die Jagd: du führst Regie
+
+Eine Jagd dauert zwei bis fünf Minuten und besteht aus fünf Schritten. Jeder lässt sich überspringen, aber jeder ausgelassene Schritt macht das Blut ärmer.
+
+1. **Wählen.** Von Dächern und Ästen aus zeigt der Blutsinn Herzschläge. Wer länger zusieht, erfährt drei Dinge: wohin jemand geht, was er sich wünscht, wovor er sich fürchtet.
+2. **Allein machen.** Ein Mensch in der Gruppe ist sicher. Man muss ihn herauslösen.
+3. **Spielen.** Hier entsteht die Blutstimme. Je besser die Inszenierung, desto stärker das Blut.
+4. **Entscheiden.** Zehn Ausgänge, siehe unten.
+5. **Aufräumen oder nicht.** Was liegen bleibt, wird gefunden.
+
+**Acht Arten, jemanden allein zu machen**
+
+| Mittel | Wirkt auf | Risiko |
+| --- | --- | --- |
+| Kiesel ans Fenster | Neugierige | Der Nachbar sieht auch hinaus |
+| Eine vertraute Stimme nachahmen | Trauernde, Verliebte | Der Echte steht vielleicht daneben |
+| Gefälschter Brief | Ehrgeizige, Betrogene | Der Brief bleibt liegen und ist ein Beweis |
+| Ein Licht im Wald | Trinker, Sucher | Lockt auch das Rudel an |
+| Nebel rufen | Alle auf der Straße | Man selbst sieht auch weniger |
+| Laterne nach Laterne löschen | Nachtwächter, Mutige | Glockenalarm nach der dritten |
+| Einladung zum Tanz | Einsame, Eitle | Zwanzig Zeugen haben euch gesehen |
+| Hypnose | Schwache Herzen | Das Blut schmeckt nach nichts |
+
+**Zwölf Regieanweisungen** (jede kostet wenig Blut und hebt die Furcht, jede wirkt nur zweimal hintereinander): auf Glas hauchen, von außen an die Scheibe klopfen, den Laden schlagen lassen, die Kerze ausdrücken, eine Tür weit öffnen und nicht eintreten, den Namen flüstern, vor dem Flüchtenden stehen, obwohl man hinter ihm war, sich im Spiegel nicht zeigen, kopfüber warten, die Spieluhr aufziehen, Schritte ohne Körper, vollkommene Stille.
+
+**Die Furcht** ist kein Balken, sondern sichtbar: Atem, Zittern, Stolpern, Beten, dann Starre. Sie steigt durch Regie und sinkt durch Licht, Menschen und Glocken. Es gibt drei Punkte, an denen die Beute anders handelt:
+
+- **Ab einem Drittel** läuft sie nach Hause, holt Hilfe oder versteckt sich.
+- **Ab zwei Dritteln** macht sie Fehler: verliert den Schlüssel, läuft in die Sackgasse, versteckt sich unter dem Tisch, während die Kerze noch schwingt.
+- **Ganz oben** bricht sie zusammen oder greift an. Etwa jeder Achte zieht dann etwas Silbernes. Das ist der Schreck, den der Spieler nicht kommen sieht: **Einmal in zwanzig Jagden erschrickt das Opfer den Jäger.**
+
+**Zehn Ausgänge:** verschonen, einen Schluck nehmen, vergessen lassen, zeichnen (später jederzeit rufbar), als Blutdiener gewinnen, entführen, verwandeln, als Köder zurücklassen, einem eigenen Vampir schenken, töten. Keiner ist der richtige. Jeder verändert mindestens zwei Dinge: Blut, Furcht im Dorf, Gunst, Muster, Hof oder Uhr.
+
+**Der letzte Blick.** Wer einen Menschen ganz leert, erlebt dessen letzte dreißig Sekunden aus dessen Augen, gesteuert vom Spieler. Er läuft, hört Schritte, dreht sich um und sieht sich selbst kommen. Man kann nicht entkommen. Man kann aber etwas finden: einen Schlüssel, einen Namen, ein Versteck. Das ist die stärkste Szene des ganzen Systems. Sie macht das Töten nie billig, ohne ein Wort zu sagen.
+
+**Fremdes Gesicht.** Wer jemanden ganz leert, kann eine Nacht lang dessen Gesicht tragen. Damit kommt man in Häuser, in den Orden, zu seiner Frau an den Tisch. Man muss antworten wie er. Vor Hunden, Spiegeln und Menschen, die ihn lieben, hält es nicht lange.
+
+### 2. Umgarnen: Nähe als Spiel mit offenem Ausgang
+
+Man kann jede erwachsene Figur umwerben, unabhängig von Geschlecht und eigener Wahl. Wen man bevorzugt, stellt man nirgends ein. Man tut es einfach, und das Spiel bietet mehr davon an.
+
+**Sieben Stufen:** Blick, Wort, Geschenk, Spaziergang, Geheimnis, Einladung, Vertrauen. Mit der Einladung öffnet sich die Haustür, denn ohne Einladung kommt kein Vampir hinein. Umgarnen ist deshalb der eleganteste Schlüssel im Spiel.
+
+**So spielt es sich:** Man hört im Gespräch den Puls des anderen. Jede Antwort verändert ihn. Schneller heißt nicht besser: Freude, Angst und Lüge klingen verschieden, und man lernt sie zu unterscheiden. Drei falsche Töne, und er weiß, dass etwas nicht stimmt. Ohne Spiegelbild am Tisch, mit kalten Händen, ohne je zu essen, muss man Ausreden haben, und jede Ausrede merkt er sich.
+
+**Jede umworbene Person will selbst etwas.** Sechs Muster, die gemischt werden:
+
+| Wer | Was dahintersteckt | Wohin es führt |
+| --- | --- | --- |
+| Die Witwe, die nicht mehr altern will | Sie weiß genau, was du bist | Bittet um die Verwandlung und nennt einen Preis |
+| Der Sohn des Schulzen | Will weg aus dem Tal | Verrät die Wachpläne, verlässt sich auf dich |
+| Die Tänzerin der Gilde | Verkauft, was du erzählst | Dein Geheimnis hat plötzlich einen Marktpreis |
+| Die Fromme | Trägt Silber unter dem Handschuh | Sie jagt dich, seit dem ersten Tanz |
+| Der Einsame | Liebt dich wirklich | Gibt freiwillig, das stärkste Blut im Spiel |
+| Die Verheiratete | Ihr Mann ist Nachtwächter | Eifersucht macht ihn zum besten Jäger des Tals |
+
+**Was es bringt:** Einladungen, freiwilliges Blut (Stimme Liebe), Geheimnisse, Verbündete am Tag, eine Gefährtin oder einen Gefährten mit eigenem Willen.
+**Was es kostet:** Zeit, Geheimnisse, Neid unter den eigenen Vampiren und gebrochene Herzen. Wer verlassen wird, vergisst nicht. Aus Liebe wird Zorn oder Trauer, im Blut und im Verhalten.
+**Mira sieht es.** Sie kommentiert es nie direkt. Sie fragt, wie die Musik war.
+
+**Die Regel, die alles besonders macht:** Zuneigung lässt sich nicht befehlen. Hypnose öffnet Türen, aber sie löscht die Stimme im Blut. Wer Liebe will, muss sie riskieren.
+
+### 3. Das Muster: Was das Dorf glaubt
+
+Menschen, die verschwinden, brauchen eine Erklärung. Welche das Dorf findet, hängt davon ab, **wen** du nimmst, **wo**, **wann** und **was du liegen lässt**.
+
+**Jede Tat hinterlässt einen Eintrag** mit Ort, Zeit, Person, Art, Zeugen und Spuren. Drei ähnliche Taten in zehn Nächten ergeben ein Muster. Verglichen werden Geschlecht, Alter, Beruf, Ort, Wochentag und Methode.
+
+| Theorie | Entsteht durch | Was das Dorf tut | Was du daraus machst |
+| --- | --- | --- | --- |
+| **Wölfe** | Taten am Waldrand, Bissspuren, Vollmond | Treibjagd im Wald | Das Rudel wird für dich gejagt und merkt es |
+| **Seuche** | Blasse Menschen, viele kleine Bisse | Türen zu, Essig, Quarantäne | Leere Straßen, aber niemand lädt mehr ein |
+| **Durchgebrannt** | Verschwundene junge Leute, gefälschte Briefe | Spott, dann Sorge | Die beste Tarnung, bis einer der Briefe geprüft wird |
+| **Der Serienmörder** | Immer dieselbe Art Mensch, etwa nur Frauen, nur Reiche, nur Nachtwächter | Siehe unten | Siehe unten |
+| **Menschenhändler** | Verschwundene nahe Straßen und Fluss | Kutschen werden durchsucht | Die Gilde bekommt Ärger und sucht den Schuldigen |
+| **Eine Hexe** | Unerklärliches ohne Leichen | Die Falsche soll brennen | Du kannst sie retten. Sie weiß dann, dass du es warst |
+| **Der Nachbar war es** | Gelegte Beweise | Ein Unschuldiger hängt | Seine Familie kommt später zu dir, so oder so |
+| **Ein Vampir** | Blutleere Tote, Bisse, kein Spiegelbild | Silber, Glocken, Orden | Offene Jagd |
+
+**Wenn das Dorf an einen Serienmörder glaubt**, bekommt er einen Namen, der zum Muster passt: „der Laternenmann“, wenn vorher immer das Licht ausgeht, „der Tänzer“, wenn alle zuletzt beim Tanz gesehen wurden, „der Schneider“, wenn nie etwas liegen bleibt. Wen das Muster trifft, der ändert sein Leben. Trifft es Frauen, dann gehen sie zu dritt, tragen silberne Hutnadeln, lernen schießen und stellen dir eine Falle mit einer Freiwilligen als Köder. Trifft es die Reichen, kaufen sie Wachen. Das Muster arbeitet gegen den, der es immer gleich macht.
+
+**Drei Dinge, die es so noch nicht gab**
+
+- **Die Moritat.** Auf jedem Markt singt eine Bänkelsängerin mit Bildtafeln über die Taten der letzten Nächte. Text und Bilder entstehen aus dem, was der Spieler wirklich getan hat. Man kann sie bestechen, umdichten lassen, auslachen oder zum Schweigen bringen. Bringt man sie zum Schweigen, singt am nächsten Tag das ganze Dorf.
+- **Der Nachahmer.** Ab dem dritten Serienmörder-Gerücht tötet wirklich jemand, ein Mensch, in deinem Namen. Er schreibt dir Briefe. Man kann ihn jagen, ihm die Schuld geben, ihn anstellen oder verwandeln. Er ist schlimmer als du, und er bewundert dich.
+- **Die Ermittlerin.** Henrike Vogt kommt aus der Stadt, wenn das Muster zu deutlich wird. Sie glaubt nicht an Vampire, sie glaubt an Uhrzeiten. Sie ist höflich, hartnäckig und immer einen Schritt näher, als man denkt. Sie sitzt eines Abends an deinem eigenen Tisch und stellt drei Fragen. Je nach Verlauf wird sie deine gefährlichste Feindin, deine Verbündete, deine beste Vampirin oder die Frau, die am Ende den Bericht schreibt, den der Spieler im Abspann liest.
+
+Theklas Karte im Wirtshaus bleibt der sichtbare Ort dafür: Nadeln, Fäden, Theorien. Nachts kann man sie umstecken.
+
+### 4. Fahndung und Tarnung
+
+Fünf Stufen, angezeigt als Laternen am Bildrand, nicht als Sterne:
+
+1. **Gerede.** Leute sehen dir nach.
+2. **Nachtwache.** Doppelte Runden, Hunde am Tor.
+3. **Belohnung.** Ein Steckbrief. Das Bild darauf ähnelt dir so gut, wie dich jemand gesehen hat.
+4. **Jagd.** Reiter, Netze, die Ermittlerin selbst.
+5. **Glocke.** Orden und Bürgerwehr zusammen, bis zum Morgengrauen.
+
+**Entkommen** heißt Sichtlinie brechen, dann unauffällig werden: Dächer, Nebel, Fledermäuse, Fluss (löscht den Geruch), eine Umarmung in einer dunklen Gasse, ein fremder Mantel, ein fremdes Gesicht, ein eingeladener Platz am Kamin. Stufe 4 und 5 sinken nur durch eine Tat: einen Schuldigen liefern, Zeugen umstimmen, drei stille Nächte oder ein Geschenk an die richtige Person.
+
+### 5. Gefangene und Verhör
+
+**Fangen:** niederringen statt töten, Schlafnebel, Blutkette, Fallgrube, Betrug. Dann muss man sie heimbringen: Kutsche, Sarg, über der Schulter, oder ein eigener Vampir trägt sie. Unterwegs kann alles schiefgehen.
+
+**Der Kerker** ist ein neuer Burgraum mit drei Ausbaustufen (Zellen, Verhörraum, Spiegelzelle für Vampire). Er zählt zu den bestehenden Wegen „Verhörraum oder Hospital“.
+
+**Jeder Gefangene hat vier Werte:** Wille, Angst, Hunger oder Schmerz, und Vertrauen. Dazu drei Geheimnisse in drei Tiefen. Das erste kennt jeder, das dritte kennt nur er.
+
+**Acht Mittel im Verhör**
+
+| Mittel | Stärke | Schwäche |
+| --- | --- | --- |
+| **Zuhören** | Kostet nichts, öffnet das erste Geheimnis | Dauert Nächte |
+| **Gedanken lesen** | Zeigt drei Bilder, nie Worte | Man muss sie selbst deuten, und Geübte denken an ein Lied |
+| **Einschüchtern** | Schnell | Hohe Angst macht Aussagen unscharf |
+| **Schmerz** | Sofort eine Antwort | Jede zweite ist falsch. Er sagt, was du hören willst |
+| **Hunger** (nur Vampire) | Bricht jeden Willen | Danach ist er gefährlich, und deine eigenen sehen zu |
+| **Täuschen** | Gefälschte Rettung, falscher Mitgefangener, vorgetäuschter Brief | Fliegt auf, wenn ein Detail nicht stimmt |
+| **Handeln** | Ehrlichste Antworten | Du musst dein Wort halten, sonst spricht es sich herum |
+| **Blut kosten** | Zeigt die Stimme: Schuld heißt, er verschweigt etwas | Schwächt ihn |
+
+**Das Rätsel darin:** Eine Aussage allein ist nichts wert. Man vergleicht zwei Gefangene, eine Karte und eine Uhrzeit und findet den Widerspruch. Das Verhör ist ein Logikrätsel, kein Menü. Wer nur auf Schmerz setzt, überfällt den falschen Ort, und dort wartet jemand.
+
+**Was danach möglich ist:** freilassen, austauschen, Lösegeld, als Doppelagent zurückschicken, verwandeln, anstellen, vergessen lassen, töten. Gefangene reden auch miteinander. Wer sich an die Wand stellt, hört die Wahrheit umsonst.
+
+### 6. Wenn sie deine eigenen holen
+
+Der Orden, Aurels Hof oder die Ermittlerin nehmen einen deiner Vampire gefangen. Das ist die gefährlichste und persönlichste Geschichte des ganzen Systems, denn sie kennt nur, was du selbst geschaffen hast.
+
+**Wer gefangen wird:** jemand, der allein unterwegs war, hungrig, müde oder im falschen Dorf. Das Risiko steht vorher im Auftrag. Treue schützt nicht vor dem Fangen, nur vor dem Reden.
+
+**Was er weiß, hast du ihm gesagt.** Ab jetzt hat Vertrauen einen Preis. Im Hof kannst du jedem Vampir Dinge anvertrauen: wo du schläfst, das zweite Tor, die Namen der anderen, wovor du dich fürchtest. Jedes Geheimnis hebt die Treue und liegt gleichzeitig in seinem Kopf.
+
+**Drei Nächte.** Jede Nacht verliert er ein Geheimnis, das leichteste zuerst. Hohe Treue gibt eine Nacht dazu, Hunger nimmt eine weg. Der Spieler hört es: Eine Kerze in der Halle geht aus.
+
+| Dein Zug | Was passiert |
+| --- | --- |
+| **Befreien** | Ein kleines Verlies nach Zelda-Art, der Glockenturm. Leise, laut oder verkleidet |
+| **Tauschen** | Dein Gefangener gegen ihren. Auf der Brücke, bei Nebel, beide Seiten betrügen vielleicht |
+| **Lügen vorbereiten** | Hast du ihm vorher etwas Falsches erzählt, läuft der Orden in deine Falle |
+| **Schweigen** | Über das Blutband kannst du ihn aus der Ferne töten. Alle anderen spüren es |
+| **Nichts tun** | Sie kommen am Tag, durch das zweite Tor, und wissen, in welchem Sarg du liegst |
+
+**Wer zurückkommt, ist nicht derselbe.** Er ist gebrochen, dankbar, voller Hass oder umgedreht. Einen Umgedrehten verraten drei kleine Zeichen. Man kann ihn heilen, benutzen oder ihm glauben.
+
+**Aurels Fassung davon ist höflicher:** Er lädt dich zum Essen ein. Dein Vampir sitzt schon am Tisch und schenkt ihm nach.
+
+### 7. Vier Arten, ein Vampir zu sein
+
+Aus dem, was man tut, wächst ein Weg. Man wählt ihn nicht im Menü. Jeder verändert Gang, Schatten, Burg, Musik und die Art, wie Menschen sprechen.
+
+| Weg | Spielt sich wie | Eigene Künste | Womit die Welt antwortet |
+| --- | --- | --- | --- |
+| **Bestie** | Jagd, Rausch, Schrecken | **Nachtruf:** Alle Lichter im Dorf gehen aus. **Blutregen. Rausch:** Solange man tötet, wird man schneller | Ermittlerin, Fallen, Silber, leere Straßen. Blut schmeckt mit der Zeit nach weniger |
+| **Schatten** | Schleichen, Gift, falsche Beweise | **Marionette:** Man steuert für eine Minute einen Menschen. **Kein Gesicht** | Misstrauen aller gegen alle. Irgendwann glaubt dir niemand mehr |
+| **Hirte** | Schutz, Vertrag, Freiwillige | **Blutsegen:** Heilen. **Ruf der Herde:** Menschen stellen sich vor dich | Andere Vampire halten dich für schwach und testen es |
+| **König** | Hof, Krieg, Handel | **Knie nieder. Thron:** Eigene Vampire handeln auf deinen Wink | Neid, Verschwörung, der Orden zielt auf den Kopf |
+
+Die Bestie ist kein Fehler im Spiel und kein schlechtes Ende. Sie ist ein vollwertiger Weg mit den lautesten Künsten und den klügsten Gegnern.
+
+### 8. Eine Welt mit Regeln, wie in Zelda
+
+**Die Nachtchemie.** Alles, was brennt, blutet, klingt oder riecht, folgt denselben Regeln, für Spieler und Gegner:
+
+| | trifft auf | ergibt |
+| --- | --- | --- |
+| **Feuer** | Holz, Öl, Stroh, Nebel aus Schlafkraut | Brand, Rauch, Explosion. Wind trägt ihn weiter |
+| **Regen** | Feuer, Blutspuren, Geruch, Pulver | löscht, wäscht weg, macht Waffen nutzlos |
+| **Frost** | Wasser, Blutlachen, Dachrinnen | Brücken, Rutschbahnen, Eisspeere |
+| **Blut** | Wasser, Hunde, Fledermäuse, Vampire | lockt an, färbt den Bach, verrät den Weg |
+| **Silber** | Vampir, Wolf, Spiegel | verbrennt, bannt, zeigt die Wahrheit |
+| **Salz** | Geister, Schwellen, Wunden | sperrt, schmerzt, bewahrt |
+| **Glocke** | Zauber, Fledermäuse, Schlafende | löscht, betäubt, weckt |
+| **Licht** | Schatten, Furcht, Wachen | nimmt dir Kraft und anderen die Angst |
+
+Vier Regeln daraus: Kein Rätsel hat nur eine Lösung. Wenn etwas logisch klingt, muss es klappen. Gegner nutzen dieselben Regeln. Jede Kunst hat mindestens drei Verwendungen außerhalb des Kampfes.
+
+**Sich bewegen macht schon Spaß:** Klettern an allem, was rau ist, Dachlauf, Sturzflug als Schwarm, Nebel durch Schlüssellöcher, Kutschen kapern, auf dem Rudel reiten, unter Eis laufen.
+
+**Was man in einer Nacht einfach so tun kann** (nichts davon ist eine Aufgabe): auf dem Erntefest tanzen, beim Kartenspiel Gedanken lesen, ein Grab öffnen, das nicht leer ist, einen Steckbrief von sich verbessern, eine Hochzeit besuchen, eine Kutsche verfolgen, sich als Geist ausgeben, in fremden Betten schlafen und darin gefunden werden, dem Pfarrer beichten, eine Theatergruppe bestellen, die deine eigene Geschichte spielt, ein Haus kaufen und Miete verlangen, die Uhr am Kirchturm verstellen, damit alle zu früh nach Hause gehen.
+
+Die Turmuhr ist wichtig: Der Held ist Uhrmacher. **Zeit ist sein Werkzeug.** Verstellte Uhren ändern Wachwechsel, Alibis, Predigten und Sonnenaufgangswarnungen.
+
+### 9. Menschen, die wirklich leben
+
+- Jedes Dorf hat etwa zwanzig benannte Erwachsene mit Haus, Beruf, Tagesplan, zwei Beziehungen, einem Wunsch, einer Furcht, einem Geheimnis und einer Blutstimme.
+- **Gerüchte wandern** über Beziehungen, nicht über Zauberei: Wer etwas sieht, erzählt es am nächsten Tag seinen zwei Nächsten. Man kann ein Gerücht abfangen, wenn man schnell ist.
+- **Überlebende kehren zurück.** Wen du verschonst, der erinnert sich: mit Narbe, neuem Namen, neuem Beruf. Einer wird Jäger. Einer bringt dir Blumen.
+- **Leere hat Folgen.** Fehlt der Bäcker, gibt es kein Brot. Fehlt die Hebamme, wächst das Dorf nicht mehr. Fehlt der Nachtwächter, brennt es.
+- **Die Nachtchronik.** Nach jeder Nacht erscheint eine Doppelseite in der Handschrift des Uhrmachers: drei Sätze, ein Bild, ein Name. Am Ende ist es ein Buch über genau diesen einen Durchgang.
+
+### 10. Vier Szenen als Maßstab für den Ton
+
+**Die erste freie Jagd** (Kasimir erklärt nichts, er fragt)
+
+> **Kasimir:** „Siehst du das Fenster mit der Kerze?“
+> **Du:** „Ich will nur trinken.“
+> **Kasimir:** „Das wollte der am ersten Abend auch.“
+> *(Der Atem des Spielers beschlägt die Scheibe. Drinnen dreht sich jemand um.)*
+> **Kasimir:** „Und jetzt warte. Warten ist das Beste daran.“
+
+**Im Kerker, ein Glöckner des Ordens**
+
+> **Glöckner:** „Ihr Vorgänger hat mit der Zange angefangen.“
+> **Du:** „Und?“
+> **Glöckner:** „Ich habe ihm drei Lager verraten. Keines gab es.“
+> **Du:** *(stellt ihm Wasser hin)* „Wie heißt Ihre Tochter?“
+> *(Lange Pause.)*
+> **Glöckner:** „Jetzt wird es wohl ernst.“
+
+**Die Ermittlerin an deinem Tisch**
+
+> **Henrike Vogt:** „Ihre Uhren gehen alle gleich. Ungewöhnlich.“
+> **Du:** „Berufskrankheit.“
+> **Henrike Vogt:** „Nur die in der Küche nicht. Die steht auf der Nacht, in der Sie starben.“
+
+**Der Zurückgekehrte**
+
+> **Dein Vampir:** „Sie haben nur gefragt, wo du schläfst.“
+> **Du:** „Und?“
+> **Dein Vampir:** „Ich habe es ihnen nicht gesagt.“
+> *(Er sieht dabei nicht den Spieler an, sondern dessen Sarg.)*
+
+### 11. So wird es gebaut
+
+Neue Dateien in `spiel/`, jede mit eigenem Bereich im Spielstand. Alle Felder bekommen Vorgabewerte, damit alte Stände laden.
+
+| Datei | Aufgabe | Spielstand | Baut auf |
+| --- | --- | --- | --- |
+| `leute.js` | Personen, Tagesplan, Beziehungen, Gerüchte, Gedächtnis | `S.lt` | Dorfbewohner in `ort.js`, `S.leute` |
+| `beute.js` | Jagd, Furcht, Regieanweisungen, zehn Ausgänge, letzter Blick | `S.jg` | Bisslogik, `erstenacht.js`, `blut.js` |
+| `muster.js` | Taten, Theorien, Theklas Karte, Moritat, Nachahmer, Ermittlerin | `S.mu` | `S.verdacht` |
+| `fahndung.js` | fünf Stufen, Sichtlinie, Tarnung, Steckbrief | `S.fa` | Wachen in `ort.js`, `jaegerin.js` |
+| `werben.js` | Umgarnen, Puls im Gespräch, Gefährten, Eifersucht | `S.wb` | Ring-Menü, `wahl` in `geschichte.js` |
+| `kerker.js` | Fangen, Transport, Verhör, Austausch, eigene Gefangene | `S.ke` | `brut.js`, `reich.js`, `krieg.js` |
+| `chemie.js` | Nachtchemie für alle Orte | keiner | `magie.js`, `ort.js`, `blut.js` |
+
+Felder, die man von Anfang an anlegt:
+
+```js
+S.lt = S.lt || {};                      // je Person: { lebt, furcht, gunst, stimme, weiss: [], narbe, zuletzt }
+S.mu = S.mu || { taten: [], theorie: '', name: '', vogt: 0, lied: [] };
+// Tat: { n: Nacht, ort, wer, art, zeugen: [], spur: [] }   Muster: 3 gleiche Merkmale in 10 Nächten
+S.fa = S.fa || { stufe: 0, bild: 0, bis: 0 };          // bild 0..1: wie ähnlich der Steckbrief ist
+S.ke = S.ke || { zellen: [], weg: [] };                // weg: eigene Vampire in fremder Hand
+// Zelle: { wer, wille, angst, not, vertrauen, geheim: [{ t, tiefe, wahr }], gesagt: [] }
+```
+
+Einfache Zahlen für den Anfang, danach nach Gefühl anpassen:
+
+- Furcht 0 bis 100. Regieanweisung plus 8 bis 20, Wiederholung halb so viel, Licht minus 6 je Sekunde.
+- Güte des Blutes = 40 plus Furcht mal 0,4 (Stimme Angst) oder 40 plus Vertrauen mal 0,6 (Stimme Liebe).
+- Fahndung steigt um eine Stufe je Zeuge, der nach Hause kommt.
+- Wahrheit einer Aussage = Vertrauen mal 0,6 plus (100 minus Angst) mal 0,4. Unter 50 ist sie falsch oder halb wahr.
+- Gefangennahme eigener Vampire je Auftrag: 4 Prozent, plus 6 bei Durst über 70, plus 1 je Schlag der Kriegsuhr. Höchstens einer gleichzeitig.
+
+**Auf dem Handy bleibt es leicht:** ein Knopf für die Regieanweisung, die gerade passt, Gedrückthalten öffnet die Auswahl. Höchstens acht Menschen gleichzeitig voll berechnet, alle anderen laufen nur im Tagesplan.
+
+### 12. Reihenfolge
+
+Erst 21 bis 24 fertig machen. Danach jede Fassung einzeln online stellen.
+
+| Fassung | Inhalt | Fertig, wenn |
+| --- | --- | --- |
+| **25 Du bist das Monster** | `leute.js` für Rabenfurt, `beute.js`, sechs Regieanweisungen, fünf Ausgänge, der letzte Blick | Eine Jagd macht zehnmal hintereinander Spaß, und jede verläuft anders |
+| **26 Was das Dorf glaubt** | `muster.js`, `fahndung.js`, Moritat, vier Theorien, Henrike Vogt | Zwei Spieler hören nach zehn Nächten zwei völlig verschiedene Lieder |
+| **27 Nähe** | `werben.js`, sechs Muster, Einladungen, Gefährten | Man ist mindestens einmal selbst hereingefallen |
+| **28 Hinter Gittern** | `kerker.js`, Verhör als Rätsel, eigene Vampire in Gefangenschaft, Glockenturm | Man bereut ein Geheimnis, das man jemandem anvertraut hat |
+| **29 Die offene Nacht** | `chemie.js`, vier Wege, Turmuhr, alle vier Dörfer, freie Beschäftigungen | Man vergisst eine Stunde lang die Hauptgeschichte |
+
+**Prüffragen für jede neue Mechanik**
+
+- [ ] Kann man damit etwas tun, das der Entwickler nicht geplant hat?
+- [ ] Antwortet mindestens eine Person, eine Macht und ein Ort darauf?
+- [ ] Gibt es einen Moment, in dem sie den Spieler selbst erschreckt?
+- [ ] Funktioniert sie ohne Erklärtext, nur durch eine Szene?
+- [ ] Hält sie die festen Grenzen ein?
+- [ ] Läuft sie auf dem Handy flüssig?
+
+**Vor dem Bauen nachschlagen:** wie Gefangene in Vampires Dawn funktionieren, was Zelda-Spiele an Regeln für Feuer, Wetter und Werkzeuge haben, wie Fahndungssysteme in offenen Welten Spannung erzeugen und wie Detektivspiele Widersprüche lösbar machen. Nur Prinzipien übernehmen, keine Namen, Figuren, Bilder, Klänge oder Texte.
+
 ## Reihenfolge und Prüfliste
 
-Gebaut wird in vier Fassungen. Jede geht einzeln online, damit man nie auf das Ganze warten muss.
+Zuerst kommen diese vier Fassungen, danach 25 bis 29 aus „Die große Vision“. Jede geht einzeln online, damit man nie auf das Ganze warten muss.
 
 | Fassung | Inhalt | Fertig, wenn |
 | --- | --- | --- |

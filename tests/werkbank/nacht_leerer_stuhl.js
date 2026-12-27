@@ -1,0 +1,4 @@
+go(); await warte(700); weg(); const e=G.ersteNacht; const tx=()=>{n.sz&&(n.sz.n=999);S(.05);return document.getElementById('satz').textContent.slice(0,40)};
+G.szenen.nachtwache(); await warte(400); n.warte.length=0; weg(); G.fest=true; n.A.finsterJetzt(0); e.n.auf=.9; e.n.miraWeg=0; n.A.lid(0,9); n.warte.length=0; P.fig.spiel('sitzen',{neu:1}); P.x=-1.12;P.z=1.1;P.py=.06; 
+e.gast(); S(.8); n.warte.length=0; for(const q of e.n.nachtM) q.visible=false; e.tisch(); S(.7); const sp=e.n.spiegel, mm=sp.male; sp.male=()=>{}; S(.8); n.warte.length=0; if(n.sz){n.sz=null;document.getElementById('dialog')?.classList.add('zu')} n.warte.length=0; 
+e.leererStuhl(); S(1.0); await B('mira'); S(1.6); await B('leer'); bis(()=>n.sz,6); S(.6); await B(tx()); while(n.sz){n.weiter();S(.1);} S(1.2); mm(); await B('kopf'); S(1.5); await B('flamme'); S(.6); await B('flamme2'); L.push('ok');

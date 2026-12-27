@@ -1,0 +1,3 @@
+go(); await warte(900); weg(); const E=()=>G.ersteNacht; const tx=()=>{n.sz&&(n.sz.n=999);S(.05);return document.getElementById('satz').textContent.slice(0,40)};
+G.szenen.nachtwache(); await warte(500); n.warte.length=0; weg(); const e=E(); G.fest=true; n.A.finsterJetzt(0); e.n.auf=.9; e.n.miraWeg=0; n.A.lid(0,9); n.warte.length=0; P.fig.spiel('sitzen',{neu:1}); P.py=.06; for(const m of n.ort.npcs) m.fig.g.visible=true;
+e.klopfen(); S(3.7); await B('tuer'); bis(()=>n.sz,6); S(.6); await B(tx()); n.weiter(); S(.4); await B(tx()); n.weiter(); S(.6); await B(tx()); n.weiter();n.weiter(); S(.5); await B('wahl'); K(0); S(.5); n.weiter(); S(1); await B(tx()); n.weiter(); S(.8); await B(tx());
