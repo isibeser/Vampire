@@ -104,7 +104,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 .zaehne{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 12px}.zaehne button{background:#22303a;padding:10px 0;min-height:64px}.zaehne svg{width:34px;height:34px;display:block;margin:0 auto}
 .weise{display:grid;grid-template-columns:1fr auto;align-items:center;border-top:1px solid var(--edge);padding:4px 0}.weise small{display:block;color:var(--dim);font-size:14px;font-weight:400}
 .grad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#title .grad label{display:block;position:relative;font-size:16px}.grad input{position:absolute;opacity:0;inset:0}.grad span{display:block;text-align:center;padding:9px 0;border-radius:4px;background:#0b1116e0;box-shadow:0 0 0 1px var(--edge)}.grad input:checked+span{background:var(--bone);color:#161412;font-weight:700}.grad input:focus-visible+span{outline:2px solid var(--ring)}
-@media(max-height:520px){#rede{min-height:78px;font-size:17px;padding:9px 16px 12px}#raum{top:15%}#sheet{max-height:94%}}
+@media(max-aspect-ratio:1/1){#raum{top:28%}}@media(max-height:520px){#rede{min-height:78px;font-size:17px;padding:9px 16px 12px}#raum{top:15%}#sheet{max-height:94%}}
 #hud.boss #quest{display:none}
 @media(max-height:520px){#erz{bottom:22px;width:min(calc(100vw - 380px),560px);font-size:18px}#msg{top:27%;width:clamp(250px,calc(100vw - 510px),520px)}#hud #quest{max-width:29vw}}
 @media(max-height:520px){#acts{grid-template-columns:auto auto;gap:8px;bottom:14px}#acts .feld{grid-column:1/-1;justify-self:end;grid-template-columns:repeat(2,64px);gap:8px}#acts .round{width:62px;height:62px;padding:5px;font-size:12px}#acts #wz span{font-size:11px}#acts #hit{width:76px;height:76px}#acts .klein{min-height:36px;padding:0 9px;font-size:13px}#acts .ctx{min-height:44px;padding:0 14px}#acts #sicht{position:fixed;right:14px;top:62px}#a1:not([hidden])~#sicht{display:none}}
@@ -329,7 +329,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 <script src="natur.js"></script>
 <script src="rindenbild.js"></script>
 <script src="wuchs.js"></script>
-<script src="kasimir.js"></script>
+<script src="knochen.js"></script>
 <script src="kampf.js"></script>
 <script src="ort.js"></script>
 <script src="speichern.js"></script>

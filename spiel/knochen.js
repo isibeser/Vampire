@@ -1,0 +1,92 @@
+// Knochen: Schädel und Panzer aus weich verschmolzenen Körpern, aus denen Augen, Nase und Schläfen herausgeschnitten sind.
+// Daraus entstehen Kasimir (Schädel in einer Laterne) und die Grubenmutter (Spinne aus der Mine, siehe ganz unten).
+window.baueKnochen = function (THREE, FM) {
+  const V = (...a) => new THREE.Vector3(...a);
+  // ---------- Bausteine der Form ----------
+  const ell = (p, c, r) => { const x = p.x - c[0], y = p.y - c[1], z = p.z - c[2], a = Math.hypot(x / r[0], y / r[1], z / r[2]), b = Math.hypot(x / r[0] ** 2, y / r[1] ** 2, z / r[2] ** 2); return b < 1e-6 ? -Math.min(...r) : a * (a - 1) / b; };
+  const stab = (p, a, b, r) => { const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], x = p.x - a[0], y = p.y - a[1], z = p.z - a[2], t = Math.max(0, Math.min(1, (x * dx + y * dy + z * dz) / (dx * dx + dy * dy + dz * dz))); return Math.hypot(x - dx * t, y - dy * t, z - dz * t) - r; };
+  const und = (a, b, k) => { const h = Math.max(0, k - Math.abs(a - b)) / k; return Math.min(a, b) - h * h * k * .25; }, ohne = (a, b, k) => -und(-a, b, k), Q = V();
+  // Der Schädel ist links und rechts gleich, darum rechnet er mit dem Betrag von x
+  const schaedel = p => {
+    Q.set(Math.abs(p.x), p.y, p.z); let d = ell(Q, [0, .46, -.28], [.89, .93, 1.18]);
+    d = und(d, ell(Q, [0, .34, .36], [.76, .74, .62]), .3); d = ohne(d, ell(Q, [1.06, .14, .44], [.34, .44, .44]), .24);
+    d = und(d, ell(Q, [0, -.42, .50], [.50, .52, .46]), .22); d = und(d, ell(Q, [.58, -.24, .62], [.23, .16, .24]), .16);
+    d = und(d, stab(Q, [.68, -.22, .50], [.79, -.15, -.10], .058), .12); d = und(d, stab(Q, [.12, .25, .93], [.62, .28, .68], .10), .14);
+    d = und(d, stab(Q, [0, .16, .92], [0, -.10, 1.03], .075), .12); d = und(d, ell(Q, [0, -.72, .56], [.46, .20, .44]), .12);
+    d = ohne(d, ell(Q, [.385, -.015, .96], [.285, .255, .52]), .05); d = ohne(d, ell(Q, [.075, -.36, 1.02], [.095, .15, .30]), .05); return ohne(d, ell(Q, [0, -.20, 1.02], [.065, .16, .22]), .05);
+  };
+  // ---------- Hülle: von außen nach innen tasten, bis Knochen kommt ----------
+  function huelle(f, ringe, seiten, ab, farbe, mitte = [0, 0, 0], M = .107, stoff = 6) {
+    const n = (ringe + 1) * (seiten + 1), pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3), art = new Float32Array(n).fill(stoff), idx = [], p = V(), r = V(), g = V(), c = new THREE.Color(), e = .012;
+    for (let i = 0, k = 0; i <= ringe; i++) { const th = Math.PI * Math.pow(i / ringe, 1.3); for (let j = 0; j <= seiten; j++, k++) {
+      const ph = j / seiten * Math.PI * 2; r.set(Math.sin(th) * Math.cos(ph), Math.sin(th) * Math.sin(ph), Math.cos(th)); let t = ab, d = 0; for (let s = 0; s < 60; s++) { p.copy(r).multiplyScalar(t); p.x += mitte[0]; p.y += mitte[1]; p.z += mitte[2]; d = f(p); if (d < .002 || t < .02) break; t -= Math.max(.0015, d * .55); } t = Math.max(t, .01);
+      const q = (x, y, z) => f(g.set(p.x + x, p.y + y, p.z + z)); let nx = q(e, 0, 0) - q(-e, 0, 0), ny = q(0, e, 0) - q(0, -e, 0), nz = q(0, 0, e) - q(0, 0, -e), l = Math.hypot(nx, ny, nz) || 1; nx += r.x * l * .12; ny += r.y * l * .12; nz += r.z * l * .12; l = Math.hypot(nx, ny, nz) || 1; pos.set([p.x * M, p.y * M, p.z * M], k * 3); nor.set([nx / l, ny / l, nz / l], k * 3);
+      // Wo der Knochen sich selbst verdeckt, sitzt der Dreck von zweihundert Jahren
+      let ao = 0; for (const [h, w] of [[.05, .9], [.12, .8], [.25, .55], [.45, .35]]) ao += w * Math.max(0, h - q(nx / l * h, ny / l * h, nz / l * h)) / h; const hell = Math.max(.035, 1 - ao * .74), fleck = .88 + .12 * Math.sin(p.x * 5 + 3 * Math.sin(p.y * 4)) * Math.sin(p.z * 6 + p.y * 3); c.set(farbe); const w = hell * hell * fleck; col.set([c.r * w, c.g * w * (.90 + .10 * hell), c.b * w * (.78 + .22 * hell)], k * 3); } }
+    for (let i = 0; i < ringe; i++) for (let j = 0; j < seiten; j++) { const a = i * (seiten + 1) + j, b = a + seiten + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+    const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(pos, 3)); G.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); G.setAttribute('color', new THREE.BufferAttribute(col, 3)); G.setAttribute('art', new THREE.BufferAttribute(art, 1)); G.setIndex(idx); const m = new THREE.Mesh(G, FM); m.receiveShadow = true; return m;
+  }
+  // ---------- Rohr mit wechselnder Dicke: Beine, Rippen, Zangen ----------
+  function rohr(pt, dick, teile = 12, seiten = 8) { const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pt.map(q => V(...q))), teile, 1, seiten), p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i <= teile; i++) for (let j = 0; j <= seiten; j++) { const k = i * (seiten + 1) + j, d = dick(i / teile) - 1; p.setXYZ(k, p.getX(k) + n.getX(k) * d, p.getY(k) + n.getY(k) * d, p.getZ(k) + n.getZ(k) * d); } g.computeVertexNormals(); return g; }
+  return { V, ell, stab, und, ohne, schaedel, huelle, rohr };
+};
+
+// ---------- Kasimir ----------
+// Der Kiefer ist ein eigenes Teil und klappt beim Reden. userData.kf: Kiefer, userData.s: Schein in der Laterne, userData.augen: zwei Lichter
+window.baueKasimir = function (THREE, W) {
+  const { Bau, FM } = W.bauzeug, { V, ell, stab, und, ohne, schaedel, huelle } = window.baueKnochen(THREE, FM), M = .107, Q = V();   // M: eine Einheit der Form in Metern
+  const kiefer = p => { Q.set(Math.abs(p.x), p.y, p.z); let d = ell(Q, [0, -.02, .72], [.30, .15, .24]); d = und(d, stab(Q, [.10, -.03, .84], [.44, .03, .42], .125), .12); d = und(d, stab(Q, [.44, .03, .42], [.62, .16, -.02], .10), .10); d = und(d, stab(Q, [.62, .16, -.02], [.68, .62, -.08], .085), .12); return ohne(d, ell(Q, [0, .06, .32], [.30, .40, .40]), .06); };
+  // ---------- Zähne: jeder ein eigener, keiner ganz gerade ----------
+  const ZAHN = new THREE.SphereGeometry(1, 8, 6), rau = i => Math.sin(i * 12.9898) * 43758.5453 % 1;
+  function zaehne(b, y, unten) { const N = 12; for (let i = 0; i < N; i++) { const a = (i - (N - 1) / 2) / (N / 2) * 1.12, br = Math.abs(i - (N - 1) / 2) < 1.2 ? .052 : .046, x = Math.sin(a) * (unten ? .37 : .41), z = (unten ? .50 : .55) + Math.cos(a) * (unten ? .40 : .43), eck = !unten && (i === 3 || i === 8) ? 1.3 : 1; if (unten && i === 7) continue;
+      b.add(ZAHN, i === 4 && !unten ? 0xb8862c : 0xaca48e, x * M, (y + rau(i) * .012) * M, z * M, rau(i + 9) * .09, a, rau(i + 4) * .10, br * M, .095 * eck * M, .042 * M, .12); } }
+
+  const g = new THREE.Group(), kopf = new THREE.Group(), kn = 0x9c9683; kopf.position.set(0, .014, -.012); g.add(kopf); kopf.add(huelle(schaedel, 58, 72, 2.3, kn));
+  { const b = new Bau(); b.k(8); zaehne(b, -.90); // ein alter Sprung läuft von der Braue nach oben
+    const p = V(), pt = [[.30, .50], [.36, .72], [.27, .92], [.35, 1.10], [.24, 1.26], [.29, 1.38]].map(([x, y]) => { const r = V(x, y - .3, Math.max(.12, 1.05 - y * .62)).normalize(); let t = 2.3; for (let s = 0; s < 70; s++) { p.copy(r).multiplyScalar(t); p.y += .3; const d = schaedel(p); if (d < .002) break; t -= d * .6; } return p.clone().multiplyScalar(M); }); b.k(6).add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pt, false, 'catmullrom', .1), 30, .0011, 5), 0x0c0906); kopf.add(b.mesh(FM, false)); }
+  const kf = new THREE.Group(); { const h = huelle(kiefer, 30, 46, 1.6, kn, [0, .05, .3]); kf.add(h); const b = new Bau(); b.k(8); zaehne(b, .115, 1); kf.add(b.mesh(FM, false)); } g.add(kf); kf.position.set(0, -.118, -.012);
+
+  // ---------- Die Laterne: sechs Stäbe, ein Dach wie ein kleiner Turm, ein Ring ----------
+  { const b = new Bau(), ei = 0x1d1916, me = 0x6a4e1e, D = (l, s = 6) => { const q = new THREE.LatheGeometry(l.map(a => V(a[0], a[1], 0)), s); if (s > 8) return q; const f = q.toNonIndexed(); f.computeVertexNormals(); return f; }, R = .182;
+    b.k(8).add(D([[0, -.215], [R * .8, -.215], [R * 1.06, -.198], [R * 1.10, -.186], [R * 1.02, -.176], [R * .92, -.172], [0, -.172]]), ei);
+    b.add(D([[R * .96, .176], [R * 1.12, .180], [R * 1.12, .190], [R * .80, .222], [R * .52, .262], [R * .42, .270], [R * .42, .290], [R * .50, .294], [R * .30, .322], [R * .08, .338], [0, .338]]), ei); b.add(D([[0, .176], [R * .96, .176]].reverse()), ei);
+    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, x = Math.sin(a), z = Math.cos(a), q = new THREE.CatmullRomCurve3([[.94, -.176], [1.02, -.10], [1.05, 0], [1.02, .10], [.94, .178]].map(([r, y]) => V(x * R * r, y, z * R * r))); b.add(new THREE.TubeGeometry(q, 10, .0052, 6), ei); b.add(new THREE.SphereGeometry(.0095, 8, 6), me, x * R * 1.05, 0, z * R * 1.05).add(new THREE.SphereGeometry(.012, 8, 6), ei, x * R * .98, -.222, z * R * .98);
+      const n = (i + .5) / 6 * Math.PI * 2; b.add(new THREE.SphereGeometry(1, 8, 6), 0x080706, Math.sin(n) * R * .575, .236, Math.cos(n) * R * .575, 0, n, 0, .010, .014, .012); }
+    b.add(new THREE.TorusGeometry(R * 1.045, .0042, 6, 6), me, 0, .182, 0, Math.PI / 2, 0, Math.PI / 6).add(new THREE.TorusGeometry(.012, .004, 6, 12), me, 0, .346, 0).add(new THREE.TorusGeometry(.036, .0055, 8, 24), ei, 0, .388, 0, 0, Math.PI / 2 - .3, 0);
+    // ein Kranz aus altem Wachs, auf dem er sitzt
+    b.k(0).add(D([[0, -.150], [.052, -.150], [.070, -.156], [.082, -.166], [.092, -.173], [0, -.173]], 20), 0x6d6046); g.add(b.mesh(FM, false)); }
+
+  const augen = [-1, 1].map(s => { const l = W.schein(0x8fe8ff, .05, 1); l.position.set(s * .041, .013, .072); g.add(l); return l; }); const q = W.schein(0x8fe8ff, .75, .5); q.position.z = -.12; g.add(q); Object.assign(g.userData, { kf, s: q, augen }); W.tinte(g); return g;
+};
+
+// ---------- Die Grubenmutter ----------
+// Eine Spinne mit dem Schädel eines Bergmanns. Ihr Panzer sind zwei Schalen mit Rippen darauf, oben hält sie ein Eisenring zusammen.
+// Reißt die Kette am Ring, klappen die Schalen auf und das Fleisch darunter liegt frei: Dann kann man sie treffen.
+window.baueGrubenmutter = function (THREE, Z) {
+  const { Bau, FM, SPH, CON, scene, tinte, schein } = Z, { V, ell, und, ohne, schaedel, huelle, rohr } = window.baueKnochen(THREE, FM), g = new THREE.Group(), leib = new THREE.Group(), PA = 0x3a2a20, KN = 0x8d8062, Q = V(); g.add(leib);
+  // Kopf: der Schädel, dazu vier kleine Augenhöhlen auf der Stirn
+  const viele = p => { let d = schaedel(p); Q.set(Math.abs(p.x), p.y, p.z); d = ohne(d, ell(Q, [.20, .62, .98], [.125, .12, .22]), .05); return ohne(d, ell(Q, [.50, .56, .84], [.10, .10, .20]), .05); };
+  const kopf = new THREE.Group(); kopf.position.set(0, 1.30, 1.02); kopf.rotation.x = .16; leib.add(kopf); kopf.add(huelle(viele, 52, 66, 2.3, KN, [0, 0, 0], .43));
+  const augen = []; for (const s of [-1, 1]) for (const [x, y, z, r] of [[.385, -.02, .74, .17], [.20, .62, .88, .075], [.50, .56, .74, .06]]) { const e = schein(0xffa030, r * 1.7, 1); e.position.set(s * x * .43, y * .43, z * .43); kopf.add(e); augen.push(e); const b = new Bau(); b.k(6).add(SPH, 0xffb040, 0, 0, 0, 0, 0, 0, r * .16); const m = b.mesh(new THREE.MeshBasicMaterial({ vertexColors: true }), false); m.material.color.setScalar(2.6); m.position.copy(e.position); kopf.add(m); }
+  // Zangen: spreizen sich vor dem Biss
+  const zangen = [-1, 1].map(s => { const q = new THREE.Group(), b = new Bau(); b.k(6).add(rohr([[0, 0, 0], [s * .10, -.12, .16], [s * .10, -.36, .22], [s * -.04, -.60, .10]], u => .085 * Math.sqrt(Math.max(0, 1 - u)) + .004, 14, 10), 0x6b5a3c).add(SPH, PA, 0, .02, .01, 0, 0, 0, .10, .09, .11); q.add(b.mesh(FM)); q.position.set(s * .15, -.34, .30); kopf.add(q); return q; });
+  { const b = new Bau(); b.k(7); for (const s of [-1, 1]) b.add(rohr([[s * .22, -.30, .22], [s * .42, -.22, .52], [s * .40, -.52, .74], [s * .34, -.80, .72]], u => .050 - .034 * u, 12, 7), PA); for (let i = 0; i < 8; i++) { const a = (i - 3.5) * .27; b.add(SPH, 0x9c8a62, Math.sin(a) * .185, -.385, .235 + Math.cos(a) * .185, 0, a, 0, .020, .045, .016); } kopf.add(b.mesh(FM)); }
+  // Vorderleib, Fleisch und die zwei Schalen
+  { const vorn = p => { Q.set(Math.abs(p.x), p.y, p.z); let d = ell(Q, [0, 0, 0], [.70, .44, .86]); d = und(d, ell(Q, [.44, -.02, .1], [.34, .30, .58]), .2); return ohne(d, ell(Q, [0, .52, .05], [.05, .16, .6]), .16); }, m = huelle(vorn, 26, 40, 1.4, PA, [0, 0, 0], 1, 7); m.position.set(0, 1.22, .28); leib.add(m); }
+  const beule = p => { let d = ell(p, [0, 0, 0], [.92, .78, 1.16]); return d - .045 * Math.sin(p.x * 6 + 1.3 * Math.sin(p.z * 3)) * Math.sin(p.z * 6.3 + p.y * 4); }, fleisch = huelle(beule, 28, 40, 1.8, 0x6e1a16, [0, 0, 0], 1); fleisch.position.set(0, 1.50, -1.14); leib.add(fleisch); const herz = schein(0xff3a18, 2.6, 0); herz.position.set(0, 2.15, -1.1); leib.add(herz);
+  const prof = u => Math.pow(Math.sin(Math.PI * (.06 + .90 * u)), .62) * (1 + .035 * Math.abs(Math.sin(u * 15.7))), punkt = (s, u, v, k = 1) => { const f = prof(u) * k; return [s * Math.sin(v) * 1.10 * f, Math.cos(v) * .96 * f, (u - .5) * -2.72 * (.4 + .6 * k)]; };
+  const schalen = [-1, 1].map(s => { const q = new THREE.Group(), N = 26, H = 18, p = [], c = [], ix = [], lage = (k, um) => { const a0 = p.length / 3; for (let i = 0; i <= N; i++) for (let j = 0; j <= H; j++) { const u = i / N, v = .035 + j / H * (1.62 + .30 * Math.sin(u * 3.14) + .05 * Math.sin(u * 40)), w = um ? .45 : .62 + .38 * Math.pow(Math.abs(Math.sin(u * 15.7)), .5); p.push(...punkt(s, u, v, k)); c.push(w, w, w); } for (let i = 0; i < N; i++) for (let j = 0; j < H; j++) { const a = a0 + i * (H + 1) + j, b = a + H + 1; (s > 0) !== !!um ? ix.push(a, a + 1, b, b, a + 1, b + 1) : ix.push(a, b, a + 1, b, b + 1, a + 1); } }; lage(1, 0); lage(.95, 1);
+    const h = new THREE.BufferGeometry(); h.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); h.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); h.setIndex(ix); h.computeVertexNormals(); const b = new Bau(); b.k(7).add(h, PA, 0, 0, 0, 0, 0, 0, 1, 1, 1, .1);
+    // Rippen liegen auf der Schale wie auf einem Brustkorb
+    for (let i = 0; i < 6; i++) { const u = .17 + i * .125, l = []; for (let j = 0; j < 6; j++) l.push(punkt(s, u + j * .012, .10 + j / 5 * (1.25 - Math.abs(i - 2) * .08), 1.03)); b.k(6).add(rohr(l, t => .046 * (1 - .55 * t) + .012 * Math.exp(-t * 9), 14, 7), KN); } for (let i = 0; i < 9; i++) { const u = .16 + i * .08, [x, y, z] = punkt(s, u, .9 + (i % 3) * .28, 1.02); b.k(7).add(CON, PA, x, y, z, 0, 0, s * -(1 + (i % 3) * .2), .035, .20, .035); }
+    q.add(b.mesh(FM)); const an = new THREE.Group(); an.position.set(0, 1.50, -1.14); an.add(q); leib.add(an); return q; });
+  { const b = new Bau(); b.k(6); for (let i = 0; i < 9; i++) { const [, y, z] = punkt(1, .15 + i * .085, 0, 1.03); b.add(SPH, KN, 0, y, z, 0, 0, 0, .075, .07, .085).add(CON, KN, 0, y + .10, z - .02, -.35, 0, 0, .035, .16, .045); } const w = b.mesh(FM); w.position.set(0, 1.50, -1.14); leib.add(w); }
+  const ring = new Bau(); ring.k(8).add(new THREE.TorusGeometry(.27, .055, 10, 26), 0x8a7a48, 0, .26, 0, 0, Math.PI / 2 - .5, 0).box(0x3a3f44, 0, 0, 0, .62, .07, .30).add(SPH, 0x3a3f44, -.24, .05, 0, 0, 0, 0, .045).add(SPH, 0x3a3f44, .24, .05, 0, 0, 0, 0, .045); const ri = ring.mesh(FM); ri.position.set(0, 2.52, -1.1); leib.add(ri);
+  // Acht Beine: Schenkel, Knie, Schiene mit Stacheln, Kralle
+  const L = []; const bein = new Bau(); bein.k(7).add(SPH, PA, 0, .02, 0, 0, 0, 0, .17).add(rohr([[.04, .04, 0], [.45, .40, .02], [1.02, .78, .02], [1.50, .90, 0]], u => .095 + .055 * Math.sin(u * 3.1), 12, 9), PA).add(rohr([[1.50, .90, 0], [1.86, .48, 0], [2.12, -.12, 0], [2.24, -.58, 0]], u => .092 - .030 * u + .02 * Math.exp(-u * 8), 12, 8), PA).add(rohr([[2.24, -.58, 0], [2.36, -.88, 0], [2.40, -1.18, 0]], u => .052 * (1 - u) + .008, 8, 7), PA).k(6).add(SPH, KN, 1.50, .91, 0, 0, 0, .3, .135, .115, .115).add(SPH, KN, 2.24, -.58, 0, 0, 0, .2, .078, .09, .078); for (let i = 0; i < 7; i++) { const t = i / 6, x = 1.62 + t * .56, y = .74 - t * 1.05; bein.k(7).add(CON, PA, x + .10, y + .05, (i % 2 ? 1 : -1) * .05, (i % 2 ? 1 : -1) * .7, 0, -1.15, .016, .19, .016); } const bg = bein.geo();
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const q = new THREE.Group(), m = new THREE.Mesh(bg, FM); m.castShadow = m.receiveShadow = true; q.add(m); q.position.set(s * .5, 1.15, .75 - i * .45); q.rotation.y = s > 0 ? -.6 + i * .42 : Math.PI + .6 - i * .42; g.add(q); L.push([q, q.rotation.y, i, s]); }
+  let ph = 0; const HA = { aus: { y: .25, x: -.32, v: 1, zi: 1 }, sturm: { y: -.1, x: .12, v: .2 }, fest: { y: -.25, x: .2, zi: .6 }, offen: { y: -.62, x: .04, sp: .45, zi: 1 }, biss: { y: .15, x: -.22, v: 1.15 }, zu: { y: -.25, x: .3, v: -.35 }, tot: { y: -.95, x: 0, sp: -1.1, r: .35 }, auftritt: { y: .3, x: -.4, v: 1 } }, c = { y: 0, x: 0, v: 0, sp: 0, zi: 0, r: 0 }; let ha = null, hz = 0, kl = 0; scene.add(g); tinte(g); return { g, schlag: 0, blick: 0, neig: 0, spiel(n) { if (ha !== n) { ha = n; hz = 0; } return this; }, los() { ha = null; return this; }, weg() { scene.remove(g); g.traverse(m => m.isMesh && m.geometry.dispose()); }, anim(dt, v, t) { ph += (v * 1.6 + .6) * dt; hz += dt; const q = HA[ha] || {}, kk = Math.min(1, dt * (ha === 'tot' ? 3 : ha === 'zu' ? 30 : 9)); for (const i in c) c[i] += ((q[i] ?? 0) - c[i]) * kk; const zi = c.zi * Math.sin(t * 47) * .02; L.forEach(([o, y, i, s]) => { const a = ph * 2 + (i % 2 ? Math.PI : 0) + (s > 0 ? Math.PI : 0), st = Math.min(1, v * .4 + .1); o.rotation.y = y + Math.sin(a) * .22 * st + (i === 0 ? -s * Math.max(0, c.v) * .35 : 0); o.rotation.z = Math.max(0, Math.cos(a)) * .22 * st + (i === 0 ? c.v * .85 + Math.sin(t * 13) * .06 * Math.max(0, c.v) : 0) - c.y * .55 + c.sp * .5 + zi * 2 * (i % 2 ? 1 : -1); }); leib.position.y = c.y + Math.sin(t * 2) * .04; leib.rotation.set(c.x, 0, c.r + zi);
+    // Schalen klappen auf, das Fleisch atmet, die Zangen spreizen sich
+    kl += ((ha === 'offen' ? 1 : 0) - kl) * Math.min(1, dt * (ha === 'offen' ? 9 : 3)); schalen.forEach((q, i) => { const s = i ? 1 : -1; q.rotation.z = -s * kl * .62; q.position.x = s * kl * .30; q.position.y = kl * .10; }); ri.rotation.z = kl * .9; ri.position.set(kl * .5, 2.52 - kl * .25, -1.1); herz.material.opacity = kl * (.45 + .2 * Math.sin(t * 7)); fleisch.scale.setScalar(1 + .025 * Math.sin(t * (kl > .5 ? 9 : 2.4)) + kl * .06);
+    const auf = Math.max(0, c.v) * .5 + (ha ? 0 : .06 * Math.sin(t * 1.7)); zangen.forEach((q, i) => { q.rotation.z = (i ? 1 : -1) * auf; q.rotation.x = -auf * .5 + .12 * Math.max(0, -c.v); }); const an = ha === 'tot' ? Math.max(.0, 1 - hz * .6) : .85 + .15 * Math.sin(t * 3); for (const e of augen) e.material.opacity = an; } };
+};
