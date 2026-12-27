@@ -63,11 +63,8 @@ window.baueGeschichte = function (A) {
   const kissen = (z, o = {}) => { const b = bett(); kamera({ p: () => [b.ich, 1.03, b.z - .42], z, ich: 1, atem: .012, f: 46, ...o }); };
   function ausBett(f) { const b = bett(); A.lid(0, 5); G.ich = false; kamera({ p: () => [b.x + 2.5, 1.7, b.z + 2.7], z: () => [b.ich + .2, .95, b.z], f: 42 }); P.fig.spiel('aufsetzen', { neu: 1 }); K.creak(P); folge([1.5, () => A.lid(1, 7)], [.3, () => { P.fig.los(); P.py = 0; m.decke?.parent?.remove(m.decke); m.decke = null; [P.x, P.z] = pos(2, 2); P.x -= .5; P.ry = Math.PI / 2 - .5; cv.yaw = P.ry + Math.PI + .5; kamera(); A.lid(0, 4); f?.(); }]); }
 
-  // Drei Bilder am Anfang, dann sitzt man schon am Tisch
-  const SAGE = () => [bild('dorf', 'Moorbach. Vor drei Nächten.', { offen: 1 }, { ton: () => { K.regen?.(1); K.knock(3, P); } }), bild('klinke', '„Verzeihen Sie die späte Stunde.“', {}, { wo: 'or', ton: () => { K.creak(P); K.traube(277, 5, .2); } }), bild('elf', 'Am Morgen standen elf Türen offen. Alle von innen aufgemacht.', {}, { ton: () => { K.donner(1); } })];
-
   // ---------- Kapitel 1: Der letzte Morgen ----------
-  G.beginn = () => { const s = S(); if (s.f.ohne) return abkuerzung(); s.q = 3; O().starte('welt', 'heim', [2, 2, .6]); G.fest = true; A.finsterJetzt(1); A.comic(SAGE(), () => { const f = S().f; f.los = f.rad = 1; f.morgen = 'a'; A.finsterJetzt(0); abend(); }, { quer: [2, 1], hoch: [1, 1, 1], still: 0 }); };
+  G.beginn = () => { const s = S(); if (s.f.ohne) return abkuerzung(); s.q = 3; VS.start(() => { const f = S().f; f.los = f.rad = 1; f.morgen = 'a'; A.finsterJetzt(0); abend(); }); };
   // Den langen Morgen gibt es nur noch für Spielstände, die mitten darin gespeichert wurden (q 0 bis 2)
   function abkuerzung() { const s = S(); s.mensch = 0; s.phase = 'nacht'; s.f = { ohne: 1, los: 1, rad: 1, morgen: 'a', schwur: 'a', kap0: 1, kap3: 1 }; auf(5); erwachen(true); }
   // Aufwachen neben Mira, durch die eigenen Augen
@@ -103,6 +100,8 @@ window.baueGeschichte = function (A) {
   const VW = window.baueVerwandlung(A, G, { ged, du, sp, kamera, folge, fig, weg, wird, puls, wahl, teil, m: () => m, begraben: () => begraben() }), { griff } = VW; G.verwandlung = VW;
   // Sarg, Grab, erster Biss und die Stube hinter der Schwelle stehen in erwachen.js
   const EW = window.baueErwachen(A, G, { kamera, folge, teil, puls }); G.wiederkehr = EW;
+  // Der Vorspann von draußen steht in vorspann.js
+  const VS = window.baueVorspann(A, G, { kamera, folge }); G.vorspann = VS;
   // Was man hört, wenn man tot ist
   function begraben() {
     A.finsterJetzt(1); weg(m.fremd); weg(m.mira); P.fig.modell?.blut(0); m = {}; P.fig.los(); K.bell(1);
@@ -288,7 +287,7 @@ window.baueGeschichte = function (A) {
     if (art === 'spinne') szene([ged('Aus dem Panzer fallen Grubenlampen. Elf Stück. Ich zähle zweimal.'), ged('Moorbach hat elf Menschen vermisst.'), KAS('Und da, zwischen den Zähnen: mein Ring! Bitte abwischen, bevor du ihn ansteckst.')], () => { s.f.ring = 1; s.f.minenfund = 1; s.eisen += 4; s.stein += 6; s.f.wandel = 1; K.macht(); fundBlatt('Das Nachtsiegel', '<p>Der Ring hält die Sonne fern. Ab jetzt vergehen Tag und Nacht, und du kannst bei Licht ins Dorf.</p><p>In seinem Stein steht noch etwas: <b>Verwandeln</b>. Aus Menschen werden Vampirkrieger, Magier oder Fürsten. Oder gar nichts mehr.</p><p class="sub">Ein Herz mehr, +4 Eisen, +6 Stein. Diener können jetzt in der Mine arbeiten.</p>', () => { auf(12); hinaus('mine', 'Hinter der Spinne führt ein alter Lüftungsschacht nach oben. Es riecht nach Wald.'); }); });
     if (art === 'spiegelbild') G.enthuellung(() => fundBlatt('Sidonies Spiegel', '<p>Er zeigt jedem, wie alt er ist. Du siehst darin einen müden Mann mit Öl an den Fingern.</p><p class="sub">Ein Herz mehr. Im Buch steht jetzt, was mit Mira geschehen ist.</p>', () => { auf(16); hinaus('brunnen', 'Sidonie zeigt nach oben. Das Wasser steigt und hebt dich sanft an.'); }));
     if (art === 'aurel') { A.dunkel(2); spaeter(.8, finale); } };
-  G.schritt = dt => { t += dt; N1.schritt(dt, t); VW.schritt(dt, t); EW.schritt(dt, t); if (m.ringe?.length) ringSchritt(dt); if (m.gang) { const q = m.gang; q.t += dt; const k = Math.min(1, q.t / q.sek); P.x = q.x0 + (q.x - q.x0) * k; P.z = q.z0 + (q.z - q.z0) * k; P.v = q.v; O().schieb?.(P, .38); if (k >= 1) { m.gang = null; P.v = 0; q.f?.(); } } if (S()?.q === 6) ottSchritt(dt); if (S()) G.rabSchritt(dt);
+  G.schritt = dt => { t += dt; N1.schritt(dt, t); VW.schritt(dt, t); EW.schritt(dt, t); VS.schritt(dt, t); if (m.ringe?.length) ringSchritt(dt); if (m.gang) { const q = m.gang; q.t += dt; const k = Math.min(1, q.t / q.sek); P.x = q.x0 + (q.x - q.x0) * k; P.z = q.z0 + (q.z - q.z0) * k; P.v = q.v; O().schieb?.(P, .38); if (k >= 1) { m.gang = null; P.v = 0; q.f?.(); } } if (S()?.q === 6) ottSchritt(dt); if (S()) G.rabSchritt(dt);
     if (m.trug && !G.fest) { if ((m.sumT -= dt) < 0) { m.sumT = 7; K.hum(m.trug); } if (naeher(m.trug, 2.3)) trugWeg(); }
     G.erinSchritt(dt, t); G.stimmung(dt, t); const s = S(); if (!s) return; if (m.puls > 0 && (m.pt -= dt) <= 0) { m.pt = m.puls; K.heart(1); A.weh(.32); } if (m.lehre) lehreSchritt(dt); if (m.deckel && m.dz) { m.deckel.position.x += (O().X(4) + m.dz - m.deckel.position.x) * Math.min(1, dt * 6); if (m.flug) { m.flug += dt; const q = Math.min(1, m.flug / .7); m.deckel.position.set(O().X(4) + .34 + q * 1.35, .92 + Math.sin(q * 2.6) * .8 - q * .84, O().Zz(3) + q * .4); m.deckel.rotation.set(0, q * .6, -q * Math.PI * 2 * (q < 1 ? 1 : 0)); if (q >= 1) { m.flug = m.dz = 0; K.thud(P); A.ruettel(.3); } } }
     if (s.q === 3 && O().rid === 'friedhof' && m.fremd && !m.fs && naeher(m.fremd, 17)) { m.fs = 1; A.blitz(1.8); K.donner(1); const f = m.fremd; denkt('Da steht jemand vor der Gruft. Er hebt den Hut.', 3.5); spaeter(1.6, () => { A.finster(1); spaeter(.35, () => { weg(f); A.finster(.1); K.whisper(); }); }); } if (s.q === 0 && m.mira && !s.f.los) m.mira.blick = naeher(m.mira, 4) ? P : null; if (s.q === 16 && m.mira && !m.mt && naeher(m.mira, 5.5) && !A.sz) { m.mt = 1; miraTreffen(); } if (s.q === 2 && O().rid === 'heim' && m.mira) m.mira.blick = P; };
