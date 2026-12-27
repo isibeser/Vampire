@@ -82,5 +82,5 @@ window.baueRudel = function (A, G, H) {
   { const a = G.lade; G.lade = () => { heulWeg(); hilfe.forEach(h => h.fig.weg()); hilfe = []; el.style.opacity = 0; K.dumpf?.(0, .1); n = {}; if (S()?.ru?.st === 1) { S().ru.st = 0; S().ru.gem = S().tag - 9; } a?.(); }; }
 
   G.rudelStart = () => spaeter(1.4, () => szene([KAS('Im Krähenwald fährt ein Wagen. Nachts! Ohne Glöckchen! Und er ist so schwer, dass die Straße stöhnt.')], jagdStart));
-  G.sippe = { get n() { return n; }, RU, jagdStart, kippen, wecken, sippe, nachher, heulen, bruell, melden, wolf, get hilfe() { return hilfe; } };
+  G.sippe = { get n() { return n; }, RU, wagenBauen, jagdStart, kippen, wecken, sippe, nachher, heulen, bruell, melden, wolf, get hilfe() { return hilfe; } };
 };

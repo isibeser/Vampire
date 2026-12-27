@@ -84,11 +84,12 @@ window.baueGeflecht = function (A, G, H) {
   }
   const klein = m => kurz(m).replace(/^D/, 'd'), gabe = m => { const g = GF().gabe; if (!g.includes(m)) g.push(m); while (g.length > 2) g.shift(); };
   // Mehrere Fassungen eines Satzes: nie zweimal hintereinander dieselbe
+  const MEHR = []; // weitere Abendsätze aus anderen Dateien (wagen.js), jede Funktion gibt [[Gewicht, Satz], …]
   const satz = t => Array.isArray(t) ? pick(t.filter(q => !GF().log.includes(q))) : t;
   function abend() {
     const g = GF(), s = S(); if (g.tag === s.tag) return; g.tag = s.tag; g.z = {}; let l = folgen();
     for (const m of ALLE) { if (pakt(m)) { l.push([2, paktLohn(m)]); continue; } if (duckt(m)) continue; const k = g.plan[m] && ZUG[m][g.plan[m]]?.w(M(m)) > 0 ? g.plan[m] : waehle(m), z = ZUG[m][k], t = satz(z.f(M(m))); g.alt[m] = k; if (t) { l.push([k === 'fluestern' || k === 'zaehlt' || k === 'zieht' || k === 'fenster' || k === 'laeuten' ? rnd(1) : 3 + Math.abs(M(m).h) / 50 + rnd(1), t]); if (z.z) (g.z[z.z] ||= []).push(m); } }
-    l = [...l, ...buendnis()].filter(q => q[1]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(q => q[1]); g.log = l; planen(); if (M('mensch').h >= 40) A.verdacht(-4); if (M('mensch').h <= -40) A.verdacht(3);
+    l = [...l, ...buendnis(), ...MEHR.flatMap(f => f())].filter(q => q[1]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(q => q[1]); g.log = l; planen(); if (M('mensch').h >= 40) A.verdacht(-4); if (M('mensch').h <= -40) A.verdacht(3);
     const h = handel(); if (h && l.length) { const neu = !h.abend; h.abend = [...(h.abend || []).slice(0, 1), ...l].slice(0, 3); if (neu) spaeter(3.4, () => G.handel.zeigen?.()); }
   }
   const PAKT = { mensch: ['Der Verdacht sinkt jede Nacht.', () => A.verdacht(-6), 'Die Dörfer sehen heute nicht zum Berg.'], orden: ['Die Uhr bleibt stehen.', () => { const k = S().kg; if (k) k.ruh = Math.min(k.ruh, S().tag - 2); }, 'Der Orden hält sich an sein Wort.'], rudel: ['Jede Nacht 3 Knochen.', () => { S().knochen += 3; }, 'Das Rudel läuft heute für dich. 3 Knochen.'], hof: ['Jede Nacht eine Seele.', () => { S().seelen++; }, 'Aurels Hof schickt eine Seele. Pünktlich.'], gilde: ['20 Münzen jede Nacht.', () => { S().muenzen = (S().muenzen || 0) + 20; }, 'Die Gilde zahlt deinen Anteil. 20 Münzen.'] };
@@ -189,5 +190,5 @@ window.baueGeflecht = function (A, G, H) {
   function ruft() { if (!offen()) return []; const ja = Object.keys(HELFER).filter(m => seite(m) > 0), nein = ALLE.filter(m => m !== 'orden' && seite(m) < 0); return [...ja.slice(0, 1).map(m => KAS(HELFER[m][3])), ...nein.slice(0, 1).map(m => ged({ mensch: 'Vor dem Orden geht einer aus dem Dorf. Er kennt den Weg.', rudel: 'Zwischen den weißen Mänteln laufen Wölfe.', hof: 'Hinter den Fackeln hält eine schwarze Kutsche.', gilde: 'Auf ihren Wagen steht das Zeichen der Gilde.' }[m]))]; }
   // Die Uhr merkt sich, wer sie gestellt hat
   const uhr = x => { if (offen()) zu('orden', x > 0 ? -2 * x : -3 * x); };
-  G.geflecht = { GF, MACHT, ALLE, ZUG, blatt, detail, helfer, last, ruft, uhr, abend, vorstellen, ueberfall, seite, bz, zu, kraft, staerke, faeden, offen, get U() { return U; } };
+  G.geflecht = { GF, MACHT, ALLE, ZUG, blatt, detail, helfer, last, ruft, uhr, abend, vorstellen, ueberfall, seite, bz, zu, kraft, weiss, pakt, wen, staerke, faeden, offen, mehr: MEHR, get U() { return U; } };
 };

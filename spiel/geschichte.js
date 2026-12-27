@@ -311,6 +311,7 @@ window.baueGeschichte = function (A) {
   window.baueReich(A, G, { szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueRudel(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueGeflecht(A, G, { szene, ged, KAS, kamera, kasimir, spaeter, wahl, weg, mk, pos });
+  window.baueWagen(A, G, { szene, ged, kamera, spaeter, wahl, weg, mk, pos });
   window.baueTurm(A, G, { szene, ged, du, KAS, kamera, spaeter, wahl, weg, mk, pos });
   window.baueBesuch(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueJagd(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
