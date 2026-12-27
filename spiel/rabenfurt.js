@@ -1,7 +1,7 @@
 // Rabenfurt: der Lauf vor der Sonne, die Hängebrücke, der verschüttete Hof, der Keller, der erste Diener.
 // Und alles, was Burg und Dorf aneinander bindet: Nachtbericht, Befehle, Geburten, Hunde, Fieber, Bauten im Dorf.
 window.baueRabenfurt = function (A, G, H) {
-  const { K, P, cv, W, THREE, sag, denkt, rnd, pick } = A, { szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, wahl, bild, gehen, auf, pos, teil, mk } = H, S = () => A.S, O = () => A.ort, B = () => A.B, r = {};
+  const { K, P, cv, W, THREE, sag, denkt, rnd, pick } = A, { szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, wahl, bild, gehen, auf, pos, teil, mk } = H, { geladen, folge } = H, S = () => A.S, O = () => A.ort, B = () => A.B, r = {};
   const stein = (b, x, z, g, n = 7) => { b.k(1); for (let i = 0; i < n; i++) { const a = i / n * 6.28 + rnd(.6), d = rnd(.15, 1) * g, s = rnd(.16, .42) * g; b.add(new THREE.DodecahedronGeometry(s), [0x5a5e66, 0x4a4e56, 0x6a6e74][i % 3], x + Math.cos(a) * d, s * .55 + (1 - d / g) * .3, z + Math.sin(a) * d, rnd(3), rnd(3), 0); } };
 
   // ---------- Der Lauf vor der Sonne ----------
@@ -9,7 +9,7 @@ window.baueRabenfurt = function (A, G, H) {
   G.sonneRest = () => Math.max(0, S().sonne ?? ZEIT); const uhr = () => { const t = Math.ceil(G.sonneRest()); return `${t / 60 | 0}:${String(t % 60).padStart(2, '0')}`; };
   function sonne(dt) {
     const s = S(); if (s.q !== 8 || G.fest || A.sz || A.modus !== 'spiel' || !O().aussen) return; const v = s.sonne ?? ZEIT; s.sonne = Math.max(-1, v - dt); for (const [t, f] of RUFE) if (v > t && s.sonne <= t) f();
-    if (s.sonne <= 0 && (r.br = (r.br || 0) - dt) < 0) { r.br = 1.2; s.hp = Math.max(6, s.hp - 5); A.rot(.6); A.weh(.5); A.ruettel(.12); K.zisch?.(P); O().spritz(P.x, 1.3, P.z, 1, 9, .7); A.wort('ZSCHH', { x: P.x, y: 1.9, z: P.z }, { g: .9 }); A.hud(); }
+    if (s.sonne <= 0 && (r.br = (r.br || 0) - dt) < 0) { r.br = 1.2; s.hp = Math.max(6, s.hp - 5); A.rot(.6); A.weh(.5); A.ruettel(.12); K.zisch?.(P); O().spritz(P.x, 1.3, P.z, 1, 9, .7); A.hud(); }
   }
 
   // ---------- Die Hängebrücke ----------
@@ -25,15 +25,25 @@ window.baueRabenfurt = function (A, G, H) {
     if (q.st === 0 && da && P.z < q.z0 - .3) { q.st = 1; K.knarren(P); A.ruettel(.12); denkt('Die Bretter sind älter als ich.', 2.2); } if (q.st === 1 && da && P.z < q.z0 - 1.9) { q.st = 2; bricht(q); }
   }
   function bricht(q) {
-    G.fest = true; P.v = 0; P.vx = P.vz = 0; K.knarren(P); A.wort('KNARZ', [38, 34], { g: 1.2 }); A.ruettel(.25); kamera({ p: () => [q.x + 3.9, 5.4, q.z0 + 2.7], z: () => [q.x - .3, -.9, (q.z0 + q.z1) / 2 - .4], f: 50, atem: .012 }); const fall = i => { const p = q.l[i]; if (p && !p.los) { p.los = 1; p.w = rnd(-4, 4); K.holz?.(P); } };
-    spaeter(1.1, () => { K.bruch(P); A.ruettel(.45); A.wort('KRACH', [62, 58], { g: 1.5 }); fall(0); fall(1); }); spaeter(1.45, () => fall(2)); let weg = 0;
+    G.fest = true; P.v = 0; P.vx = P.vz = 0; K.knarren(P); A.ruettel(.25); kamera({ p: () => [q.x + 3.9, 5.4, q.z0 + 2.7], z: () => [q.x - .3, -.9, (q.z0 + q.z1) / 2 - .4], f: 50, atem: .012 }); const fall = i => { const p = q.l[i]; if (p && !p.los) { p.los = 1; p.w = rnd(-4, 4); K.holz?.(P); } };
+    spaeter(1.1, () => { K.bruch(P); A.ruettel(.45); fall(0); fall(1); }); spaeter(1.45, () => fall(2)); let weg = 0;
     const sprung = () => { if (weg) return; weg = 1; A.tat(); for (let i = 3; i < 8; i++) spaeter((i - 3) * .07, () => fall(i)); q.sprung = { t: 0, d: .8 }; P.fig.spiel('g_sprung', { neu: 1 }); K.husch?.(); gehen(q.x, q.z1 - 1.3, .8, () => { q.sprung = null; P.py = 0; P.fig.los(); K.thud(P); A.ruettel(.55); for (let i = 8; i < 13; i++) spaeter((i - 8) * .09, () => fall(i)); q.seil.visible = false; K.stein?.(P); S().f.bruecke = 1; for (const j of [4, 5]) O().feld[j][BX] = 2; A.speichern();
       spaeter(1, () => { P.ry = 0; szene([KAS('Das war die einzige Brücke. Siehst du das Licht im Osten? Das ist keine Laterne.')], () => { G.fest = false; kamera(); }); }); }); };
     spaeter(1.7, () => A.tat('Springen!', sprung, true)); spaeter(4.4, sprung);
   }
 
   // ---------- Ankunft ----------
-  function hofAnkunft() { const s = S(); s.f.hofcomic = 1; G.fest = true; spaeter(.3, () => A.comic([bild('burg', 'Rabenfurt. Vier Türme, sagt Kasimir.', { ruine: 1, wer: 1 }, { ton: () => { K.donner?.(.5); K.crow?.(P); } }), bild('burg', 'Einer steht noch. Aus Trotz.', { ruine: 1, rot: 1 }, { ton: () => K.traube(147, 5, .3) })], () => { G.fest = false; kasimir('Später staunen! Rein! Die Halle hat das einzige Dach, das noch etwas taugt!'); }, { hoch: [1, 1], quer: [2] })); }
+  // Der Himmel ist schon rot. Erst sein Gesicht, dann das, was er sieht
+  function hofAnkunft() {
+    const s = S(); s.f.hofcomic = 1; G.fest = true; A.stickAus?.(); A.finsterJetzt(1); const hoch = innerHeight > innerWidth;
+    geladen(() => {
+      P.ry = Math.PI; P.v = 0; const x = P.x, z = P.z, l = O().lampe(x - 1.6, 1.4, z + 1.8, 0xff5a28, 9, 7); l.wichtig = 9; A.lichtNeu(); A.finster(0); K.crow?.(P); G.ohneKasimir = true;
+      kamera({ p: () => [x - .75, 1.34, z - 2.0], z: () => [x + .1, 1.52, z], f: hoch ? 46 : 36, atem: .012 });
+      folge([.5, () => { K.gasp?.(); for (let i = 0; i < 4; i++) spaeter(i * .35, () => O().spritz(x + rnd(-.2, .2), 1.45, z, 3, 7, .5)); }], [.4, () => denkt('Rabenfurt.', 1.5)],
+        [1.3, () => { K.zisch?.(P); G.ohneKasimir = false; kamera({ p: () => [x + .75, 1.25, z + 2.2], z: () => [O().X(9), 1.8, O().Zz(4)], f: hoch ? 66 : 56 }); }], [.1, () => { K.traube(147, 5, .3); kamera({ p: () => [x + .45, 1.95, z + 1.5], z: () => [O().X(9), 5.4, O().Zz(4)], f: hoch ? 66 : 56, weich: .75, atem: .01 }); }],
+        [.8, () => denkt('In jedem Fenster brennt Licht. Für niemanden.', 2.6)], [2.7, () => { l.aus = 1; l.int = 0; A.lichtNeu(); kamera(); G.fest = false; kasimir('Später staunen! Rein! Die Halle hat das einzige Dach, das noch etwas taugt!'); }]);
+    });
+  }
   G.burgAnkunft = () => {
     const s = S(), t = () => [O().X(6), 1.5, O().Zz(1.2)]; G.fest = true; K.stille(0); K.door(P); K.thud(P); A.ruettel(.3); A.finster(.55); cv.yaw = 0; kamera({ p: () => [P.x + 1.6, 1.9, P.z - 2.6], z: () => [P.x, 1.35, P.z], f: 44, atem: .01 });
     szene([ged(s.sonne <= 0 ? 'Die Tür fällt zu. Mein Ärmel glüht noch. Ich schlage ihn aus wie eine Kerze.' : 'Die Tür fällt zu. Durch den Spalt darunter kriecht ein Streifen Gold. Er sucht meine Schuhe.'), KAS('Willkommen auf Burg Rabenfurt! Sie gehört jetzt dir. Bitte beachte die zugige Halle und das fehlende Dach.', () => { K.stille(1); A.finster(.1); kamera({ p: () => [O().X(6) + 1.2, 1.9, O().Zz(3.1)], z: () => [O().X(6), 1.15, O().Zz(1)], f: 42, atem: .008 }); }), KAS('Früher hatte ich vierzig Diener. Heute dich. Das ändern wir heute Nacht. Leg dich in den Sarg, bis es dunkel ist.', () => kamera({ p: () => [P.x + 1.6, 1.8, P.z - 2.4], z: () => [P.x, 1.35, P.z], f: 42 }))], () => { kamera(); auf(9); s.phase = 'tag'; G.fest = false; G.meisterin(); A.neuLaden(); A.speichern(); });

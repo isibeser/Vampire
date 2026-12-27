@@ -74,11 +74,13 @@ window.baueBrut = function (A, G, H) {
 
   // ---------- Die erste Jagd ----------
   function jagd(d, e) {
-    G.fest = true; K.bats(); A.comic([bild('flug', `${d.name} fliegt schlecht und schreit dabei vor Glück.`, {}, { ton: () => K.bats() })], () => {
-      A.schwarz(1.6); weg(e); n.neu = null; kamera(); K.stille(1); O().starte('welt', 'wald', [13, 10.6, -Math.PI / 2]); S().wo = ['welt', 'wald', [13, 10.6, -Math.PI / 2]]; O().fe.slice().forEach(q => q.fig.weg()); O().fe.length = 0;
-      const [fx, fz] = pos(9, 13.5); O().mesh(b => { b.k(3); for (let i = 0; i < 6; i++) { const a = i * 1.05; b.box(0x2a1c12, Math.cos(a) * .3, .22, Math.sin(a) * .3, .12, .8, .12, Math.sin(a) * .9, 0, -Math.cos(a) * .9); } }, fx, 0, fz); O().glut(fx, .5, fz, 0xff7a22, 1.7, .9); O().lampe(fx, 1.5, fz, 0xff7a30, 34, 16); G.feuerzungen?.(fx, fz, .42);
-      const l = [['jaeger', 7.4, 12.7], ['jaeger', 10.6, 14.3], ['wache', 9.2, 12.1]].map(([a, i, j]) => { const q = O().gegner(a, ...pos(i, j), 0); q.jagd = 1; return q; }), m = O().person('jaeger', 1, ...pos(7.7, 14), { n: 'Der Letzte', stumm: 1, fest: 1, ry: .8 }); m.fig.spiel('schreck');
-      n.jagd = { d, l, m, t: 0 }; begleiter(d, 9999); G.fest = false; A.hud(); sag('Drei am Feuer. Geh voran, ' + d.name + ' folgt dir.', 4); });
+    G.fest = true; K.bats(); A.finsterJetzt(1); weg(e); n.neu = null; kamera(); K.stille(1); O().starte('welt', 'wald', [13, 10.6, -Math.PI / 2]); S().wo = ['welt', 'wald', [13, 10.6, -Math.PI / 2]]; O().fe.slice().forEach(q => q.fig.weg()); O().fe.length = 0;
+    const [fx, fz] = pos(9, 13.5); O().mesh(b => { b.k(3); for (let i = 0; i < 6; i++) { const a = i * 1.05; b.box(0x2a1c12, Math.cos(a) * .3, .22, Math.sin(a) * .3, .12, .8, .12, Math.sin(a) * .9, 0, -Math.cos(a) * .9); } }, fx, 0, fz); O().glut(fx, .5, fz, 0xff7a22, 1.7, .9); O().lampe(fx, 1.5, fz, 0xff7a30, 34, 16); G.feuerzungen?.(fx, fz, .42);
+    const l = [['jaeger', 7.4, 12.7], ['jaeger', 10.6, 14.3], ['wache', 9.2, 12.1]].map(([a, i, j]) => { const q = O().gegner(a, ...pos(i, j), 0); q.jagd = 1; return q; }), m = O().person('jaeger', 1, ...pos(7.7, 14), { n: 'Der Letzte', stumm: 1, fest: 1, ry: .8 }); m.fig.spiel('schreck');
+    // Zwei Schwärme. Der kleine lernt es gerade
+    const h = [[9.6, 10.5, -1], [10.4, 8.8, 2.5], [11.4, 6.4, 6], [12.4, 3.4, 8.8]].map(([i, y, j]) => { const [x, z] = pos(i, j); return [x, y, z]; });
+    G.flug.landen({ x: P.x, z: P.z, sek: 6, zweiter: 1, weg: h, blick: [fx, .8, fz], saetze: [[1.2, () => denkt(`${d.name} fliegt schlecht.`, 1.8)], [1.3, () => K.cry?.(P)], [.7, () => denkt('Und schreit dabei vor Glück.', 2.2)]], dann: () => {
+      kamera(); n.jagd = { d, l, m, t: 0 }; begleiter(d, 9999); G.fest = false; A.hud(); sag('Drei am Feuer. Geh voran, ' + d.name + ' folgt dir.', 4); } });
   }
   const begleiter = (d, sek) => { const tief = S().tief?.gefolge || 0; return O().begleite({ typ: gestalt(d, 1), i: nr(d), name: d.name, dmg: ({ magier: 17, fuerst: 22 }[d.art] || 14) * (1 + .25 * tief) * (.8 + d.tr / 250), rest: sek + 5 * tief }); };
   function jagdSchritt(dt) { const j = n.jagd; if (O().rid !== 'wald') { n.jagd = null; return; } j.t += dt; if (j.ende || j.l.some(q => q.hp > 0 && !q.tot)) { if (!j.ende && j.t > 6 && !j.wort) { j.wort = 1; sag(j.d.name + ': „Meiner! Nein, deiner! Nein, meiner!“', 2.6); } return; } j.ende = 1; G.fest = true; spaeter(1.2, () => jagdEnde(j)); }
