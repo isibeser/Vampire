@@ -130,6 +130,7 @@ window.baueZeug = function (THREE, canvas) {
     bleiche: () => ({ frau: 1, bleich: 1, art: 'bleich', kleid: 0xc9cfcd, k2: 0xb9c0be, rock: 2, haar: 0x060608, lang: 2, haut: 0xe2e6e0, gr: 1.16, bucklig: .25 }), bleicheg: () => ({ ...TYP.bleiche(), greif: 1 })
   };
   Object.assign(TYP, { // Orden der Weißen Glocke und die Hexen im Moor
+    runa: () => ({ frau: 1, i: 5, kleid: 0x4a443c, k2: 0x37322c, rock: 1, mantel: 1, haar: 0xd6d3cc, lang: 2, schal: 0x9a948a, stiefel: 0x1c1612, haut: 0xc09a80, gr: 1.05 }),
     lichtpriester: i => ({ i, kleid: 0xd6cfba, k2: 0xd6cfba, rock: 1, haar: 0x4a4238, bart: i % 2, waffe: 'stab', schal: 0xb08a3a, gr: 1.06, hager: 1, haut: 0xc79a78 }),
     gloeckner: () => ({ kleid: 0x8d8570, k2: 0x8d8570, rock: 1, haar: 0x2a2520, bart: 2, waffe: 'glocke', schal: 0xd8cfae, gr: 1.18, dick: .2, haut: 0xb98a6c }),
     novize: i => ({ i, kleid: 0x9a917c, k2: 0x9a917c, rock: 1, haar: 0x6b4a2a, waffe: 'rauchfass', gr: .96, hager: 1, haut: 0xd0a888 }),

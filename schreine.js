@@ -13,6 +13,7 @@ window.KUENSTE = {
   speer: { n: 'Blutspeer', p: ['blut', 'eisen'], t: 'Halte den Zauberknopf, bis der Speer glüht, dann lass los. Voll geladen fliegt er durch drei Gegner. Gefrorene zerspringen.', wo: 'Jemand mit deinem Blut übt nachts im Hof.', ab: 12, plus: 'Er trifft härter.' },
   halt: { n: 'Stillstand', p: ['schatten', 'glut'], t: 'Drei Sekunden steht alles still, nur du nicht. Deine Treffer sammeln sich und schlagen danach auf einmal ein.', wo: 'Es fehlt noch eine Uhr.', ab: 12, plus: 'Die Zeit steht länger.' },
   wappen: { n: 'Blutwappen', p: ['blut', 'frost'], t: 'Ein Schild aus Blut fängt den nächsten Schlag, Bolzen oder Zauber und wirft ihn zurück.', wo: 'Über dem Tor von Krähenfels hängt ein leeres Wappen.', ab: 14, plus: 'Es hält länger.' },
+  rudel: { n: 'Ruf des Rudels', p: ['schatten', 'schatten'], t: 'Du brüllst, und zwei Grauwinter springen aus dem Schatten. Sie jagen fünfzehn Sekunden lang für dich.', wo: 'Im Krähenwald schuldet dir noch niemand etwas.', ab: 15, plus: 'Sie bleiben länger und beißen härter.' },
   spiegel: { n: 'Mondspiegel', p: null, t: 'Wirft Mondlicht zurück und zeigt, was verborgen ist.', wo: 'Sidonie hatte einen, bevor sie ertrank.', ab: 15, plus: '' }
 };
 // Jeder Schrein gehört einem Menschen, den Aurel geholt hat. Zusammen erzählen sie, wer er ist.

@@ -409,6 +409,7 @@ window.baueGeschichte = function (A) {
   window.baueMagie(A, G, { szene, ged, KAS, kasimir, spaeter });
   window.baueKrieg(A, G, { szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, folge, wahl, bild, fig, weg, mk, auf, gehen, pos });
   window.baueReich(A, G, { szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, wahl, weg, mk, pos });
+  window.baueRudel(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   Object.assign(G, { auf, erwachen, get m() { return m; }, hunger, ueberfall, finale, abkuerzung });
   return G;
 };

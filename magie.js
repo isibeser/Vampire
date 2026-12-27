@@ -45,7 +45,7 @@ window.baueMagie = function (A, G, H) {
     if (art === 'glocke') { q.z = zeichen(0, GOLD, e.x, e.z, 3.4); K.bell(1); } if (art === 'lanze') { q.z = zeichen(1, GOLD, e.x, e.z, 1.15, 15, q.ry); K.zahn(4); } if (art === 'bann') { q.r = 3.5; q.z = zeichen(0, GOLD, P.x, P.z, 7); K.seal(); } if (art === 'rauch') { const a = q.ry, d = Math.min(8, weit(e, P)); q.x = e.x + Math.sin(a) * d; q.z0 = e.z + Math.cos(a) * d; q.r = 2.7; q.z = zeichen(0, [.9, .85, .75], q.x, q.z0, 5.4); K.hauch(e); } if (art === 'regen') K.zieh?.(); if (art === 'fessel') { q.z = zeichen(0, SEELE, e.x, e.z, 2.4); K.whisper(e); } if (art === 'wurzel') { q.r = 1.35; q.z = zeichen(3, GRUEN, P.x, P.z, 2.7); K.erde(); }
     zz.push(q); pause = Math.max(pause, rnd(.8, 1.4) / A.schwer().tempo); return q;
   }
-  G.wirf = wirf;
+  G.wirf = wirf; G.zeichen = zeichen;
   function los(q) {
     const e = q.von, T = A.schwer().tempo; q.ph = 'an'; q.t = 0; if (!q.frei) { e.fig.los('beschwoeren'); e.fig.los('laden'); if (q.art !== 'fessel') { e.z_ = 'offen'; e.t = .7; } e.cd = SP[q.art].cd * rnd(.8, 1.25) / T; }
     if (q.art === 'glocke') { q.z.los(); q.z = null; q.x = e.x; q.z0 = e.z; q.r = .6; q.w = wand([2.6, 1.9, .7], e.x, e.z, .6, 1.5); K.bell(2); A.ruettel(.25); A.wort?.('DONG', { x: e.x, y: 2.6, z: e.z }, { g: 1.1 }); }
