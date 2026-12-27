@@ -31,7 +31,16 @@ window.baueEffekt = function (THREE, ren) {
       for(int i=0;i<22;i++){vec4 c=texture2D(t,clamp(q,0.,1.));s+=min(c.rgb,vec3(1.6))*smoothstep(.020,.006,c.a)*g;g*=.955;q+=d;}
       float r=length((u-mond.xy)*vec2(1.,.8));gl_FragColor=vec4(s/14.*mond.z*smoothstep(1.35,.05,r),1.);}`, { t: tx(), mond: { value: new THREE.Vector3() } });
 
-  const end = mat(`uniform sampler2D t,g,g2,un,st,ec;uniform float zeit,hunger,angst,schreck,belicht,saett,asp,rot,balken,sepia,bleich,doppel,negativ,adern,enge,scharf,fokus,ecke,strahlen,weiss,probe;uniform vec2 px;uniform vec3 mitte,licht;varying vec2 u;
+  // Dunst im Freien: Höfe um die Laternen und Mondbahnen zwischen Bäumen und Häusern, durch den Raum gerechnet (siehe kulisse.js)
+  let dunstM = null; const kamP = { value: new THREE.Vector3() }, kamQ = { value: new THREE.Matrix3() };
+  function dunst(U) { dunstM = mat(U.kGlsl.kopf + `uniform sampler2D t;uniform vec2 tan_,dunstK;uniform vec3 kamP;uniform mat3 kamQ;varying vec2 u;
+    void main(){vec3 rd=kamQ*vec3((u*2.-1.)*tan_,-1.);float ln=length(rd),z=min(1./max(texture2D(t,u).a,.012)*ln,60.);rd/=ln;vec3 s=vec3(0.);
+      for(int i=0;i<NL;i++){vec3 o=lOrt[i]-kamP;float b=dot(o,rd),h=sqrt(max(dot(o,o)-b*b,.03));s+=lFarbe[i]*lFlack[i]*(atan((z-b)/h)+atan(b/h))/h;}s*=dunstK.x*kLampe*.55;
+      float w=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),L=min(z,30.),m=0.;for(int i=0;i<14;i++){float d=(float(i)+w)/14.*L;vec3 p=kamP+rd*d;if(p.y<.0)break;float n=.5+.5*sin(p.x*.7+kZeit*.13+sin(p.z*.9+kZeit*.09)*1.6)*sin(p.y*1.1-kZeit*.07+p.z*.5);m+=ortLicht(p-mondR*(p.y-1.1)/mondR.y).x*exp(-max(0.,p.y)*.20)*(.35+n)*smoothstep(.3,2.5,d);}
+      float g=max(0.,dot(rd,mondR));s*=1.-exp(-z*.10);s+=mondF*m*L/14.*dunstK.y*(.16+.75*pow(g,4.))*(1.-exp(-z*.06));gl_FragColor=vec4(min(s,vec3(4.)),max(texture2D(t,u).a,.004));}`, { ...U.kUni, t: tx(), tan_: ecken.uniforms.tan_, dunstK: U.dunstK, kamP, kamQ }); }
+  // Weichzeichnen, das an Kanten haltmacht: Alpha trägt 1/Entfernung
+  const kante = mat('uniform sampler2D t;uniform vec2 d;varying vec2 u;void main(){vec4 m=texture2D(t,u);vec3 c=m.rgb*.3;float w=.3;for(int i=-3;i<=3;i++){if(i==0)continue;vec4 q=texture2D(t,u+d*float(i)*1.3);float g=(i==1||i==-1?.24:i==2||i==-2?.13:.06)*exp(-abs(log(q.a/m.a))*7.);c+=q.rgb*g;w+=g;}gl_FragColor=vec4(c/w,m.a);}', { t: tx(), d: v2() });
+  const end = mat(`uniform sampler2D t,g,g2,un,st,ec;uniform float dunst;uniform vec2 stP;uniform float zeit,hunger,angst,schreck,belicht,saett,asp,rot,balken,sepia,bleich,doppel,negativ,adern,enge,scharf,fokus,ecke,strahlen,weiss,probe;uniform vec2 px;uniform vec3 mitte,licht;varying vec2 u;
   float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
   float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+1.),f.x),f.y);}
   float ast(vec2 p,float w,float sd){p.x+=sin(p.y*5.+sd*7.)*.05+sin(p.y*13.+sd*3.)*.022+(ns(p*vec2(3.,9.)+sd)-.5)*.10;return smoothstep(w,w*.2,abs(p.x));}
@@ -52,7 +61,7 @@ window.baueEffekt = function (THREE, ren) {
     float ao=1.;if(ecke>.01){vec2 e=px*2.;ao=(texture2D(ec,q+e*vec2(.5,.5)).r+texture2D(ec,q+e*vec2(-.5,.5)).r+texture2D(ec,q+e*vec2(.5,-.5)).r+texture2D(ec,q-e*.5).r)*.25;ao=mix(1.,ao,ecke*smoothstep(1.6,.35,dot(k,vec3(.33))*belicht));}
     k*=mix(vec3(ao),vec3(1.),vec3(.10,.03,.0)*(1.-ao));
     if(doppel>.01){vec2 dv=vec2(sin(zeit*.9)*.035,cos(zeit*.7)*.018)*doppel;k=mix(k,texture2D(t,q+dv).rgb*vec3(1.15,.7,.7),.42*min(1.,doppel*1.5));}
-    k+=texture2D(g,q).rgb*.34+texture2D(g2,q).rgb*.42;k+=texture2D(st,q).rgb*strahlen;
+    k+=texture2D(g,q).rgb*.34+texture2D(g2,q).rgb*.42;if(dunst>.5){vec2 p=q/stP-.5,b=floor(p),f=p-b;vec3 s=vec3(0.);float W=1e-6,am=max(al,.004);for(int i=0;i<4;i++){vec2 o=vec2(i==1||i==3?1.:0.,i>1?1.:0.);vec4 m=texture2D(st,(b+o+.5)*stP);float w=((o.x>.5?f.x:1.-f.x)*(o.y>.5?f.y:1.-f.y)+.02)*(exp(-abs(log(m.a/am))*7.)+.002);s+=m.rgb*w;W+=w;}k+=s/W;}else k+=texture2D(st,q).rgb*strahlen;
     float warm=0.,l;if(probe>.5){k=probeBild(k+vec3(.55,.72,1.)*weiss*.25,c);l=dot(k,vec3(.3,.55,.15));warm=smoothstep(.04,.26,k.r-k.b)*smoothstep(.10,.30,k.r);}else{k*=belicht;k+=vec3(.55,.72,1.)*weiss*(.25+.75*smoothstep(.05,.01,al));k=film(k);k=pow(max(k,0.),vec3(1./2.2));
     // Farbe des Ortes: kalte Tiefen, eigene Lichter. Feuer und Blut behalten ihre Farbe.
     l=dot(k,vec3(.3,.55,.15));warm=smoothstep(.04,.26,k.r-k.b)*smoothstep(.10,.30,k.r);
@@ -68,13 +77,13 @@ window.baueEffekt = function (THREE, ren) {
     // Der Augenblick des Schlags: alles wird Umriss vor weißem Himmel
     if(negativ>.5){float f=smoothstep(.16,.03,al);k=negativ>1.5?vec3(f):mix(vec3(.02,.03,.05),vec3(.80,.90,1.),f*.8+l*.35);}
     k*=smoothstep(.0,.002,.5-balken*.105-abs(c.y));gl_FragColor=vec4(max(k,vec3(0.)),1.);}`,
-    { t: tx(), g: tx(), g2: tx(), un: tx(), st: tx(), ec: tx(), px: v2(), balken: { value: 0 }, sepia: { value: 0 }, zeit: { value: 0 }, hunger: { value: 0 }, angst: { value: 0 }, schreck: { value: 0 }, belicht: { value: 1.5 }, saett: { value: 1 }, asp: { value: 1 }, rot: { value: 0 },
+    { t: tx(), g: tx(), g2: tx(), un: tx(), st: tx(), ec: tx(), px: v2(), dunst: { value: 0 }, stP: v2(), balken: { value: 0 }, sepia: { value: 0 }, zeit: { value: 0 }, hunger: { value: 0 }, angst: { value: 0 }, schreck: { value: 0 }, belicht: { value: 1.5 }, saett: { value: 1 }, asp: { value: 1 }, rot: { value: 0 },
       bleich: { value: 0 }, doppel: { value: 0 }, negativ: { value: 0 }, adern: { value: 0 }, enge: { value: 0 }, scharf: { value: 0 }, fokus: { value: 4 }, ecke: { value: 1 }, strahlen: { value: 0 }, weiss: { value: 0 }, probe: { value: 0 }, mitte: { value: new THREE.Vector3(.8, .95, 1.1) }, licht: { value: new THREE.Vector3(1.05, 1, .92) } });
   const lauf = (m, z) => { quad.material = m; ren.setRenderTarget(z); ren.render(sc, cam); };
   const weich = (x, y, m, k0 = 1) => { for (let i = 0; i < m; i++) { const k = k0 + i; blur.uniforms.t.value = x.texture; blur.uniforms.d.value.set(k / x.width, 0); lauf(blur, y); blur.uniforms.t.value = y.texture; blur.uniforms.d.value.set(0, k / x.height); lauf(blur, x); } };
   const E = end.uniforms;
   return {
-    u: E, mond: strahl.uniforms.mond.value, tan: ecken.uniforms.tan_.value,
+    u: E, dunst, kamera(c) { kamP.value.copy(c.position); kamQ.value.setFromMatrix4(c.matrixWorld); }, dunstAn: false, mond: strahl.uniforms.mond.value, tan: ecken.uniforms.tan_.value,
     // stufe: 2 alles, 1 ohne Eckenschatten, 0 auch ohne Strahlen und Unschärfe
     groesse(w, h, glatt, st = 2) {
       stufe = st; if (glatt !== glattAn) { bild.dispose(); bild = rt({ depthBuffer: true, samples: glatt ? 4 : 0 }); glattAn = glatt; }
@@ -84,8 +93,8 @@ window.baueEffekt = function (THREE, ren) {
     },
     beginn() { ren.setRenderTarget(bild); ren.clear(); },
     ende() {
-      const t = bild.texture; hell.uniforms.t.value = t; hell.uniforms.grenze.value = E.probe.value ? .7 : 1.05 / E.belicht.value; lauf(hell, a); weich(a, b, 1); kopie.uniforms.t.value = a.texture; kopie.uniforms.p.value.set(1.5 / a.width, 1.5 / a.height); lauf(kopie, a2); weich(a2, b2, 2);
-      const s = stufe > 0 && strahl.uniforms.mond.value.z > .01; E.strahlen.value = s ? 1 : 0; if (s) { strahl.uniforms.t.value = t; lauf(strahl, str); weich(str, str2, 1); }
+      const t = bild.texture, du = this.dunstAn && dunstM && E.probe.value; hell.uniforms.t.value = t; hell.uniforms.grenze.value = E.probe.value ? .7 : 1.05 / E.belicht.value; lauf(hell, a); weich(a, b, 1); kopie.uniforms.t.value = a.texture; kopie.uniforms.p.value.set(1.5 / a.width, 1.5 / a.height); lauf(kopie, a2); weich(a2, b2, 2);
+      const s = stufe > 0 && strahl.uniforms.mond.value.z > .01; E.strahlen.value = s || du ? 1 : 0; if (du) { dunstM.uniforms.t.value = t; lauf(dunstM, str); for (const [x, y, a, b] of [[str, str2, 1, 0], [str2, str, 0, 1]]) { kante.uniforms.t.value = x.texture; kante.uniforms.d.value.set(a / x.width, b / x.height); lauf(kante, y); } E.stP.value.set(1 / str.width, 1 / str.height); } E.dunst.value = du ? 1 : 0; if (s && !du) { strahl.uniforms.t.value = t; lauf(strahl, str); weich(str, str2, 1); }
       if (E.scharf.value > .01 && stufe > 0) { kopie.uniforms.t.value = t; kopie.uniforms.p.value.set(1.5 * E.px.value.x, 1.5 * E.px.value.y); lauf(kopie, un); weich(un, un2, 2); E.un.value = un.texture; } else E.un.value = t;
       const e = stufe > 1 && !E.probe.value; E.ecke.value = e ? 1 : 0; if (e) { ecken.uniforms.t.value = t; lauf(ecken, eck); }
       E.t.value = t; E.g.value = a.texture; E.g2.value = a2.texture; E.st.value = str.texture; E.ec.value = eck.texture; lauf(end, null);

@@ -14,7 +14,12 @@ window.baueOberflaeche = function (THREE, U) {
     const t = new THREE.DataArrayTexture(d, N, N, LAGEN); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = N > 512 ? 4 : 2;
     if (farbe) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t;
   }
+  // Fotografierter Tannenzweig statt des gemalten: oben im Bild die Helligkeit, unten die Deckung
+  async function zweigFoto() {
+    try { const d = window.FIGURDATEN?.['a_zweig.webp'], b = d ? new Blob([Uint8Array.from(atob(d), c => c.charCodeAt(0))]) : await fetch('kulissen/a_zweig.webp' + (window.FIGURFASSUNG || '')).then(a => { if (!a.ok) throw new Error('a_zweig'); return a.blob(); }), u = URL.createObjectURL(b), i = new Image(); i.src = u; await i.decode(); URL.revokeObjectURL(u); const N = 512, c = document.createElement('canvas'); c.width = N; c.height = 2 * N; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0, N, 2 * N); const q = x.getImageData(0, 0, N, 2 * N).data, t = U.tLaub.value, o = t.image.data; for (let y = 0; y < N; y++) for (let k = 0; k < N; k++) { const a = (y * N + k) * 4, z = (y * 2 * N + k) * 4; if (!y && !k) continue; o[z] = o[z + 1] = o[z + 2] = q[a]; o[z + 3] = q[a + N * N * 4]; } t.needsUpdate = true; } catch (e) { console.warn('Zweigbild fehlt', e); }
+  }
   async function lade(schritt = () => 0) {
+    zweigFoto();
     try { const N = matchMedia('(pointer:coarse)').matches ? 512 : 1024, a = await stapel('welt.webp', true, N); schritt(.5); const b = await stapel('weltrelief.webp', false, N); schritt(1); U.tWelt.value.dispose(); U.tWeltR.value.dispose(); U.tWelt.value = a; U.tWeltR.value = b; U.uWeltAn.value = 1; return true; }
     catch (e) { console.warn('Fotostoffe fehlen, es geht mit den gerechneten Mustern weiter.', e); return false; }
   }

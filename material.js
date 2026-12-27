@@ -161,7 +161,7 @@ ${laub ? 'if(k>8.5){gGlanz=.03;gHart=14.;}else' : ''}${lokal || bild ? '' : FOTO
       outgoingLight+=(al*.85+.035)*uRand*smoothstep(.22,.85,fr)*oben*1.7;
       ${tuch ? 'outgoingLight+=al*uRand*1.3*smoothstep(.60,.85,dot(normal,normalize(vec3(.62,.18,.72))));' : ''}` : `
       if(gK==0.&&vK>.04&&vK<.2)outgoingLight=vColor*(2.6+.5*sin(uZeit*13.+vWP.x*7.)+.3*sin(uZeit*29.+vWP.z*9.));   // .1: leuchtet selbst (Kerzenflamme)
-      if(gK>8.5){vec3 sr=normalize(vWP-cameraPosition);float g=max(dot(sr,vec3(.225,.39,-.89)),0.);outgoingLight+=al*uMond*(g*g*2.6+.10)*mix(.55,1.35,smoothstep(0.,1.1,vWP.y));}
+      if(gK>8.5&&kAn<.5){vec3 sr=normalize(vWP-cameraPosition);float g=max(dot(sr,vec3(.225,.39,-.89)),0.);outgoingLight+=al*uMond*(g*g*2.6+.10)*mix(.55,1.35,smoothstep(0.,1.1,vWP.y));}
       #ifdef USE_FOG
       outgoingLight+=fogColor*gNass*smoothstep(60.,190.,gHart)*pow(1.-nv,3.)*1.6;
       #endif`}
@@ -177,10 +177,11 @@ ${laub ? 'if(k>8.5){gGlanz=.03;gHart=14.;}else' : ''}${lokal || bild ? '' : FOTO
       if (paar) { Object.assign(s.uniforms, { uRede: m.userData.rede, uLid: m.userData.lid, uWer: { value: R() * 9 }, uZeit: U.uZeit }); s.fragmentShader = 'uniform float uRede,uLid,uWer,uZeit;\n' + s.fragmentShader.replace('#include <map_fragment>', PAAR); }
       s.vertexShader = s.vertexShader.replace('#include <common>', KOPF_V(bild, tuch)).replace('#include <begin_vertex>', LEIB_V(lokal, tuch));
       s.fragmentShader = s.fragmentShader.replace('#include <common>', KOPF_F(asche, !lokal && !bild)).replace('#include <color_fragment>', FARBE(lokal, bild, tuch, asche, laub))
-        .replace('#include <normal_fragment_maps>', NORMALE(lokal)).replace('#include <lights_phong_fragment>', GLANZ).replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n' + (laub ? '' : U.kGlsl.kopf + U.kGlsl.schatten)).replace('#include <aomap_fragment>', laub ? PLAN : `#define DINGKRAFT ${lokal || bild ? '1.7' : '1.0'}\n` + U.kGlsl.ding + (lokal || bild ? '' : 'else ' + PLAN)).replace('#include <opaque_fragment>', AUS(lokal, bild, tuch, asche)).replace('#include <fog_fragment>', '#include <fog_fragment>' + (lokal || bild ? '' : '\ngl_FragColor.rgb*=smoothstep(uDecke,uDecke*.42,vWP.y);'));
+        .replace('#include <normal_fragment_maps>', NORMALE(lokal)).replace('#include <lights_phong_fragment>', GLANZ).replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n' + U.kGlsl.kopf + U.kGlsl.schatten).replace('#include <aomap_fragment>', laub ? U.kGlsl.laubF + 'else ' + PLAN : `#define DINGKRAFT ${lokal || bild ? '1.7' : '1.0'}\n` + U.kGlsl.ding + (lokal || bild ? '' : 'else ' + PLAN)).replace('#include <opaque_fragment>', AUS(lokal, bild, tuch, asche)).replace('#include <fog_fragment>', '#include <fog_fragment>' + (lokal || bild ? '' : '\ngl_FragColor.rgb*=smoothstep(uDecke,uDecke*.42,vWP.y);'));
       // Laub und Gras: Grundlicht und Kerzen je Eckpunkt, nur der Mondschatten je Bildpunkt. Viele Blätter liegen übereinander, das muss billig sein
-      if (laub) { s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec2 vLa;varying vec3 vLi;\n#include <lights_pars_begin>\nvoid main() {').replace('mat4 mw=modelMatrix;', 'mat4 mw=modelMatrix;vLa=uv;')
-        .replace('#include <project_vertex>', `#include <project_vertex>
+      if (laub) { s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec2 vLa;varying vec3 vLi;varying float vMo;\n#include <lights_pars_begin>\n' + U.kGlsl.kopf + 'void main() {').replace('mat4 mw=modelMatrix;', 'mat4 mw=modelMatrix;vLa=uv;')
+        .replace('#include <project_vertex>', `if(kAn>.5&&art>8.5&&art<9.5)transformed*=1.-smoothstep(12.,18.,distance(vWP.xz,cameraPosition.xz));
+#include <project_vertex>
           {vec3 nL=normalize(transformedNormal);vLi=ambientLightColor;
           #if NUM_HEMI_LIGHTS>0
           vLi+=getHemisphereLightIrradiance(hemisphereLights[0],nL);
@@ -191,8 +192,9 @@ ${laub ? 'if(k>8.5){gGlanz=.03;gHart=14.;}else' : ''}${lokal || bild ? '' : FOTO
           for(int i=0;i<NUM_POINT_LIGHTS;i++){getPointLightInfo(pointLights[i],mvPosition.xyz,pL);vLi+=saturate(dot(nL,pL.direction)*.75+.25)*pL.color;}
           #pragma unroll_loop_end
           #endif
-          }`);
-        s.fragmentShader = s.fragmentShader.replace('uniform sampler2D tDet,tPinsel;', 'uniform sampler2D tDet,tPinsel,tLaub;varying vec2 vLa;varying vec3 vLi;').replace('#include <color_fragment>', '#include <color_fragment>\nif(vLa.x>=0.){vec4 la=texture2D(tLaub,vLa);if(la.a<.36)discard;diffuseColor.rgb*=la.r*la.r*4.2;}').replace('normal=normalize(normal+mat3(viewMatrix)*gBeule);', 'normal=normalize(vNormal+mat3(viewMatrix)*gBeule);')
+          }
+          vMo=0.;${U.kGlsl.laubV}`);
+        s.fragmentShader = s.fragmentShader.replace('uniform sampler2D tDet,tPinsel;', 'uniform sampler2D tDet,tPinsel,tLaub;varying vec2 vLa;varying vec3 vLi;varying float vMo;').replace('#include <color_fragment>', '#include <color_fragment>\nif(vLa.x>=0.){vec4 la=texture2D(tLaub,vLa);if(la.a<.36)discard;diffuseColor.rgb*=la.r*la.r*4.2;}').replace('normal=normalize(normal+mat3(viewMatrix)*gBeule);', 'normal=normalize(vNormal+mat3(viewMatrix)*gBeule);')
           .replace('#include <lights_fragment_begin>', `reflectedLight.indirectDiffuse=vLi*diffuseColor.rgb*RECIPROCAL_PI;
           #if NUM_DIR_LIGHTS>0
           {float sh=1.;
@@ -202,7 +204,7 @@ ${laub ? 'if(k>8.5){gGlanz=.03;gHart=14.;}else' : ''}${lokal || bild ? '' : FOTO
           reflectedLight.directDiffuse=saturate(dot(normal,directionalLights[0].direction))*directionalLights[0].color*sh*diffuseColor.rgb*RECIPROCAL_PI;}
           #endif`).replace('#include <lights_fragment_maps>', '').replace('#include <lights_fragment_end>', ''); }
     };
-    m.customProgramCacheKey = () => (laub ? 'laub' : '') + 'stoff9' + lokal + !!bild + !!tuch + !!asche + paar;
+    m.customProgramCacheKey = () => (laub ? 'laub' : '') + 'stoff10' + lokal + !!bild + !!tuch + !!asche + paar;
     return m;
   };
 };
