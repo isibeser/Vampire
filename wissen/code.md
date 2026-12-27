@@ -4,7 +4,7 @@
 
 - **Three.js 0.170** und sonst nichts. Klassische `<script>`-Dateien, kein Bundler, kein TypeScript, keine Module. Jede Datei legt eine Funktion oder Tabelle an `window` ab, `spiel.js` setzt alles zusammen.
 - `spiel.js` lädt Three.js von `cdn.jsdelivr.net`. `starten.js`, die Tests und die Bauwerkzeuge ersetzen das durch die Kopie in `web/vorlage/`.
-- Alles wird im Code erzeugt: Figuren und Orte aus Grundkörpern, Texturen und Comicbilder auf Canvas, Klänge und Musik mit WebAudio. Es gibt keine Bild- und Tondateien. Einzige eingebettete Dateien sind drei Schriften in `schrift.css` (Patrick Hand als „Nacht Hand“, Caveat Brush als „Nacht Pinsel“, Grenze Gotisch), alle unter der SIL Open Font License. Die Lizenztexte liegen in `web/vorlage/lizenzen/`.
+- Alles wird im Code erzeugt: Figuren und Orte aus Grundkörpern, Texturen auf Canvas, Klänge und Musik mit WebAudio. Es gibt keine Bild- und Tondateien. Einzige eingebettete Dateien sind drei Schriften in `schrift.css` (Patrick Hand als „Nacht Hand“, Caveat Brush als „Nacht Pinsel“, Grenze Gotisch), alle unter der SIL Open Font License. Die Lizenztexte liegen in `web/vorlage/lizenzen/`.
 - Namen im Code sind deutsch und kurz. Ein `_` am Ende vermeidet Zusammenstöße mit anderen Namen.
 - Das Spiel braucht einen Webserver. Nur `web/nachtsiegel.html` läuft per Doppelklick.
 
@@ -21,8 +21,6 @@
 | `karten.js` | Alle Orte als Textkarten. Ein Zeichen ist ein Feld von 2,2 Metern, die Zeichen sind oben in der Datei erklärt |
 | `bauten.js` | Häuser, Türme, Burg |
 | `kampf.js` | Blutklinge, Schlagfolge, Wirbel, Todesbiss, Zeitlupe |
-| `bilder.js` | 25 gezeichnete Motive für Comicseiten: `BILD(name, optionen)` |
-| `comic.js` | Comicseiten, Sprechblasen, Lautworte |
 | `ort.js` | Der Motor für Orte: Räume bauen, Türen, Rätsel, Gegner, Bosse, Fallen |
 | `speichern.js` | Automatischer Stand, drei Plätze, Code für ein anderes Gerät |
 | `schreine.js` | Die Künste (`KUENSTE`) und die fünf Blutschreine (`SCHREINE`) |
@@ -30,6 +28,8 @@
 | `stimmung.js` | Wetter, Nebel, Gegnerlager, Blutmond |
 | `geschichte.js` | Hauptaufgaben (`SCHRITT`), Kapitel (`KAP`), Szenen, Nebenaufgaben |
 | `erstenacht.js`, `verwandlung.js`, `erwachen.js`, `vorspann.js` | Die gefilmten Szenen vom Vorspann bis zur eigenen Tür. Jede Datei gibt ihre Bilder einzeln zurück (`G.ersteNacht`, `G.verwandlung`, `G.wiederkehr`, `G.vorspann`) und bekommt eine Funktion, mit der es danach weitergeht |
+| `flug.js` | Flug als Fledermausschwarm (`G.flug`): Dornhag, erste Jagd, Ankunft im Burghof |
+| `rueckblick.js` | Miras Geheimnis als Film (`G.rueckblick`): `kueche`, `daheim`, `wein`, `handspiegel(x, y, z, ry)`. `gemaelde(ganz, fertig)` malt aus vier Figuren ein Ölbild, mit zerkratztem Gesicht oder heil |
 | `rabenfurt.js` | Kapitel 5, Nachtbericht, Dorfbrett, Hunde und Fieber |
 | `wahrheit.js` | Miras Geheimnis: Hinweise, Enthüllung, Wiedersehen, letzte Tür |
 | `burg.js` | Gebäude, Diener, Aufgaben, Eroberungen, Schlachten |
@@ -72,10 +72,16 @@ szene([                                          // Gespräch, Satz für Satz
 - `denkt(text)` ist ein Gedanke ohne Unterbrechung, `A.erz(text)` ein Erzählsatz, `kasimir(text)` ein Hinweis, `sag(text)` eine kurze Meldung.
 - `A.tat(aufschrift, f, gross)` zeigt einen Szenenknopf wie „NEIN!“.
 - `wahl(titel, text, [[knopf, erklärung, 'red'], …], k => …)` ist eine Entscheidung. `A.blatt` und `A.opt` bauen freie Fenster, `fundBlatt` zeigt einen Fund.
-- `A.comic(bilder, danach, { quer, hoch })` zeigt eine Comicseite, `A.wort('POCH', …)` ein Lautwort.
 - `A.schreck(art, grund, 1)` ist ein Jumpscare. Arten: `bleich`, `stein` (auch unter dem alten Namen `schrei`), `mira`, `fremder`, `tot`. Der Grund erscheint kurz danach als Erzählsatz. Ohne die `1` kommt höchstens alle 12 Sekunden ein Schreck.
 - Bild: `A.finster` (abdunkeln), `A.weh` (Schmerz), `A.rot`, `A.ruettel`, `A.blitz`, `A.negativ`, `A.zustand('bleich' | 'doppel' | 'adern', stärke, tempo)`.
 - `mk(±n)` ändert Menschlichkeit, `A.verdacht(±n)` den Verdacht, `G.hinweis('teller')` trägt einen Hinweis zu Mira ein.
+
+### Der Spieler sagt die Sätze des Helden
+
+- Ein Satz mit `w: 'Du'` (in den Dateien meist `du('…')`) erscheint nicht von selbst. Er wartet als goldene Antwort (`#rede.antwort`), der Spieler tippt sie an, dann spricht der Held, und nach gut einer halben Sekunde geht es weiter.
+- Steht der Satz direkt nach einer Entscheidung (`wahl`) oder einem Szenenknopf (`A.tat`), spricht der Held sofort. Der Spieler hat ja gerade schon gewählt.
+- In Szenen mit `tafel` oder `mono` bleibt alles wie früher.
+- Darum gilt beim Schreiben: spätestens nach vier fremden Sätzen kommt einer vom Helden.
 
 ## Orte und Figuren
 
@@ -131,3 +137,8 @@ Beim Laden wird der Stand mit `neuesSpiel()` gemischt, neue Felder bekommen dadu
 - **Kasimir spricht, die Kamera bleibt:** `bleib: 1` am Satz.
 - **Beißhaltung des Helden:** `G.beisst = true` hält sie, sonst räumt `spiel.js` sie in jedem Bild weg.
 - **Nicht speichern:** `S.nichtSpeichern = 1`, danach löschen. Der Vorspann nutzt das, weil er kurz in einem anderen Raum spielt.
+- **Lampen gehen erst beim Zeichnen an.** Welche Lampen leuchten, entscheidet die Zeichenfunktion `bild()` in `spiel.js`, nicht der Zeitschritt. Wer eine Szene in eine Textur aufnimmt, muss nach dem Aufstellen der Lampen einige gezeichnete Bilder abwarten (`W.ren.info.render.frame`). Sonst sind die Figuren schwarz.
+- **Knochen vor dem Messen erneuern:** `fig.g.updateMatrixWorld(true)`, sonst liefert `teil(fig, …)` die Stelle vom letzten Bild.
+- **Raumwechsel mitten im Film:** Ein Film, der jeden Augenblick läuft, merkt sich den Raum (`O().gr`) und beendet sich, wenn er nicht mehr stimmt. Sonst hält er nach dem Laden eines anderen Stands die Figur fest.
+- **Der Held schiebt sich an Figuren vorbei.** Auf schmalen Stegen hält man ihn während der Szene in jedem Zeitschritt an seinem Platz.
+- **Waffe verstecken:** Bei Nahaufnahmen von Händen `P.fig.waffe` und die Klinge ausblenden, sonst ragt sie durchs Bild.

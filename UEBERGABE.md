@@ -26,7 +26,7 @@ Weiteres Wissen: `wissen/bauplan.md` (der ganze Bauplan, zwölf Teile, **enthäl
 
 ## Was der Auftraggeber will
 
-0. **Das Ziel über allem (27.12.2026, 13:41 Uhr):** eine Vampir-Version von Zelda mit echter Freiheit, in der man auch ein böser Vampir sein darf, der jagt und seine Macht missbraucht. Ausgearbeitet in `PROMPT.md`, Abschnitt „Die große Vision“ (Fassungen 25 bis 29). Gebaut wird das **nach** den Fassungen 21 bis 24.
+0. **Das Ziel über allem (27.12.2026, 13:41 Uhr):** eine Vampir-Version von Zelda mit echter Freiheit, in der man auch ein böser Vampir sein darf, der jagt und seine Macht missbraucht. Ausgearbeitet in `PROMPT.md`, Abschnitt „Die große Vision“ (Fassungen 26 bis 30). Gebaut wird das **nach** den Fassungen 21 bis 25.
 1. **Laufender Auftrag (27.12.2026):** das ganze Spiel noch einmal stark aufwerten.
    - Grafik in **allen** Sequenzen hervorragend. Beispiel für schlecht: beim erzwungenen Bluttrinken waren die Tropfen Dreiecke.
    - Atmosphäre, Dialoge und Geschichte wie ein Vampir-Horror-Kinofilm.
@@ -80,46 +80,51 @@ Auf der Titelseite gibt es Knöpfe für Kostproben (`probe` bis `probe9`), die d
 | rudel.js | Werwölfe | `S.ru` |
 | turm.js, besuch.js | Turm des Uhrmachers, Besuch am Tag | `S.tu`, `S.be` |
 | jaegerin.js, mahl.js | Nacht als Jägerin, Festmahl | `S.jn`, `S.ml` |
+| erstenacht.js, vorspann.js, verwandlung.js, erwachen.js, flug.js, rueckblick.js | die gefilmten Szenen | |
+| einstellungen.js | Einstellungen und Vollbild | eigener Schlüssel |
 | finale.js | Särge, Endkampf in drei Formen, sechs Enden | `S.fn` |
 
 Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false` setzen, sonst hängt das Spiel. Abläufe immer mit `spaeter(sekunden, f)` oder `folge(...)`, nie mit `setTimeout`.
 
 ## Stand der Arbeit
 
-- **Online ist Fassung 22** (27.12.2026, 17:30 Uhr): zwei parallel gebaute Fassungen 21, zusammengeführt. Reihenfolge und Einzelheiten stehen in `PROMPT.md`.
-- **Zusammenführung:** `verwandlung.js` kommt vom Zweig `quelle-b` (heller, Hand und Wunde ohne Löcher), alles andere von hier. `quelle-b` ist damit erledigt.
+- **Online ist Fassung 22** (27.12.2026, 17:30 Uhr). Reihenfolge und Einzelheiten stehen in `PROMPT.md`.
+- **Fassung 23 „Dialoge und Film“ ist fertig gebaut und liegt auf `quelle`.** `FASSUNG` steht auf 23. Vor dem Hochladen auf `main` wird Isi gefragt.
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
+- Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
 
-### Erledigt an Fassung 21
+### Neu in Fassung 23
 
-- Durchsicht des Anfangs. Gefunden: alle Spritzer im Spiel (Blut, Staub, Funken, Wasser) sind Vierflächner aus `spritz` in `spiel/ort.js`. Alle Schreckgesichter (`skK` in `spiel/zeug.js`, gezeigt von `schreck` in `spiel/spiel.js`) sind noch alte Comic-Fratzen.
+- **Alles ist gefilmt.** Es gibt keine Comicseiten und keine gemalten Lautworte mehr. `comic.js` und `bilder.js` sind gelöscht, `ANZAHL` ist 49.
+- `spiel/flug.js` (`G.flug`): Flug als Fledermausschwarm. Dornhag, erste Jagd und Burghof.
+- `spiel/rueckblick.js` (`G.rueckblick`): Miras Geheimnis als Film. `gemaelde()` malt das alte Bild in der Halle aus vier 3D-Figuren als Ölgemälde.
+- `spiel/wahrheit.js`: Enthüllung und das Gespräch im Nebel (`G.miraTreffen`) neu geschrieben, mit Fragen, die man selbst stellt. Neuer Merker `S.f.moorwort`.
+- **Der Spieler sagt die Sätze des Helden selbst.** Sie warten als goldene Antwort zum Antippen. Erklärt in `wissen/code.md`.
+- Gespräche in allen Kapiteldateien gekürzt: höchstens zwölf Wörter je Satz, höchstens vier Sätze am Stück.
+- Untertitel in Filmszenen stehen im Hochformat jetzt unten.
+- Behoben: Nach der Enthüllung blieb die Steuerung eingefroren. Filme beenden sich, wenn man mittendrin einen anderen Stand lädt.
+- Der Testspieler kennt die vier Särge.
+- Geprüft am 27.12.2026: Testspieler von Aufgabe 0 bis 20 (in Abschnitten), 76 Räume, Speichern, 17 alte Spielstände, Einstellungen auf drei nachgestellten Geräten. Nicht geprüft: ein echtes Handy, und das freie Spiel nach dem Ende (Aufgabe 20 bis 30) mit dem Testspieler.
+
+### Aus den Fassungen 21 und 22, gut zu kennen
+
+- `spiel/blut.js` (`W.blut`): flüssiges Blut. Runde Tropfen, Fäden (`faden`), hängende Tropfen (`reift`), Lachen, Wandspritzer. Blut auf der Haut mit `rinnsal`, `stelle`, `biss`, auf Stoff mit `kleid: 1`.
+- Bühnenlicht: `A.buehne({karte, lampe, mond, umgeb}, tempo, jetzt)` dimmt das gebackene Licht je Szene, `A.buehne()` setzt zurück. `A.finster(v)` wirkt auch in gebackenen Räumen.
+- `spiel/schreck.js` (`W.sk`): fünf Schreckgesichter aus den 3D-Figuren. Aufruf über `A.schreck(art, …)`. `W.sk.grausig(fig)` verzerrt eine Figur, `W.sk.miene(fig, {…})` steuert Kiefer, Lächeln, Lider, `W.sk.haende` gibt Finger.
+- `spiel/erstenacht.js`: die erste Nacht. Jede Szene einzeln: `G.ersteNacht.abend()`, `.fenster()`, `.amGlas()`, `.umdrehen()`, `.klopfen()`, `.gast()`, `.tisch()`, `.leererStuhl()`, `.leer()`.
+- `spiel/verwandlung.js` (`G.verwandlung`): `liegt`, `kreis`, `hand`, `schnitt`, `trink`, `seinBlut`, `lauf`, `boden`. Der Spieler bestimmt, wann er schluckt.
+- `spiel/erwachen.js` (`G.wiederkehr`): Sarg, Weg durch die Erde, erster Biss, die eigene Stube hinter der Schwelle.
+- `spiel/vorspann.js` (`G.vorspann`): Man geht durch die Augen des Fremden auf das Haus zu.
+- `spiel/einstellungen.js`: Bild, Ton, Steuerung, Spiel und Vollbild für Android, iPhone und Computer.
+- `spiel/klang.js`: raue Schreckklänge. Prüfen mit `node tests/klangprobe.js`.
 - `G.szenen` in `geschichte.js`: einzelne Szenen für Tests direkt starten.
-- Großer Prompt für Fassung 21 bis 24 fertig (`PROMPT.md`). Er ist der Arbeitsplan.
-- `spiel/blut.js`: neues flüssiges Blut für das ganze Spiel (`W.blut`). Runde Tropfen, Fäden (`faden`), hängende Tropfen (`reift`), Lachen, Wandspritzer, Funken, Staub. Dazu Blut auf der Haut (`rinnsal`, `stelle`, `biss`), in Nahaufnahme geprüft.
-- Bühnenlicht: `A.buehne({karte, lampe, mond, umgeb}, tempo, jetzt)` dimmt das gebackene Licht je Szene, `A.buehne()` setzt zurück. `A.finster(v)` wirkt jetzt auch in gebackenen Räumen.
-- `spiel/schreck.js` (`W.sk`): fünf echte Schreckgesichter aus den 3D-Figuren (fremder, mira, bleich, stein, tot). Aufruf weiter über `A.schreck(art, ...)`. `W.sk.grausig(fig)` verzerrt eine Figur, `W.sk.miene(fig, {...})` steuert Kiefer, Lächeln, Lider. Die gezeichneten Fratzen sind weg.
-- `spiel/klang.js`: neue raue Schreckklänge (Schrei, Glas, Laden, Riegel, Zunder, Flamme). Prüfen mit `node tests/klangprobe.js`.
-- `spiel/erstenacht.js`: die erste Nacht ist ganz neu inszeniert, vom Abendessen bis „Ihr nach!“. Jede Szene lässt sich einzeln starten: `G.ersteNacht.abend()`, `.fenster()`, `.amGlas()`, `.umdrehen()`, `.klopfen()`, `.gast()`, `.tisch()`, `.leererStuhl()`, `.leer()`. Bilder quer und hoch geprüft. Ablauftests: `tests/szenen/nacht_ablauf.js` und `nacht_fenster.js` (hilf.js davor, `node tests/szenen.js`).
-- `spiel/modell.js`: lange Frauenhaare haben jetzt Strähnen und Glanz statt einer glatten Haube (`straehnen`, `haarM`).
-- `spiel/kulisse.js`: `W.kulisse.flamme` ist eine einzelne Kerze mit eigener Helligkeit. Szenenlampen gehen bei gedimmtem Bühnenlicht vor.
-
-- `spiel/verwandlung.js`: die Verwandlung in der Gruft, gefilmt vom Boden aus (`G.verwandlung`, einzelne Teile: `liegt`, `kreis`, `hand`, `schnitt`, `trink`, `seinBlut`, `lauf`, `boden`). Der Spieler bestimmt, wann er schluckt.
-- `spiel/erwachen.js` (`G.wiederkehr`): Sarg mit dem Klopfen von außen, der Weg durch die Erde, der erste Biss, die eigene Stube hinter der Schwelle (ein ausgerechneter Raum im Shader, kein Bild).
-- `spiel/vorspann.js` (`G.vorspann`): der Anfang ist gefilmt. Man geht durch die Augen des Fremden auf das Haus zu.
-- `spiel/einstellungen.js`: Einstellungen (Bild, Ton, Steuerung, Spiel) und Vollbild für Android, iPhone und Computer. Wunsch von Isi vom 27.12.2026.
-- Hände mit Fingern und Nägeln (`W.sk.haende`), Haut und Blut für Nahaufnahmen, Blut auch auf Stoff (`rinnsal` mit `kleid: 1`).
-- Beim Trinken stehen beide jetzt wirklich aneinander (`heran(e, .5)` in `spiel.js`), Fackel und Werkzeug verschwinden so lange aus den Händen.
-- In `geschichte.js` gibt es keine Aufrufe von `A.comic` und `A.wort` mehr. In den Kapiteldateien (brut, dornhag, magie, ort, rabenfurt, rudel, wahrheit) stehen noch welche.
-- Geprüft am 27.12.2026: 76 Räume bauen, Speichern geht, alte Stände von Aufgabe 5, 12, 15, 18 und 20 laden, Kampf und Leistung in Ordnung, Einstellungen auf drei nachgestellten Geräten. Der Testspieler kommt von Aufgabe 0 bis 17 durch. Bei den vier Särgen (Aufgabe 18) bleibt er stehen, weil er sie nicht kennt. Das war schon in Fassung 20 so.
 - Rohdaten für Figuren und Räume liegen auf dem Zweig `werkstatt`.
 
 ### Hier genau weitermachen
 
-Letzter Stand: 27.12.2026, 17:30 Uhr. `FASSUNG` steht auf 22.
+Letzter Stand: 27.12.2026, abends. `FASSUNG` steht auf 23.
 
-- `spiel/flug.js` (`G.flug`): Flug als Fledermausschwarm. Dornhag, erste Jagd und Burghof sind umgestellt.
-
-1. **Nächste Fassung, Dialoge und Film** (in `PROMPT.md` als 22 geplant), nach `PROMPT.md`. Als Erstes die übrigen Comicseiten: Suche nach `A.comic(` und `A.wort(` in den Kapiteldateien. Muster für gefilmte Szenen sind `verwandlung.js`, `erwachen.js` und `vorspann.js`.
-2. Dem Testspieler die vier Särge beibringen (`tests/plan6.js`, Aufgabe 18).
-3. Dann 23 (Das Blut erinnert sich), 24 (Feinschliff), danach **25 bis 29 aus „Die große Vision“** in `PROMPT.md`.
-
+1. **Fassung 23 veröffentlichen**, sobald Isi zugestimmt hat (Anleitung oben unter „Eine neue Fassung veröffentlichen“).
+2. **Fassung 24 „Das Blut erinnert sich“** nach dem gleichnamigen Abschnitt in `PROMPT.md`. Reihenfolge: Blutstimmen beim Biss, Phiolen, neues Ritual, Elixiere, Raumwege, Geflecht der fünf Mächte. Vorher in `brut.js`, `krieg.js`, `handel.js` und `rudel.js` nachsehen, was es davon schon gibt.
+3. **Fassung 25 „Feinschliff“**: jede Szene einmal ansehen. Bekannte Schwächen stehen in `wissen/verlauf.md`.
+4. Danach **26 bis 30 aus „Die große Vision“** in `PROMPT.md`.

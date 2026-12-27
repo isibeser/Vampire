@@ -24,7 +24,8 @@ Ergebnisse landen in `ausgabe/`.
 
 - Der Testspieler der Geschichte (`bot6.js`, `plan6.js`) **kann nicht sterben** und bekommt für die Burgkämpfe genug Diener. Er beweist, dass alles schaffbar ist, nicht dass es richtig schwer ist.
 - Die ganze Geschichte läuft am besten in Abschnitten: `0 2`, `3 8`, `9 11`, `12 13`, `14 14`, `15 16`, `17 18`. Am 26. Dezember 2026 kam der Testspieler in allen durch. Steht am Ende `klar 1`, hat alles geklappt. `klar 0` heißt, er kam nicht weiter, der Grund steht darüber.
-- Abschnitte `0 4`, `5 8`, `9 11`, `12 13`, `14 14`, `15 16` liefen am 27. Dezember 2026 mit `klar 1` durch. `17 18` endet bei den vier Särgen mit `klar 0`, weil der Testspieler sie noch nicht kennt.
+- Abschnitte `0 4`, `5 8`, `9 11`, `12 13`, `14 14`, `15 16`, `17 18` liefen am 27. Dezember 2026 (Fassung 23) alle mit `klar 1` durch, auch die vier Särge. `20 30` (freies Spiel nach dem Ende) kennt der Testspieler noch nicht.
+- `15 16` und `17 18` scheitern manchmal am Zufall, weil Gegner den Weg versperren (`KAMPF UNENTSCHIEDEN`, `ZU LANGE`). Dann denselben Abschnitt noch einmal laufen lassen. Erst wenn er zweimal an derselben Stelle stehen bleibt, ist es ein Fehler im Spiel.
 - Der Testspieler gibt dem Browser keine Zeit zum Laden. Szenen, die auf eine Kulisse warten, dauern bei ihm darum bis zu 30 Spielsekunden länger.
 - Hohenfahl verliert der Testspieler oft mehrmals, bevor er gewinnt. Das ist normal.
 - `staende/st6_<q>.json` sind Stände aus Version 6 am Anfang jeder Aufgabe, `st6_9…` die Unterschritte von Kapitel 5, `st5_<q>.json` stammen aus Version 5. Selbst erspielte Stände in `ausgabe/` haben Vorrang.

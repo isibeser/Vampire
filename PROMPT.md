@@ -265,7 +265,7 @@ Die Tiefe kommt Schritt für Schritt. Blutstimmen ab dem ersten Biss, Phiolen ab
 
 ## Die große Vision: Jetzt bist du das, was am Fenster stand
 
-Dieser Teil kam am 27.12.2026 um 13:41 Uhr dazu und gilt für alles nach Fassung 22. Er ersetzt nichts, er gibt dem Ganzen das Ziel.
+Dieser Teil kam am 27.12.2026 um 13:41 Uhr dazu und gilt für alles nach den Fassungen 21 bis 25. Er ersetzt nichts, er gibt dem Ganzen das Ziel.
 
 ### Notizen des Auftraggebers
 
@@ -564,15 +564,15 @@ Einfache Zahlen für den Anfang, danach nach Gefühl anpassen:
 
 ### 12. Reihenfolge
 
-Erst 21 bis 24 fertig machen. Danach jede Fassung einzeln online stellen.
+Erst 21 bis 25 fertig machen. Danach jede Fassung einzeln online stellen.
 
 | Fassung | Inhalt | Fertig, wenn |
 | --- | --- | --- |
-| **25 Du bist das Monster** | `leute.js` für Rabenfurt, `beute.js`, sechs Regieanweisungen, fünf Ausgänge, der letzte Blick | Eine Jagd macht zehnmal hintereinander Spaß, und jede verläuft anders |
-| **26 Was das Dorf glaubt** | `muster.js`, `fahndung.js`, Moritat, vier Theorien, Henrike Vogt | Zwei Spieler hören nach zehn Nächten zwei völlig verschiedene Lieder |
-| **27 Nähe** | `werben.js`, sechs Muster, Einladungen, Gefährten | Man ist mindestens einmal selbst hereingefallen |
-| **28 Hinter Gittern** | `kerker.js`, Verhör als Rätsel, eigene Vampire in Gefangenschaft, Glockenturm | Man bereut ein Geheimnis, das man jemandem anvertraut hat |
-| **29 Die offene Nacht** | `chemie.js`, vier Wege, Turmuhr, alle vier Dörfer, freie Beschäftigungen | Man vergisst eine Stunde lang die Hauptgeschichte |
+| **26 Du bist das Monster** | `leute.js` für Rabenfurt, `beute.js`, sechs Regieanweisungen, fünf Ausgänge, der letzte Blick | Eine Jagd macht zehnmal hintereinander Spaß, und jede verläuft anders |
+| **27 Was das Dorf glaubt** | `muster.js`, `fahndung.js`, Moritat, vier Theorien, Henrike Vogt | Zwei Spieler hören nach zehn Nächten zwei völlig verschiedene Lieder |
+| **28 Nähe** | `werben.js`, sechs Muster, Einladungen, Gefährten | Man ist mindestens einmal selbst hereingefallen |
+| **29 Hinter Gittern** | `kerker.js`, Verhör als Rätsel, eigene Vampire in Gefangenschaft, Glockenturm | Man bereut ein Geheimnis, das man jemandem anvertraut hat |
+| **30 Die offene Nacht** | `chemie.js`, vier Wege, Turmuhr, alle vier Dörfer, freie Beschäftigungen | Man vergisst eine Stunde lang die Hauptgeschichte |
 
 **Prüffragen für jede neue Mechanik**
 
@@ -587,14 +587,15 @@ Erst 21 bis 24 fertig machen. Danach jede Fassung einzeln online stellen.
 
 ## Reihenfolge und Prüfliste
 
-Zuerst kommen diese vier Fassungen, danach 25 bis 29 aus „Die große Vision“. Jede geht einzeln online, damit man nie auf das Ganze warten muss.
+Zuerst kommen diese Fassungen, danach 26 bis 30 aus „Die große Vision“. Die Nummern sind seit dem 27.12.2026 um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging. Jede geht einzeln online, damit man nie auf das Ganze warten muss.
 
 | Fassung | Inhalt | Fertig, wenn |
 | --- | --- | --- |
-| 21 Blut und Grusel | Neues Blut überall, erste Nacht und Verwandlung neu inszeniert, neue Schreckköpfe und Klänge | Kein Dreieck mehr im ganzen Spiel, und die erste Nacht hat falschen Alarm, Stille und echten Schreck |
-| 22 Der Film | Dialoge und Szenen neu geschrieben, Comicseiten durch gefilmte Einstellungen ersetzt | Jede Szene der Hauptgeschichte erfüllt die sieben Satzregeln |
-| 23 Das Blut erinnert sich | Blutstimmen, Phiolen, neues Ritual, Elixiere, Raumwege, Geflecht der fünf Mächte | Eine Tat im Dorf verändert spürbar Diener, Handel, Krieg und mindestens zwei Mächte |
-| 24 Feinschliff | Alle übrigen Szenen, Licht, Haare, Gesichter, Geschwindigkeit auf dem Handy | Jede Szene einmal angesehen und abgehakt |
+| 21 Blut und Grusel (online) | Neues Blut überall, erste Nacht und Verwandlung neu inszeniert, neue Schreckköpfe und Klänge | Kein Dreieck mehr im ganzen Spiel, und die erste Nacht hat falschen Alarm, Stille und echten Schreck |
+| 22 Hellere Verwandlung (online) | Zwei parallel gebaute Fassungen zusammengeführt | Erledigt |
+| 23 Der Film (gebaut) | Dialoge und Szenen neu geschrieben, Comicseiten durch gefilmte Einstellungen ersetzt | Jede Szene der Hauptgeschichte erfüllt die sieben Satzregeln |
+| 24 Das Blut erinnert sich | Blutstimmen, Phiolen, neues Ritual, Elixiere, Raumwege, Geflecht der fünf Mächte | Eine Tat im Dorf verändert spürbar Diener, Handel, Krieg und mindestens zwei Mächte |
+| 25 Feinschliff | Alle übrigen Szenen, Licht, Haare, Gesichter, Geschwindigkeit auf dem Handy | Jede Szene einmal angesehen und abgehakt |
 
 **Prüfung vor jedem Hochladen**
 

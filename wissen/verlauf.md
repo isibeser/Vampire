@@ -8,6 +8,8 @@ Was man nicht aus dem Code lesen kann.
 - **Echte Menschen statt gebauter Puppen:** MakeHuman-Figuren an den alten 17 Knochen (`modell.js`). Dadurch passen alle alten Bewegungen weiter.
 - **Licht wird vorher ausgerechnet** (Blender, `werkzeug/kulisse.py`) und als Lichtkarte geladen. Lampen im Spiel kommen obendrauf.
 - **Szenen dimmen das gebackene Licht** mit `A.buehne(...)`. Regel: eine Lichtquelle mit Grund, zwei Drittel des Bildes dunkel.
+- **Keine Comicseiten mehr.** Seit Fassung 23 ist alles gefilmt, `comic.js` und `bilder.js` sind gelöscht.
+- **Der Spieler sagt die Sätze des Helden selbst** (Fassung 23). So bleibt niemand lange nur Zuschauer.
 - **Eigene Namen:** Raban Scharlach (Lehrer), Jorinde Kern, Abel Zwölf, Theoderich, Adelgund, Runa Grauwinter, Thekla Amsel, Florentin Beer. Dörfer Rabenfurt, Dornhag, Salzbrunn, Moorbach.
 
 ## Lehren aus der Arbeit
@@ -22,13 +24,13 @@ Was man nicht aus dem Code lesen kann.
 - **Farbwerte in eigenen Shadern** laufen durch die Nachbearbeitung. Zu dunkel gewählte Werte verschwinden ganz.
 - **Durchsichtige Ebenen hinter Türen** müssen vor x = 7 liegen, dahinter steht eine unsichtbare Sperre.
 - **Nach jedem Umbau `node tests/tuercheck.js`.** Ein gelöschter Rest brach unbemerkt die Turmuhr im Brunnen.
+- **Der Testspieler findet Hänger, die man auf Bildern nicht sieht.** Nach Miras Enthüllung blieb die Steuerung eingefroren. Gemerkt hat es nur er.
 - **Tests sind langsam,** weil ohne Grafikkarte gerechnet wird. Kurze Skripte schreiben, zwei bis drei gleichzeitig. Spiegel im Test abschalten (`spiegel.male = () => {}`).
 
 ## Bekannte Schwächen
 
-- Reste im Comicstil: alle Aufrufe von `A.comic` und `A.wort` in den Kapiteldateien. `geschichte.js` ist frei davon.
 - Harz im Wurzelverlies sieht wie Lava aus. Kasimir hat noch die grobe alte Form.
 - Vorbereitet, aber ohne Folgen: `S.tu.weg.stunde`, `S.f.miraUhr`, `S.f.bolzen`, `S.f.zettel`, `S.f.rabanZu`, Diener `verrat` und `verziehen`.
-- Der Testspieler kennt die vier Särge (Aufgabe 18) nicht und bleibt dort stehen. Das Spiel selbst geht weiter.
+- Der Testspieler spielt die Aufgaben 0 bis 20. Kapitel danach (Aufgabe 20 bis 30, freies Spiel) kennt er im Wald nicht.
 - Vollbild und Einstellungen sind nur an nachgestellten Geräten geprüft, nicht auf echten Handys.
 - Geschwindigkeit auf echten Handys nur geschätzt. `node tests/leistung.js` zählt Zeichenaufrufe und Dreiecke.

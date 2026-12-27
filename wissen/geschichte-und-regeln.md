@@ -23,7 +23,7 @@ Die Aufgabennummer `q` steht im Spielstand unter `S.q`.
 
 | Kapitel | q | Was passiert |
 | --- | --- | --- |
-| 1 Der letzte Morgen | 0 bis 2 | Comicseite aus Moorbach. Aufwachen neben Mira, Wasser holen, Rädchen für die Spieluhr. Ansgar warnt vor Moorbach |
+| 1 Der letzte Morgen | 0 bis 2 | Vorspann im Regen von Moorbach. Aufwachen neben Mira, Wasser holen, Rädchen für die Spieluhr. Ansgar warnt vor Moorbach |
 | 2 Das Klopfen | 3 | Abendessen, Mira isst nicht. Nachts steht sie an der Tür, bevor es klopft. Der Fremde schmeichelt, sie bittet ihn herein. Beide sind weg, Spuren zum Friedhof, das erzwungene Blut, der Tod |
 | 3 Unter der Erde | 5 und 6 | Erwachen im Sarg, Verwirrung, Kasimir, der Griff der Blutklinge, Übungskampf. Man gräbt sich durch das eigene Grab hinauf. Ott, das erste Blut |
 | 4 Die Schwelle | 7 | Das eigene Haus lässt einen nicht hinein. Walburga, Miras Brief |

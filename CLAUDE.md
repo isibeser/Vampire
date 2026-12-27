@@ -23,7 +23,7 @@
 node starten.js                                   Spiel unter http://localhost:8080 (kein Internet nötig)
 python3 web/einzeln.py                            alles in einer Datei: web/nachtsiegel.html
 python3 web/seite.py web/fertige-seite            fertiger Ordner für jeden Webseiten-Anbieter
-cd tests && npm install && node tuercheck.js      schneller Test, baut alle 68 Räume
+cd tests && npm install && node tuercheck.js      schneller Test, baut alle 76 Räume
 node tests/spieltest.js 9 12                      Testspieler spielt Aufgabe 9 bis 12
 ```
 
