@@ -9,6 +9,7 @@ Ergebnisse landen in `ausgabe/`.
 | Befehl | Was er prüft | Dauer |
 | --- | --- | --- |
 | `node tuercheck.js` | Baut alle 64 Räume und meldet Türen, vor denen etwas steht | Sekunden |
+| `node einstellungstest.js [android iphone computer]` | Einstellungen und Vollbild auf drei nachgestellten Geräten, mit Bildern | 1 Minute |
 | `node speichertest.js` | Speichern, Laden, drei Plätze, Code für ein anderes Gerät | unter 1 Minute |
 | `node alte-staende.js` | Lädt 17 Stände aus Version 5 | unter 1 Minute |
 | `node leistung.js` | Zählt Zeichenaufrufe und Dreiecke je Ort | unter 1 Minute |

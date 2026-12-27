@@ -13,7 +13,8 @@
 | Datei | Aufgabe |
 | --- | --- |
 | `texte.js` | Bewohner, ihre Gedanken und Sätze, Hausregeln, Kasimirs Sprüche, Ereignisse |
-| `klang.js` | Alle Geräusche und die Musik (`Klang`, im Code meist `K`) |
+| `klang.js` | Alle Geräusche und die Musik (`Klang`, im Code meist `K`). Drei Busse (Musik, Umgebung, Geräusche) und ein Hauptregler, gesetzt mit `K.pegel({laut, musik, umgebung, effekte})` |
+| `einstellungen.js` | Einstellungen des Geräts und Vollbild. Eigener Schlüssel `nachtsiegel-einstellungen`, nicht im Spielstand. Neue Einstellung: Vorgabe in `VOR`, Zeile in `SEITEN`, Wirkung in `wirke()`. In `spiel.js` heißen die Werte `OPT`, Vibration läuft über `EI.rumms()` |
 | `effekt.js` | Nachbearbeitung: Tuschekanten, Rasterpunkte, Papier, Farbe je Ort |
 | `koerper.js` | Körpergerüst und Bewegungen der Figuren |
 | `zeug.js` | Figurentypen `W.TYP`, Baukasten `Bau`, Materialien, Himmel, Licht, Schreckgesichter |
@@ -116,4 +117,4 @@ Beim Laden wird der Stand mit `neuesSpiel()` gemischt, neue Felder bekommen dadu
 - **Schriften:** Manche Anbieter verbieten eingebettete Schriften (`data:`). Darum schreibt `web/seite.py` sie als eigene Dateien heraus.
 - **Browser-Zwischenspeicher:** Ohne neue Zahl hinter `?v=` mischt der Browser alte und neue Dateien.
 - **Kamera in engen Räumen:** Nach jeder neuen Kamerafahrt ein Bild machen, hoch und quer. Köpfe werden leicht abgeschnitten, Möbel stehen gern davor.
-- **iPhone:** `navigator.audioSession.type = "playback"` soll den Stummschalter übergehen (ab iOS 17). Safari auf dem iPhone kennt kein Vollbild für Webseiten, darum gibt es dort keinen Knopf. Ausweg: Seite zum Home-Bildschirm hinzufügen.
+- **iPhone:** `navigator.audioSession.type = "playback"` soll den Stummschalter übergehen (ab iOS 17). Das iPhone kennt kein Vollbild für Webseiten (WebKit-Fehler 310661, Stand Dezember 2026). Der Knopf „Vollbild“ zeigt dort eine Anleitung für den Home-Bildschirm. Die App hat dort einen eigenen Speicher, darum bietet die Anleitung den Code des Spielstands an. Den ganzen Bildschirm füllt sie nur mit `viewport-fit=cover` und der Statusleiste `black-translucent`. Alles am Rand braucht darum `env(safe-area-inset-…)`.

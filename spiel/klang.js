@@ -28,7 +28,7 @@ const STUECK = (() => { const H = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, H: 11 },
 // Ton: alles wird live erzeugt. Wichtig fürs iPhone: Wiedergabe-Modus, damit der Stummschalter nicht greift,
 // und Klänge oberhalb von etwa 200 Hz, weil der kleine Lautsprecher tiefere Töne kaum wiedergibt.
 window.Klang = (() => {
-  let ac, out, dry, hall, nb, lay = {}, soft = false, an = false, ruhe = 1, hoerer = { x: 0, z: 0, yaw: 0 }, stumm, dumpfF = null, dumpfV = 0, traube = [], steig = [], steigP = 0, spann = 0, stimmung = '', ereT = 3, letzteE = '';
+  let ac, out, dry, hall, nb, lay = {}, soft = false, an = false, ruhe = 1, hoerer = { x: 0, z: 0, yaw: 0 }, stumm, dumpfF = null, dumpfV = 0, haupt = null, musikB = null, umgB = null, effB = null, musikD = null, effD = null, pg = { laut: 1, musik: 1, umgebung: 1, effekte: 1 }, traube = [], steig = [], steigP = 0, spann = 0, stimmung = '', ereT = 3, letzteE = '';
   const now = () => ac.currentTime, R = Math.random, pick = a => a[R() * a.length | 0];
   function wav() { const n = 4000, b = new Uint8Array(44 + n), v = new DataView(b.buffer), s = (o, t) => [...t].forEach((c, i) => b[o + i] = c.charCodeAt(0)); s(0, 'RIFF'); v.setUint32(4, 36 + n, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); s(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44); let t = ''; b.forEach(q => t += String.fromCharCode(q)); return 'data:audio/wav;base64,' + btoa(t); }
   function start(ctx) {
@@ -37,11 +37,11 @@ window.Klang = (() => {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC && !ctx) return;
     ac = ctx || new AC(); if (!ctx) ac.resume(); an = true;
     const comp = ac.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 5; comp.attack.value = .004; comp.release.value = .22;
-    out = ac.createGain(); out.gain.value = 1.9; dumpfF = ac.createBiquadFilter(); dumpfF.type = 'lowpass'; dumpfF.frequency.value = 19000; dumpfF.Q.value = .4; out.connect(dumpfF); dumpfF.connect(comp); const grenze = ac.createWaveShaper(), ku = new Float32Array(1025); for (let i = 0; i < 1025; i++) ku[i] = Math.tanh((i / 512 - 1) * 1.6) * .9; grenze.curve = ku; comp.connect(grenze); grenze.connect(ac.destination); dry = ac.createGain(); dry.connect(out);
+    out = ac.createGain(); out.gain.value = 1.9; dumpfF = ac.createBiquadFilter(); dumpfF.type = 'lowpass'; dumpfF.frequency.value = 19000; dumpfF.Q.value = .4; out.connect(dumpfF); dumpfF.connect(comp); const grenze = ac.createWaveShaper(), ku = new Float32Array(1025); for (let i = 0; i < 1025; i++) ku[i] = Math.tanh((i / 512 - 1) * 1.6) * .9; grenze.curve = ku; comp.connect(grenze); haupt = ac.createGain(); grenze.connect(haupt); haupt.connect(ac.destination); [musikB, umgB, effB] = [0, 0, 0].map(() => { const g = ac.createGain(); g.connect(out); return g; }); dry = effD = ac.createGain(); dry.connect(effB); musikD = ac.createGain(); musikD.connect(musikB); pegel(null, true);
     nb = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = R() * 2 - 1;
     const ir = ac.createBuffer(2, ac.sampleRate * 3.6, ac.sampleRate); for (let c = 0; c < 2; c++) { const q = ir.getChannelData(c); let v = 0; for (let i = 0; i < q.length; i++) { const f = i / q.length; v += ((R() * 2 - 1) - v) * (.85 - .72 * f); q[i] = v * Math.pow(1 - f, 2.7) * 1.25; } }
-    const cv = ac.createConvolver(); cv.buffer = ir; hall = ac.createGain(); hall.gain.value = .22; dry.connect(hall); hall.connect(cv); cv.connect(out);
-    const layer = (n, v) => { const g = ac.createGain(); g.gain.value = v; g.connect(out); lay[n] = g; return g; };
+    const cv = ac.createConvolver(); cv.buffer = ir; hall = ac.createGain(); hall.gain.value = .22; effB.connect(hall); musikB.connect(hall); hall.connect(cv); cv.connect(out);
+    const layer = (n, v) => { const g = ac.createGain(); g.gain.value = v; g.connect(['wind', 'regen', 'gruft'].includes(n) ? umgB : musikB); lay[n] = g; return g; };
     const rausch = (z, type, f, q, lfo, tiefe) => { const s = ac.createBufferSource(); s.buffer = nb; s.loop = true; const b = ac.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; if (lfo) { const l = ac.createOscillator(), g = ac.createGain(); l.frequency.value = lfo; g.gain.value = tiefe; l.connect(g); g.connect(b.frequency); l.start(); } s.connect(b); b.connect(z); s.start(0, R() * 2); };
     const w = layer('wind', .1); rausch(w, 'bandpass', 420, 2.2, .07, 210); rausch(w, 'bandpass', 950, 9, .11, 330);
     const rg = layer('regen', 0); rausch(rg, 'highpass', 1700, .3); rausch(rg, 'bandpass', 700, .5);
@@ -58,6 +58,8 @@ window.Klang = (() => {
     // Chor
     const ch = layer('chor', 0); for (const [f, v] of [[220, .1], [261.6, .08], [311.1, .08], [329.6, .05]]) for (const [fo, q] of [[620, 7], [1050, 9]]) { const b = ac.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = fo; b.Q.value = q; b.connect(ch); ton(b, 'sawtooth', f, v * 4, R() * 12 - 6, .13 + R() * .1); }
   }
+  // Lautstärken aus den Einstellungen, 0 bis 1. Das Ohr hört Lautstärke nicht gleichmäßig, darum im Quadrat
+  function pegel(o, gleich) { Object.assign(pg, o); if (!haupt) return; for (const [g, v] of [[haupt, pg.laut], [musikB, pg.musik], [umgB, pg.umgebung], [effB, pg.effekte]]) gleich ? g.gain.value = v * v : g.gain.setTargetAtTime(v * v, now(), .05); }
   const ziel = (n, v, t = .8) => { if (an && lay[n]) lay[n].gain.setTargetAtTime(v * ruhe, now(), t); };
   // Rauheit: schnelles Zittern der Lautstärke zwischen 30 und 150 Hz. Das hören Menschen als Schrei, auch wenn niemand schreit.
   function rau(f0, f1, dur, vol, hz = 70, delay = 0, z, type = 'sawtooth') { if (!an) return; const o = ac.createOscillator(), g = ac.createGain(), m = ac.createOscillator(), mg = ac.createGain(), am = ac.createGain(), t = now() + delay; o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur); m.type = 'square'; m.frequency.setValueAtTime(hz, t); m.frequency.linearRampToValueAtTime(hz * (.7 + R() * .7), t + dur); mg.gain.value = .45; am.gain.value = .55; m.connect(mg); mg.connect(am.gain); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012); g.gain.setValueAtTime(vol, t + dur * .55); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(am); am.connect(g); g.connect(z || dry); o.start(t); m.start(t); o.stop(t + dur + .05); m.stop(t + dur + .05); }
@@ -92,8 +94,8 @@ window.Klang = (() => {
   const AH = [[800, 6, 3], [1250, 8, 2], [2900, 9, 1]], OH = [[480, 7, 3], [850, 8, 2], [2600, 9, .6]];
   const LIED = [[659.3, 0], [587.3, .5], [523.3, 1], [587.3, 1.5], [659.3, 2], [784, 2.5], [622.3, 3.2], [587.3, 4], [523.3, 4.5], [587.3, 5], [493.9, 5.6], [523.3, 6.9]];
   const O = p => an ? ort(p) : null;
-  return {
-    start, set soft(v) { soft = v; }, pause() { ac && ac.suspend?.(); }, resume() { ac && ac.state !== 'running' && ac.resume?.(); }, get laeuft() { return !!ac && ac.state === 'running'; },
+  const KL = {
+    start, pegel, set soft(v) { soft = v; }, pause() { ac && ac.suspend?.(); }, resume() { ac && ac.state !== 'running' && ac.resume?.(); }, get laeuft() { return !!ac && ac.state === 'running'; },
     hoere(x, z, yaw) { hoerer = { x, z, yaw }; },
     welt(o) { for (const k in o) ziel(k, o[k]); }, stille(v) { ruhe = v; if (an) { for (const k in lay) lay[k].gain.setTargetAtTime(v < .5 ? 0 : lay[k].gain.value, now(), .25); } }, hall(v) { hall && hall.gain.setTargetAtTime(v, now(), .5); },
     step(v = 1, art = 'erde', p) { const z = O(p); if (art === 'holz') { noise('bandpass', 380, 180, 3, .1, .5 * v, 0, .005, z); tone('sine', 150, 90, .08, .25 * v, 0, .004, z); } else if (art === 'stein') { noise('bandpass', 1400, 700, 2, .07, .3 * v, 0, .003, z); noise('lowpass', 500, 200, 1, .1, .3 * v, 0, .004, z); } else { noise('bandpass', 850, 380, 1.1, .13, .34 * v, 0, .02, z); noise('highpass', 2600, 3500, 1, .07, .05 * v, .03, .01, z); } },
@@ -222,4 +224,7 @@ window.Klang = (() => {
       if ((ereT -= dt) > 0 || ruhe < .5 || dumpfV > .5) return; ereT = 5 + R() * (13 - 8 * s); const p = { x: hoerer.x + (R() - .5) * 26, z: hoerer.z + (R() - .5) * 26 }, L = { mine: ['metall', 'metall', 'schleifen', 'traube', 'gelenk'], gruft: ['phon', 'traube', 'stein', 'stoehnen', 'ohr'], brunnen: ['phon', 'tropf', 'phon', 'traube', 'stimme'], altar: ['schleifen', 'traube', 'stimme', 'ohr'], wurzel: ['knarren', 'knarren', 'tropf', 'stimme', 'traube', 'gelenk'], schrein: ['phon', 'stimme', 'traube', 'herz'], wald: ['knarren', 'phon', 'gelenk', 'traube', 'stimme'], moor: ['phon', 'stimme', 'traube', 'tropf', 'stoehnen'], friedhof: ['knarren', 'traube', 'stimme', 'stein', 'phon'], hof: ['knarren', 'phon', 'traube', 'metall'], haus: ['knarren', 'knarren', 'phon'], dorf: ['knarren', 'phon', 'traube'], tag: ['knarren'] }[was] || ['phon', 'traube']; let w = pick(L); if (w === letzteE) w = pick(L); letzteE = w; const z = ort(p), q = .5 + s * .6;
       if (w === 'metall') { metall(.55 * q, z); if (R() < .4) metall(.3 * q, z, .9 + R()); } if (w === 'schleifen') schleifen(.5 * q, z, 0, 1.4 + R()); if (w === 'traube') schwell(pick([185, 208, 233, 277, 311]), 5 + R() * 3, .34 * q, 0, null, 6); if (w === 'phon') phon(pick([277, 311, 370, 415, 466, 554]), 3 + R() * 2, .07 * q, 0, z); if (w === 'stein') this.stein(p); if (w === 'stoehnen') this.stoehnen(p); if (w === 'ohr' && s > .45) this.ohr(R() < .5 ? -1 : 1); if (w === 'tropf') { this.tropf(p); setTimeout(() => this.tropf(p), 700); } if (w === 'stimme') this.whisper(p); if (w === 'gelenk') this.gelenk(p, 4 + R() * 4 | 0); if (w === 'knarren') this.knarren(p); if (w === 'herz') this.heart(.4); }
   };
+  // Alles, was Melodie ist, läuft über den Musikregler
+  for (const n of ['musik', 'spieluhr', 'leier', 'hum', 'traube', 'geloest', 'macht']) { const f = KL[n]; KL[n] = function (...a) { if (!musikD) return f.apply(this, a); dry = musikD; try { return f.apply(this, a); } finally { dry = effD; } }; }
+  return KL;
 })();

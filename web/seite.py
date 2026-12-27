@@ -23,7 +23,7 @@ from pathlib import Path
 
 FASSUNG = 20
 FASSUNG_SCHRIFT = 7  # ebenso, wenn sich schrift.css aendert
-ANZAHL = 45          # so viele Skripte stehen in index.html, bei einer neuen Datei erhoehen
+ANZAHL = 47          # so viele Skripte stehen in index.html, bei einer neuen Datei erhoehen
 
 WEB = Path(__file__).resolve().parent
 SPIEL = WEB.parent / 'spiel'
@@ -54,7 +54,7 @@ kopf = f'''<meta name="description" content="Ein gezeichnetes Vampir-Horror-Aben
 <meta property="og:description" content="Nach dem Dunkelwerden macht man nicht auf.">
 ''' + (f'<meta property="og:image" content="{adresse}/vorschau.jpg">\n' if adresse else '') + f'''<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nachtsiegel">
 <link rel="manifest" href="{W}manifest.webmanifest">
 <link rel="icon" href="{W}symbol-192.png">
@@ -108,6 +108,6 @@ schreibe('schrift.css', css)
 start = '/' if a.higgsfield else './'
 schreibe('manifest.webmanifest', json.dumps({
     'name': 'Nachtsiegel', 'short_name': 'Nachtsiegel', 'lang': 'de', 'start_url': start, 'scope': start,
-    'display': 'fullscreen', 'background_color': '#0b1116', 'theme_color': '#0b1116',
+    'id': start, 'display': 'fullscreen', 'display_override': ['fullscreen', 'standalone'], 'orientation': 'any', 'background_color': '#0b1116', 'theme_color': '#0b1116',
     'icons': [{'src': f'{W}symbol-{g}.png', 'sizes': f'{g}x{g}', 'type': 'image/png'} for g in (192, 512)]}))
 print(f'{a.ziel}: {len(list(a.ziel.iterdir()))} Dateien')

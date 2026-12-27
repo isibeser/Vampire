@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Nachtsiegel</title>
 <meta name="claude:search" content="Nachtsiegel is a German-language 3D vampire horror adventure for phone and desktop, told in soft painted moonlight and woven tapestries. A clockmaker loses his wife to a polite stranger, wakes as a vampire and explores a dense valley with dungeons, rune magic, mind reading, drinking and turning villagers, a castle to build and lane battles to fight. Twelve chapters, a secret to uncover, three endings.">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="schrift.css">
 <style>
 :root{color-scheme:dark;--bone:#ece4d2;--dim:#a9a696;--red:#d01f38;--deep:#0b1116;--slab:#131c22;--edge:#33434a;--ring:#7fc4cf}
@@ -84,7 +84,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 #title .chk input{width:22px;height:22px;accent-color:var(--red);flex:none}
 #title button{background:var(--red);font-weight:700;font-size:18px;min-height:52px}
 #title button.second{background:#22303a}
-@media(max-width:520px){#voll2{display:none}}
+
 @media(max-height:520px){#title{padding-top:12px;padding-bottom:12px}#title h1{font-size:42px}#title .low{width:min(100%,680px);grid-template-columns:1fr 1fr;gap:7px 12px;align-items:end}#title .low>p,#go:has(+#cont[hidden]){grid-column:1/-1}#acts{grid-auto-flow:row}#quest{max-width:38vw}#noise{bottom:30px}#banner{font-size:36px}}
 #hud.verlies #bRing,#hud.verlies #bSusp,#hud.verlies #eye,#hud.szene #bars,#hud.szene #acts,#hud.szene #top,#hud.szene #quest,#hud.szene #eye,#hud.szene #marks{display:none}
 #erz.ged{font-style:italic;color:#d6e2e4}
@@ -217,6 +217,30 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 #abend{position:absolute;left:50%;top:46%;transform:translateX(-50%);width:max-content;max-width:min(86vw,420px);padding:9px 16px;border-radius:5px;background:#0a1015d9;box-shadow:0 0 0 1px var(--edge);text-align:center;font-size:16px;line-height:1.45;opacity:0;transition:opacity .5s}#abend.an{opacity:1}#hud.szene #abend,#hud.krieg #abend{display:none}
 #msg.tief{top:calc(29% + 104px)}
 #title{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}#title>h1{flex:none;margin-bottom:14px}#title .low{flex:none}#title *{touch-action:pan-y}#frueher{display:grid;gap:9px}#frueher summary{list-style:none;text-align:center;min-height:44px;line-height:44px;border:1px solid #f1eadb33;border-radius:28px;font-size:17px;color:#d9d3c2;cursor:pointer}#frueher summary::-webkit-details-marker{display:none}#frueher summary::after{content:' ▾'}#frueher[open] summary::after{content:' ▴'}#frueher button{width:100%;margin-top:9px}
+/* Einstellungen */
+#top #zahn{padding:0 11px;display:grid;place-items:center}#zahn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.zwei_{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.regler{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;padding:10px 2px 6px;font-size:18px}.regler output{color:var(--gold);font-variant-numeric:tabular-nums}.regler input{grid-column:1/-1;appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;touch-action:pan-y;cursor:pointer}
+.regler input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--f,50%),#ffffff26 var(--f,50%))}.regler input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#f3ead6;box-shadow:0 2px 10px #000a}
+.regler input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--f,50%),#ffffff26 var(--f,50%))}.regler input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#f3ead6}
+.opt.schalter{display:flex;align-items:center;justify-content:space-between;gap:14px}.schalter i{flex:none;position:relative;width:50px;height:28px;border-radius:14px;background:#ffffff26;transition:background .18s}.schalter i:before{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#f3ead6;transition:transform .18s}.schalter[aria-checked=true] i{background:var(--gold)}.schalter[aria-checked=true] i:before{transform:translateX(22px);background:#15110a}
+.wahl_{padding:12px 2px 4px;font-size:18px}.wahl_>div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:8px}.wahl_ button{background:#ffffff12;border-radius:10px;padding:0 3px;font-size:clamp(13px,3.9vw,17px)}.wahl_ button[aria-checked=true]{background:var(--gold);color:#15110a;font-weight:700}.wahl_ small{display:block;margin-top:6px;color:#b9b7a8;font-size:15px}
+.schritte{margin:0 0 14px;padding-left:26px;display:grid;gap:12px;font-size:18px;line-height:1.4}.schritte li::marker{color:var(--gold);font-weight:700}.zei{width:23px;height:23px;vertical-align:-6px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.zei.voll_{fill:var(--gold);stroke:none}
+.tasten{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:4px 0 12px;font-size:16px}.tasten dt{color:var(--gold)}.tasten dd{margin:0}
+#sheet .opt.bleib{background:#0d0f16;box-shadow:0 13px 0 9px #0c0d13}
+/* Sichere Ränder: Aussparung, runde Ecken, Leiste unten. Der Stock und die Marken rechnen in Bildschirmpunkten, darum fest am Fenster */
+#hud{inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}#stick{position:fixed}#marks{position:fixed;inset:0}
+#panel{z-index:3;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#title{padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+/* Feste Plätze: die Klinge immer in der Ecke unter dem Daumen */
+#wechsel{grid-area:1/1}#zielen{grid-area:1/2}#wz{grid-area:2/1}#roll{grid-area:2/2}#hit{grid-area:3/2}
+/* Linkshänder: Knöpfe links, laufen rechts */
+.links #acts{right:auto;left:14px;justify-items:start}.links #acts .feld{direction:rtl;justify-self:start}.links #acts button{direction:ltr}.links #acts .row{flex-direction:row-reverse}
+.grosseKn #acts{zoom:1.18}
+@media(max-height:520px){.grosseKn #acts{zoom:1.1}.links #quest,.links #vorrat{margin-left:min(230px,28vw)}}
+/* Schriftgröße */
+.schrift1 #rede{font-size:24px}.schrift1 #erz,.schrift1 #msg{font-size:23px}.schrift1 #erz.innen{font-size:32px}.schrift1 #quest{font-size:19px}.schrift1 #sheet,.schrift1 .opt{font-size:21px}.schrift1 #sheet .sub,.schrift1 .opt small,.schrift1 .auf small,.schrift1 .platz small,.schrift1 .wahl_ small{font-size:18px}.schrift1 .regler,.schrift1 .wahl_,.schrift1 .schritte{font-size:20px}.schrift1 #tat{font-size:26px}
+.schrift2 #rede{font-size:28px}.schrift2 #erz,.schrift2 #msg{font-size:27px}.schrift2 #erz.innen{font-size:36px}.schrift2 #quest{font-size:22px}.schrift2 #sheet,.schrift2 .opt{font-size:24px}.schrift2 #sheet .sub,.schrift2 .opt small,.schrift2 .auf small,.schrift2 .platz small,.schrift2 .wahl_ small{font-size:21px}.schrift2 .regler,.schrift2 .wahl_,.schrift2 .schritte{font-size:23px}.schrift2 #tat{font-size:29px}
 </style>
 </head>
 <body>
@@ -230,7 +254,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
   <div id="lage" hidden></div>
   <div id="quest"></div>
   <div id="vorrat"></div>
-  <div id="top"><div id="when"></div><button id="voll2" hidden>Vollbild</button><button id="menu">Menü</button></div>
+  <div id="top"><div id="when"></div><button id="zahn" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button><button id="menu">Menü</button></div>
   <div id="mini" hidden aria-hidden="true"><canvas width="200" height="200"></canvas></div>
   <button id="rat" class="klein" hidden>Kasimir fragen</button>
   <div id="marks"></div><div id="sicher" aria-hidden="true">Gespeichert</div>
@@ -274,7 +298,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
     <label for="nm">Dein Name<input id="nm" type="text" maxlength="16" value="Valerian" autocomplete="off"></label>
     <div class="grad" role="radiogroup" aria-label="Schwierigkeit"><label><input type="radio" name="sw" value="erz"><span>Erzählung</span></label><label><input type="radio" name="sw" value="nacht" checked><span>Nacht</span></label><label><input type="radio" name="sw" value="alb"><span>Albtraum</span></label></div>
     <div class="two"><label class="chk" for="soft"><input id="soft" type="checkbox">Sanfte Schrecken</label><label class="chk" for="ohne"><input id="ohne" type="checkbox">Anfang überspringen</label></div>
-    <div class="two"><button id="ton" class="second">Ton testen</button><button id="voll" class="second" hidden>Vollbild</button></div>
+    <div class="two"><button id="einst" class="second">Einstellungen</button><button id="voll" class="second">Vollbild</button></div>
+    <p id="titelMsg" role="status" hidden></p>
     <button id="go" disabled>Lädt …</button>
     <button id="cont" class="second" hidden>Weiterspielen</button>
     <button id="probe9" class="second">Neu: Das Finale<small style="display:block">Vier Särge, der letzte Kampf und sechs Enden. Verrät alles! Wird nicht gespeichert</small></button>
@@ -318,6 +343,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 <script src="erinnerung.js"></script>
 <script src="stimmung.js"></script>
 <script src="erstenacht.js"></script>
+<script src="verwandlung.js"></script>
 <script src="geschichte.js"></script>
 <script src="rabenfurt.js"></script>
 <script src="wahrheit.js"></script>
@@ -336,6 +362,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 <script src="kulissenliste.js"></script>
 <script src="kulisse.js"></script>
 <script src="dinge.js"></script>
+<script src="einstellungen.js"></script>
 <script src="spiel.js"></script>
 </body>
 </html>

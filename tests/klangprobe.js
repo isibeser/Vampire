@@ -1,5 +1,5 @@
 const { chromium } = require('playwright'); const fs=require('fs');
-(async()=>{ const b=await chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium' }); const p=await b.newPage(); await p.setContent('<html></html>'); await p.addScriptTag({content:fs.readFileSync('/home/user/werk/nachtsiegel/spiel/klang.js','utf8')});
+(async()=>{ const b=await chromium.launch(require('./umgebung.js').CHROME ? { executablePath: require('./umgebung.js').CHROME } : {}); const p=await b.newPage(); await p.setContent('<html></html>'); await p.addScriptTag({content:fs.readFileSync(require('path').join(__dirname,'..','spiel','klang.js'),'utf8')});
 const r=await p.evaluate(async(l)=>{const aus={};for(const [n,a] of l){const src=document.createElement('script');const c=new OfflineAudioContext(1,44100*2,44100);
  // frische Instanz
  const code=[...document.scripts].map(s=>s.textContent).find(t=>t.includes('window.Klang')); const K=(new Function('window','document','navigator',code+';return window.Klang;'))({},document,navigator); K.start(c); K.stille(0); try{K[n](...a);}catch(e){aus[n+a]='ERR '+e.message;continue;} const buf=await c.startRendering(),d=buf.getChannelData(0); const env=[],w=4410; for(let i=0;i<d.length;i+=w){let s=0;for(let j=0;j<w;j++)s+=d[i+j]**2;env.push(+Math.sqrt(s/w).toFixed(3));}
