@@ -53,7 +53,7 @@ window.baueGeschichte = function (A) {
   function kamera(q) {
     if (!q) { G.kam = null; G.ich = false; G.fov = 0; cv.neu = 1; A.hud(); return; }
     if (!G.kam) A.hud(); if (!q.weich || !G.kam) RK.neu = 1; G.ich = !!q.ich; G.fov = q.f || 44;
-    G.kam = (cam, dt) => { const p = q.p(), z = q.z(), k = RK.neu ? 1 : Math.min(1, dt * (q.weich || 9)), a = q.atem || 0; for (let i = 0; i < 3; i++) { RK.p[i] += (p[i] - RK.p[i]) * k; RK.z[i] += (z[i] - RK.z[i]) * k; } RK.r += ((q.r || 0) - RK.r) * k; RK.neu = 0; const w = A.soft ? 0 : cv.shake * .1; cam.position.set(RK.p[0] + A.rnd(-w, w), RK.p[1] + Math.sin(t * 1.5) * a, RK.p[2] + A.rnd(-w, w)); cam.lookAt(RK.z[0], RK.z[1] + Math.sin(t * 1.1) * a * 1.4, RK.z[2]); cam.rotateZ(RK.r + Math.sin(t * .8) * a); };
+    G.kam = (cam, dt) => { const p = q.p(), z = q.z(), k = RK.neu ? 1 : Math.min(1, dt * (q.weich || 9)), a = q.atem || 0; for (let i = 0; i < 3; i++) { RK.p[i] += (p[i] - RK.p[i]) * k; RK.z[i] += (z[i] - RK.z[i]) * k; } RK.r += ((q.r || 0) - RK.r) * k; RK.neu = 0; const w = A.soft ? 0 : cv.shake * .1; cam.position.set(RK.p[0] + A.rnd(-w, w), RK.p[1] + Math.sin(t * 1.5) * a, RK.p[2] + A.rnd(-w, w)); cam.lookAt(RK.z[0], RK.z[1] + Math.sin(t * 1.1) * a * 1.4, RK.z[2]); cam.rotateZ(RK.r + Math.sin(t * .8) * a); const e = Math.hypot(RK.p[0] - RK.z[0], RK.p[1] - RK.z[1], RK.p[2] - RK.z[2]); G.scharf = q.scharf ?? (e < 1.2 ? e : 0); };
   }
   const folge = (...l) => { let s = 0; for (const [d, f] of l) { s += d; spaeter(s, f); } }, sp = (w, t, f) => ({ w, t, f }), Mo = (t, f) => sp('Mira', t, f), Fo = (t, f) => sp('Der Fremde', t, f);
   const bett = () => { const [x, z] = pos(1, 1); return { x, z, ich: x - .42, sie: x + .42 }; };
