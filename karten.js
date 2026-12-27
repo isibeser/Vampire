@@ -141,6 +141,20 @@ window.KARTEN = {
         '#k.........k#',
         '######Λ######'],
         o: { T: ['thron'], B: ['regal'], S: ['ruhe'], R: ['runentisch'], D: ['dach'] } },
+      // Zweiter Sitz: der Saal hoch oben auf Krähenfels. Kein Weg führt hinein, nur der Flug über das Dach
+      kraehenfels: { n: 'Krähenfels', stil: 'halle', k: [2, -1], fern: 1, m: [
+        '###############',
+        '#k...B.T.B...k#',
+        '#.............#',
+        '#..s.......s..#',
+        '#.............#',
+        '#S...........D#',
+        '#.............#',
+        '#..s.......s..#',
+        '#.............#',
+        '#k...........k#',
+        '###############'],
+        o: { T: ['thron'], B: ['regal'], S: ['ruhe'], D: ['dach'] } },
       // Dornhag und der Rückweg: nur über Raban zu erreichen, darum ohne Weg auf der Karte
       dornhag: { n: 'Dornhag', stil: 'dorf', k: [3, 0], fern: 1, m: [
         '############################',

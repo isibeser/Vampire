@@ -128,5 +128,5 @@ window.baueHandel = function (A, G, H) {
   // ---------- Anschluss ----------
   { const a = G.bevoelkern; G.bevoelkern = k => { a(k); if (!offen() || O().id !== 'welt') return; if (k === 'dorf') platz(); if (k === 'schmiede') lager(); }; }
   { const a = G.person; G.person = e => e.haendler ? [e.n, () => hin(e.haendler)] : e.silber ? null : a(e); } { const a = G.schritt; G.schritt = dt => { a(dt); schritt(dt); }; } { const a = G.phaseNeu; G.phaseNeu = () => { a?.(); if (S().phase === 'nacht') abend(); }; } { const a = G.lade; G.lade = () => { h(); el.classList.remove('an'); karteT = 0; a(); }; }
-  G.handel = { get h() { return h(); }, preis, kaufpreis, summe, verkaufe, kaufe, trinke, eigen, abend, stufe, stiehl, markt, silberBlatt, keller, hin, WARE, r };
+  G.handel = { zeigen, get h() { return h(); }, preis, kaufpreis, summe, verkaufe, kaufe, trinke, eigen, abend, stufe, stiehl, markt, silberBlatt, keller, hin, WARE, r };
 };
