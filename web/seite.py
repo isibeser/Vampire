@@ -21,9 +21,9 @@ import re
 import shutil
 from pathlib import Path
 
-FASSUNG = 20
+FASSUNG = 21
 FASSUNG_SCHRIFT = 7  # ebenso, wenn sich schrift.css aendert
-ANZAHL = 45          # so viele Skripte stehen in index.html, bei einer neuen Datei erhoehen
+ANZAHL = 46          # so viele Skripte stehen in index.html, bei einer neuen Datei erhoehen
 
 WEB = Path(__file__).resolve().parent
 SPIEL = WEB.parent / 'spiel'
