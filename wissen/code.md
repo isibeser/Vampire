@@ -29,6 +29,7 @@
 | `erinnerung.js` | Sieben Erinnerungen, drei Träume, Namen im letzten Kampf, die drei Enden |
 | `stimmung.js` | Wetter, Nebel, Gegnerlager, Blutmond |
 | `geschichte.js` | Hauptaufgaben (`SCHRITT`), Kapitel (`KAP`), Szenen, Nebenaufgaben |
+| `erstenacht.js`, `verwandlung.js`, `erwachen.js`, `vorspann.js` | Die gefilmten Szenen vom Vorspann bis zur eigenen Tür. Jede Datei gibt ihre Bilder einzeln zurück (`G.ersteNacht`, `G.verwandlung`, `G.wiederkehr`, `G.vorspann`) und bekommt eine Funktion, mit der es danach weitergeht |
 | `rabenfurt.js` | Kapitel 5, Nachtbericht, Dorfbrett, Hunde und Fieber |
 | `wahrheit.js` | Miras Geheimnis: Hinweise, Enthüllung, Wiedersehen, letzte Tür |
 | `burg.js` | Gebäude, Diener, Aufgaben, Eroberungen, Schlachten |
@@ -118,3 +119,15 @@ Beim Laden wird der Stand mit `neuesSpiel()` gemischt, neue Felder bekommen dadu
 - **Browser-Zwischenspeicher:** Ohne neue Zahl hinter `?v=` mischt der Browser alte und neue Dateien.
 - **Kamera in engen Räumen:** Nach jeder neuen Kamerafahrt ein Bild machen, hoch und quer. Köpfe werden leicht abgeschnitten, Möbel stehen gern davor.
 - **iPhone:** `navigator.audioSession.type = "playback"` soll den Stummschalter übergehen (ab iOS 17). Das iPhone kennt kein Vollbild für Webseiten (WebKit-Fehler 310661, Stand Dezember 2026). Der Knopf „Vollbild“ zeigt dort eine Anleitung für den Home-Bildschirm. Die App hat dort einen eigenen Speicher, darum bietet die Anleitung den Code des Spielstands an. Den ganzen Bildschirm füllt sie nur mit `viewport-fit=cover` und der Statusleiste `black-translucent`. Alles am Rand braucht darum `env(safe-area-inset-…)`.
+
+## Gefilmte Szenen: was man wissen muss
+
+- **Hände:** `W.sk.haende(fig, {naegel, detail})` gibt einer Figur Finger. Danach `fig.haende({griffR, griffL, zeigR, zeigL})` von 0 (offen) bis 1 (Faust).
+- **Arm an einen Ort führen:** `fig.hin = { R: { o: [x, y, z], fi: Richtung der Finger, ha: Richtung der Handfläche, el: Richtung des Ellbogens, elle: Drehung 0 bis 1 } }`, für links `L`. Ist der Ort zu weit weg, bleibt der Arm gestreckt davor stehen. Am Ende `fig.hin = null`.
+- **Umhang aus:** `fig.tuchAn = false`, sonst liegt er im Liegen als Fetzen herum. Danach `fig.tuch.neu()`.
+- **Schärfe:** Unter 1,2 Metern stellt `kamera()` selbst auf das Blickziel scharf (`G.scharf`). Mit `scharf: 1.9` lässt sich die Entfernung vorgeben.
+- **Szenenlampe:** Nur die zehn stärksten Lampen nahe am Helden leuchten. `lampe.wichtig = 9` setzt eine Lampe immer durch, danach `A.lichtNeu()`.
+- **Laden abwarten:** Solange die Kulisse eines Raums noch lädt, ist das Bild schwarz. `geladen(f)` in `geschichte.js` wartet darauf, höchstens eine halbe Minute.
+- **Kasimir spricht, die Kamera bleibt:** `bleib: 1` am Satz.
+- **Beißhaltung des Helden:** `G.beisst = true` hält sie, sonst räumt `spiel.js` sie in jedem Bild weg.
+- **Nicht speichern:** `S.nichtSpeichern = 1`, danach löschen. Der Vorspann nutzt das, weil er kurz in einem anderen Raum spielt.

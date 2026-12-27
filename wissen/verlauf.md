@@ -26,9 +26,9 @@ Was man nicht aus dem Code lesen kann.
 
 ## Bekannte Schwächen
 
-- Verwandlung in der Gruft: noch alte Bänder, Kugelwunden und Comicwörter (nächster Schritt).
-- Reste im Comicstil: alle Aufrufe von `A.comic` und `A.wort` in `geschichte.js` und den Kapiteldateien.
+- Reste im Comicstil: alle Aufrufe von `A.comic` und `A.wort` in den Kapiteldateien. `geschichte.js` ist frei davon.
 - Harz im Wurzelverlies sieht wie Lava aus. Kasimir hat noch die grobe alte Form.
 - Vorbereitet, aber ohne Folgen: `S.tu.weg.stunde`, `S.f.miraUhr`, `S.f.bolzen`, `S.f.zettel`, `S.f.rabanZu`, Diener `verrat` und `verziehen`.
-- Der Kampf ist nach dem neuen Blut noch nicht neu geprüft (`tests/kampfprobe.js`), alte Stände nur für Aufgabe 12 und 20.
+- Der Testspieler kennt die vier Särge (Aufgabe 18) nicht und bleibt dort stehen. Das Spiel selbst geht weiter.
+- Vollbild und Einstellungen sind nur an nachgestellten Geräten geprüft, nicht auf echten Handys.
 - Geschwindigkeit auf echten Handys nur geschätzt. `node tests/leistung.js` zählt Zeichenaufrufe und Dreiecke.

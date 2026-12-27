@@ -1,12 +1,10 @@
 // Nach dem Tod: das Erwachen im Sarg, der Weg durch die Erde, der erste Biss und die eigene Stube hinter der Schwelle.
 // Alles gefilmt, keine Comicseiten. Jede Szene bekommt am Ende eine Funktion, die in geschichte.js weitermacht.
 window.baueErwachen = function (A, G, H) {
-  const { THREE, W, K, P, denkt, spaeter } = A, { kamera, folge, teil, puls } = H, O = () => A.ort, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => v < a ? a : v > b ? b : v, glatt = k => (k = clamp(k, 0, 1), k * k * (3 - 2 * k)), lerp = (a, b, k) => a + (b - a) * k, hoch = () => innerHeight > innerWidth;
+  const { THREE, W, K, P, denkt, spaeter } = A, { kamera, folge, geladen, teil, puls } = H, O = () => A.ort, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => v < a ? a : v > b ? b : v, glatt = k => (k = clamp(k, 0, 1), k * k * (3 - 2 * k)), lerp = (a, b, k) => a + (b - a) * k, hoch = () => innerHeight > innerWidth;
   let n = {}, t = 0;
   // Gesicht und Finger gleiten zu ihrem Ziel, statt zu springen
   function gesicht(f) { n.g = { ...(n.g || {}), ...f }; n.gj ||= { ...f }; W.sk.miene(P.fig, n.gj); }
-  // Solange die Kulisse noch lädt, bleibt das Bild schwarz. Eine Einstellung darf erst danach beginnen
-  const bereit = f => { if (O().kul?.wart) spaeter(.15, () => bereit(f)); else f(); };
   const finger = f => { n.f = { ...(n.f || {}), ...f }; };
   const frei = () => { P.fig.hin = null; P.fig.tuchAn = true; W.sk.miene(P.fig, { lider: 0, kiefer: 0, schreck: 0, zorn: 0 }); P.fig.haende?.({ griffR: 0, griffL: 0 }); };
   function lampe(x, y, z, int, farbe = 0x8fc6e8) { const l = n.l ||= O().lampe(x, y, z, farbe, 0, 5, 0); Object.assign(l, { x, y, z, int, color: farbe, aus: int <= .01, wichtig: 9 }); A.lichtNeu(); }
@@ -19,7 +17,7 @@ window.baueErwachen = function (A, G, H) {
     K.dumpf(.9, .01); K.stille(0); A.zustand('bleich', .7, 9, 1); A.zustand('doppel', 0, 9, 1); G.taumel = 0; A.buehne({ karte: 0, lampe: 0, mond: 0, umgeb: .03 }, 9, 1); A.finsterJetzt(1); A.lid(0, 9, 1); K.phon(185, 4, .06);
     const oben = o => kamera({ p: () => [cx, .5, cz - .62], z: () => [cx + .06, 1.3, cz - .35], ich: 1, f: hoch() ? 74 : 62, atem: .006, ...o });
     spaeter(1.0, () => denkt('Meine Augen sind offen. Es macht keinen Unterschied.', 2.6));
-    spaeter(3.7, () => bereit(() => folge([0, () => { lampe(cx + .40, ky + .34, kz + .10, 2.6); n.sz = .8; kamera({ p: () => [cx + .10, ky + .56, kz + .06], z: () => [cx + .10, ky, kz + .03], f: hoch() ? 62 : 40, atem: .003, r: .10 }); A.finster(0); }],
+    spaeter(3.7, () => geladen(() => folge([0, () => { lampe(cx + .40, ky + .34, kz + .10, 2.6); n.sz = .8; kamera({ p: () => [cx + .10, ky + .56, kz + .06], z: () => [cx + .10, ky, kz + .03], f: hoch() ? 62 : 40, atem: .003, r: .10 }); A.finster(0); }],
       [1.7, () => denkt('Neben meinem Gesicht liegt eine Hand.', 2.2)], [2.0, () => A.tat('Die Finger bewegen', () => {
         K.gelenk(P, 6); finger({ griffL: .92 }); gesicht({ schreck: .55 }); folge([.55, () => { finger({ griffL: .10 }); K.gelenk(P, 4); }], [.7, () => { finger({ griffL: .45 }); denkt('Eiskalt. Und sie gehört mir.', 2.2); }], [2.4, () => { gesicht({ schreck: .3 }); f.hin = null; oben(); lampe(cx + .42, ky + .46, kz + .20, 3); }], [.6, () => denkt('Holz. Eine Handbreit vor meinem Gesicht.', 2.2)], [1.4, () => A.tat('Klopfen', klopfen)]);
       })])));
@@ -48,7 +46,7 @@ window.baueErwachen = function (A, G, H) {
     const hand = (s, x, z) => ({ o: [gx + x, 0, gz + z], fi: [s === 'R' ? .12 : -.10, 1, -.12], ha: [s === 'R' ? .3 : -.3, .1, -1], el: [s === 'R' ? -.3 : .3, -1, .4], elle: 1 }); n.hand = { R: { q: hand('R', -.05, .22), y: -.5, yz: -.5 }, L: { q: hand('L', .20, .30), y: -.5, yz: -.5 } }; f.hin = { R: n.hand.R.q, L: n.hand.L.q };
     const brocken = v => { A.fx?.staub?.(gx, .12, gz + .22, 7 * v); for (let i = 0; i < 3; i++) W.blut.kruemel(gx + A.rnd(-.1, .1), .10, gz + .22 + A.rnd(-.1, .1), Math.round(9 * v), .9 * v, [.055, .040, .028]); };
     kamera({ p: () => [gx - .82, .30, gz + 1.45], z: () => [gx + .02, .30, gz - .10], f: hoch() ? 50 : 36, atem: .003 }); lampe(gx - .7, 1.5, gz + 1.0, 3.2, 0x9fc0e8); K.dumpf(.2, .1); A.lid(0, 9, 1);
-    folge([.4, () => { K.schleifen(P, .4, 1.2); denkt('Erde im Mund. Ich brauche keine Luft. Ich will nur welche haben.', 3); }], [1.2, () => K.erde(.6)], [1.5, () => bereit(auftakt)]);
+    folge([.4, () => { K.schleifen(P, .4, 1.2); denkt('Erde im Mund. Ich brauche keine Luft. Ich will nur welche haben.', 3); }], [1.2, () => K.erde(.6)], [1.5, () => geladen(auftakt)]);
     const auftakt = () => folge([0, () => A.finster(0)], [1.7, () => { n.beb = 1; K.erde(.35); }], [1.2, () => { n.beb = 1.2; K.erde(.5); K.schleifen(P, .3, 1); }], [.5, () => A.tat('Hinauf!', () => {
       K.bruch(P); K.erde(1); K.schlag(); A.ruettel(.5); n.beb = 1.4; brocken(1.6); n.hand.R.yz = .30; n.pz = -1.66; finger({ griffR: .55 });
       folge([1.0, () => { finger({ griffR: .1 }); K.gelenk(P, 5); }], [.6, () => { K.erde(.8); A.ruettel(.25); brocken(1); n.hand.L.yz = .26; finger({ griffL: .7 }); }], [1.0, () => { finger({ griffR: .75 }); kamera({ p: () => [gx + .22, .74, gz + .62], z: () => [gx + .01, .70, gz - 1.28], f: hoch() ? 44 : 32, atem: .003, scharf: 1.9 }); }], [.8, () => denkt('Auf dem Stein steht mein Name. Falsch geschrieben.', 2.8)],

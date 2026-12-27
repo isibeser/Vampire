@@ -55,6 +55,8 @@ window.baueGeschichte = function (A) {
     if (!G.kam) A.hud(); if (!q.weich || !G.kam) RK.neu = 1; G.ich = !!q.ich; G.fov = q.f || 44;
     G.kam = (cam, dt) => { const p = q.p(), z = q.z(), k = RK.neu ? 1 : Math.min(1, dt * (q.weich || 9)), a = q.atem || 0; for (let i = 0; i < 3; i++) { RK.p[i] += (p[i] - RK.p[i]) * k; RK.z[i] += (z[i] - RK.z[i]) * k; } RK.r += ((q.r || 0) - RK.r) * k; RK.neu = 0; const w = A.soft ? 0 : cv.shake * .1; cam.position.set(RK.p[0] + A.rnd(-w, w), RK.p[1] + Math.sin(t * 1.5) * a, RK.p[2] + A.rnd(-w, w)); cam.lookAt(RK.z[0], RK.z[1] + Math.sin(t * 1.1) * a * 1.4, RK.z[2]); cam.rotateZ(RK.r + Math.sin(t * .8) * a); const e = Math.hypot(RK.p[0] - RK.z[0], RK.p[1] - RK.z[1], RK.p[2] - RK.z[2]); G.scharf = q.scharf ?? (e < 1.2 ? e : 0); };
   }
+  // Solange die Kulisse noch lädt, bleibt das Bild schwarz. Eine Einstellung beginnt erst danach, spätestens nach einer halben Minute
+  const geladen = (f, k = 0) => { if (O().kul?.wart && k < 200) spaeter(.15, () => geladen(f, k + 1)); else f(); };
   const folge = (...l) => { let s = 0; for (const [d, f] of l) { s += d; spaeter(s, f); } }, sp = (w, t, f) => ({ w, t, f }), Mo = (t, f) => sp('Mira', t, f), Fo = (t, f) => sp('Der Fremde', t, f);
   const bett = () => { const [x, z] = pos(1, 1); return { x, z, ich: x - .42, sie: x + .42 }; };
   const puls = v => { m.puls = v; m.pt = .1; };
@@ -99,9 +101,9 @@ window.baueGeschichte = function (A) {
   // Die Verwandlung selbst, vom Griff bis zum elften Herzschlag, steht in verwandlung.js
   const VW = window.baueVerwandlung(A, G, { ged, du, sp, kamera, folge, fig, weg, wird, puls, wahl, teil, m: () => m, begraben: () => begraben() }), { griff } = VW; G.verwandlung = VW;
   // Sarg, Grab, erster Biss und die Stube hinter der Schwelle stehen in erwachen.js
-  const EW = window.baueErwachen(A, G, { kamera, folge, teil, puls }); G.wiederkehr = EW;
+  const EW = window.baueErwachen(A, G, { kamera, folge, geladen, teil, puls }); G.wiederkehr = EW;
   // Der Vorspann von draußen steht in vorspann.js
-  const VS = window.baueVorspann(A, G, { kamera, folge }); G.vorspann = VS;
+  const VS = window.baueVorspann(A, G, { kamera, folge, geladen }); G.vorspann = VS;
   // Was man hört, wenn man tot ist
   function begraben() {
     A.finsterJetzt(1); weg(m.fremd); weg(m.mira); P.fig.modell?.blut(0); m = {}; P.fig.los(); K.bell(1);
@@ -309,7 +311,7 @@ window.baueGeschichte = function (A) {
   window.baueJagd(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueMahl(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueFinale(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
-  Object.assign(G, { auf, erwachen, get m() { return m; }, hunger, ueberfall, finale, abkuerzung });
+  Object.defineProperty(G, 'm', { get: () => m }); Object.assign(G, { auf, erwachen, hunger, ueberfall, finale, abkuerzung });
   // Zugang für Tests: einzelne Szenen direkt starten
   G.szenen = { abend, nachtwache, inGruft, griff, begraben, erwachen, hunger, ottSzene, ottBiss, aufstieg, schwelle, stube, brief, thronsaal, finale };
   return G;

@@ -1,7 +1,7 @@
 // Der Vorspann: Regen, Nacht, ein Haus mit Licht. Wir sehen es durch die Augen dessen, der davor steht.
 // Wer hier „Näher“ drückt, weiß noch nicht, für wen er geht.
 window.baueVorspann = function (A, G, H) {
-  const { THREE, W, K, P, denkt, spaeter } = A, { kamera, folge } = H, O = () => A.ort, V = (x, y, z) => new THREE.Vector3(x, y, z), glatt = k => (k = k < 0 ? 0 : k > 1 ? 1 : k, k * k * (3 - 2 * k)), hoch = () => innerHeight > innerWidth;
+  const { THREE, W, K, P, denkt, spaeter } = A, { kamera, folge, geladen } = H, O = () => A.ort, V = (x, y, z) => new THREE.Vector3(x, y, z), glatt = k => (k = k < 0 ? 0 : k > 1 ? 1 : k, k * k * (3 - 2 * k)), hoch = () => innerHeight > innerWidth;
   // Haustür des Helden in Rabenfurt (Raum dorf). Das Haus liegt links davon (-x), das Küchenfenster rechts neben der Tür
   const X = -24.2, Z = 11, FZ = Z - 2.03, FY = 1.985;
   let n = null, t = 0;
@@ -27,8 +27,7 @@ void main(){vec2 p=vec2(q.x-x,q.y+.10-y);float k=el(p-vec2(0.,.20),vec2(.235,.30
     n = { c: [X + 13, 1.86, Z - 5.2], z: [X, 2.0, Z - 1], f: 36, x: -1.7, d: 1, hinter: .42 }; P.x = n.c[0]; P.z = n.c[2]; P.py = 0; er(); schatten(); K.stille(1);
     kamera({ p: () => n.c, z: () => n.z, ich: 1, f: hoch() ? 52 : 36, atem: 0 });
     spaeter(.8, () => denkt('Regen. Rauch. Frisches Brot.', 2.6));
-    const bereit = f => { if (O().kul?.wart) spaeter(.15, () => bereit(f)); else f(); };
-    spaeter(3.2, () => bereit(() => { A.finster(0); fahre([X + 12.2, 1.86, Z - 4.8], [X, 2.0, Z - 1], 5); folge([2.2, () => A.tat('Näher', naeher)]); }));
+    spaeter(3.2, () => geladen(() => { A.finster(0); fahre([X + 12.2, 1.86, Z - 4.8], [X, 2.0, Z - 1], 5); folge([2.2, () => A.tat('Näher', naeher)]); }));
     const naeher = () => {
       fahre([X + 6.4, 1.86, Z - .5], [X, 1.95, Z - .5], 3.4); folge([1.9, blitz], [1.9, () => denkt('Man muss nur höflich fragen.', 2.4)], [1.4, () => A.tat('Näher', fenster)]);
     };

@@ -94,7 +94,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - Durchsicht des Anfangs. Gefunden: alle Spritzer im Spiel (Blut, Staub, Funken, Wasser) sind Vierflächner aus `spritz` in `spiel/ort.js`. Alle Schreckgesichter (`skK` in `spiel/zeug.js`, gezeigt von `schreck` in `spiel/spiel.js`) sind noch alte Comic-Fratzen.
 - `G.szenen` in `geschichte.js`: einzelne Szenen für Tests direkt starten.
 - Großer Prompt für Fassung 21 bis 24 fertig (`PROMPT.md`). Er ist der Arbeitsplan.
-- `spiel/blut.js`: neues flüssiges Blut für das ganze Spiel (`W.blut`). Runde Tropfen, Fäden (`faden`), hängende Tropfen (`reift`), Lachen, Wandspritzer, Funken, Staub. Dazu Blut auf der Haut (`rinnsal`, `stelle`, `biss`), das noch nicht im Bild geprüft ist.
+- `spiel/blut.js`: neues flüssiges Blut für das ganze Spiel (`W.blut`). Runde Tropfen, Fäden (`faden`), hängende Tropfen (`reift`), Lachen, Wandspritzer, Funken, Staub. Dazu Blut auf der Haut (`rinnsal`, `stelle`, `biss`), in Nahaufnahme geprüft.
 - Bühnenlicht: `A.buehne({karte, lampe, mond, umgeb}, tempo, jetzt)` dimmt das gebackene Licht je Szene, `A.buehne()` setzt zurück. `A.finster(v)` wirkt jetzt auch in gebackenen Räumen.
 - `spiel/schreck.js` (`W.sk`): fünf echte Schreckgesichter aus den 3D-Figuren (fremder, mira, bleich, stein, tot). Aufruf weiter über `A.schreck(art, ...)`. `W.sk.grausig(fig)` verzerrt eine Figur, `W.sk.miene(fig, {...})` steuert Kiefer, Lächeln, Lider. Die gezeichneten Fratzen sind weg.
 - `spiel/klang.js`: neue raue Schreckklänge (Schrei, Glas, Laden, Riegel, Zunder, Flamme). Prüfen mit `node tests/klangprobe.js`.
@@ -102,23 +102,21 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - `spiel/modell.js`: lange Frauenhaare haben jetzt Strähnen und Glanz statt einer glatten Haube (`straehnen`, `haarM`).
 - `spiel/kulisse.js`: `W.kulisse.flamme` ist eine einzelne Kerze mit eigener Helligkeit. Szenenlampen gehen bei gedimmtem Bühnenlicht vor.
 
-- Geprüft am 27.12.2026: alle 76 Räume bauen fehlerfrei (`tuercheck.js`), Speichern geht, alte Stände von Aufgabe 12 und 20 laden. Der Zweig wurde frisch geladen und lief sofort.
+- `spiel/verwandlung.js`: die Verwandlung in der Gruft in neun gefilmten Bildern (`G.verwandlung`). Der Spieler bestimmt, wann er schluckt.
+- `spiel/erwachen.js` (`G.wiederkehr`): Sarg mit dem Klopfen von außen, der Weg durch die Erde, der erste Biss, die eigene Stube hinter der Schwelle (ein ausgerechneter Raum im Shader, kein Bild).
+- `spiel/vorspann.js` (`G.vorspann`): der Anfang ist gefilmt. Man geht durch die Augen des Fremden auf das Haus zu.
+- `spiel/einstellungen.js`: Einstellungen (Bild, Ton, Steuerung, Spiel) und Vollbild für Android, iPhone und Computer. Wunsch von Isi vom 27.12.2026.
+- Hände mit Fingern und Nägeln (`W.sk.haende`), Haut und Blut für Nahaufnahmen, Blut auch auf Stoff (`rinnsal` mit `kleid: 1`).
+- Beim Trinken stehen beide jetzt wirklich aneinander (`heran(e, .5)` in `spiel.js`), Fackel und Werkzeug verschwinden so lange aus den Händen.
+- In `geschichte.js` gibt es keine Aufrufe von `A.comic` und `A.wort` mehr. In den Kapiteldateien (brut, dornhag, magie, ort, rabenfurt, rudel, wahrheit) stehen noch welche.
+- Geprüft am 27.12.2026: 76 Räume bauen, Speichern geht, alte Stände von Aufgabe 5, 12, 15, 18 und 20 laden, Kampf und Leistung in Ordnung, Einstellungen auf drei nachgestellten Geräten. Der Testspieler kommt von Aufgabe 0 bis 17 durch. Bei den vier Särgen (Aufgabe 18) bleibt er stehen, weil er sie nicht kennt. Das war schon in Fassung 20 so.
 - Rohdaten für Figuren und Räume liegen auf dem Zweig `werkstatt`.
 
 ### Hier genau weitermachen
 
-Letzter Stand: 27.12.2026, etwa 14 Uhr deutscher Zeit. Der Quellcode läuft, die erste Nacht wurde von Anfang bis Ende durchgespielt. **Online steht noch Fassung 20**, die neue Arbeit (21) ist noch nicht hochgeladen.
+Letzter Stand: 27.12.2026, abends. Fassung 21 ist fertig und geprüft, `FASSUNG` steht auf 21. **Ob sie schon online ist, zeigt der Zweig `main`.** Steht dort noch 20, zuerst Isi fragen und dann hochladen, siehe „Eine neue Fassung veröffentlichen“.
 
-1. **Verwandlung neu bauen.** In `spiel/geschichte.js` die Funktionen `griff`, `trink`, `seinBlut`, `lauf`, `boden`. Am besten eine neue Datei `spiel/verwandlung.js` nach dem Muster von `spiel/erstenacht.js` (eigenes Modul, Aufruf aus `inGruft`). Drehbuch: `PROMPT.md`, „Die Verwandlung in neun Bildern“.
-   - Raus: `faeden`, `klecks`, `m.wunde`, `m.mund`, die Wörter KRRK, GLUCK, KNRSCH, KRACK, alle `A.comic`-Seiten in diesem Teil.
-   - Rein: Wunde am Handgelenk und Bisse mit `W.blut.stelle`, `rinnsal`, `biss`, der hängende Tropfen mit `W.blut.reift`, der Faden zum Mund mit `W.blut.faden`, Gesichter mit `W.sk.miene`, Licht mit `A.buehne` und einer Lampe nah am Gesicht.
-   - Adern (`A.zustand('adern', …)`) nur für einen Herzschlag beim Schluck, nicht dauerhaft.
-   - Der Spieler bestimmt selbst, wann er schluckt.
-   - Neue Datei in `spiel/index.html` eintragen und `ANZAHL` in `web/einzeln.py` und `web/seite.py` von 45 auf 46 erhöhen.
-   - Die Haut-Blut-Funktionen (`rinnsal`, `stelle`, `biss`) wurden noch nie in Nahaufnahme geprüft. Beim Menschen verdeckt der Schal den Hals.
-2. **Danach die übrigen alten Stellen:** `erwachen` (Sarg, Comicseite am Anfang, dort soll einmal jemand von außen zurückklopfen), `ottBiss`, `schwelle`, `aufstieg`. Suche nach `A.comic(` und `A.wort(`.
-3. Der gezeichnete Vorspann (`SAGE` in `G.beginn`) sollte eine gefilmte Einstellung werden: Blick des Fremden von draußen auf das beleuchtete Haus im Regen.
-4. **Prüfen:** `node tests/tuercheck.js`, `node tests/speichertest.js`, `node tests/alte-staende.js 5 12 15 18 20`, `node tests/kampfprobe.js "knecht;ghul,ghul" 3 .7`, `node tests/leistung.js`, danach die Szenen als Bild (`tests/werkbank/`).
-5. **Hochladen als Fassung 21** (`FASSUNG` in `web/seite.py`), siehe „Eine neue Fassung veröffentlichen“.
-6. Dann 22 (Dialoge und Film), 23 (Das Blut erinnert sich), 24 (Feinschliff), danach **25 bis 29 aus „Die große Vision“** in `PROMPT.md`.
+1. **Fassung 22, Dialoge und Film**, nach `PROMPT.md`. Als Erstes die übrigen Comicseiten: Suche nach `A.comic(` und `A.wort(` in den Kapiteldateien. Muster für gefilmte Szenen sind `verwandlung.js`, `erwachen.js` und `vorspann.js`.
+2. Dem Testspieler die vier Särge beibringen (`tests/plan6.js`, Aufgabe 18).
+3. Dann 23 (Das Blut erinnert sich), 24 (Feinschliff), danach **25 bis 29 aus „Die große Vision“** in `PROMPT.md`.
 

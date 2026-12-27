@@ -8,7 +8,7 @@ Ergebnisse landen in `ausgabe/`.
 
 | Befehl | Was er prüft | Dauer |
 | --- | --- | --- |
-| `node tuercheck.js` | Baut alle 64 Räume und meldet Türen, vor denen etwas steht | Sekunden |
+| `node tuercheck.js` | Baut alle 76 Räume und meldet Türen, vor denen etwas steht | Sekunden |
 | `node einstellungstest.js [android iphone computer]` | Einstellungen und Vollbild auf drei nachgestellten Geräten, mit Bildern | 1 Minute |
 | `node speichertest.js` | Speichern, Laden, drei Plätze, Code für ein anderes Gerät | unter 1 Minute |
 | `node alte-staende.js` | Lädt 17 Stände aus Version 5 | unter 1 Minute |
@@ -24,6 +24,8 @@ Ergebnisse landen in `ausgabe/`.
 
 - Der Testspieler der Geschichte (`bot6.js`, `plan6.js`) **kann nicht sterben** und bekommt für die Burgkämpfe genug Diener. Er beweist, dass alles schaffbar ist, nicht dass es richtig schwer ist.
 - Die ganze Geschichte läuft am besten in Abschnitten: `0 2`, `3 8`, `9 11`, `12 13`, `14 14`, `15 16`, `17 18`. Am 26. Dezember 2026 kam der Testspieler in allen durch. Steht am Ende `klar 1`, hat alles geklappt. `klar 0` heißt, er kam nicht weiter, der Grund steht darüber.
+- Abschnitte `0 4`, `5 8`, `9 11`, `12 13`, `14 14`, `15 16` liefen am 27. Dezember 2026 mit `klar 1` durch. `17 18` endet bei den vier Särgen mit `klar 0`, weil der Testspieler sie noch nicht kennt.
+- Der Testspieler gibt dem Browser keine Zeit zum Laden. Szenen, die auf eine Kulisse warten, dauern bei ihm darum bis zu 30 Spielsekunden länger.
 - Hohenfahl verliert der Testspieler oft mehrmals, bevor er gewinnt. Das ist normal.
 - `staende/st6_<q>.json` sind Stände aus Version 6 am Anfang jeder Aufgabe, `st6_9…` die Unterschritte von Kapitel 5, `st5_<q>.json` stammen aus Version 5. Selbst erspielte Stände in `ausgabe/` haben Vorrang.
 - Im Speichertest zeigt die Zeile „erwartet B“ den Stand A. Das ist kein Fehler: Im Dorf läuft in diesem Augenblick eine Szene, und mitten in einer Szene speichert das Spiel nicht von selbst (`sicherJetzt` in `spiel.js`).
