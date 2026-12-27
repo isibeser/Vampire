@@ -86,8 +86,9 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 
 ## Stand der Arbeit
 
-- **Online ist Fassung 20** (27.12.2026, 12:25 Uhr): die ganze Geschichte bis zum Finale mit sechs Enden.
-- **In Arbeit: Fassung 21, „Blut und Grusel“.** Reihenfolge und Einzelheiten stehen in `PROMPT.md`.
+- **Online ist Fassung 22** (27.12.2026, 17:30 Uhr): zwei parallel gebaute Fassungen 21, zusammengeführt. Reihenfolge und Einzelheiten stehen in `PROMPT.md`.
+- **Zusammenführung:** `verwandlung.js` kommt vom Zweig `quelle-b` (heller, Hand und Wunde ohne Löcher), alles andere von hier. `quelle-b` ist damit erledigt.
+- **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 
 ### Erledigt an Fassung 21
 
@@ -102,7 +103,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - `spiel/modell.js`: lange Frauenhaare haben jetzt Strähnen und Glanz statt einer glatten Haube (`straehnen`, `haarM`).
 - `spiel/kulisse.js`: `W.kulisse.flamme` ist eine einzelne Kerze mit eigener Helligkeit. Szenenlampen gehen bei gedimmtem Bühnenlicht vor.
 
-- `spiel/verwandlung.js`: die Verwandlung in der Gruft in neun gefilmten Bildern (`G.verwandlung`). Der Spieler bestimmt, wann er schluckt.
+- `spiel/verwandlung.js`: die Verwandlung in der Gruft, gefilmt vom Boden aus (`G.verwandlung`, einzelne Teile: `liegt`, `kreis`, `hand`, `schnitt`, `trink`, `seinBlut`, `lauf`, `boden`). Der Spieler bestimmt, wann er schluckt.
 - `spiel/erwachen.js` (`G.wiederkehr`): Sarg mit dem Klopfen von außen, der Weg durch die Erde, der erste Biss, die eigene Stube hinter der Schwelle (ein ausgerechneter Raum im Shader, kein Bild).
 - `spiel/vorspann.js` (`G.vorspann`): der Anfang ist gefilmt. Man geht durch die Augen des Fremden auf das Haus zu.
 - `spiel/einstellungen.js`: Einstellungen (Bild, Ton, Steuerung, Spiel) und Vollbild für Android, iPhone und Computer. Wunsch von Isi vom 27.12.2026.
@@ -114,9 +115,11 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 
 ### Hier genau weitermachen
 
-Letzter Stand: 27.12.2026, abends. Fassung 21 ist fertig und geprüft, `FASSUNG` steht auf 21. **Ob sie schon online ist, zeigt der Zweig `main`.** Steht dort noch 20, zuerst Isi fragen und dann hochladen, siehe „Eine neue Fassung veröffentlichen“.
+Letzter Stand: 27.12.2026, 17:30 Uhr. `FASSUNG` steht auf 22.
 
-1. **Fassung 22, Dialoge und Film**, nach `PROMPT.md`. Als Erstes die übrigen Comicseiten: Suche nach `A.comic(` und `A.wort(` in den Kapiteldateien. Muster für gefilmte Szenen sind `verwandlung.js`, `erwachen.js` und `vorspann.js`.
+- `spiel/flug.js` (`G.flug`): Flug als Fledermausschwarm. Dornhag, erste Jagd und Burghof sind umgestellt.
+
+1. **Nächste Fassung, Dialoge und Film** (in `PROMPT.md` als 22 geplant), nach `PROMPT.md`. Als Erstes die übrigen Comicseiten: Suche nach `A.comic(` und `A.wort(` in den Kapiteldateien. Muster für gefilmte Szenen sind `verwandlung.js`, `erwachen.js` und `vorspann.js`.
 2. Dem Testspieler die vier Särge beibringen (`tests/plan6.js`, Aufgabe 18).
 3. Dann 23 (Das Blut erinnert sich), 24 (Feinschliff), danach **25 bis 29 aus „Die große Vision“** in `PROMPT.md`.
 
