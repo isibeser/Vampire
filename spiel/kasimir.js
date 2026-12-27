@@ -29,14 +29,14 @@ window.baueKasimir = function (THREE, W) {
     const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(pos, 3)); G.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); G.setAttribute('color', new THREE.BufferAttribute(col, 3)); G.setAttribute('art', new THREE.BufferAttribute(art, 1)); G.setIndex(idx); const m = new THREE.Mesh(G, FM); m.receiveShadow = true; return m;
   }
   // ---------- Zähne: jeder ein eigener, keiner ganz gerade ----------
-  const ZAHN = new THREE.SphereGeometry(1, 10, 8), rau = i => Math.sin(i * 12.9898) * 43758.5453 % 1;
+  const ZAHN = new THREE.SphereGeometry(1, 8, 6), rau = i => Math.sin(i * 12.9898) * 43758.5453 % 1;
   function zaehne(b, y, unten) { const N = 12; for (let i = 0; i < N; i++) { const a = (i - (N - 1) / 2) / (N / 2) * 1.12, br = Math.abs(i - (N - 1) / 2) < 1.2 ? .052 : .046, x = Math.sin(a) * (unten ? .37 : .41), z = (unten ? .50 : .55) + Math.cos(a) * (unten ? .40 : .43), eck = !unten && (i === 3 || i === 8) ? 1.3 : 1; if (unten && i === 7) continue;
       b.add(ZAHN, i === 4 && !unten ? 0xb8862c : 0xaca48e, x * M, (y + rau(i) * .012) * M, z * M, rau(i + 9) * .09, a, rau(i + 4) * .10, br * M, .095 * eck * M, .042 * M, .12); } }
 
-  const g = new THREE.Group(), kopf = new THREE.Group(), kn = 0x9c9683; kopf.position.set(0, .014, -.012); g.add(kopf); kopf.add(huelle(schaedel, 74, 92, 2.3, kn));
+  const g = new THREE.Group(), kopf = new THREE.Group(), kn = 0x9c9683; kopf.position.set(0, .014, -.012); g.add(kopf); kopf.add(huelle(schaedel, 58, 72, 2.3, kn));
   { const b = new Bau(); b.k(8); zaehne(b, -.90); // ein alter Sprung läuft von der Braue nach oben
     const p = V(), pt = [[.30, .50], [.36, .72], [.27, .92], [.35, 1.10], [.24, 1.26], [.29, 1.38]].map(([x, y]) => { const r = V(x, y - .3, Math.max(.12, 1.05 - y * .62)).normalize(); let t = 2.3; for (let s = 0; s < 70; s++) { p.copy(r).multiplyScalar(t); p.y += .3; const d = schaedel(p); if (d < .002) break; t -= d * .6; } return p.clone().multiplyScalar(M); }); b.k(6).add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pt, false, 'catmullrom', .1), 30, .0011, 5), 0x0c0906); kopf.add(b.mesh(FM, false)); }
-  const kf = new THREE.Group(); { const h = huelle(kiefer, 40, 64, 1.6, kn, [0, .05, .3]); kf.add(h); const b = new Bau(); b.k(8); zaehne(b, .115, 1); kf.add(b.mesh(FM, false)); } g.add(kf); kf.position.set(0, -.118, -.012);
+  const kf = new THREE.Group(); { const h = huelle(kiefer, 30, 46, 1.6, kn, [0, .05, .3]); kf.add(h); const b = new Bau(); b.k(8); zaehne(b, .115, 1); kf.add(b.mesh(FM, false)); } g.add(kf); kf.position.set(0, -.118, -.012);
 
   // ---------- Die Laterne: sechs Stäbe, ein Dach wie ein kleiner Turm, ein Ring ----------
   { const b = new Bau(), ei = 0x1d1916, me = 0x6a4e1e, D = (l, s = 6) => { const q = new THREE.LatheGeometry(l.map(a => V(a[0], a[1], 0)), s); if (s > 8) return q; const f = q.toNonIndexed(); f.computeVertexNormals(); return f; }, R = .182;

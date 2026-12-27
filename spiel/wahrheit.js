@@ -6,7 +6,7 @@ window.baueWahrheit = function (A, G, H) {
   G.weiss = weiss;
 
   // ---------- Kleine Unstimmigkeiten in der Welt ----------
-  const tafel = (w, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: 0x1a120b, fog: true })); G.rueckblick.gemaelde(weiss(), t => { if (!m.parent) return; m.material.map = t; m.material.color.setHex(0xd8ccb8); m.material.needsUpdate = true; bildM = m; }); return m; };
+  const tafel = (w, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: 0x1a120b, fog: true })); let steht = 0; G.rueckblick.gemaelde(weiss(), t => { if (steht && !m.parent) return; /* Raum schon verlassen */ m.material.map = t; m.material.color.setHex(0xd8ccb8); m.material.needsUpdate = true; bildM = m; }); steht = 1; return m; }; // ist das Bild schon gemalt, kommt es sofort zurück, noch bevor die Tafel hängt
   let bildM = null; const BX = 10.2; // rechts vom Wandpfeiler, sonst verdeckt er den Bräutigam
   G.wahrRaum = k => { const s = S(), o = O(); braut = null; if (s.mensch) return;
     if (k === 'halle' && s.q >= 9) {

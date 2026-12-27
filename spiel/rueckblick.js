@@ -145,7 +145,7 @@ void main(){vec2 p=(u-vec2(.5,.36))*vec2(2.4,1.5);float a=exp(-dot(p,p)*3.2)*(.6
   const gemalt = {}; let modell = null;
   function gemaelde(ganz, fertig) {
     const k = ganz ? 1 : 0; if (gemalt[k]) return fertig(gemalt[k]); if (modell) return; const x = P.x, y = 40, z = P.z, l = [];
-    const stell = (typ, i, dx, dz, ry, clip = 'hypnose') => { const f = W.neu(typ, i); f.g.position.set(x + dx, y, z + dz); f.g.rotation.y = ry; f.spiel(clip, { neu: 1, ein: .01 }); f.tuch?.neu(); l.push(f); return f; };
+    const stell = (typ, i, dx, dz, ry, clip = 'hypnose') => { const f = W.neu(typ, i); f.g.position.set(x + dx, y, z + dz); f.g.rotation.y = ry; f.spiel(clip, { neu: 1, ein: .01 }); f.tuch?.neu(); f.g.visible = false; l.push(f); return f; };
     stell('m', 4, -1.02, -.12, .22); stell('fremder', 0, -.38, .02, .10); stell('braut', 0, .26, .10, 1.15); const e = stell('magd', 0, 1.06, -.10, -.18); haube(e); W.sk.miene(e, { laecheln: .1 });
     const la = [[-1.5, 42.3, 2.0, 26, 0xffc890], [1.6, 42.0, 1.7, 17, 0xffb878]].map(([a, b, c, i, f]) => { const q = O().lampe(x + a, b, z + c, f, i, 7, 0); q.wichtig = 9; return q; }); A.lichtNeu(); modell = { l, la, t: 0, bild: W.ren.info.render.frame, gr: O().gr, k, fertig, x, y, z };
   }
@@ -168,7 +168,7 @@ void main(){vec2 p=u+(vec2(r(u*70.),r(u*70.+9.))-.5)*.004;vec3 m[4];float s[4];f
 
   // ---------- Jeder Augenblick ----------
   function schritt(dt, zeit) {
-    t = zeit; if (modell) { const m = modell; if (O().gr !== m.gr) { for (const f of m.l) f.weg(); modell = null; } else { for (const f of m.l) f.anim(dt, 0, t); const v_ = m.t; if ((m.t += dt) > .4 && v_ <= .4) A.lichtNeu(); if (m.t > .9 && W.ren.info.render.frame - m.bild > 60) abmalen(); /* Lampen gehen erst mit dem Zeichnen an */ } } if (hs) { if (hs.g.parent !== O().gr) hs.weg(); else hs.schritt(dt, t); } if (!n) return;
+    t = zeit; if (modell) { const m = modell; if (O().gr !== m.gr) { for (const f of m.l) f.weg(); modell = null; } else { for (const f of m.l) f.anim(dt, 0, t); const v_ = m.t; if ((m.t += dt) > .4 && v_ <= .4) A.lichtNeu(); const b_ = W.ren.info.render.frame - m.bild; if (m.t > .9 && b_ > 52) for (const f of m.l) f.g.visible = true; /* vorher sitzen sie unsichtbar Modell, sonst rechnet das Handy vier Leute mit, die keiner sieht */ if (m.t > .95 && b_ > 60) abmalen(); /* Lampen gehen erst mit dem Zeichnen an */ } } if (hs) { if (hs.g.parent !== O().gr) hs.weg(); else hs.schritt(dt, t); } if (!n) return;
     if (n.gr !== O().gr) { for (const f of n.leute) f.weg(); G.pWeg = 0; G.ohneKasimir = false; n = null; return; } // anderer Raum: der Film ist vorbei
     P.x = n.x; P.z = n.z; // sonst schiebt der Raum den Helden zurück, und die Lampen hier gehen aus
     n.w += (n.wz - n.w) * Math.min(1, dt * 2.4); if (n.tuer) n.tuer.rotation.y = -n.w; if (n.fz && n.fahrt < 1) n.fahrt = Math.min(1, n.fahrt + dt / 1.5); if (n.sie?.hin?.R && n.tuer) { const c = Math.cos(n.w), s = Math.sin(n.w), h = Math.min(1, n.w * 1.6); if (h >= 1) n.sie.hin = null; else n.sie.hin.R.o = ort(.80 * c, 1.135, -.175 + .80 * s); }
