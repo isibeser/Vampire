@@ -57,7 +57,7 @@ window.baueBesuch = function (A, G, H) {
   { const a = G.traum; G.traum = weiter => { if (S() && O().id === 'welt' && O().rid === 'halle' && faellig()) { start(weiter); return true; } return a(weiter); }; }
   { const a = A.schmerz; A.schmerz = (d, von, immer) => { if (n.g && !n.aus && S().hp - d * 1.6 <= 2) { besiegt(); return true; } return n.aus ? false : a(d, von, immer); }; }
   { const a = G.schritt; let g = 0; G.schritt = dt => { a(dt); const s = S(); if (!s || s.mensch) return; g += dt; if (n.an && O().rid !== 'halle') { n = {}; G.ohneKasimir = false; return; } if (n.staub) for (const q of n.staub) { const [x, y, z, p] = q.p0; q.position.set(x + Math.sin(g * .3 + p) * .35, y + Math.sin(g * .23 + p * 2) * .3, z + Math.cos(g * .27 + p) * .35); }
-      if (n.theo?.ziel && (n.rT = (n.rT || 0) - dt) < 0) { n.rT = .45; FX()?.staub(n.theo.x, n.theo.z, 1); } if (n.g && !G.fest && !A.sz) kampf(dt); if (n.an || G.fest || A.sz || A.modus !== 'spiel' || G.kam || O().id !== 'welt' || O().rid !== 'halle' || A.nacht()) { n.w8 = 0; return; } if ((n.w8 = (n.w8 || 0) + dt) > 5 && faellig()) start(null); }; }
+      if (n.theo?.ziel && (n.rT = (n.rT || 0) - dt) < 0) { n.rT = .45; FX()?.staub(n.theo.x, n.theo.z, 1); } if (n.g && !G.fest && !A.sz) kampf(dt); if (n.an || G.fest || G.gast || A.sz || A.modus !== 'spiel' || G.kam || O().id !== 'welt' || O().rid !== 'halle' || A.nacht()) { n.w8 = 0; return; } if ((n.w8 = (n.w8 || 0) + dt) > 5 && faellig()) start(null); }; }
   { const a = G.lade; G.lade = () => { n = {}; G.ohneKasimir = false; if (S()?.be?.st === 1) S().be.st = 0; a?.(); }; }
   G.besuchStart = () => start(null);
   G.besuch = { get n() { return n; }, BE, start, angriff, besiegt, gehen, faellig };

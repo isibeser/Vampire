@@ -7,7 +7,7 @@ window.KARTEN = {
     tueren: {
       'α': ['dorf', 'friedhof', 'weg'], 'β': ['dorf', 'wald', 'weg'], 'γ': ['friedhof', 'wald', 'weg'], 'δ': ['wald', 'hof', 'weg'], 'ε': ['wald', 'moor', 'weg'],
       'А': ['dorf', 'walburga', 'haus'], 'Б': ['dorf', 'konrad', 'haus'], 'В': ['dorf', 'kirche', 'haus'], 'Г': ['dorf', 'schmiede', 'haus'], 'Д': ['dorf', 'amt', 'haus'], 'Е': ['dorf', 'heim', 'haus'], 'Ж': ['dorf', 'krug', 'haus'], 'З': ['dorf', 'naeherin', 'haus'],
-      'И': ['friedhof', 'ott', 'haus'], 'К': ['moor', 'ruine1', 'haus'], 'Л': ['moor', 'ruine2', 'haus'], 'Λ': ['hof', 'halle', 'offen'], 'κ': ['dornhag', 'heimweg', 'weg'], 'λ': ['heimweg', 'hof', 'weg'], 'ц': ['dornhag', 'dkirche', 'haus'], 'ж': ['dornhag', 'dschmiede', 'haus'], 'и': ['dornhag', 'dhaus1', 'haus'], 'л': ['dornhag', 'dhaus2', 'haus'], 'й': ['dornhag', 'dhaus3', 'haus'] },
+      'И': ['friedhof', 'ott', 'haus'], 'К': ['moor', 'ruine1', 'haus'], 'Л': ['moor', 'ruine2', 'haus'], 'Λ': ['hof', 'halle', 'offen'], 'κ': ['dornhag', 'heimweg', 'weg'], 'λ': ['heimweg', 'hof', 'weg'], 'ц': ['dornhag', 'dkirche', 'haus'], 'ж': ['dornhag', 'dschmiede', 'haus'], 'и': ['dornhag', 'dhaus1', 'haus'], 'л': ['dornhag', 'dhaus2', 'haus'], 'й': ['dornhag', 'dhaus3', 'haus'], 'Н': ['salz', 'salz', 'haus'], 'П': ['salz', 'salz', 'haus'], 'Р': ['salz', 'salz', 'haus'], 'С': ['salz', 'salz', 'haus'], 'Т': ['salz', 'salz', 'haus'], 'У': ['salz', 'salz', 'haus'], 'Ф': ['salz', 'salz', 'haus'], 'Х': ['salz', 'salz', 'haus'] },
     raeume: {
       dorf: { n: 'Rabenfurt', stil: 'dorf', k: [1, 1], m: [
         '#############α################',
@@ -219,6 +219,30 @@ window.KARTEN = {
         '#TT.".......,........"..TTT#',
         '############κ###############'],
         o: {}, h: { 'ц': { r: 'n', art: 'kirche' }, 'ж': { r: 'n', dach: 0x2f3436, putz: 0x8c8578, esse: 1 }, 'и': { r: 'w', dach: 0x4b2f2a, putz: 0x9fa198 }, 'л': { r: 'o', dach: 0x3a3d40, putz: 0xa79a86, gross: 1 }, 'й': { r: 'w', dach: 0x3f3a36, putz: 0x8c8578 } } },
+      // Salzbrunn, wie es die Jägerin sieht
+      salz: { n: 'Salzbrunn', stil: 'dorf', k: [5, 0], fern: 1, m: [
+        '############################',
+        '#TT..HHHHH.....T...HHH..TTT#',
+        '#T...HHHHH.........HHH....T#',
+        '#....HHHHH...HHH...HНH.....#',
+        '#....HHПHH...HHH....,...HHH#',
+        '#..f...,.....HРH..L.,...HHH#',
+        '#..,,,,,,,,,,,,,,,,,,,,,СHH#',
+        '#..,..L..,......,...,...HHH#',
+        '#HHH..:::::::::::...,......#',
+        '#HHH.:::::::::::::..,..".T.#',
+        '#HHТ,:::::::::::::,,,......#',
+        '#HHH.:::::::::::::..,..HHH.#',
+        '#....:::::::::::::..,..HHH.#',
+        '#.f...:::::::::::...,,,УHH.#',
+        '#..".....,......L...,..HHH.#',
+        '#..HHH...,....HHH...,......#',
+        '#..HHФ,,,,,,,,ХHH...,.."...#',
+        '#..HHH...,....HHH...,......#',
+        '#T.......,..........,....TT#',
+        '#TT..".."..T..".t...,.."TTT#',
+        '############################'],
+        o: {}, h: { 'П': { r: 'n', art: 'kirche' }, 'Н': { r: 'n', dach: 0x3a3d40, putz: 0xd6d1c2 }, 'Р': { r: 'n', dach: 0x2f3436, putz: 0xcfc9ba, esse: 1 }, 'С': { r: 'o', dach: 0x3f3a36, putz: 0xd6d1c2, gross: 1 }, 'Т': { r: 'w', dach: 0x3a3d40, putz: 0xc9c3b2, esse: 1 }, 'У': { r: 'o', dach: 0x4b2f2a, putz: 0xd2ccbc }, 'Ф': { r: 'w', dach: 0x3f3a36, putz: 0xcac4b4 }, 'Х': { r: 'o', dach: 0x3a3d40, putz: 0xd6d1c2 } } },
       heimweg: { n: 'Irgendwo im Wald', stil: 'wald', k: [3, -1], fern: 1, m: [
         '############λ#############',
         '#TTT...T..,,,....TT...TTT#',

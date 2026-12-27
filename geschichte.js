@@ -412,6 +412,8 @@ window.baueGeschichte = function (A) {
   window.baueRudel(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueTurm(A, G, { szene, ged, du, KAS, kamera, spaeter, wahl, weg, mk, pos });
   window.baueBesuch(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
+  window.baueJagd(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
+  window.baueMahl(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   Object.assign(G, { auf, erwachen, get m() { return m; }, hunger, ueberfall, finale, abkuerzung });
   return G;
 };
