@@ -95,7 +95,7 @@ RE_IndirectSpecular(radiance,iblIrradiance,clearcoatRadiance,geometryPosition,ge
 `;
   // Für Figuren (modell.js) und für bewegliche Dinge und Waffen (material.js): dieselben Kerzen, derselbe Mond
   const FIGUR = /* glsl */`if(kAn>.5){vec3 kW=cameraPosition+transpose(mat3(viewMatrix))*(-vViewPosition);IncidentLight kL;kL.visible=true;vec3 kN=inverseTransformDirection(normal,viewMatrix);
-for(int i=0;i<=NL;i++){vec3 l;if(i==NL){l=mondR;float m=mond(kW);if(m<=0.)continue;if(kAus>.5)m*=figurSchatten()*.42;kL.color=mix(vec3(dot(mondF,vec3(.33))),mondF,kAus>.5?.6:1.)*m*1.15;}else{vec3 d=lOrt[i]-kW;float e=1./(dot(d,d)+.25);l=normalize(d);kL.color=mix(vec3(dot(lFarbe[i],vec3(.33))),lFarbe[i],.44)*e*lFlack[i]*PI*1.1*(i==lSchl?mix(.14,1.,figurSchatten()):.8);}
+for(int i=0;i<=NL;i++){vec3 l;if(i==NL){l=mondR;float m=mond(kW);if(m<=0.)continue;if(kAus>.5)m*=figurSchatten()*.42;kL.color=mix(vec3(dot(mondF,vec3(.33))),mondF,kAus>.5?.6:1.)*m*1.15;}else{vec3 d=lOrt[i]-kW;float e=1./(dot(d,d)+.5);l=normalize(d);kL.color=mix(vec3(dot(lFarbe[i],vec3(.33))),lFarbe[i],.44)*e*lFlack[i]*PI*1.1*(i==lSchl?mix(.14,1.,figurSchatten()):.8);}
 kL.direction=normalize((viewMatrix*vec4(l,0.)).xyz);RE_Direct(kL,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}
 irradiance=mix(umgebU,umgeb,.5+.5*kN.y)*PI*mix(.35,1.,ortLicht(kW).y);}
 `;

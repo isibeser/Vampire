@@ -4,7 +4,8 @@ window.baueFinale = function (A, G, H) {
   const { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos } = H, { THREE, K, P, cv, W, clamp, rnd, pick, wd, sag } = A, S = () => A.S, O = () => A.ort, FX = () => A.fx;
   let n = {}; const FN = () => { const f = S().fn ||= {}; f.sg ??= 0; f.krieg ??= 0; f.enden ??= []; return f; }, X = (w, e) => (t, f) => ({ w, an: e, t, f }), weit = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
   const bereit = (f, t = 0) => spaeter(.15, () => { const k = O().kul; t > 9 || k && !k.wart ? f() : bereit(f, t + .15); }), leer = () => { O().npcs.slice().forEach(weg); O().fe.slice().forEach(q => q.fig.weg()); O().fe.length = 0; O().begleiterWeg?.(); }, mann = (typ, i, j, ry, o = {}) => { const e = O().person(typ, o.i || 0, ...pos(i, j), { stumm: 1, fest: 1, ry, ...o }); e.ry = ry; return e; };
-  const auf = (e, v = .5, d = 1.9, h = 1.6, z = 1.42) => () => kamera({ p: () => [e.x + Math.sin(e.ry + v) * d, h, e.z + Math.cos(e.ry + v) * d], z: () => [e.x, z, e.z], f: 40, atem: .008, weich: 3 });
+  // Ohne Höhe richtet sich die Einstellung nach dem Kopf, damit auch ein Zylinder noch ins Bild passt
+  const kopfH = e => e.fig?.kopf ? e.fig.kopf.getWorldPosition(new THREE.Vector3()).y : 1.55, auf = (e, v = .5, d = 1.9, h, z) => () => kamera({ p: () => [e.x + Math.sin(e.ry + v) * d, h ?? kopfH(e) + .06, e.z + Math.cos(e.ry + v) * d], z: () => [e.x, z ?? kopfH(e) - .10, e.z], f: 40, atem: .008, weich: 3 });
   const frei = (x, z, r = .5) => { for (let q = 0; q < 8; q++) if (!O().begehbar(O().I(x + Math.sin(q * .785) * r), O().J(z + Math.cos(q * .785) * r))) return false; return true; };
 
   // ---------- Hinter der Tür: vier Särge ----------
