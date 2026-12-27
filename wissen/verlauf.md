@@ -21,6 +21,7 @@ Was man nicht aus dem Code lesen kann.
 - **Lampen mit `O().lampe`** gelten nur, solange der Raum steht. Beleuchtet werden höchstens zehn gleichzeitig. Mehr Kraft als gedacht nehmen: 8 bis 9 für ein Gesicht aus 1,5 Metern.
 - **Farbwerte in eigenen Shadern** laufen durch die Nachbearbeitung. Zu dunkel gewählte Werte verschwinden ganz.
 - **Durchsichtige Ebenen hinter Türen** müssen vor x = 7 liegen, dahinter steht eine unsichtbare Sperre.
+- **Nach jedem Umbau `node tests/tuercheck.js`.** Ein gelöschter Rest brach unbemerkt die Turmuhr im Brunnen.
 - **Tests sind langsam,** weil ohne Grafikkarte gerechnet wird. Kurze Skripte schreiben, zwei bis drei gleichzeitig. Spiegel im Test abschalten (`spiegel.male = () => {}`).
 
 ## Bekannte Schwächen
@@ -29,5 +30,5 @@ Was man nicht aus dem Code lesen kann.
 - Reste im Comicstil: alle Aufrufe von `A.comic` und `A.wort` in `geschichte.js` und den Kapiteldateien.
 - Harz im Wurzelverlies sieht wie Lava aus. Kasimir hat noch die grobe alte Form.
 - Vorbereitet, aber ohne Folgen: `S.tu.weg.stunde`, `S.f.miraUhr`, `S.f.bolzen`, `S.f.zettel`, `S.f.rabanZu`, Diener `verrat` und `verziehen`.
-- Kampf und alte Spielstände sind nach dem neuen Blut noch nicht neu geprüft.
+- Der Kampf ist nach dem neuen Blut noch nicht neu geprüft (`tests/kampfprobe.js`), alte Stände nur für Aufgabe 12 und 20.
 - Geschwindigkeit auf echten Handys nur geschätzt. `node tests/leistung.js` zählt Zeichenaufrufe und Dreiecke.

@@ -102,6 +102,9 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - `spiel/modell.js`: lange Frauenhaare haben jetzt Strähnen und Glanz statt einer glatten Haube (`straehnen`, `haarM`).
 - `spiel/kulisse.js`: `W.kulisse.flamme` ist eine einzelne Kerze mit eigener Helligkeit. Szenenlampen gehen bei gedimmtem Bühnenlicht vor.
 
+- Geprüft am 27.12.2026: alle 76 Räume bauen fehlerfrei (`tuercheck.js`), Speichern geht, alte Stände von Aufgabe 12 und 20 laden. Der Zweig wurde frisch geladen und lief sofort.
+- Rohdaten für Figuren und Räume liegen auf dem Zweig `werkstatt`.
+
 ### Hier genau weitermachen
 
 Letzter Stand: 27.12.2026, etwa 14 Uhr deutscher Zeit. Der Quellcode läuft, die erste Nacht wurde von Anfang bis Ende durchgespielt. **Online steht noch Fassung 20**, die neue Arbeit (21) ist noch nicht hochgeladen.
