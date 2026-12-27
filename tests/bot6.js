@@ -1,13 +1,17 @@
 // Läuft in der Seite: spielt über dieselben Eingaben wie ein Mensch (Stick, Knöpfe, Werkzeuge)
 window.Bot=()=>{const n=nachtsiegel,V=n.V,P=n.P,L=[],B={L,gott:true,t:0,tode:0,min:999,klar:1};let lz='';
  const log=t=>L.push(t);B.log=log;const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+ // Der Bot läuft ohne Pause durch, deshalb kämen Räume nie an. Für Bilder lädt vorraete() alle vorher, und knips() hängt den Raum ein, bevor es zeichnet
+ B.vorraete=async()=>{const K=n.W.kulisse,echt=K.lade.bind(K),da={};B.wartet=[];const l=Object.keys(window.KULISSEN);for(let i=0;i<l.length;i+=4)await Promise.all(l.slice(i,i+4).map(async k=>{try{da[k]=await echt(k)}catch(e){}}));K.lade=k=>{if(!da[k])return echt(k);const p={then(f){B.wartet.push(()=>f(da[k]));return p},catch(){return p}};return p}};
+ // BILDER=<ordner>: von jeder neuen Textzeile ein kleines Bild (spieltest.js stellt szb bereit), davor läuft die Szene kurz weiter, damit die Kamera steht
+ B.knips=t=>{if(!window.szb)return;for(;B.wartet?.length;)B.wartet.shift()();for(let i=0;i<9;i++)n.schritt(.05);n.bild(.05);n.bild(.05);const c=document.createElement('canvas'),q=n.W.ren.domElement;c.width=420;c.height=Math.round(420*q.height/q.width);c.getContext('2d').drawImage(q,0,0,c.width,c.height);window.szb(V.id+'/'+V.rid+' '+t.trim(),c.toDataURL('image/jpeg',.8))};
  B.paare=[];B.hau=()=>{n.Ka?.druck?n.Ka.druck():n.kralle();n.Ka?.losgelassen?.()};B.s=(k=1)=>{for(;k-->0;){const r=q=>document.querySelector(q);
   if(n.modus==='panel'||n.modus==='blatt'||!r('#panel').hidden){const b=[...document.querySelectorAll('#sheet button')].filter(b=>!b.disabled),t=r('#sheet h2,#sheet .beute')?.textContent||'';let w=null;if(r('#sheet .runen')){const p=B.paare[0];if(p){const an=[...document.querySelectorAll('#sheet .rune.an')].map(q=>q.dataset.k.slice(2)),f=p.find(x=>!an.includes(x));w=b.find(q=>q.dataset.k==='r:'+f)||b.find(q=>q.dataset.k&&q.dataset.k.slice(2)===f);if(an.length===1)B.paare.shift()}else w=b.find(q=>q.dataset.k==='x')}else w=B.plan?.(t,b)||B.waehl&&b.find(q=>B.waehl.test(q.textContent))||b.find(q=>q.classList.contains('red'))||b[0];if(w){B.pan=(B.pan||0)+1;if(!/^Runen$/.test(t))log('  ['+t+'] '+w.textContent.slice(0,50));w.click()}}
   {const q=r('#tat');if(q&&!q.hidden&&n.modus==='spiel'&&!n.sz){log('  <'+q.textContent+'>');q.click()}}
   if(n.modus==='ring'){const b=[...document.querySelectorAll('#ring button')].filter(b=>!b.disabled&&!b.classList.contains('weg'));const w=b.find(q=>(B.ringw||/Reden/).test(q.textContent))||b[0];log('  (Ring) '+w?.textContent);w?w.click():r('#ring .weg').click()}
   if(n.biss){const z=n.biss;if(!z.an&&!z.los)n.bissAn();else{const g=r('#biss').className;if(/gold/.test(g)||B.gier&&0)n.bissAus()}}
   if(n.balz){const z=n.balz;if(z.i<z.z.length&&z.t>=z.z[z.i]-.03){n.balzStopp();if(!n.balz||z.i>=z.z.length)log('  (Ritual) '+z.p+' von '+z.z.length)}}
-  if(n.sz){const q='  '+(r('#wer').textContent||'—')+': '+(n.sz.q?.t||'');if(B.sl&&q!==lz)log(q);lz=q;n.weiter();n.weiter()}
+  if(n.sz){const q='  '+(r('#wer').textContent||'—')+': '+(n.sz.q?.t||'');if(q!==lz)B.knips(q);if(B.sl&&q!==lz)log(q);lz=q;n.weiter();n.weiter()}
   if(n.S){if(B.gott)n.S.hp=Math.max(n.S.hp,n.S.herzen*20*.8);else if(n.S.hp<8&&!n.B.schlacht){B.tode++;log('   GESTORBEN '+V.rid);n.S.hp=n.S.herzen*20}if(B.satt)n.S.blut=n.S.maxBlut;B.min=Math.min(B.min,n.S.hp)}
   n.schritt(.05);B.t+=.05;if(B.t%(B.takt||12)<.05)n.bild(.05)}};
  B.dir=(x,z)=>{const l=Math.hypot(x,z)||1;x/=l;z/=l;const y=n.cv.yaw,fx=-Math.sin(y),fz=-Math.cos(y);n.stick.y=-(x*fx+z*fz);n.stick.x=-x*fz+z*fx};B.halt=()=>{n.stick.x=n.stick.y=0};

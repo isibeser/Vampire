@@ -27,7 +27,8 @@ exports.open = async (vp = { width: 390, height: 760 }, dpr = 1, mehr = {}, vorh
   await p.route('**/*jsdelivr*/**', r => r.fulfill({ contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: fs.readFileSync(DREI) }));
   await p.route('**/fonts.g*/**', r => r.abort());
   await p.goto('http://localhost:' + srv.address().port + '/');
-  await p.waitForFunction(() => window.nachtsiegel, null, { timeout: 60000 });
+  // Erst weiter, wenn alle Figuren da sind, sonst stehen die einfachen Ersatzfiguren im Bild
+  await p.waitForFunction(() => window.nachtsiegel && nachtsiegel.W.modelle.alle !== false, null, { timeout: 60000 });
   await p.evaluate(() => nachtsiegel.stop());
   p.shot = async n => { fs.writeFileSync(path.join(AUS, n + '.png'), await p.screenshot()); };
   p.fin = async () => { await b.close(); srv.close(); };

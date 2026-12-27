@@ -15,7 +15,7 @@ async function geraet(g) {
   if (g !== 'computer') { await klick('[data-k=n_steuerung]'); await klick('[data-u=links]'); await klick('[data-w=knoepfe][data-v="1"]'); }
   await klick('[data-k=x]'); ok('Fertig führt zum Titel zurück', await E(() => document.getElementById('panel').hidden && !document.getElementById('title').hidden));
   // Neu laden
-  await p.reload(); await p.waitForFunction(() => window.nachtsiegel); await E(() => nachtsiegel.stop()); await p.waitForFunction(() => !document.getElementById('go').disabled, null, { timeout: 90000 }); ok('Nach dem Neuladen noch da', await E(() => document.documentElement.classList.contains('schrift2') && document.getElementById('soft').checked));
+  await p.reload(); await p.waitForFunction(() => window.nachtsiegel && nachtsiegel.W.modelle.alle !== false, null, { timeout: 120000 }); await E(() => nachtsiegel.stop()); await p.waitForFunction(() => !document.getElementById('go').disabled, null, { timeout: 90000 }); ok('Nach dem Neuladen noch da', await E(() => document.documentElement.classList.contains('schrift2') && document.getElementById('soft').checked));
   // Vollbild
   await klick('#voll'); await p.waitForTimeout(400);
   if (g === 'iphone') { ok('iPhone zeigt die Anleitung', await da('.schritte')); await bild(); await klick('[data-k=x]'); }

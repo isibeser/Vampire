@@ -101,7 +101,7 @@ irradiance=mix(umgebU,umgeb,.5+.5*kN.y)*PI*mix(.35,1.,ortLicht(kW).y);}
 `;
   const DING = /* glsl */`if(kAn>.5){vec3 kW=cameraPosition+transpose(mat3(viewMatrix))*(-vViewPosition),kN=inverseTransformDirection(normal,viewMatrix),kV=normalize(cameraPosition-kW),kS=vec3(0.),kD=vec3(0.);
 for(int i=0;i<NL;i++){vec3 d=lOrt[i]-kW;float r2=dot(d,d);vec3 l=normalize(d),c=mix(vec3(dot(lFarbe[i],vec3(.33))),lFarbe[i],.75)*lFlack[i]*(i==lSchl?mix(.3,1.,figurSchatten()):.85);float n=max(0.,dot(kN,l));kD+=c*n/(r2+.12);kS+=c*n/(r2+.4)*pow(max(0.,dot(kN,normalize(l+kV))),gHart)*(gHart+2.)*.16;}
-float m=mond(kW+kN*.05)*max(0.,dot(kN,mondR));if(kAus>.5&&m>0.)m*=figurSchatten()*.6;kD=kD*DINGKRAFT+mix(umgebU,umgeb,.5+.5*kN.y)*1.5*mix(.3,1.,ortLicht(kW).y)+mondF*m/3.14159;
+float m=mond(kW+kN*.05)*max(0.,dot(kN,mondR));if(kAus>.5&&m>0.)m*=figurSchatten()*.6;/* dicht an einer Kerze: heller, aber nicht weiß */kD/=1.+max(0.,dot(kD,vec3(.33))-1.2)*.55;kS/=1.+max(0.,dot(kS,vec3(.33))-1.)*.6;kD=kD*DINGKRAFT+mix(umgebU,umgeb,.5+.5*kN.y)*1.5*mix(.3,1.,ortLicht(kW).y)+mondF*m/3.14159;
 float o=1.-.45*exp(-max(0.,kW.y)*5.)*(1.-max(0.,kN.y));reflectedLight.directDiffuse=vec3(0.);reflectedLight.directSpecular=kS*gGlanz*2.4;reflectedLight.indirectDiffuse=diffuseColor.rgb*kD*o;}
 `;
   // Laub und Gras (material.js): Licht je Eckpunkt, nur der Mondschatten je Bildpunkt
