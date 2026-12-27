@@ -31,8 +31,9 @@ Zusammengefasst, nicht im Wortlaut. Bei Widersprüchen gilt immer der neuere Ein
 | 26.12. 23:32 | eigene Vampire mit Folgen, normal treu, bei Vernachlässigung Verrat | `brut.js` (Fassung 14) |
 | 26.12. 23:55 | Mischung aus Vampires Dawn und Urvampir-Familie, schnelles Storyboard mit vielen Wendungen, verrückter Lehrer, erster Vampir unter falscher Flagge, mehrere Dörfer und Minen, zweite Burg, Heiliger Krieg, Echtzeit mit Magie | Fassungen 12 bis 20 |
 | 27.12. 00:00 | das ganze Spiel genau in der Grafik der Probe | Räume mit ausgerechnetem Licht, seit Fassung 11 |
-| 27.12. 12:34 | alles noch einmal stark aufwerten: Grafik in allen Szenen, Kino-Atmosphäre, tiefe Mechanik, viel gruseliger. Blut waren Dreiecke | `PROMPT.md`, Fassungen 21 bis 23 gebaut |
+| 27.12. 12:34 | alles noch einmal stark aufwerten: Grafik in allen Szenen, Kino-Atmosphäre, tiefe Mechanik, viel gruseliger. Blut waren Dreiecke | `PROMPT.md`, Fassungen 21 bis 24 gebaut |
 | 27.12. 12:44 | immer wieder sichern, damit eine andere KI weitermachen kann | Zweig `quelle` |
-| 27.12. 13:41 | Gefangene, Verhör, eigene Vampire in Gefangenschaft, Verführung, freie Jagd nach eigenem Geschmack, Serienmörder-Theorie im Dorf, böser Weg, Freiheit wie in Zelda und GTA. Die Vision übertreffen | `PROMPT.md`, „Die große Vision“, Fassungen 25 bis 29 |
+| 27.12. 13:41 | Gefangene, Verhör, eigene Vampire in Gefangenschaft, Verführung, freie Jagd nach eigenem Geschmack, Serienmörder-Theorie im Dorf, böser Weg, Freiheit wie in Zelda und GTA. Die Vision übertreffen | `PROMPT.md`, „Die große Vision“, Fassungen 26 bis 30 |
+| 27.12. 15:05 | Einstellungen mit den gängigen Möglichkeiten, Vollbild für iOS und Android | `einstellungen.js` (Fassung 21) |
 
 Noch offen: Der Titel „Nachtsiegel“ wurde nie ausdrücklich bestätigt. Ein Urteil zu den Fassungen 12 bis 20 gibt es noch nicht. Auf einem echten iPhone hat noch niemand getestet, der es gemeldet hat.

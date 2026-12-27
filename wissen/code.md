@@ -33,6 +33,7 @@
 | `rabenfurt.js` | Kapitel 5, Nachtbericht, Dorfbrett, Hunde und Fieber |
 | `wahrheit.js` | Miras Geheimnis: Hinweise, Enthüllung, Wiedersehen, letzte Tür |
 | `burg.js` | Gebäude, Diener, Aufgaben, Eroberungen, Schlachten |
+| `wege.js`, `stimmen.js`, `geflecht.js`, `wagen.js` | „Das Blut erinnert sich“, siehe eigener Abschnitt unten |
 | `spiel.js` | Steuerung, Kamera, Menschen, Biss, Künste, Oberfläche, Menü, Hauptschleife. Stellschrauben oben in `REGEL` und `ZAUBER` |
 
 `index.html` enthält außerdem die ganze Oberfläche als HTML und CSS.
@@ -96,6 +97,35 @@ szene([                                          // Gespräch, Satz für Satz
 
 `rabenfurt.js`, `wahrheit.js`, `erinnerung.js`, `stimmung.js` und `schreine.js` hängen sich an Funktionen von `G`: `uebergang`, `eingang`, `verlassen`, `raum`, `bevoelkern`, `ding`, `aktion`, `schritt` (jeden Augenblick), `lade` (nach dem Laden), `person`, `look`, `musik`, `ziel` (Auftrag oben im Bild), `rat` (Kasimirs Hilfe). Eine neue Aufgabe braucht einen Eintrag in `SCHRITT`, bei einem neuen Kapitel auch in `KAP`, und jemand muss mit `auf(q)` dorthin weiterschalten.
 
+## Das Blut erinnert sich
+
+Vier Dateien, die alles verbinden: Eine Tat ändert das Blut, das Blut ändert die Vampire, und die fünf Mächte merken es.
+
+**`stimmen.js`, Stand `S.bs`**
+
+- `G.stimmen.stimme(l, p)` sagt, was ein Bewohner gerade fühlt (`zorn`, `angst`, `trauer`, `liebe`, `schuld`). `setze(l, k)` ändert es bis morgen.
+- `BS().glas[k]` sind die vollen Gläser, `platz()` ist die Obergrenze. `schenke(k)` gibt eines dazu, wenn Platz ist. `BS().wissen` zählt Geheimnisse.
+- `BS().im` ist die Stimme im eigenen Blut, `BS().kl` die Stimme in der Klinge, `BS().el` sind wirkende Elixiere. Rezepte stehen in `REZ`.
+- Ein Vampir merkt sich `stim`, `stim2` und `klar` (wie gut das Ritual gelang).
+
+**`wege.js`, Stand `S.hof[platz].weg`**
+
+- `G.raumWeg('kapelle')` gibt `'a'`, `'b'` oder nichts. Häuser und Wirkungen stehen in `WEG`, das Aussehen in `hofweg(b, k, h)` in `zeug.js`.
+
+**`geflecht.js`, Stand `S.gf`**
+
+- `G.geflecht.GF()` legt den Stand an. `m[macht] = { h: Haltung, k: Kraft, w: Wissen }`, `bz` sind die Beziehungen untereinander (Schlüssel wie `mensch+orden`).
+- `zu(m, x)`, `kraft(m, x)`, `weiss(m, x)` ändern Werte, `seite(m)` gibt 1, 0 oder -1. Neue Taten, die eine Macht betreffen sollen, rufen diese Funktionen auf.
+- Züge stehen in `ZUG`: `w` ist die Wahrscheinlichkeit, `plan` der Hinweis der Raben, `f` die Folge mit dem Satz für den Abend. Mehrere Sätze als Liste, dann wechselt er sie ab.
+- `folgen()` vergleicht jeden Abend Tote, Silber, neue Vampire und eroberte Burgen mit dem Vorabend.
+- Abendsätze aus anderen Dateien: eine Funktion in `G.geflecht.mehr` ablegen, sie gibt `[[Gewicht, Satz], …]` zurück. Gezeigt werden die drei schwersten.
+- Während eines Überfalls ist `G.geflecht.U` gesetzt. Szenen, die im Wald von selbst starten, müssen das abfragen.
+
+**`wagen.js`**
+
+- `sicher(macht, begleiter)` ist die Wahrscheinlichkeit, dass ein Wagen ankommt. Sie wird erst bei der Ankunft gewürfelt, ein Geschenk unterwegs hilft also noch.
+- `S.gf.lug` zählt Lügen über die Herkunft. Je Lüge fliegt man jeden Abend mit 14 Prozent auf.
+
 ## Der Spielstand
 
 `S` ist ein flaches Objekt, das als JSON in `localStorage` liegt: `nachtsiegel-5-auto`, `-1`, `-2`, `-3`, Form `{ v: 5, zeit, info, S }`. Wichtige Felder:
@@ -113,6 +143,7 @@ szene([                                          // Gespräch, Satz für Satz
 | `hw` | gefundene Hinweise zu Mira |
 | `vl` | Zustand der Verliese |
 | `burgen` | eroberte Burgen |
+| `bs`, `gf` | Blutstimmen und Geflecht, siehe oben |
 
 Beim Laden wird der Stand mit `neuesSpiel()` gemischt, neue Felder bekommen dadurch ihren Vorgabewert. Merker, die ältere Stände nicht haben, repariert `G.lade`.
 

@@ -82,6 +82,8 @@ Auf der Titelseite gibt es Knöpfe für Kostproben (`probe` bis `probe9`), die d
 | jaegerin.js, mahl.js | Nacht als Jägerin, Festmahl | `S.jn`, `S.ml` |
 | erstenacht.js, vorspann.js, verwandlung.js, erwachen.js, flug.js, rueckblick.js | die gefilmten Szenen | |
 | einstellungen.js | Einstellungen und Vollbild | eigener Schlüssel |
+| stimmen.js, wege.js | Blutstimmen, Gläser, Labor, Ritual, zwei Wege je Haus | `S.bs`, `S.hof[…].weg` |
+| geflecht.js, wagen.js | die fünf Mächte, Handel zwischen ihnen | `S.gf` |
 | finale.js | Särge, Endkampf in drei Formen, sechs Enden | `S.fn` |
 
 Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false` setzen, sonst hängt das Spiel. Abläufe immer mit `spaeter(sekunden, f)` oder `folge(...)`, nie mit `setTimeout`.
@@ -89,13 +91,23 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 ## Stand der Arbeit
 
 - **Online ist Fassung 22** (27.12.2026, 17:30 Uhr). Reihenfolge und Einzelheiten stehen in `PROMPT.md`.
-- **Fassung 23 „Dialoge und Film“ ist fertig gebaut und liegt auf `quelle`.** `FASSUNG` steht auf 23. Vor dem Hochladen auf `main` wird Isi gefragt.
+- **Fassung 23 „Dialoge und Film“ und Fassung 24 „Das Blut erinnert sich“ sind fertig gebaut und liegen auf `quelle`.** `FASSUNG` steht auf 24. Vor dem Hochladen auf `main` wird Isi gefragt.
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
 
+### Neu in Fassung 24
+
+- `spiel/stimmen.js` (`G.stimmen`, `S.bs`): **Blutstimmen.** Zorn, Angst, Trauer, Liebe, Schuld. Das Herz zeigt sie vor dem Biss, drei Knöpfe ändern sie. Gläser abfüllen, Labor in der Halle mit zehn Elixieren, getränkte Klinge, neues Ritual im Takt des Herzens.
+- `spiel/wege.js` (`G.raumWeg`, `S.hof[platz].weg`): Sechs Häuser haben ab Stufe drei **zwei Wege**, die sich ausschließen. Jeder verändert das Haus sichtbar.
+- `spiel/geflecht.js` (`G.geflecht`, `S.gf`): **Fünf Mächte** mit Haltung, Kraft und Wissen. Jede macht jeden Abend einen Zug, der Spieler hat einen je Nacht. Fadentisch in der Halle, Überfall im Wald, Zeichen im Dorf und im Hof, Folgen am zwölften Schlag.
+- `spiel/wagen.js` (`G.wagen`, `S.gf.wagen`, `S.gf.lug`): Gläser an Florentin Beer verkaufen, er fragt nach der Herkunft. Eigene Wagen über vier Straßen schicken, jede gehört einer Macht.
+- Neuer Test: `node tests/geflechttest.js` rechnet 60 Nächte in vier Spielweisen durch und probiert jeden Zug.
+- Vom Plan weggelassen: der Kerker mit zwei Wegen (kommt mit den Gefangenen in 29) und Schulden als Waffe.
+- Geprüft am 27.12.2026: Testspieler von Aufgabe 0 bis 20 (in Abschnitten), 76 Räume, Speichern, 17 alte Spielstände, Einstellungen, Handel, 60 Nächte Geflecht. Bilder hoch und quer angesehen. Nicht geprüft: ein echtes Handy.
+
 ### Neu in Fassung 23
 
-- **Alles ist gefilmt.** Es gibt keine Comicseiten und keine gemalten Lautworte mehr. `comic.js` und `bilder.js` sind gelöscht, `ANZAHL` ist 49.
+- **Alles ist gefilmt.** Es gibt keine Comicseiten und keine gemalten Lautworte mehr. `comic.js` und `bilder.js` sind gelöscht.
 - `spiel/flug.js` (`G.flug`): Flug als Fledermausschwarm. Dornhag, erste Jagd und Burghof.
 - `spiel/rueckblick.js` (`G.rueckblick`): Miras Geheimnis als Film. `gemaelde()` malt das alte Bild in der Halle aus vier 3D-Figuren als Ölgemälde.
 - `spiel/wahrheit.js`: Enthüllung und das Gespräch im Nebel (`G.miraTreffen`) neu geschrieben, mit Fragen, die man selbst stellt. Neuer Merker `S.f.moorwort`.
@@ -122,9 +134,8 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 
 ### Hier genau weitermachen
 
-Letzter Stand: 27.12.2026, abends. `FASSUNG` steht auf 23.
+Letzter Stand: 27.12.2026, spätabends. `FASSUNG` steht auf 24.
 
-1. **Fassung 23 veröffentlichen**, sobald Isi zugestimmt hat (Anleitung oben unter „Eine neue Fassung veröffentlichen“).
-2. **Fassung 24 „Das Blut erinnert sich“** nach dem gleichnamigen Abschnitt in `PROMPT.md`. Reihenfolge: Blutstimmen beim Biss, Phiolen, neues Ritual, Elixiere, Raumwege, Geflecht der fünf Mächte. Vorher in `brut.js`, `krieg.js`, `handel.js` und `rudel.js` nachsehen, was es davon schon gibt.
-3. **Fassung 25 „Feinschliff“**: jede Szene einmal ansehen. Bekannte Schwächen stehen in `wissen/verlauf.md`.
-4. Danach **26 bis 30 aus „Die große Vision“** in `PROMPT.md`.
+1. **Fassung 24 veröffentlichen** (enthält auch 23), sobald Isi zugestimmt hat (Anleitung oben unter „Eine neue Fassung veröffentlichen“).
+2. **Fassung 25 „Feinschliff“**: jede Szene einmal ansehen, hoch und quer, und abhaken. Bekannte Schwächen stehen in `wissen/verlauf.md`. Damit anfangen.
+3. Danach **26 bis 30 aus „Die große Vision“** in `PROMPT.md`.

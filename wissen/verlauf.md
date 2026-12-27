@@ -10,6 +10,7 @@ Was man nicht aus dem Code lesen kann.
 - **Szenen dimmen das gebackene Licht** mit `A.buehne(...)`. Regel: eine Lichtquelle mit Grund, zwei Drittel des Bildes dunkel.
 - **Keine Comicseiten mehr.** Seit Fassung 23 ist alles gefilmt, `comic.js` und `bilder.js` sind gelöscht.
 - **Der Spieler sagt die Sätze des Helden selbst** (Fassung 23). So bleibt niemand lange nur Zuschauer.
+- **Alles hängt am Blut** (Fassung 24). Neue Systeme werden an Blutstimmen und Geflecht angeschlossen, nicht daneben gestellt.
 - **Eigene Namen:** Raban Scharlach (Lehrer), Jorinde Kern, Abel Zwölf, Theoderich, Adelgund, Runa Grauwinter, Thekla Amsel, Florentin Beer. Dörfer Rabenfurt, Dornhag, Salzbrunn, Moorbach.
 
 ## Lehren aus der Arbeit
@@ -25,10 +26,15 @@ Was man nicht aus dem Code lesen kann.
 - **Durchsichtige Ebenen hinter Türen** müssen vor x = 7 liegen, dahinter steht eine unsichtbare Sperre.
 - **Nach jedem Umbau `node tests/tuercheck.js`.** Ein gelöschter Rest brach unbemerkt die Turmuhr im Brunnen.
 - **Der Testspieler findet Hänger, die man auf Bildern nicht sieht.** Nach Miras Enthüllung blieb die Steuerung eingefroren. Gemerkt hat es nur er.
+- **Namen an `G` vorher suchen.** Eine neue Funktion `G.gabe` überschrieb eine alte aus `schreine.js` und brach vier Kapitel später das Spiel.
+- **Szenen, die ein Ort von selbst startet,** platzen in andere hinein. Vor dem Raumwechsel einen Merker setzen, nicht danach.
+- **Bei Sätzen, die jede Nacht kommen können,** braucht es zwei bis drei Fassungen. Über 60 Nächte simuliert fällt sofort auf, was sich wiederholt.
 - **Tests sind langsam,** weil ohne Grafikkarte gerechnet wird. Kurze Skripte schreiben, zwei bis drei gleichzeitig. Spiegel im Test abschalten (`spiegel.male = () => {}`).
 
 ## Bekannte Schwächen
 
+- Für den Feinschliff notiert: Holzbrett neben dem Helden und eckige Tellerunterseite beim Festmahl, rotes Altarlicht füllt im Burghof das ganze Bild, wenn die Kamera darin steht, sehr heller Fleck auf dem Dach neben der Kapelle, die Fahne der Mächte ist flach.
+- Die Halle hat 760.000 Dreiecke, mehr als jeder andere Ort (Grenze im Bauplan: 550.000).
 - Harz im Wurzelverlies sieht wie Lava aus. Kasimir hat noch die grobe alte Form.
 - Vorbereitet, aber ohne Folgen: `S.tu.weg.stunde`, `S.f.miraUhr`, `S.f.bolzen`, `S.f.zettel`, `S.f.rabanZu`, Diener `verrat` und `verziehen`.
 - Der Testspieler spielt die Aufgaben 0 bis 20. Kapitel danach (Aufgabe 20 bis 30, freies Spiel) kennt er im Wald nicht.
