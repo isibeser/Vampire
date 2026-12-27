@@ -30,7 +30,7 @@ window.baueErinnerungen = function (A, G, H) {
   G.erinnerungText = () => { const n = anzahl(), e = E.find(offen); return n === 7 ? 'Du kennst das ganze Lied, bis zum letzten Ton.' : `${n} von 7 gefunden.` + (e ? ` Etwas tickt ${e.wo}.` : ' Im Augenblick ist es still.'); };
   // Ein Zahnrad aus Licht, das leise tickt, dort, wo etwas geschehen ist
   G.erinRaum = (id, k) => {
-    rad = null; if (id !== 'welt') return; const e = E.find(e => e.r === k && offen(e)); if (!e) return; const o = O(), x = o.X(e.i), z = o.Zz(e.j);
+    rad = null; if (id !== 'welt' || G.finale2?.n.fe) return; const e = E.find(e => e.r === k && offen(e)); if (!e) return; const o = O(), x = o.X(e.i), z = o.Zz(e.j);
     const m = o.mesh(b => { b.k(8).add(new THREE.TorusGeometry(.2, .045, 6, 22), 0xffd98a, 0, 0, 0).add(new THREE.TorusGeometry(.06, .03, 5, 12), 0xffd98a, 0, 0, 0); for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283; b.box(0xffd98a, Math.sin(a) * .26, Math.cos(a) * .26, 0, .06, .1, .06, 0, 0, -a); } for (let i = 0; i < 3; i++) { const a = i / 3 * 3.1416; b.box(0xffd98a, 0, 0, 0, .035, .36, .035, 0, 0, a); } }, x, 1.15, z);
     const l = o.glut(x, 1.15, z, 0xffc860, .85, .55), l2 = o.glut(x, .06, z, 0xffb040, 1.5, .25); rad = { e, m, l, l2, x, z }; o.lampe(x, 1.4, z, 0xffc060, 5, 7);
     if (!S().f.tickt && !G.brut?.n.jagd && !G.krieg?.n.lager) { S().f.tickt = 1; spaeter(2.2, () => { if (rad && !G.fest && !G.krieg?.n.lager && !G.brut?.n.jagd) szene([ged('Da tickt etwas.'), KAS('Ich höre nichts. Aber du machst ein Gesicht, als hätte dich jemand beim Namen gerufen.'), ged('Es ist keine Uhr. Es ist etwas, das ich vergessen habe.')]); }); }

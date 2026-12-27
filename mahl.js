@@ -88,5 +88,5 @@ window.baueMahl = function (A, G, H) {
   const faellig = () => { const s = S(), k = s.kg; return s.jn?.st === 2 && s.tag > s.jn.tag && ML().st < 2 && !s.schnell && !s.mensch && k?.da && !k.krieg && !k.auf?.length && ![13, 17, 18].includes(s.q) && !s.hf?.tor && !s.hf?.lauf && !s.bericht; };
   { const a = G.schritt; G.schritt = dt => { a(dt); if (!S() || n.an || G.fest || A.sz || A.modus !== 'spiel' || G.kam || O().id !== 'welt' || O().rid !== 'halle' || !A.nacht()) { n.w = 0; return; } if ((n.w = (n.w || 0) + dt) > 4 && faellig()) start(null); }; }
   G.mahlStart = () => start(null);
-  G.mahl = { get n() { return n; }, start, anstossen, anklage, urteil, faellig };
+  G.mahl = { get n() { return n; }, tafel() { const a = n; n = {}; tafel(); const r = [n.tx, n.tz]; n = a; return r; }, start, anstossen, anklage, urteil, faellig };
 };

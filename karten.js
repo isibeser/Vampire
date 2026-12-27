@@ -155,6 +155,18 @@ window.KARTEN = {
         '#k...........k#',
         '###############'],
         o: { T: ['thron'], B: ['regal'], S: ['ruhe'], D: ['dach'] } },
+      // Hohenfahl, hinter der Tür im Thronsaal: drei Särge und ein leerer
+      saerge: { n: 'Hinter der Tür', stil: 'halle', k: [5, -1], fern: 1, m: [
+        '#############',
+        '#k.........k#',
+        '#...........#',
+        '#...........#',
+        '#...........#',
+        '#k.........k#',
+        '#...........#',
+        '#...........#',
+        '#k.........k#',
+        '#############'] },
       // Abels Turm: er steckt in der zwölften Uhr, darum führt kein Weg auf der Karte hierher
       turma: { n: 'Das Stockwerk, das wartet', stil: 'halle', k: [4, -1], fern: 1, m: [
         '###############',

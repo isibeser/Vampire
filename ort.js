@@ -271,6 +271,7 @@ window.baueOrt = function (THREE, A) {
     if (e.schlaf > 0) { e.schlaf -= dt; if (!e.eis) e.fig.spiel('g_wank'); e.starr = e.eis; if (e.schlaf <= 0) { e.starr = 0; e.fig.los('g_wank'); if (e.eis) { e.eis = 0; eisAb(e); spritz(e.x, 1, e.z, 2, 10); K.klirr(e); } } return; }
     if (e.z_ === 'opfer') return; if (e.z_ === 'wank') { if (e.t <= 0) { e.z_ = 'warte'; e.halt_ = e.hMax; e.cd = .5; e.fig.los(); } return; }
     if (e.z_ === 'treff') { if (e.t <= 0) { e.z_ = 'warte'; e.cd = Math.min(e.cd, rnd(.15, .7)); } return; }
+    if (e.ki) return e.ki(e, dt);
     if (e.heer) { A.heer?.(e, dt); return; }
     if (aussen() && !e.wach) { e.fig.kampfZ = 0; const d = dist(e, P), hint = Math.cos(wdiff(zuP(e), e.ry)) < .2, laut = P.v > 5 ? 6.5 : P.v > 2.2 ? 3.4 : 1.6; if ((d < 10 && !hint || d < laut) && !(P.nebel > 0) && freiSicht(e, P)) { e.merk = (e.merk || 0) + dt * (d < 4 ? 4 : 1.6); if (e.merk > .7) { e.wach = 1; e.cd = .8; e.art === 'hund' ? K.howl(e) : K.stoehnen(e); FX()?.stern(e, 1); for (const q of fe) if (q !== e && !q.wach && dist(q, e) < 7) A.spaeter(rnd(.2, .7), () => q.wach = 1); } } else e.merk = 0; e.wT = (e.wT || 0) - dt; if (e.wT < 0) { e.wT = rnd(2, 5); e.wa = rnd(6.28); } if (e.wT < 1.5) { dreh(e, e.wa, dt, 3); lauf(e, e.ry, .8, dt); } return; }
     if ('kampfZ' in e.fig) e.fig.kampfZ = 1;
