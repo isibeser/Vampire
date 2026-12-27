@@ -91,7 +91,7 @@ window.baueMagie = function (A, G, H) {
   const tief = n => S().tief?.[n] || 0;
   G.zauberNeu = n => {
     if (n === 'speer') { if (G.speerT > 0) return; G.speerT = .001; P.fig.spiel('laden', { neu: 1 }); halt = speerBau(); K.laden?.(); return; }
-    if (n === 'halt') { G.still = 3 + .5 * tief('halt'); K.stille(0); K.tick(); A.wort?.('TICK', { x: P.x, y: 2.2, z: P.z }, { g: 1 }); P.fig.spiel('beschwoeren', { neu: 1, tempo: 1.8 }); A.blitz(.15); return; }
+    if (n === 'halt') { G.still = 3 + .5 * tief('halt') + (S().tu?.sek || 0); K.stille(0); K.tick(); A.wort?.('TICK', { x: P.x, y: 2.2, z: P.z }, { g: 1 }); P.fig.spiel('beschwoeren', { neu: 1, tempo: 1.8 }); A.blitz(.15); return; }
     if (n === 'wappen') { wappen = 2.6 + .5 * tief('wappen'); schild.visible = true; K.zieh?.(); K.seal(); P.fig.spiel('hand', { neu: 1 }); } };
   // Blutspeer: flüssig, dunkel, mit glühender Spitze
   const speerG = (() => { const p = []; for (let i = 0; i <= 14; i++) { const t = i / 14; p.push(new THREE.Vector2(.005 + .034 * Math.sin(Math.min(1, t * 1.15) * Math.PI) ** .7 * (1 - t * .55), t * 1.7)); } p.push(new THREE.Vector2(0, 1.72)); const g = new THREE.LatheGeometry(p, 9); g.rotateX(Math.PI / 2); g.translate(0, 0, -.85); return g; })();
@@ -119,7 +119,7 @@ window.baueMagie = function (A, G, H) {
   { const a = G.schritt; G.schritt = dt => { a(dt); if (!S() || S().mensch) return; const td = dt * (G.zl ?? 1), w = td * G.welt; zeit += w; pause -= w; if (stumm > 0) { stumm -= w; wz.style.opacity = stumm > 0 ? .3 : ''; }
       if (A.sz) return; for (const q of [...zz]) zauberSchritt(q, w); strahlen = strahlen.filter(g => g.schritt(td)); speerSchritt(dt); speere.length && 0;
       if (wappen > 0) { wappen -= dt; schild.visible = wappen > 0; schild.position.set(P.x + Math.sin(P.ry) * .85, 1.28 + Math.sin(zeit * 5) * .02, P.z + Math.cos(P.ry) * .85); schild.rotation.y = P.ry; schild.material.opacity = Math.min(1, wappen * 2); }
-      if (G.still > 0) { const vor = Math.ceil(G.still); G.still -= dt; if (Math.ceil(G.still) !== vor && G.still > 0) K.tick(); G.welt = 1e-4; G.stillF = Math.min(1, G.stillF + dt * 7); O().knechtGeht(dt); if (G.still <= 0) { G.still = 0; entladen(); } } else { G.welt = Math.min(1, G.welt + dt * 4); G.stillF = Math.max(0, G.stillF - dt * 3); } }; }
+      if (G.still > 0) { const vor = Math.ceil(G.still); G.still -= dt; if (Math.ceil(G.still) !== vor && G.still > 0) K.tick(); G.welt = 1e-4; G.stillF = Math.min(1, G.stillF + dt * 7); O().knechtGeht(dt); if (G.still <= 0) { G.still = 0; entladen(); } } else { const soll = G.takt?.(); if (soll != null) { G.welt = soll; const f = (1 - soll) * .5; G.stillF += Math.max(-dt * 4, Math.min(dt * 4, f - G.stillF)); } else { G.welt = Math.min(1, G.welt + dt * 4); G.stillF = Math.max(0, G.stillF - dt * 3); } } }; }
   { const a = G.tot; G.tot = () => { G.magieLeer(); return a ? a() : false; }; }
   // In der Schlacht zaubern die Priester nebenher
   G.schlachtMagie = (dt, sl) => { if (!sl.o.magie || sl.ende) return; if ((sl.mT = (sl.mT ?? 9) - dt * G.welt) > 0) return; const l = O().fe.filter(e => leb(e) && ['priester', 'kutte'].includes(e.typ) && weit(e, P) < 14); if (!l.length) return void (sl.mT = 1.5); sl.mT = rnd(4.5, 7.5); const e = pick(l); wirf(e, e.typ === 'priester' ? pick(['lanze', 'lanze', 'regen', 'bann']) : pick(['regen', 'lanze']), 1); };

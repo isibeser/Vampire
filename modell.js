@@ -128,6 +128,7 @@ const MANN = { haut: 'haut_m', satt: .92, ton: [1, .95, .90], ring: .25, auge: 1
     frau1: { ...FRAU, netz: 'frau1', spaeter: 1 }, frau2: { ...FRAU, netz: 'frau2', haut: 'haut_mw', spaeter: 1 }, frau3: { ...FRAU, netz: 'frau3', haut: 'haut_aw', braue: 2, auge: 3, spaeter: 1 },
     kind: { ...FRAU, netz: 'kind', spaeter: 1 },
     ott: { ...MANN, netz: 'ott', haut: 'haut_am', haarbild: 'haar_kurz4', bartbild: 'bart_lang', braue: 2, auge: 0, spaeter: 1 }, priester: { ...MANN, netz: 'priester', haut: 'haut_am', haarbild: 'haar_kurz4', bartbild: 'bart_kurz', braue: 3, auge: 3, spaeter: 1 },
+    theoderich: { ...MANN, netz: 'priester', haut: 'haut_am', haarbild: 'haar_kurz4', bartbild: 'bart_lang', braue: 2, auge: 0, spaeter: 1, stoffe: { ...MANN.stoffe, Stiefel: ['leinen', .52, .47, .38] } },
     wache: { ...MANN, netz: 'wache', haut: 'haut_mm', haarbild: 'haar_kurz4', bartbild: 'bart_kinn', braue: 3, spaeter: 1 }, jaeger: { ...MANN, netz: 'jaeger', haut: 'haut_mm', haarbild: 'haar_kurz4', bartbild: 'bart_kurz', braue: 3, auge: 2, spaeter: 1 },
     buergermeister: { ...MANN, netz: 'buergermeister', haut: 'haut_mm', haarbild: 'haar_kurz1', bartbild: 'bart_schnurr', braue: 2, spaeter: 1 }
   };
