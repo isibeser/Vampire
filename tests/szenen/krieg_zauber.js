@@ -1,0 +1,6 @@
+G.krieg.KG().lager=0; await geh('wald',[13,10.4,Math.PI/2]); V.fe.slice().forEach(q=>q.fig.weg());V.fe.length=0;
+setz(15,10.4,Math.PI/2); n.S.blut=120;
+const E3=['wache','jaeger','novize'].map((a,i)=>{const e=V.gegner(a,V.X(18.4+i*1.5),V.Zz(10.4),0);e.wach=1;e.cd=99;e.z_='warte';return e});
+S(.3); L.push('speer '+G.zauberNeu('speer')+' T '+G.speerT); S(.8); await B('Speer geladen '+(G.speerT||0).toFixed(2)); const h=E3.map(e=>e.hp); G.zauberLos(); S(.09); await B('Speer fliegt'); S(.5); await B('Speer Treffer'); L.push('Speer hp '+h.map(x=>x|0)+' -> '+E3.map(e=>e.hp|0)+' blut '+n.S.blut);
+n.S.blut=120; E3.forEach((e,i)=>{e.hp=e.max;e.x=P.x+1.5;e.z=P.z+(i-1)*.9;e.cd=99}); G.zauberNeu('halt'); S(.3); for(let i=0;i<4;i++){V.trifft?.(E3[i%3],18,false,false,{});S(.25);} await B('Stillstand '+(G.still||0).toFixed(2)); L.push('stau '+E3.map(e=>e.stau)+' hp '+E3.map(e=>e.hp|0)); S(2.2); S(.35); await B('Entladung'); L.push('nach '+E3.map(e=>e.hp|0)+' welt '+G.welt.toFixed(2)+' f '+G.stillF.toFixed(2));
+n.S.blut=120; n.S.hp=140; G.zauberNeu('wappen'); S(.25); await B('Wappen'); const q=E3.find(e=>e.hp>0)||V.gegner('wache',P.x+1.5,P.z,0); const vh=q.hp; G.magie; L.push('faengt '+G.faengt?.(20,q)+' hp '+(n.S.hp|0)+' gegner '+(vh|0)+'->'+(q.hp|0)); S(.1); await B('Wappen faengt');

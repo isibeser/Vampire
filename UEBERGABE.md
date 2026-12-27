@@ -1,0 +1,100 @@
+# Nachtsiegel: Übergabe
+
+**Diese Datei zuerst lesen.** Sie reicht, damit eine andere KI oder ein anderer Mensch sofort weiterarbeiten kann. Sie wird bei jeder Sicherung erneuert. Der genaue Zwischenstand steht ganz unten unter „Stand der Arbeit“.
+
+## Was das ist
+
+Ein düsteres 3D-Vampir-Horror-Abenteuer mit Burg- und Reichsaufbau für den Browser (Handy und Computer), auf Deutsch. Three.js 0.170, reine Skriptdateien, kein Bauschritt. Alle Namen im Code sind deutsch.
+
+- Gespielt wird es hier: https://isibeser.github.io/Vampire/
+- Zweig `main`: die fertige Webseite. GitHub Pages zeigt genau diesen Zweig.
+- Zweig `quelle` (dieser hier): der Quellcode mit Tests, Bauwerkzeugen und Wissen. **Hier wird entwickelt.**
+
+## In fünf Minuten arbeitsfähig
+
+```
+git clone -b quelle https://github.com/isibeser/Vampire.git nachtsiegel
+cd nachtsiegel
+node starten.js                  # Spiel unter http://localhost:8080
+cd tests && npm install          # einmalig, holt Playwright
+node tuercheck.js                # schneller Test, baut alle Räume
+```
+
+Danach lesen: `CLAUDE.md` (Regeln), `PROMPT.md` (der große Bauauftrag, daran wird gerade gearbeitet), `wissen/code.md` (Aufbau des Codes), `tests/LIESMICH.md`.
+
+## Was der Auftraggeber will
+
+1. **Neuester Auftrag (27.12.2026, gilt vor allem anderen):** das ganze Spiel noch einmal stark aufwerten.
+   - Grafik in **allen** Sequenzen hervorragend. Beispiel für schlecht: beim erzwungenen Bluttrinken waren die Tropfen Dreiecke.
+   - Atmosphäre, Dialoge und Geschichte wie ein Vampir-Horror-Kinofilm.
+   - Mechanik mit großer Tiefe: Vampire erschaffen, Zusammenhänge der Parteien (Menschen, Werwölfe, Vampire, Heiliger Krieg), Ausbau, Handel, Erschaffen.
+   - Schreckmomente viel gruseliger, vor allem die erste Begegnung mit dem Vampir (erst am Fenster, dann kommt er herein).
+   - Erst ein ausführlicher Prompt, dann danach durchführen. Der Prompt ist `PROMPT.md`.
+2. **Tempo:** Die Handlung läuft immer auf Hochtouren. Höchstens vier Sätze, dann steuert oder antwortet man wieder.
+3. **Look:** genau wie die Grafikprobe unter https://isibeser.github.io/Vampire/grafikprobe/ . Blut muss flüssig aussehen, nicht wie Würste. Runde Formen, nichts Kantiges.
+4. **Vorbilder nur im Geist:** Vampires Dawn 2 und 3, die Urvampir-Familie aus Vampire Diaries, Zelda (Ocarina of Time, Breath of the Wild). Nichts kopieren, nur eigene Namen, Figuren, Bilder und Klänge.
+5. Kamera hinter der Figur. Keine Krallen, der Held kämpft mit der Blutklinge.
+6. Nach dem Ende der Geschichte muss man weiterspielen können.
+7. Blut ja. Keine Folter, nichts Sexuelles, keine Gewalt an Kindern, keine Tierquälerei.
+8. Gespräche mit ihm: Deutsch, einfache ganze Sätze, Ergebnis zuerst. Keine Wendungen der Geschichte im Chat verraten. Er spielt meistens im Safari auf dem Handy.
+
+## Eine neue Fassung veröffentlichen
+
+1. `FASSUNG` in `web/seite.py` um eins erhöhen. Neue Skripte in `spiel/index.html` eintragen und `ANZAHL` in `web/einzeln.py` und `web/seite.py` anpassen.
+2. `python3 web/kulissenliste.py`, dann `python3 web/seite.py /tmp/seite --adresse https://isibeser.github.io/Vampire/`
+3. Zweig `main` auschecken, den Inhalt von `/tmp/seite` darüber kopieren. **Stehen lassen:** `grafikprobe/`, `lizenzen/`, `.nojekyll`, `README.md`.
+4. Committen und auf `main` schieben. Nach etwa einer Minute ist es online.
+5. Alte Spielstände (`v: 5`) müssen weiter laden: `node tests/alte-staende.js 5 12 15 18 20`.
+
+## Tests für einzelne Szenen
+
+`tests/szenen/NAME_*.js` spielt eine Szene und legt Bilder nach `tests/ausgabe/`. Davor gehört jeweils die Datei `NAME_kopf.js`:
+
+```
+cd tests
+cat szenen/finale_kopf.js szenen/finale_enden.js > /tmp/x.js
+node szenen.js probe /tmp/x.js 430 800
+```
+
+Auf der Titelseite gibt es Knöpfe für Kostproben (`probe` bis `probe9`), die direkt in spätere Kapitel springen.
+
+## Was wo gebaut ist
+
+| Datei in `spiel/` | Inhalt | Spielstand |
+| --- | --- | --- |
+| geschichte.js | Hauptaufgaben, Anfang, Szenen, Regie (`kamera`, `folge`, `szene`) | `S.q`, `S.f` |
+| ort.js | Räume, Gegner, Rätsel | |
+| kampf.js, magie.js | Blutklinge, Effekte, Zauber beider Seiten | |
+| modell.js, figuren/ | echte 3D-Menschen an 17 Knochen, Aussehen in `LOOK` | |
+| kulisse.js, kulissen/ | Räume mit ausgerechnetem Licht (gebaut mit `werkzeug/kulisse.py`, Blender) | |
+| effekt.js | Bild nach dem Bild: Glühen, Dunst, Schärfe, Farben | |
+| klang.js | alle Töne, im Code erzeugt | |
+| handel.js | Markt, Mine, Silber, Bluthandel | `S.muenzen` |
+| dornhag.js | Lehrer Raban, das Dorf Dornhag | `S.dh` |
+| brut.js | eigene Vampire: Treue, Durst, Wesen, Verrat | `S.hf`, `S.diener` |
+| krieg.js | Heiliger Krieg, Uhr 0 bis 12 | `S.kg` |
+| reich.js | vier Dörfer, zweite Burg, Reichskarte | `S.rk` |
+| rudel.js | Werwölfe | `S.ru` |
+| turm.js, besuch.js | Turm des Uhrmachers, Besuch am Tag | `S.tu`, `S.be` |
+| jaegerin.js, mahl.js | Nacht als Jägerin, Festmahl | `S.jn`, `S.ml` |
+| finale.js | Särge, Endkampf in drei Formen, sechs Enden | `S.fn` |
+
+Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false` setzen, sonst hängt das Spiel. Abläufe immer mit `spaeter(sekunden, f)` oder `folge(...)`, nie mit `setTimeout`.
+
+## Stand der Arbeit
+
+- **Online ist Fassung 20** (27.12.2026, 12:25 Uhr): die ganze Geschichte bis zum Finale mit sechs Enden.
+- **In Arbeit: Fassung 21, „Blut und Grusel“.** Reihenfolge und Einzelheiten stehen in `PROMPT.md`.
+
+### Erledigt an Fassung 21
+
+- Durchsicht des Anfangs. Gefunden: alle Spritzer im Spiel (Blut, Staub, Funken, Wasser) sind Vierflächner aus `spritz` in `spiel/ort.js`. Alle Schreckgesichter (`skK` in `spiel/zeug.js`, gezeigt von `schreck` in `spiel/spiel.js`) sind noch alte Comic-Fratzen.
+- `G.szenen` in `geschichte.js`: einzelne Szenen für Tests direkt starten.
+
+### Als Nächstes
+
+1. Neues flüssiges Blut als eigene Datei, `spritz` darauf umstellen.
+2. Schreckmomente mit den echten 3D-Köpfen aus `modell.js` neu bauen.
+3. Die Nacht am Fenster neu inszenieren (dunkel, Silhouette, echtes Fenster statt gemalter Scheibe, echte Nacht statt gemalter Tür).
+4. Danach Dialoge, danach Mechanik, siehe `PROMPT.md`.
+

@@ -1,0 +1,2 @@
+const s=start(12,{});n.warte.length=0;s.ein.heim=1;s.phase='nacht';s.f.brautda=1;s.f.tuchweg=0;
+O.starte('welt','heim',[5,2,Math.PI]);S(.6);weg();P.x=O.X(4.4);P.z=O.Zz(2.6);P.ry=2.6;n.kamera?.({p:()=>[O.X(4.2),1.7,O.Zz(3.4)],z:()=>[O.X(5.15),1.3,O.Zz(.6)],f:50});G.kamera?.({p:()=>[O.X(4.2),1.7,O.Zz(3.4)],z:()=>[O.X(5.15),1.3,O.Zz(.6)],f:50});S(.3);n.cv.d=3.6;for(let i=0;i<8;i++)n.bild(.1);await B('Spiegel');

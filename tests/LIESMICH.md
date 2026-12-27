@@ -1,0 +1,30 @@
+# Tests
+
+Alle Tests öffnen das Spiel in Chrome ohne Fenster und steuern es über `window.nachtsiegel`. Sie halten die Schleife des Spiels an und schalten die Zeit selbst weiter, darum laufen sie schneller als in Echtzeit.
+
+**Einrichten:** `npm install` in diesem Ordner (holt Playwright). Gibt es kein Chrome auf dem Rechner, danach `npx playwright install chromium`. Ein anderer Browserpfad geht mit `CHROME=/pfad/zu/chrome`, ein anderer Spielordner mit `DIR=/pfad/`. Für `szenen.js` braucht es zusätzlich Python mit Pillow.
+
+Ergebnisse landen in `ausgabe/`.
+
+| Befehl | Was er prüft | Dauer |
+| --- | --- | --- |
+| `node tuercheck.js` | Baut alle 64 Räume und meldet Türen, vor denen etwas steht | Sekunden |
+| `node speichertest.js` | Speichern, Laden, drei Plätze, Code für ein anderes Gerät | unter 1 Minute |
+| `node alte-staende.js` | Lädt 17 Stände aus Version 5 | unter 1 Minute |
+| `node leistung.js` | Zählt Zeichenaufrufe und Dreiecke je Ort | unter 1 Minute |
+| `node spieltest.js <von> <bis>` | Testspieler spielt die Geschichte ab Aufgabe `<von>`, bis die Nummer größer als `<bis>` ist. `0` beginnt neu | je Abschnitt 2 bis 15 Sekunden |
+| `node schlachten.js <was> <skelette> <krieger> <vampire> <läufe>` | Schlachten: `ueberfall`, `kraehenfels`, `moorwacht`, `hohenfahl`. Hier kann der Testspieler verlieren | wenige Sekunden je Lauf |
+| `node handeltest.js [bildordner]` | Handel: Einkommen, Preise, Silberfolgen, Bauen mit Münzen, Speichern. Mit Ordner legt er elf Bilder im Handyformat ab | unter 1 Minute |
+| `node kampfprobe.js "knecht;ghul,ghul" 3 .7` | Kampf gegen einzelne Gegner: Gruppen, Läufe, Können von 0 bis 1 | Sekunden |
+| `node szenen.js <name> szenen/<datei>.js [breite höhe]` | Spielt eine Szene und legt einen Bilderbogen nach `ausgabe/<name>_0.jpg` | unter 1 Minute |
+| `node nachschlagewerk.js` | Schreibt `wissen/nachschlagewerk.md` neu | Sekunden |
+
+**Gut zu wissen**
+
+- Der Testspieler der Geschichte (`bot6.js`, `plan6.js`) **kann nicht sterben** und bekommt für die Burgkämpfe genug Diener. Er beweist, dass alles schaffbar ist, nicht dass es richtig schwer ist.
+- Die ganze Geschichte läuft am besten in Abschnitten: `0 2`, `3 8`, `9 11`, `12 13`, `14 14`, `15 16`, `17 18`. Am 26. Dezember 2026 kam der Testspieler in allen durch. Steht am Ende `klar 1`, hat alles geklappt. `klar 0` heißt, er kam nicht weiter, der Grund steht darüber.
+- Hohenfahl verliert der Testspieler oft mehrmals, bevor er gewinnt. Das ist normal.
+- `staende/st6_<q>.json` sind Stände aus Version 6 am Anfang jeder Aufgabe, `st6_9…` die Unterschritte von Kapitel 5, `st5_<q>.json` stammen aus Version 5. Selbst erspielte Stände in `ausgabe/` haben Vorrang.
+- Im Speichertest zeigt die Zeile „erwartet B“ den Stand A. Das ist kein Fehler: Im Dorf läuft in diesem Augenblick eine Szene, und mitten in einer Szene speichert das Spiel nicht von selbst (`sicherJetzt` in `spiel.js`).
+- `w5_gruft.js`, `w5_mine.js`, `w5_brunnen.js`, `w5_altar.js` sind die Lösungswege der Verliese. Sie sind zugleich die Komplettlösung.
+- `szenen/`: r1b Abend und Nacht, r2b Fenster, r3b erzwungenes Blut, r4b Erwachen, r5b Grab und Ott, r6b Sonne und Brücke, r7b Burg und Bernd, r8 Spiegel und Tante, r9 Enthüllung und Wiedersehen, r10 bis r12 Finale, r13 Handyformat, r14 Dorfbrett und Hunde.

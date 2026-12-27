@@ -1,0 +1,13 @@
+const s=start(7,{});Object.assign(s.f,{los:1,ott:'lebt',trinken:1,lesen:1,schwur:'a',w8:1});s.sonne=105;s.phase='nacht';G.auf(8);n.warte.length=0;s.herzen=3;
+O.starte('welt','wald',[13,8,Math.PI]);S(3);
+for(let k=0;k<120&&!G.fest;k++){P.z-=.09;P.x=O.X(13);P.ry=Math.PI;S(.05)}S(.5);n.bild(.1);n.bild(.1);await B('knarrt');bis(()=>!document.querySelector('#tat').hidden,3);n.bild(.1);await B('springen');T();S(.35);n.bild(.05);await B('Sprung');S(.5);n.bild(.05);await B('drueben');vor();
+s.sonne=40;S(4);for(let i=0;i<9;i++)n.bild(.3);await B('Morgenrot');
+O.starte('welt','hof',[9,16,Math.PI]);await auto(()=>!G.fest&&n.modus==='spiel'&&!n.warte.length&&s.f.hofcomic,{max:30,foto:/xx/});for(let i=0;i<9;i++)n.bild(.3);await B('Hof');
+O.starte('welt','halle',[6,8,Math.PI]);await auto(()=>s.q===9&&!G.fest&&!n.sz,{max:90,foto:/singen|Kopfkissen/});
+s.f.schlaf1=1;s.phase='nacht';O.starte('welt','hof',[7.6,10.5,-2]);S(1);n.cv.d=8;for(let i=0;i<5;i++)n.bild(.1);await B('Schutt');
+O.starte('welt','halle',[3.6,9,-2.4]);S(1);for(let i=0;i<5;i++)n.bild(.1);await B('Klappe');
+s.f.schutt=3;s.hof[0]={art:'garten',st:1};O.starte('welt','hof',[9,12.6,Math.PI]);S(.5);G.altarLeer();await auto(()=>!G.fest&&!n.sz&&s.f.altarleer,{max:60,foto:/rollt|Krähe/});
+s.werk={ruf:1,kette:1};s.f.graeber=3;s.vl.gruft={tot:1,...s.vl.gruft};s.knochen=5;s.blut=60;S(.4);n.B.neu('skelett');G.ersterDiener();await auto(()=>s.f.rolle1&&!n.sz,{max:80,foto:/Füße|klappert|WAHL/i});
+s.q=9;s.phase='tag';s.tag=3;s.bericht={n:['+4 Knochen','+1 Stein'],b:['Ottilie zieht nach Rabenfurt']};s.not={art:'hunde',tag:2};s.neu=[{id:0,name:'Bertram',sex:'m',i:1,lebt:1}];O.starte('welt','halle',[6,6,0]);S(1);weg();G.nachtbericht();S(.4);n.bild(.1);await B('Bote');
+await auto(()=>s.q>=10,{max:60,foto:/drei Zeichen/});
+s.stein=30;s.eisen=5;s.dorf={palisade:1,vorrat:1,brunnenhaus:1,laternen:1};s.phase='nacht';O.starte('welt','dorf',[13,12,Math.PI]);S(1);weg();n.cv.d=11;for(let i=0;i<5;i++)n.bild(.1);await B('Dorf');O.starte('welt','dorf',[17,12,Math.PI]);S(1);for(let i=0;i<5;i++)n.bild(.1);await B('Brett');n.a.find(a=>a)?.[1]();S(.3);n.bild(.1);await B('Dorfbrett');

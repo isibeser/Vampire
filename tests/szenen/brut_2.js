@@ -1,0 +1,13 @@
+await los();const s=n.S;s.f.brutda=1;s.hf={tag:-1,n:0,post:[],erst:1};s.schnell=0;s.blut=100;
+const mach=(p,name,o)=>s.diener.push({typ:'vampir',art:'krieger',name,sex:p==='barbara'||p==='adelheid'||p==='jorinde'?'w':'m',i:1,rolle:'heer',alter:0,p,...o});
+mach('barbara','Barbara',{tr:70});mach('veit','Veit',{tr:30,z:1,zs:0});mach('adelheid','Adelheid',{tr:25,z:3});mach(undefined,'Jorinde',{eigen:'jorinde',sex:'w'});mach('ansgar','Bürgermeister Ansgar',{});mach('ott','Ott',{});
+s.werk.gefolge=1;
+V.starte('welt','halle',[6,8.6,Math.PI]);await warte();frei();S(1);await B('Halle');S(2.6);await B('Zeichen');
+P.x=V.X(4.6);P.z=V.Zz(4.2);P.ry=-2;n.cv.yaw=.9;S(1.5);await B('Barbara');
+const e=G.brut.n.hof[0];L.push('sitzt '+e.sitzt);
+G.brut.hofRing(e.diener,e);S(.1);await B('Ring');document.querySelector('#ring [data-k=reden]').click();await auto(()=>n.modus==='panel',{max:9});await B('Rede');K(0);await auto(()=>!n.sz&&n.modus==='spiel',{max:9,foto:/zzz/});
+G.brut.geben(e.diener,e);S(1.6);await B('Kelch');await auto(()=>!G.fest&&!n.sz,{max:20});
+n.A.menue('burg');S(.1);await B('Menue');n.zu();
+P.x=V.X(7.2);P.z=V.Zz(7.8);n.cv.yaw=-.8;S(1);await B('Jorinde');
+G.brut.stellen(s.diener[2],G.brut.n.hof[2]);await auto(()=>n.modus==='panel',{max:9});await B('Stellen');K(0);await auto(()=>!G.fest&&!n.sz,{max:20});
+L.push(JSON.stringify(s.diener.map(d=>[d.name,d.w,d.tr,d.du,d.z,d.zs])));

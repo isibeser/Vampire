@@ -1,0 +1,4 @@
+await los(); await warte(500); n.warte.length=0; if(n.sz){n.weiter();n.weiter()} frei(); G.reich.flug('kraehenfels'); await warte(1200); S(1.5); let k=0; while(!n.sz&&k++<60)S(.1); while(n.sz&&k++<90){n.weiter();n.weiter();S(.1)} K(0); S(1.2); await B('Herrin'); k=0; while(n.sz&&k++<8){n.weiter();n.weiter();S(.2)} await warte(800); S(.5); LL('modus',n.modus,V.rid,G.fest); 
+const setz=(i,j,r)=>{P.x=V.X(i);P.z=V.Zz(j);P.ry=r;n.cv.yaw=r+Math.PI;n.cv.neu=1;S(.1);};
+setz(7,7,Math.PI); await B('Saal'); setz(4,4,-2.2); await B('Kraehen'); setz(10.6,6.6,.8); await B('Luke'); LL(document.getElementById('tat').hidden?'kein tat':document.getElementById('tat').textContent);
+S(4); await B('zaehlt'); frei(); G.reich.luke(); await sz(3); K(0); await sz(3); await B('wahl'); K(0); await sz(2); LL('fest',G.fest,JSON.stringify(n.S.rk.o.dornhag), n.modus);

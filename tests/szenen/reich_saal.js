@@ -1,0 +1,5 @@
+await los(); await warte(500); frei(); const R=G.reich; R.RK().kf=1; R.einsetzen(n.S.diener[0],'kraehenfels'); const BU=n.B||G.B, sh=()=>document.getElementById('sheet').innerText.replace(/\s+/g,' ').slice(0,900), st=l=>G.m.st.find(q=>q.label===l).f(), frei2=()=>{let k=0;while(n.sz&&k++<9){n.weiter();n.weiter();S(.2)}};
+V.starte('welt','kraehenfels',[7,7,Math.PI]); await warte(300); st('Krähenpost'); S(.2); LL(sh()); K(0); S(.2); frei2(); LL(n.modus);
+const e=V.npcs.find(q=>q.herr); G.person(e)[1](); S(.5); await B('rede'); frei2(); LL(sh()); K(1); S(.3); LL(Math.round(n.S.blut),n.modus);
+BU.ding({art:'dach'})[1](); S(.2); LL(sh()); const b=[...document.querySelectorAll('#sheet button')].findIndex(x=>/Nach Hause/.test(x.textContent)); K(b); await warte(300); S(.5); LL('heim',V.rid); await B('daheim'); BU.ding({art:'dach'})[1](); S(.2); LL(sh()); n.zu();
+BU.ding({art:'thron'})[1](); S(.2); LL(sh()); n.zu(); LL(JSON.stringify(G.aufgaben().slice(-1))); n.menue('karte'); LL(sh()); n.menue('burg'); LL(sh());

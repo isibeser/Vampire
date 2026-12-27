@@ -1,0 +1,2 @@
+await los(); await warte(700); S(1.6); let k=0; const durch=async()=>{let k=0;while(n.sz&&k++<9){n.weiter();n.weiter();S(.1)}}; await durch(); S(.3); LL(V.rid,G.fest); await warte(1000); S(1.5); await B('Wagen'); await durch(); S(.6); LL('los',G.sippe.n.los); await B('Jagd');
+S(3); await B('faehrt'); const w=G.sippe.n.wagen; LL(w.x,w.z,P.x,P.z); P.x=w.x-1.9;P.z=w.z+.3;P.ry=1.57;n.cv.yaw=P.ry+Math.PI;n.cv.neu=1; S(.4); await B('nah'); G.sippe.kippen(); S(.35); await B('kippt'); S(1); await B('liegt'); LL('fe',V.fe.map(e=>e.art+Math.round(e.hp)).join());

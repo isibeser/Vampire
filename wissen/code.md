@@ -1,0 +1,119 @@
+# Aufbau des Codes
+
+## Grundlagen
+
+- **Three.js 0.170** und sonst nichts. Klassische `<script>`-Dateien, kein Bundler, kein TypeScript, keine Module. Jede Datei legt eine Funktion oder Tabelle an `window` ab, `spiel.js` setzt alles zusammen.
+- `spiel.js` lädt Three.js von `cdn.jsdelivr.net`. `starten.js`, die Tests und die Bauwerkzeuge ersetzen das durch die Kopie in `web/vorlage/`.
+- Alles wird im Code erzeugt: Figuren und Orte aus Grundkörpern, Texturen und Comicbilder auf Canvas, Klänge und Musik mit WebAudio. Es gibt keine Bild- und Tondateien. Einzige eingebettete Dateien sind drei Schriften in `schrift.css` (Patrick Hand als „Nacht Hand“, Caveat Brush als „Nacht Pinsel“, Grenze Gotisch), alle unter der SIL Open Font License. Die Lizenztexte liegen in `web/vorlage/lizenzen/`.
+- Namen im Code sind deutsch und kurz. Ein `_` am Ende vermeidet Zusammenstöße mit anderen Namen.
+- Das Spiel braucht einen Webserver. Nur `web/nachtsiegel.html` läuft per Doppelklick.
+
+## Die Dateien in Ladereihenfolge
+
+| Datei | Aufgabe |
+| --- | --- |
+| `texte.js` | Bewohner, ihre Gedanken und Sätze, Hausregeln, Kasimirs Sprüche, Ereignisse |
+| `klang.js` | Alle Geräusche und die Musik (`Klang`, im Code meist `K`) |
+| `effekt.js` | Nachbearbeitung: Tuschekanten, Rasterpunkte, Papier, Farbe je Ort |
+| `koerper.js` | Körpergerüst und Bewegungen der Figuren |
+| `zeug.js` | Figurentypen `W.TYP`, Baukasten `Bau`, Materialien, Himmel, Licht, Schreckgesichter |
+| `karten.js` | Alle Orte als Textkarten. Ein Zeichen ist ein Feld von 2,2 Metern, die Zeichen sind oben in der Datei erklärt |
+| `bauten.js` | Häuser, Türme, Burg |
+| `kampf.js` | Blutklinge, Schlagfolge, Wirbel, Todesbiss, Zeitlupe |
+| `bilder.js` | 25 gezeichnete Motive für Comicseiten: `BILD(name, optionen)` |
+| `comic.js` | Comicseiten, Sprechblasen, Lautworte |
+| `ort.js` | Der Motor für Orte: Räume bauen, Türen, Rätsel, Gegner, Bosse, Fallen |
+| `speichern.js` | Automatischer Stand, drei Plätze, Code für ein anderes Gerät |
+| `schreine.js` | Die Künste (`KUENSTE`) und die fünf Blutschreine (`SCHREINE`) |
+| `erinnerung.js` | Sieben Erinnerungen, drei Träume, Namen im letzten Kampf, die drei Enden |
+| `stimmung.js` | Wetter, Nebel, Gegnerlager, Blutmond |
+| `geschichte.js` | Hauptaufgaben (`SCHRITT`), Kapitel (`KAP`), Szenen, Nebenaufgaben |
+| `rabenfurt.js` | Kapitel 5, Nachtbericht, Dorfbrett, Hunde und Fieber |
+| `wahrheit.js` | Miras Geheimnis: Hinweise, Enthüllung, Wiedersehen, letzte Tür |
+| `burg.js` | Gebäude, Diener, Aufgaben, Eroberungen, Schlachten |
+| `spiel.js` | Steuerung, Kamera, Menschen, Biss, Künste, Oberfläche, Menü, Hauptschleife. Stellschrauben oben in `REGEL` und `ZAUBER` |
+
+`index.html` enthält außerdem die ganze Oberfläche als HTML und CSS.
+
+## Die wichtigsten Kurznamen
+
+| Name | Was es ist |
+| --- | --- |
+| `A` | Gemeinsame Werkzeuge des Spielkerns, an alle Teile weitergereicht |
+| `G` | Geschichte und alle Haken, an denen sich andere Dateien einhängen |
+| `O()` oder `A.ort` | Der aktuelle Ort |
+| `B` | Burg und Schlachten |
+| `W` | Welt: Szene, Kamera, Licht, Figurentypen |
+| `P` | Die Spielfigur (`x`, `z`, `ry`, `fig`) |
+| `K` | Klang |
+| `S` oder `S()` | Der Spielstand |
+| `cv` | Zustand der Kamera |
+
+Alle vorhandenen Funktionen je Kurzname listet `nachschlagewerk.md`.
+
+## Szenen schreiben
+
+```js
+G.fest = true;                                   // Steuerung einfrieren
+kamera({ p: () => [x, y, z], z: () => [zielX, zielY, zielZ], f: 40, atem: .02, weich: 4 });
+szene([                                          // Gespräch, Satz für Satz
+  { w: 'Mira', an: figur, t: 'Es klopft.', f: () => K.knock(3, P) },   // f läuft beim Anzeigen
+  { w: S().name, t: 'Das war der Wind.' }
+], () => {                                       // danach
+  kamera();                                      // Kamera zurückgeben
+  G.fest = false;                                // immer freigeben!
+  A.speichern();
+});
+```
+
+- `spaeter(sekunden, f)` und `folge([sekunden, f], …)` für Abläufe, nie `setTimeout`. Sonst laufen die Tests und die Pause nicht richtig.
+- `denkt(text)` ist ein Gedanke ohne Unterbrechung, `A.erz(text)` ein Erzählsatz, `kasimir(text)` ein Hinweis, `sag(text)` eine kurze Meldung.
+- `A.tat(aufschrift, f, gross)` zeigt einen Szenenknopf wie „NEIN!“.
+- `wahl(titel, text, [[knopf, erklärung, 'red'], …], k => …)` ist eine Entscheidung. `A.blatt` und `A.opt` bauen freie Fenster, `fundBlatt` zeigt einen Fund.
+- `A.comic(bilder, danach, { quer, hoch })` zeigt eine Comicseite, `A.wort('POCH', …)` ein Lautwort.
+- `A.schreck(art, grund, 1)` ist ein Jumpscare. Arten: `bleich`, `stein` (auch unter dem alten Namen `schrei`), `mira`, `fremder`, `tot`. Der Grund erscheint kurz danach als Erzählsatz. Ohne die `1` kommt höchstens alle 12 Sekunden ein Schreck.
+- Bild: `A.finster` (abdunkeln), `A.weh` (Schmerz), `A.rot`, `A.ruettel`, `A.blitz`, `A.negativ`, `A.zustand('bleich' | 'doppel' | 'adern', stärke, tempo)`.
+- `mk(±n)` ändert Menschlichkeit, `A.verdacht(±n)` den Verdacht, `G.hinweis('teller')` trägt einen Hinweis zu Mira ein.
+
+## Orte und Figuren
+
+- `O().starte(ort, raum, [i, j, blick])` wechselt den Ort, `O().betrete(raum, tür)` den Raum.
+- `O().X(i)` und `O().Zz(j)` rechnen Felder in Meter um. `O().feld[j][i]`: 1 Boden, 2 Abgrund, 3 Gitter, 4 unsichtbarer Weg, 6 Wasser, 7 Eis.
+- `O().person(typ, name, x, z, { stumm, fest, nurJetzt, ry })` stellt eine Figur auf, `O().gegner(art, x, z)` einen Gegner (`knecht`, `hund`, `ghul`, `puppe`, `jaeger`, `wache`, `vorarbeiter`, `fleder`, `beterin`).
+- `G.stelle(i, j, aufschrift, f, { w, rid, wenn })` macht ein Feld anklickbar.
+- `O().mesh(b => …, x, y, z)` baut Dinge. `b.k(art).box(farbe, x, y, z, breite, höhe, tiefe)` oder `.add(geometrie, farbe, …)`. Arten: 0 Stoff, 1 Stein, 2 Putz, 3 Holz, 4 Dach, 5 Erde, 6 Haut, 7 Haar, 8 Knochen und Metall, 10 Gras.
+- `figur.fig.spiel(name, { neu: 1 })` spielt eine Bewegung, `figur.fig.los()` beendet sie.
+
+## Haken der Geschichte
+
+`rabenfurt.js`, `wahrheit.js`, `erinnerung.js`, `stimmung.js` und `schreine.js` hängen sich an Funktionen von `G`: `uebergang`, `eingang`, `verlassen`, `raum`, `bevoelkern`, `ding`, `aktion`, `schritt` (jeden Augenblick), `lade` (nach dem Laden), `person`, `look`, `musik`, `ziel` (Auftrag oben im Bild), `rat` (Kasimirs Hilfe). Eine neue Aufgabe braucht einen Eintrag in `SCHRITT`, bei einem neuen Kapitel auch in `KAP`, und jemand muss mit `auf(q)` dorthin weiterschalten.
+
+## Der Spielstand
+
+`S` ist ein flaches Objekt, das als JSON in `localStorage` liegt: `nachtsiegel-5-auto`, `-1`, `-2`, `-3`, Form `{ v: 5, zeit, info, S }`. Wichtige Felder:
+
+| Feld | Bedeutung |
+| --- | --- |
+| `q`, `sub` | Hauptaufgabe und Unterschritt |
+| `f` | Merker aller Art |
+| `mensch` | 1, solange der Held noch Mensch ist |
+| `werk` | gelernte Künste |
+| `hof`, `diener`, `rang`, `dorf` | Gebäude, Diener, Burgstufe, Bauten im Dorf |
+| `not` | laufende Bedrohung (Hunde, Fieber) |
+| `leute`, `neu`, `ein` | Bewohner, Zugezogene, erteilte Einladungen |
+| `mk`, `verdacht` | Menschlichkeit und Verdacht |
+| `hw` | gefundene Hinweise zu Mira |
+| `vl` | Zustand der Verliese |
+| `burgen` | eroberte Burgen |
+
+Beim Laden wird der Stand mit `neuesSpiel()` gemischt, neue Felder bekommen dadurch ihren Vorgabewert. Merker, die ältere Stände nicht haben, repariert `G.lade`.
+
+## Stolperfallen aus der Entwicklung
+
+- **Hänger:** Fast jeder schwere Fehler war ein vergessenes `G.fest = false` oder zwei Szenen, die gleichzeitig starteten. Vor dem Start einer Szene prüfen, ob schon eine läuft, und `G.fest` setzen, bevor eine Verzögerung beginnt.
+- **Merker vor dem Fenster setzen,** nicht erst beim Schließen. Sonst ist der Fortschritt nach dem Neuladen weg.
+- **Speichern beim Verlassen:** Die Seite speichert, wenn sie verdeckt wird. Tests, die einen Stand unterschieben und neu laden, müssen `Storage.prototype.setItem` vorher abschalten (siehe `tests/alte-staende.js`).
+- **Schriften:** Manche Anbieter verbieten eingebettete Schriften (`data:`). Darum schreibt `web/seite.py` sie als eigene Dateien heraus.
+- **Browser-Zwischenspeicher:** Ohne neue Zahl hinter `?v=` mischt der Browser alte und neue Dateien.
+- **Kamera in engen Räumen:** Nach jeder neuen Kamerafahrt ein Bild machen, hoch und quer. Köpfe werden leicht abgeschnitten, Möbel stehen gern davor.
+- **iPhone:** `navigator.audioSession.type = "playback"` soll den Stummschalter übergehen (ab iOS 17). Safari auf dem iPhone kennt kein Vollbild für Webseiten, darum gibt es dort keinen Knopf. Ausweg: Seite zum Home-Bildschirm hinzufügen.

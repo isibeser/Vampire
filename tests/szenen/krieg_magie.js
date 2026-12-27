@@ -1,0 +1,20 @@
+await los(); await warte(1500); S(1.6); frei(); S(.1);
+n.warte.length=0; G.krieg.KG().da=1;G.krieg.KG().uhr=5;G.krieg.KG().lager=1; n.S.werk.halt=1;n.S.werk.schwarm=1;
+frei(); V.starte('welt','wald',[13,10.4,Math.PI/2]); n.S.wo=['welt','wald',[13,10.4,Math.PI/2]]; S(.3); await warte(2000);
+const L0=G.krieg.n.lager; L.push('lager '+!!L0+' '+(L0?L0.l.map(e=>e.art+':'+(e.fig.modell?1:0)).join():''));
+const cam=(px,py,pz,zx,zy,zz_,f=50)=>{G.kam=c=>{c.position.set(px,py,pz);c.lookAt(zx,zy,zz_)};G.fov=f;n.cv.neu=1;};
+const X=V.X,Z=V.Zz;
+cam(X(18.2),2.0,Z(12.4),X(20.6),1.2,Z(7.4),52); S(.05); n.schwarz&&0; for(let i=0;i<30;i++)n.schritt(.05); await B('Lager');
+const E={};L0.l.forEach(e=>{e.wach=1;e.cd=99;E[e.art]=e});
+for(const [a,i,j] of [['kutte',21.5,8.6],['hexe',18.5,8.6]]){E[a]=V.gegner(a,X(i),Z(j),0);E[a].wach=1;E[a].cd=99;}
+E.wache.x=X(24);E.wache.z=Z(13);E.wache.cd=99;
+S(.2);
+const test=async(art,sp,dt1,dt2,titel)=>{P.x=X(19.6);P.z=Z(12.2);P.ry=Math.PI;n.S.hp=140;n.S.blut=120;P.schutz=0;V.fe.forEach(q=>{q.cd=99;if(q!==E[art]&&q.z_!=='warte')q.z_='warte'});const e=E[art];if(!e)return L.push('kein '+art);e.x=X(19.6);e.z=Z(8.9);e.ry=0;e.z_='warte';e.schlaf=0;
+ n.S.mg={};G.wirf(e,sp); cam(X(21.6),2.7,Z(14.6),X(19.5),.9,Z(10.4),52); S(dt1); await B(titel+' Zeichen'); S(dt2); await B(titel+' Wirkung '+Math.round(n.S.hp)+'/'+Math.round(n.S.blut)+' stumm '+G.magie.stumm.toFixed(1)+' f '+G.fessel); L.push(titel+' hp '+n.S.hp.toFixed(0)+' blut '+n.S.blut.toFixed(0)+' zz '+G.magie.zz.map(q=>q.art+q.ph)+' z_ '+e.z_); G.magieLeer(); S(.3)};
+await test('gloeckner','glocke',1.0,.75,'Glocke');
+await test('lichtpriester','lanze',.95,.3,'Lanze');
+await test('lichtpriester','bann',1.0,1.2,'Bann');
+await test('novize','rauch',.7,1.8,'Rauch');
+await test('silberner','regen',.9,.8,'Regen');
+await test('kutte','fessel',.6,.9,'Fessel');
+await test('hexe','wurzel',.8,.6,'Wurzel');

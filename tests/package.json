@@ -1,0 +1,6 @@
+{
+  "name": "nachtsiegel-tests",
+  "private": true,
+  "description": "Automatische Tests fuer Nachtsiegel (Chrome ohne Fenster)",
+  "dependencies": { "playwright": "^1.55.0" }
+}

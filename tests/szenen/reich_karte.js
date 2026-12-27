@@ -1,0 +1,6 @@
+await los(); await warte(600); frei(); n.S.rk&&0; const R=G.reich; R.RK().kf=1; R.RK().los=0; n.warte.length=0;
+const t0=performance.now(); R.karte('dornhag'); LL('Karte ms',Math.round(performance.now()-t0)); await new Promise(r=>setTimeout(r,400)); await B('dornhag');
+const tipp=k=>{const b=document.querySelector(`#sheet [data-k="${k}"]`); if(!b) return LL('FEHLT',k); if(b.disabled) LL('AUS',k); b.click();}, TX2=()=>document.getElementById('sheet').innerText.replace(/\s+/g,' ').slice(0,700);
+tipp('herrsch'); await B('arten'); LL(TX2()); tipp('vertrag'); tipp('herr'); await B('herr'); tipp('h1'); tipp('m+');tipp('m+'); await B('regiert'); LL(TX2());
+tipp('o_moor'); await B('moor'); tipp('sied'); LL(TX2()); tipp('o_salz'); await B('salz'); LL(TX2()); tipp('sperr'); tipp('o_dorf'); tipp('herrsch'); tipp('tribut'); LL(TX2()); tipp('o_kraehenfels'); await B('kf'); tipp('herr'); tipp('h0'); LL(TX2());
+for(let i=0;i<9;i++){tipp('spul'); LL(document.querySelector('.reichT p').innerText, JSON.stringify(n.S.rk.ev), 'blut',Math.round(n.S.blut),'M',n.S.muenzen);} await B('nach 9'); LL(JSON.stringify(n.S.rk)); LL(n.S.diener.map(d=>[d.name,d.rolle,d.ort,Math.round(d.tr),d.du].join(' ')).join('|'));

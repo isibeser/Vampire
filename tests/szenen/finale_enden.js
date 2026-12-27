@@ -1,0 +1,4 @@
+const bis=(f,t=9)=>{for(let i=0;i<t*10&&!f();i++)S(.1)}; const durch=async(g=14)=>{let k=0;while(n.sz&&k++<g){n.weiter();n.weiter();S(.1)}}; const sh=()=>document.getElementById('sheet').innerText.replace(/\n+/g,' | ').slice(0,700);
+G.saerge=()=>{}; await los(); n.S.fn={sg:2,art:'schlaf',tag:8,krieg:2,enden:[]}; const F=G.finale2; try{localStorage.removeItem('nachtsiegel-enden')}catch(e){}
+G.fest=true; F.gelaende(1); await warte(900); F.n.fe=1; F.n.vor=JSON.stringify(n.S); F.feldBild(); S(.5); await warte(500);
+for(const k of [LISTE]){ F.auswahl(); S(.3); K(k); S(.6); for(let i=0,m=0;i<16;i++){ for(let q=0;q<60&&!n.sz&&document.getElementById('panel').hidden;q++){S(.1); if(q%12===11) await warte(60);} if(!document.getElementById('panel').hidden)break; S(.4); if(++m>1&&m<9) await B('E'+k+'_'+i); n.weiter();n.weiter();S(.2);} LL(k,V.rid,P.typ,sh()); await B('Karte'); K(1); S(1); await warte(400);} LL(JSON.stringify(n.S.fn.enden));
