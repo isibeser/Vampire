@@ -12,7 +12,7 @@ from pathlib import Path
 
 WEB = Path(__file__).resolve().parent
 SPIEL = WEB.parent / 'spiel'
-ANZAHL = 47  # so viele Skripte stehen in index.html, bei einer neuen Datei erhoehen
+ANZAHL = 48  # so viele Skripte stehen in index.html, bei einer neuen Datei erhoehen
 ziel = Path(sys.argv[1]) if len(sys.argv) > 1 else WEB / 'nachtsiegel.html'
 
 
