@@ -157,7 +157,7 @@ Die erste Nacht wird komplett neu inszeniert. Der Fremde klopft nicht einfach an
 
 Die Handlung aus dem Storyboard bleibt, mit allen Wendungen. Neu geschrieben wird, wie sie erzählt wird. Wer die Wendungen nachlesen will, findet sie im alten Bauplan auf Seite 11. Hier stehen sie absichtlich nicht.
 
-**Worum es im Kern geht:** Ein junger Mann verliert in einer Nacht seinen Tod und seine Schwester. Alles, was er danach baut, baut er, um eines davon zurückzubekommen.
+**Worum es im Kern geht:** Ein Uhrmacher verliert in einer Nacht sein Leben und seine Frau. Alles, was er danach baut, baut er, um eines davon zurückzubekommen.
 
 **So reden die Figuren**
 
@@ -168,7 +168,7 @@ Die Handlung aus dem Storyboard bleibt, mit allen Wendungen. Neu geschrieben wir
 | Der Fremde | Gesellschaft für die Ewigkeit | Wie lange er schon gewartet hat | Sehr höflich, altmodisch, nie laut. Bittet, wo andere befehlen. |
 | Kasimir | Gebraucht werden | Seine Schuld | Schwarzer Humor als Mauer. Wird leise, wenn es ernst ist. |
 | Raban | Einen Nachfolger | Den Preis dafür | Lehrer, der lobt, bevor er zerstört |
-| Thekla | Recht behalten | Ihre Angst | Fragt wie bei einem Verhör und nennt es Sorge |
+| Adelgund | Recht behalten | Ihre Angst | Fragt wie bei einem Verhör und nennt es Sorge |
 | Der Orden | Ordnung | Woher sein Licht kommt | Spricht von Gnade und zählt dabei Tote |
 
 **Regeln für jeden Satz**
@@ -189,9 +189,9 @@ Die Handlung aus dem Storyboard bleibt, mit allen Wendungen. Neu geschrieben wir
 >
 > Fremder: „Ja. Mehr braucht es nicht.“
 
-> Fremder: „Ihr Bruder friert, Fräulein.“
+> Fremder: „Ihr Mann friert, Mira.“
 >
-> Mira: „Woher wissen Sie, dass er mein Bruder ist?“
+> Mira: „Woher kennen Sie meinen Namen?“
 >
 > Fremder: „Sie haben es mir gesagt. Letzte Woche. Im Schlaf.“
 
