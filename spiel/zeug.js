@@ -58,7 +58,9 @@ window.baueZeug = function (THREE, canvas) {
   const PRISM = (() => { const s = new THREE.Shape(); s.moveTo(-.5, 0); s.lineTo(.5, 0); s.lineTo(0, 1); s.closePath(); const g = new THREE.ExtrudeGeometry(s, { depth: 1, bevelEnabled: false }); g.translate(0, 0, -.5); return g; })();
   function glowTex(stops) { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); stops.forEach(([a, b]) => g.addColorStop(a, b)); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); }
   const GLOW = glowTex([[0, 'rgba(255,255,255,1)'], [.18, 'rgba(255,255,255,.45)'], [.5, 'rgba(255,255,255,.1)'], [1, 'rgba(255,255,255,0)']]);
-  function schein(color, size, op = .8) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); s.scale.setScalar(size); return s; }
+  // Steht die Kamera mitten im Schein, verblasst er. Sonst füllt ein großer Lichtfleck das ganze Bild
+  const nahAus = sh => { sh.vertexShader = sh.vertexShader.replace('void main() {', 'varying float vNah;\nvoid main() {').replace(/}\s*$/, 'float gr = length(modelMatrix[0].xyz); vNah = smoothstep(.65 * gr, 1.5 * gr, -mvPosition.z);\n}'); sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'varying float vNah;\nvoid main() {').replace('#include <opaque_fragment>', 'diffuseColor.a *= vNah;\n#include <opaque_fragment>'); };
+  function schein(color, size, op = .8) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); s.material.onBeforeCompile = nahAus; s.scale.setScalar(size); return s; }
   function lampe(x, y, z, color = 0xff9a45, int = 14, range = 15, vis = 2.4) { const l = { x, y, z, color, int, range }; if (vis) { l.s = schein(color, vis, .55); l.s.position.set(x, y, z); scene.add(l.s); } lampen.push(l); return l; }
 
   // --- Himmel ---

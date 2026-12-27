@@ -103,6 +103,7 @@ window.baueMaterial = function (THREE, U, R) {
     ${lokal || bild ? '' : `{vec3 hd=uHeld-cameraPosition;float hl=length(hd);hd/=hl;float ht=dot(vWP-cameraPosition,hd);float hw=.86+.14*sin(vWP.x*9.+vWP.y*7.+vWP.z*8.);
       if(uFrei>1.5&&vWP.y>.32+.2*sin(vWP.x*5.+vWP.z*3.)*sin(vWP.z*4.)&&length(vWP.xz-cameraPosition.xz)<2.5)discard;
       if(uFrei>.5&&vWP.y>.3&&ht<hl-.9&&(length(vWP-cameraPosition-hd*ht)<mix(.55,1.35,ht/hl)*hw))discard;}`}
+    diffuseColor.rgb=max(diffuseColor.rgb,vec3(0.)); // am Umriss rechnet die Kantenglättung Farben über den Rand hinaus, auch unter null
     {
       vec3 n=normalize(vWN);vec3 T=abs(n.y)>.93?vec3(1.,0.,0.):normalize(vec3(n.z,0.,-n.x));vec3 B=cross(n,T);vec2 q=${lokal ? 'abs(n.y)>.8?vWP.xz:vec2(abs(n.z)>abs(n.x)?vWP.x:vWP.z,vWP.y)' : 'vec2(dot(vWP,T),dot(vWP,B))'};
       float k=floor(vK+.5);gK=k;
@@ -154,7 +155,7 @@ ${laub ? 'if(k>8.5){gGlanz=.03;gHart=14.;}else' : ''}${lokal || bild ? '' : FOTO
       vec3 al=max(diffuseColor.rgb,vec3(.003));vec3 vd=normalize(vViewPosition);float nv=clamp(dot(normal,vd),0.,1.);
       ${lokal || bild ? `
       outgoingLight+=al*uFig*(.55*pow(max(0.,dot(normal,normalize(vec3(-.62,.42,.66)))),1.4)+.16);
-      if(gK==6.){float I=dot(outgoingLight/al,vec3(.3,.55,.15));outgoingLight+=al*vec3(.75,.16,.08)*I*exp(-I*2.6)*1.1;}
+      if(gK==6.){float I=max(0.,dot(outgoingLight/al,vec3(.3,.55,.15)));outgoingLight+=al*vec3(.75,.16,.08)*I*exp(-I*2.6)*1.1;}
       float fr=pow(1.-nv,2.6);
       if(gK==0.)outgoingLight+=al*uRand*fr*.8;
       float oben=smoothstep(-.15,.75,normal.y*.55+normal.x*.62+.12);

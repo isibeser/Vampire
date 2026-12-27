@@ -85,7 +85,7 @@ float ng=max(0.,dot(Ng,mondR)),mn=mo*fs*min(2.,max(0.,dot(Nw,mondR))/max(.12,ng)
 vec3 Lw=Ll+dyn_+himmelF*hi*(1.+.55*(Nw.y-Ng.y)+.35*dot(Nw-Ng,mondR))+mondF*mn/3.14159;
 {float o=1.;for(int i=0;i<6;i++){vec3 d=vWelt-fuss[i];o*=1.-.72*exp(-dot(d.xz,d.xz)*55.-abs(d.y)*9.);}for(int i=0;i<3;i++){vec3 d=vWelt-leib[i];o*=1.-.38*exp(-dot(d.xz,d.xz)*4.5-abs(d.y)*2.);}Lw*=o;}
 reflectedLight.directSpecular+=sp_*sicht*kLampe*(1.-(1.-cs)*anteil*.8);
-if(mn>0.)reflectedLight.directSpecular+=mondF*mn*glanz*.45*BRDF_GGX(normalize((viewMatrix*vec4(mondR,0.)).xyz),geometryViewDir,normal,material);
+if(mn>0.){vec3 sm=mondF*mn*glanz*.45*BRDF_GGX(normalize((viewMatrix*vec4(mondR,0.)).xyz),geometryViewDir,normal,material);reflectedLight.directSpecular+=sm/(1.+(1.-smoothstep(.86,.97,Ng.y))*9.*max(sm.r,max(sm.g,sm.b)));}   // schräge nasse Dächer spiegeln den Mond, aber sie blenden nicht
 irradiance=Lw*PI;
 #ifdef USE_ENVMAP
 radiance+=getIBLRadiance(geometryViewDir,geometryNormal,material.roughness)*hi*min(1.,glanz);
@@ -166,7 +166,16 @@ reflectedLight.indirectDiffuse=vLi*diffuseColor.rgb*RECIPROCAL_PI;float ge=max(0
     herdglut: { rauh: 1, glanz: 0, farbe: 'diffuseColor.rgb=vec3(.03,.018,.012);', ende: '{vec3 q=vWelt*17.;float a=sin(q.x+1.7*sin(q.z*1.3))*sin(q.z*1.1+1.9*sin(q.x*.8))*.5+.5;a*=.75+.25*sin(kZeit*2.3+q.x*.6);outgoingLight+=vec3(1.,.20,.025)*3.*smoothstep(.35,.95,a);}' },
     // Eiche: Laubboden, Harz, unter dem das Herz schlägt
     laub: { b: 'laub', n: 1.4, glanz: .6, farbe: 'diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.33))),diffuseColor.rgb,.55)*vec3(.62,.54,.46);' },
-    harz: { rauh: .3, glanz: .45, farbe: 'diffuseColor.rgb=vec3(.035,.010,.004);', ende: '{vec3 q=vWelt*vec3(1.7,2.6,1.7);q.xz+=.35*vec2(sin(q.z*2.7+q.y),sin(q.x*3.1));float a=sin(q.x*1.3+1.9*sin(q.z*1.1+q.y))+sin(q.z*1.7+1.6*sin(q.x*.9)),k=sin(q.x*5.3+2.1*sin(q.z*4.1))*sin(q.z*6.1+1.7*sin(q.x*3.7))*.5+.5,d=1.-smoothstep(.0,.42,abs(a)+k*.12),w=step(.12,vWelt.y),r=mix(exp(-dot(vWelt.xz,vWelt.xz)*.05),.8,w);vec3 h=mix(vec3(.85,.045,.008),vec3(1.,.36,.07),d);outgoingLight+=h*((.035+.10*k*k)+.62*d*d)*r*mix(1.7*kPuls,1.5,w);}' },
+    // Harz ist zäh und klar: Honigfarbe, darin Schlieren, Blasen und Eingeschlossenes. Zwei Tiefen verschieben sich beim Gehen gegeneinander. Von unten leuchtet das Herz hindurch
+    harz: { rauh: .16, glanz: 1.1, farbe: 'diffuseColor.rgb=vec3(.050,.016,.004);', ende: `{float w=step(.12,vWelt.y);vec3 v=normalize(vWelt-cameraPosition);vec2 t=v.xz/max(.35,-v.y)*(1.-w);
+      vec3 a=vWelt*vec3(1.,.45,1.),b=a;a.xz+=t*.10;b.xz+=t*.34;
+      vec2 q=b.xz*.62+.45*sin(b.zx*.9+1.3+b.y);float wo=.5+.25*sin(q.x*2.1+1.7*sin(q.y*1.3))+.25*sin(q.y*2.7+1.9*sin(q.x*1.1));
+      float sl=sin(a.x*2.3+a.y*3.+2.6*sin(a.z*.9+.8*sin(a.x*1.7)))*.5+.5;sl*=sl*sl;
+      vec2 z=a.xz*2.6+a.y*1.7,zi=floor(z),zf=fract(z)-.5;float ha=fract(sin(dot(zi,vec2(12.9,78.2)))*437.5),hb=fract(ha*57.3);zf-=(vec2(ha,hb)-.5)*.6;float bl=length(zf),br=.03+.09*hb*hb;
+      float blase=(smoothstep(br,br*.82,bl)-.75*smoothstep(br*.82,br*.4,bl))*step(.55,ha),ein=smoothstep(.16,.05,length(zf*vec2(1.,2.6)+.06*sin(z.yx*4.)))*step(ha,.16);
+      float r=mix(exp(-dot(vWelt.xz,vWelt.xz)*.045)*1.5*kPuls+.10,.55,w),l=r*(.32+.68*wo)*(1.-.45*sl)*(1.-.8*ein);
+      vec3 h=mix(vec3(.30,.030,.004),vec3(1.,.30,.035),smoothstep(.05,.55,l));h=mix(h,vec3(1.15,.62,.20),smoothstep(.5,1.35,l));
+      outgoingLight+=h*l*.62+vec3(.9,.5,.2)*blase*(.05+.35*l);}` },
     metall: { rauh: .5, metall: .85, glanz: 1.6, farbe: NAH + 'diffuseColor.rgb=vec3(.16,.15,.14);' }, tuch: { b: 'tuch', n: 1.2, glanz: .3, farbe: 'diffuseColor.rgb=vec3(.13,.016,.022)*(.7+.45*(sin(vWelt.x*5.+sin(vWelt.z*3.))*sin(vWelt.z*4.3+sin(vWelt.x*2.7))*.5+.5));' }, glas: { rauh: .3, glanz: 1, farbe: 'diffuseColor.rgb=vec3(.02,.03,.05);', ende: '{vec2 q=vec2(vWelt.x+vWelt.z,vWelt.y)*7.;q=vec2(q.x+q.y,q.x-q.y);vec2 r=abs(fract(q)-.5);float s=1.-smoothstep(.43,.47,max(r.x,r.y)),h=.75+.5*fract(sin(dot(floor(q),vec2(12.9,78.2)))*437.);outgoingLight=outgoingLight*.5+mix(vec3(.05,.10,.23),vec3(.95,1.05,1.1),kTag)*s*h;}' }
   };
   // Stoffe draußen. nr: Normale x, y und Rauheit in einem Bild (web: werkzeug/aussenstoffe.py)
