@@ -1,3 +1,4 @@
+if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
 // Rabenfurt: der Lauf vor der Sonne, die Hängebrücke, der verschüttete Hof, der Keller, der erste Diener.
 // Und alles, was Burg und Dorf aneinander bindet: Nachtbericht, Befehle, Geburten, Hunde, Fieber, Bauten im Dorf.
 window.baueRabenfurt = function (A, G, H) {

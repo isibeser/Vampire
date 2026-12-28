@@ -1,3 +1,4 @@
+if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
 // Fliegen als Schwarm: über den Krähenwald, hinunter in ein Dorf, und die Ankunft im Burghof.
 // Der Held ist dabei nicht zu sehen. Er ist die Fledermäuse, alle auf einmal.
 window.baueFlug = function (A, G, H) {

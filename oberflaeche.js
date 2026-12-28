@@ -1,3 +1,4 @@
+if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
 // Fotostoffe für die Orte: Mauer, Bodenplatten, Holz, Putz, Dach, Erde aus figuren/welt.webp (gebaut mit werkzeug/weltbilder.py, Quellen CC0).
 // material.js benutzt sie, sobald uWeltAn auf 1 steht. Fehlt eine Datei, bleiben die gerechneten Muster aus zeug.js.
 // Lagen: 0 Mauer, 1 Bodenplatten, 2 roher Stein, 3 Putz, 4 Bretter, 5 Rinde, 6 Schindeln, 7 Erde, 8 bewachsener Boden

@@ -1,3 +1,4 @@
+if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
 // Knochen: Schädel und Panzer aus weich verschmolzenen Körpern, aus denen Augen, Nase und Schläfen herausgeschnitten sind.
 // Daraus entstehen Kasimir (Schädel in einer Laterne) und die Grubenmutter (Spinne aus der Mine, siehe ganz unten).
 window.baueKnochen = function (THREE, FM) {

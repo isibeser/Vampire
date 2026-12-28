@@ -1,3 +1,4 @@
+if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
 // Was die großen Gegner hinterlassen: die letzten Sätze des Küsters und das, was die Grubenmutter gefressen hat.
 // G.bossTot (geschichte.js) ruft LW.kuester(gegner, fertig) und LW.spinne(gegner, fertig) auf. gegner darf fehlen, etwa nach dem Laden
 window.baueLetzte = function (A, G, H) {

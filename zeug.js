@@ -1,3 +1,4 @@
+if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
 // Werkzeugkasten: Bauhelfer, Figuren, Himmel, Schreckgesicht, Lichter. Die Orte selbst baut ort.js aus karten.js.
 window.baueZeug = function (THREE, canvas) {
   let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + R() * (b - a);
@@ -170,7 +171,7 @@ window.baueZeug = function (THREE, canvas) {
   const modellFuer = (t, o) => o.t ? null : MODELL[t] || (o.frau ? o.alt ? 'frau3' : o.kap || o.i % 2 === 0 ? 'frau2' : 'frau1' : o.waffe ? o.dick ? 'bauer2' : 'bauer1' : o.alt || o.hut && !o.dick ? 'mann3' : o.dick ? 'mann2' : 'mann1');
   // „~konrad“ ist Konrad als Vampir: dasselbe Gesicht, blass, dunkler gekleidet, glimmende Augen. „+konrad“ trägt dazu ein Schwert
   const dunkler = h => h == null ? h : new THREE.Color(h).multiplyScalar(.42).getHex();
-  const beschreib = (t, i) => { if (t[0] === '~' || t[0] === '+') { const o = { ...beschreib(t.slice(1), i) }; return Object.assign(o, { art: 'vampir', glut: 1, haut: 0xd4d0c6, kleid: dunkler(o.kleid), k2: 0x4b0f18, schal: 0x8a1420, schuerze: 0, farbig: 1, waffe: t[0] === '+' ? 'schwert' : undefined }); } const o = TYP[t](i); if (o.modell === undefined) { o.modell = modellFuer(t, o); if (o.frau && !o.bleich && o.modell !== 'frau' && o.modell !== 'mira') o.gr = (o.gr || 1) * .95; if (t === 'stahl' || t === 'jorinde' || t === 'raban' || t === 'vampirfuerst') o.farbig = 1; } return o; };
+  const beschreib = (t, i) => { if (t[0] === '!') { const o = { ...beschreib(t.slice(1), i), waffe: undefined }; o.fackel = 1; return o; } /* „!hanne“ ist Hanne nachts auf der Straße, mit Fackel */ if (t[0] === '~' || t[0] === '+') { const o = { ...beschreib(t.slice(1), i) }; return Object.assign(o, { art: 'vampir', glut: 1, haut: 0xd4d0c6, kleid: dunkler(o.kleid), k2: 0x4b0f18, schal: 0x8a1420, schuerze: 0, farbig: 1, waffe: t[0] === '+' ? 'schwert' : undefined }); } const o = TYP[t](i); if (o.modell === undefined) { o.modell = modellFuer(t, o); if (o.frau && !o.bleich && o.modell !== 'frau' && o.modell !== 'mira') o.gr = (o.gr || 1) * .95; if (t === 'stahl' || t === 'jorinde' || t === 'raban' || t === 'vampirfuerst') o.farbig = 1; } return o; };
   const neu = (t, i = 0) => t === 'wolf' ? tier() : t === 'spinne' ? spinne() : figur(beschreib(t, i), STILE[t]);
   const STILE = { held: 'held', spiegelbild: 'held', fremder: 'fremder', aurel: 'fremder', bleiche: 'geist', bleicheg: 'geist', beterin: 'geist', beterinb: 'geist', puppe: 'puppe', kuester: 'riese', vorarbeiter: 'riese' };
   // --- Fledermäuse ---

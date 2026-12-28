@@ -1,3 +1,4 @@
+if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
 // Miras Geheimnis: was man früh sehen kann, was man später versteht, und was sie daraus macht.
 // 1612 hat eine Magd die Hintertür geöffnet. Seitdem öffnet sie Türen. Einmal wollte sie nicht mehr.
 window.baueWahrheit = function (A, G, H) {

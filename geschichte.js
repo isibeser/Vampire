@@ -1,3 +1,4 @@
+if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
 // Die Geschichte: Hauptaufgaben in Reihenfolge (SCHRITT), Szenen, Nebenaufgaben und Ausnahmen von den Regeln.
 window.baueGeschichte = function (A) {
   const { THREE, W, K, P, cv, szene, sag, denkt, erz, spaeter, kasimir, wahl, fundBlatt, mk, blut } = A, T = TEXTE, D = 'Du', S = () => A.S, O = () => A.ort, nacht = A.nacht;
@@ -12,7 +13,7 @@ window.baueGeschichte = function (A) {
   G.hinweise = () => Object.keys(HINWEIS).filter(k => S().hw?.[k]).map(k => HINWEIS[k]); G.hinweis = (k, still) => { const s = S(); s.hw = s.hw || {}; if (s.hw[k]) return false; s.hw[k] = 1; if (!still && s.f.kasimir) spaeter(1.2, () => { K.leier(null, 3, .55); sag('Im Buch steht etwas Neues über Mira.', 3.5); }); return true; };
   // Stellen im Raum, an denen man etwas tun kann, ohne dass die Karte davon wissen muss: { x, z, w: Weite, label, f, wenn }
   G.stelle = (i, j, label, f, o = {}) => { const q = { x: O().X(i), z: O().Zz(j), w: 2, label, f, rid: O().rid, ...o }; (m.st = m.st || []).push(q); return q; };
-  const stelleAktion = () => { let b = null, n = 1e9; for (const q of m.st || []) { if (q.weg || q.rid !== O().rid || q.wenn && !q.wenn()) continue; const d = Math.hypot(P.x - q.x, P.z - q.z); if (d < q.w && d < n) { n = d; b = q; } } return b ? [b.label, () => b.f(b)] : null; };
+  const stelleAktion = () => { let b = null, n = 1e9; for (const q of m.st || []) { if (q.weg || q.rid !== O().rid || q.wenn && !q.wenn()) continue; const d = Math.hypot(P.x - q.x, P.z - q.z); if (d < q.w && d < n) { n = d; b = q; } } return b ? [b.label, () => b.f(b), '', b.erst] : null; };
   // Ein paar Schritte gehen, ohne dass jemand steuert
   function gehen(x, z, sek, f) { const x0 = P.x, z0 = P.z, n = Math.ceil(sek / .04); P.ry = Math.atan2(x - x0, z - z0); let i = 0; m.gang = { v: Math.hypot(x - x0, z - z0) / sek, x0, z0, x, z, t: 0, sek, f }; }
 
@@ -26,7 +27,7 @@ window.baueGeschichte = function (A) {
     0: () => S().f.los ? ['Hol Wasser am Dorfbrunnen.', { r: 'dorf', i: 13, j: 9 }] : ['Sprich mit Mira.', { r: 'heim', e: m.mira }],
     1: () => ['Hol Wasser am Dorfbrunnen.', { r: 'dorf', i: 13, j: 9 }],
     2: () => !S().f.rad ? ['Hol bei Barbara das letzte Rädchen für die Spieluhr.', { r: 'dorf', e: m.barb, i: 15, j: 12 }] : ['Bring Mira das Wasser nach Hause.', { r: 'heim', i: 3, j: 2 }],
-    3: () => S().sub < 2 ? ['', null] : S().f.lat ? ['Folge den Spuren. Sie führen zum Friedhof.', { r: 'friedhof', i: 11, j: 4 }] : ['Nimm die Laterne von der Werkbank.', { r: 'heim', i: 5, j: 4 }],
+    3: () => S().sub < 2 ? G.ersteNacht?.n?.teil === 'fenster' ? ['Geh ans Fenster und mach den Laden fest.', { r: 'heim', i: 3, j: .75, h: 1.7 }] : ['', null] : S().f.lat ? ['Folge den Spuren. Sie führen zum Friedhof.', { r: 'friedhof', i: 11, j: 4 }] : ['Nimm die Laterne von der Werkbank.', { r: 'heim', i: 5, j: 4 }],
     5: () => O().id === 'gruft' && !S().f.kasimir ? ['Mira sitzt dort in der Ecke.', { r: 'grab', e: m.trug }] : O().rid === 'grab' && S().f.probe && !S().f.altgruft ? ['Grab dich durch das Loch in der Decke nach oben.', null, 'Da bist du heruntergefallen. Also geht es dort auch hinauf. So funktionieren Löcher.'] : O().id === 'gruft' && !S().f.griff ? ['Nimm dem toten Leibwächter den Griff ab.', null, 'Nordwand. Der Herr, der so entspannt sitzt.'] : O().id === 'gruft' ? O().ziel() : ['Kehr in die Siegelgruft zurück.', { r: 'friedhof', i: 11, j: 4 }, 'Der Küster hockt noch auf seinem Thron. Er hat etwas gegen Dunkelheit. Du nicht.'],
     6: () => m.ottZu || !m.zug ? ['Geh nach Hause.', { r: 'dorf', i: 3, j: 15 }, 'Du gehst in die falsche Richtung. Das weißt du, oder?'] : m.zug === 1 ? ['Geh nach Hause. Geh nach Hause.', { r: 'friedhof', e: m.ott }, 'Das da drüben ist nicht dein Zuhause. Das ist Ott.'] : m.zug === 2 ? ['Geh nach Hause. Geh nach. Geh.', { r: 'friedhof', e: m.ott }, 'Du starrst ihn an.'] : ['Trink.', { r: 'friedhof', e: m.ott }, 'Ich sage nichts mehr.'],
     7: () => S().sub === 0 ? ['Geh nach Hause.', { r: 'dorf', i: 3, j: 15 }, 'Geh ruhig nach Hause. Ich sage nichts. Ich freue mich nur auf deinen Gesichtsausdruck.'] : S().sub === 1 ? ['Sprich mit Walburga.', { r: 'dorf', e: m.oma, i: 4, j: 15 }, 'Die alte Dame riecht nach Knoblauch. Bleib höflich. Und windabwärts.'] : ['Lies Miras Brief auf dem Tisch.', { r: 'heim', i: 3, j: 3 }, 'Lies den Brief. Ich warte so lange. Ich warte seit hundert Jahren, ich habe Übung.'],
@@ -322,6 +323,9 @@ window.baueGeschichte = function (A) {
   window.baueJagd(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueMahl(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueFinale(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
+  G.leben = window.baueLeute(A, G, { szene, ged, du, KAS });
+  G.pirsch = window.baueBeute(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, frei_, teil });
+  G.scheibe = window.baueFenster(A, G, { szene, ged, KAS, kamera, spaeter, folge });
   Object.defineProperty(G, 'm', { get: () => m }); Object.assign(G, { auf, erwachen, hunger, ueberfall, finale, abkuerzung });
   // Zugang für Tests: einzelne Szenen direkt starten
   G.szenen = { abend, nachtwache, inGruft, griff, begraben, erwachen, hunger, ottSzene, ottBiss, aufstieg, schwelle, stube, brief, thronsaal, finale };

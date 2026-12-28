@@ -1,3 +1,4 @@
+if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
 // Das Finale: die Särge hinter Aurels Thron, die Ernte im Feld, Theoderich in drei Gestalten und sechs Enden.
 // Stand in S.fn: sg 0 | 2 (Särge gesehen), art 'tot' | 'schlaf' | 'bund' (Aurel), tag, krieg 0 nichts, 1 Fronten, 2 Ernte steht an, 3 vorbei, held (gehaltene Fronten), enden: gefundene Enden dieses Spielstands.
 window.baueFinale = function (A, G, H) {
