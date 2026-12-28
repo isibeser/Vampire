@@ -1,6 +1,6 @@
 // node szenen.js <name> <datei.js> [breite hoehe]   spielt eine Szene (hilf.js wird davorgesetzt) und legt einen Bilderbogen nach ausgabe/. Hilfen: S(sek), B(titel) Bild, W(n) Text weiter, T() Tat, K(i) Auswahl, auto(bedingung,{foto}) spielt weiter und fotografiert
-const t1=require('./umgebung.js'),fs=require('fs');(async()=>{const w=+(process.argv[4]||640),h=+(process.argv[5]||360),p=await t1.open({width:w,height:h},+process.env.DPR||1);const sh=[];
-await p.exposeFunction('foto',async t=>{const b=await p.screenshot({type:'jpeg',quality:82});sh.push([t,b.toString('base64')])});
+const t1=require('./umgebung.js'),fs=require('fs');(async()=>{const w=+(process.argv[4]||640),h=+(process.argv[5]||360),p=await t1.open({width:w,height:h},+process.env.DPR||1);const sh=[],d=t1.aus('bl_'+process.argv[2]);fs.rmSync(d,{recursive:true,force:true});fs.mkdirSync(d);
+await p.exposeFunction('foto',async t=>{const b=await p.screenshot({type:'jpeg',quality:82});fs.writeFileSync(d+'/'+String(sh.length).padStart(3,'0')+'.jpg',b);sh.push(t)});
 const js=fs.readFileSync(t1.hier('hilf.js'),'utf8')+'\n'+(process.argv[3].endsWith('.js')?fs.readFileSync(process.argv[3],'utf8'):process.argv[3]);
 const r=await p.evaluate(async js=>{const n=nachtsiegel,L=[],$=q=>document.querySelector(q);window.L_=L;const S=(s,re)=>{for(let k=0;k<s*20;k++)n.schritt(.05);if(!re)return};
 const B=async(t='')=>{n.bild(.05);n.bild(.05);await foto(t)};
@@ -23,5 +23,5 @@ if(G.kam!==lk){lk=G.kam;if(lk){S(.45);n.bild(.3);n.bild(.3);await f('KAM')}}
 n.schritt(.05);if(k%5===0)n.bild(.2)}L.push('AUTO ZU ENDE');return false};
 const weg=()=>{for(const k of ['bleich','doppel','adern'])n.A.zustand(k,0,9,1);G.taumel=0;n.A.K.dumpf?.(0,.1);n.warte.length=0;if(n.sz){let k=0;while(n.sz&&k++<60){n.weiter();n.weiter();S(.05)}}n.warte.length=0;n.A.tat();n.A.lid(0,9);G.kam=null;G.ich=false;G.fest=false;n.zu();P.py=0;P.fig.los()};
 try{await(new Function('n','S','B','W','T','K','bis','go','TX','G','V','P','L','sz','weg','auto','return(async()=>{'+js+'})()'))(n,S,B,W,T,K,bis,go,TX,G,V,P,L,sz,weg,auto)}catch(e){L.push('FEHLER '+e.stack.slice(0,900))}return L.join('\n')},js);console.log(r);
-if(sh.length){const d=t1.aus('bl_'+process.argv[2]);fs.rmSync(d,{recursive:true,force:true});fs.mkdirSync(d);sh.forEach(([t,b],i)=>fs.writeFileSync(d+'/'+String(i).padStart(3,'0')+'.jpg',Buffer.from(b,'base64')));fs.writeFileSync(d+'/t.json',JSON.stringify(sh.map(q=>q[0])));require('child_process').execFileSync('python3',[t1.hier('bilderbogen.py'),process.argv[2],String(w),String(h)],{stdio:'inherit'})}
+if(sh.length){fs.writeFileSync(d+'/t.json',JSON.stringify(sh));require('child_process').execFileSync('python3',[t1.hier('bilderbogen.py'),process.argv[2],String(w),String(h)],{stdio:'inherit'})}
 await p.fin()})().catch(e=>{console.log(e.message.slice(0,1500));process.exit(1)})

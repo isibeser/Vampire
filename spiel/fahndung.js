@@ -9,7 +9,7 @@ window.baueFahndung = function (A, G, H) {
 
   // ---------- Fünf Stufen ----------
   // Solange sie an Wölfe, Fieber oder Ausreißer glauben, sucht niemand mit ganzer Kraft nach einem Menschen
-  const DECKEL = { woelfe: 2, seuche: 1, fort: 2, '': 3, moerder: 5, vampir: 5 }, deckel = () => DECKEL[G.muster?.th() || ''];
+  const DECKEL = { woelfe: 2, seuche: 1, fort: 2, '': 3, moerder: 5, vampir: 5 }, deckel = () => Math.min(DECKEL[G.muster?.th() || ''], G.werben?.plan() ? 2 : 5);
   const SAGT = ['', 'Eine Laterne brennt. Im Dorf reden sie.', 'Zwei Laternen. Die Nachtwache geht doppelt.', 'Drei Laternen. Am Brett hängt ein Gesicht.', 'Vier Laternen. Jetzt suchen sie mit Netzen.', 'Fünf Laternen. Die Glocke läutet bis zum Morgen.'];
   function steige(e, viel = 0) {
     if (!offen()) return false; const f = FA(), s = S(); f.tag = s.tag; f.ruhe = 0; f.bild = clamp(f.bild + .16 + viel, 0, 1); if (n.cd > 0) { ruf(e || P); return false; } n.cd = 14; const vor = f.stufe; f.stufe = Math.max(vor, Math.min(deckel(), vor + 1)); zeige(1); ruf(e || P);
@@ -27,8 +27,8 @@ window.baueFahndung = function (A, G, H) {
   // ---------- Die Häscher ----------
   const ZAHL = [0, 0, 2, 3, 4, 6], ART = [['wache', 'Nachtwache'], ['wache', 'Nachtwache'], ['bauer', 'Bürgerwehr'], ['jaeger', 'Schütze'], ['bauer', 'Bürgerwehr'], ['jaeger', 'Schütze']];
   const WEG = [[[21, 6], [13, 6], [6, 7], [6, 12], [13, 12], [22, 11]], [[21, 17], [21, 10], [13, 7], [6, 10], [6, 17], [13, 17]], [[4, 10], [10, 11], [16, 7], [22, 10], [16, 17], [10, 17]], [[13, 2], [13, 11], [20, 12], [21, 18], [6, 18], [4, 11]], [[23, 7], [18, 11], [13, 14], [6, 15], [7, 7]], [[7, 18], [13, 13], [21, 15], [22, 7], [12, 6]]];
-  function einer(k, x, z, fern) {
-    const [typ, name] = ART[k % ART.length], w = WEG[k % WEG.length]; let i = 0; if (x == null) { const l = w.map((p, i) => [i, pos(...p)]).filter(([, p]) => !fern || Math.hypot(p[0] - P.x, p[1] - P.z) > 14); const q = pick(l.length ? l : [[0, pos(...w[0])]]); i = q[0]; [x, z] = q[1]; }
+  function einer(k, x, z, fern, wer) {
+    const [typ, name] = wer || ART[k % ART.length], w = WEG[k % WEG.length]; let i = 0; if (x == null) { const l = w.map((p, i) => [i, pos(...p)]).filter(([, p]) => !fern || Math.hypot(p[0] - P.x, p[1] - P.z) > 14); const q = pick(l.length ? l : [[0, pos(...w[0])]]); i = q[0]; [x, z] = q[1]; }
     const e = O().person(typ, k, x, z, { n: name, stumm: 1, fest: 1, fest_: 1, haescher: 1, tempo: 1.5, frist: 30, r: .38 }); e.h = { k, wi: i, z: 'runde', seh: 0, cd: rnd(.5, 1.5), pf: [], t: 0, hp: 3, weit: 0, schuss: 0 }; e.h.lampe = O().lampe(x, 1.7, z, 0xffa050, 9, 8); A.lichtNeu(); n.l.push(e); return e;
   }
   function nachschub() { const soll = ZAHL[FA().stufe]; for (let k = n.l.filter(e => e.h.z !== 'fort').length; k < soll; k++) einer(k, null, null, 1); }
@@ -125,5 +125,5 @@ window.baueFahndung = function (A, G, H) {
   { const a = G.lade; G.lade = () => { Object.assign(n, { l: [], cd: 0, jagd: 0, haus: null, netz: 0 }); if (G.figur === 'fremdmantel') G.figur = null; bild = ''; a?.(); FA(); }; }
   // Außerhalb des Dorfs trägt man wieder den eigenen Mantel
   { const a = G.bevoelkern; G.bevoelkern = r => { if (G.figur === 'fremdmantel' && (r !== 'dorf' || O().id !== 'welt' || !A.nacht())) { G.figur = null; A.gestalt(); } a(r); }; }
-  return { FA, n, steige, senke, begrenze, deckel, falle, verkleidet, steckbild, zettel, sicht, jagt, suche, ruf, ZAHL };
+  return { FA, n, einer, steige, senke, begrenze, deckel, falle, verkleidet, steckbild, zettel, sicht, jagt, suche, ruf, ZAHL };
 };
