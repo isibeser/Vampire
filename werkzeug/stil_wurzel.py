@@ -26,11 +26,18 @@ def baue(R, o):
             for q in np.arange(2.2, w['L'] - 2, 1.1):
                 p = R.ort(w, q, 0, 0); i, j = R.ij(p[0] + w['nx'] * .5, p[2] + w['nz'] * .5)
                 if all(abs(e['q'] - q) > 2.6 for e in w['offen']): kand.append(({(0, 1): 0, (1, 0): 1, (-1, 0): 1, (0, -1): 3}[(w['nx'], w['nz'])] + abs(q - w['L'] / 2) * .08, w, q, p))
-    if kand:
+    if kand and o.get('mond', True):
         _, w, q, p, = min(kand, key=lambda k: k[0]); b, u, k, h = .85, 1.35, 2.15, 1.0; w['offen'].append(dict(q=q, b=b, u=u, k=k, h=h, t=.8, mond=1)); R.mond = dict(x=p[0], z=p[2], nx=w['nx'], nz=w['nz'], b=b, u=u, k=k, h=h, v=[0]); R.kopf = {'stab': 0, 'tief': 1.2}
     for w in zuege: R.wand(w, H, w['offen'], mat='rinde', kachel=1.7, rauh=0, fein=Q / 7, laibung='rinde', rahmen='rinde')
     # Kuppel
-    for i, j, a, b in R.rechtecke(lambda f, *_: f != 0):
+    lm = o.get('loch'); offen_ = lambda i, j: lm and abs(i - lm[0]) <= 1 and abs(j - lm[1]) <= 1
+    if lm:   # Loch in der Kuppel, darüber ein Stück hohler Stamm. Der Mond fällt fast senkrecht bis auf den Boden
+        sx, sz, r0, m0 = R.X(lm[0]), R.Z(lm[1]), 2.1, Q * 1.5; yh = H(sx, sz)
+        def ring(u, v): a = u * 2 * math.pi; m = m0 / max(abs(math.cos(a)), abs(math.sin(a))); r = r0 * (1 + .10 * math.sin(a * 3 + 1) + .06 * math.sin(a * 7)); r += (m - r) * v; x, z = sx + r * math.cos(a), sz + r * math.sin(a); return (x, H(x, z), z)
+        N.f(ring, 48, 7, 'rinde', uv=lambda p: (p[0], p[2]), kachel=1.9, zu=('r', 0, -1, 0), licht=.7)
+        P = np.array([[(lambda q: (sx + (q[0] - sx) * (1 + .12 * v), q[1] + 3 * v, sz + (q[2] - sz) * (1 + .12 * v)))(ring(u, 0)) for u in np.linspace(0, 1, 49)] for v in np.linspace(0, 1, 9)]); N.gitter(P, 'rinde', np.array([[(u * 7.7, v * 1.8) for u in np.linspace(0, 1, 49)] for v in np.linspace(0, 1, 9)]), rohr=np.array([[(2 * p[0] - sx, p[1], 2 * p[2] - sz) for p in (r_[:-1] + r_[1:]) / 2] for r_ in (P[:-1] + P[1:]) / 2]), licht=.6)
+        N.f(lambda u, v: (sx - 3 + 6 * u, yh + 2.9, sz - 3 + 6 * v), 2, 2, 'mondglas', zu=('r', 0, -1, 0), licht=.05); R.mond = dict(loch=1, x=sx, z=sz, r0=r0, y=yh, r=[.13, 1, -.17], gitter=0, strahl=.42)
+    for i, j, a, b in R.rechtecke(lambda f, i, j: f != 0 and not offen_(i, j)):
         x, z = R.X(i) - Q / 2, R.Z(j) - Q / 2; N.f(lambda u, v: (x + u * a * Q, H(x + u * a * Q, z + v * b * Q), z + v * b * Q), a * 7, b * 7, 'rinde', uv=lambda p: (p[0], p[2]), kachel=1.9, zu=('r', 0, -1, 0), licht=.7)
     N.gitter = alt
     # Wurzelsäulen
@@ -73,12 +80,15 @@ def baue(R, o):
     # Harztropfen: kleine rote Lichter an der Rinde
     fl = sum(f not in (0, LOCH, UNS) for z in R.feld for f in z) * Q * Q; tr = 0; lose = [(w, t) for w in zuege for t in np.arange(.8, w['L'] - .7, .7)]; zu.shuffle(lose)
     for w, t in lose:
-        if tr >= fl / 22: break
+        if tr >= fl / 22 * o.get('tropfen', 1): break
         p = R.ort(w, t, 0, .3)
         if any(abs(e['q'] - t) < e['b'] + .5 for e in w['offen']) or min([math.hypot(p[0] - l[0], p[2] - l[2]) for l in N.lampen] + [9]) < 2.3: continue
         y = zu.uniform(1.5, 2.3); m = moebel.Platz(R, *R.ort(w, t, 0, 0)[::2], math.atan2(w['nx'], w['nz']))
         for k in range(5): g = zu.uniform(.035, .10); m.knolle(zu.uniform(-.3, .3), y + zu.uniform(-.45, .3), .04 + .03 * k * .5, g, g * 1.9, g * .8, 'harz', 10, 1, licht=.4)
         m.knolle(0, y, .06, .15, .30, .12, 'harz', 12, 1, licht=.4); p = R.ort(w, t, y, .42); N.lampen.append([*p, 85, 2]); tr += 1
+    for q in [q for q in R.dinge if q['art'] == 'saeule' and o.get('saeulenkerzen')]:   # Kerzen am Fuß der Säulen, wo keine Wand Licht gibt
+        for t in range(2): a = zu.uniform(0, 6.28) + t * 2.6; R.kerzen(q['x'] + math.cos(a) * .95, .02, q['z'] + math.sin(a) * .95, 7, .2, .2, watt=o['saeulenkerzen'])
+    if o.get('gesicht'): N.lampen.append([R.X(o['gesicht'][0]), 1.3, R.Z(o['gesicht'][1]) + 2.4, 420, 2])   # Glut unter dem Kinn der Wurzelmutter
     # Kerzen der Beterinnen
     pl = []
     for w in zuege:
@@ -87,15 +97,32 @@ def baue(R, o):
             if R.F(i, j) != BODEN or R.tuer_nah(p[0], p[2], 1.8) or R.ding_nah(p[0], p[2], 1.25): continue
             pl.append((p, w))
     k0 = 0
-    while pl and k0 < max(3, round(fl / 17)):
+    while pl and k0 < max(3, round(fl / 17)) * o.get('kerzen', 1):
         dq = lambda p: min([math.hypot(p[0] - l[0], p[2] - l[2]) for l in N.lampen if l[4] == 0] + [7]) + zu.random() * .9; p, w = max(pl, key=lambda q: dq(q[0])); pl = [q for q in pl if q[0] != p]
         if min([math.hypot(p[0] - l[0], p[2] - l[2]) for l in N.lampen if l[4] == 0] + [9]) < 2: break
-        R.kerzen(p[0], 0.02, p[2], zu.randint(6, 9), .18 + .2 * w['dx'], .18 + .2 * w['dz'], watt=30); k0 += 1
+        R.kerzen(p[0], 0.02, p[2], zu.randint(6, 9), .18 + .2 * w['dx'], .18 + .2 * w['dz'], watt=o.get('kerzenwatt', 30)); k0 += 1
     # Wurzelleuchter: ein Reif an Ranken über der Mitte
-    if min(LX, LZ) >= 8 and not hz:
+    if min(LX, LZ) >= 8 and not hz and o.get('reif', True):
         for k in range(max(1, round(LX / 9))):
             x = x0 + (k + .5) * LX / max(1, round(LX / 9)); z = (z0 + z1) / 2; i, j = R.ij(x, z)
             if R.F(i, j): R.radleuchter(x, 3.0, z, H(x, z), watt=210)
+    # Wurzeln hängen aus dem Dunkel wie Finger, die suchen. Keine reicht tiefer als vier Meter
+    for k in range(o.get('haenge', 0)):
+        x, z = zu.uniform(x0 + 1.5, x1 - 1.5), zu.uniform(z0 + 1.5, z1 - 1.5)
+        if R.F(*R.ij(x, z)) == 0: continue
+        T = H(x, z) + .1; e = zu.uniform(min(4.2, T - 2), max(4.4, T - 3)); sx, sz = zu.uniform(-.8, .8), zu.uniform(-.8, .8); g = zu.uniform(.12, .24); m_ = (x + sx, e + .9, z + sz)
+        R.wurzel([(x, T, z), (x + sx * .3, T - (T - e) * .3, z + sz * .2), (x + sx * .9, T - (T - e) * .65, z + sz * .8), m_], lambda u, g=g: g * (1 - .45 * u), 8, 4, 300 + k)
+        for f in range(4): a = f * 1.35 + k; l = zu.uniform(.6, 1.1); R.wurzel([m_, (m_[0] + math.cos(a) * .22, m_[1] - l * .3, m_[2] + math.sin(a) * .22), (m_[0] + math.cos(a) * .34, m_[1] - l * .7, m_[2] + math.sin(a) * .34), (m_[0] + math.cos(a) * .24, m_[1] - l * 1.15, m_[2] + math.sin(a) * .24)], lambda u, g=g: g * .42 * (1 - u) + .012, 6, 4, 340 + k * 5 + f)
+    if o.get('flecht'):   # Nest: die Wände sind mit armdicken Ruten umflochten
+        for w in zuege:
+            for k in range(9):
+                h0 = .12 + k * .19; n_ = max(4, round(w['L'] / .8)); st = [(q_, h0 + .13 * math.sin(q_ * 1.9 + k * 2.1), .22 + .10 * math.sin(q_ * 2.6 + k * 3.14) + (8 - k) * .03) for q_ in np.linspace(.1, w['L'] - .1, n_)]; zug = []
+                for q_, y, d_ in st:
+                    if any(abs(e['q'] - q_) < e['b'] + .35 for e in w['offen'] if e['u'] < 1):
+                        if len(zug) > 3: R.wurzel(zug, .075, 6, 3, 400 + k)
+                        zug = []
+                    else: zug.append(R.ort(w, q_, y, d_))
+                if len(zug) > 3: R.wurzel(zug, .075, 6, 3, 400 + k)
     for _ in range(int(fl / 7)):
         w = zu.choice(zuege); p = R.ort(w, zu.uniform(.3, w['L'] - .3), 0, abs(zu.gauss(0, .6)) + .2); i, j = R.ij(p[0], p[2])
         if R.F(i, j) == BODEN and not R.tuer_nah(p[0], p[2], 1.5) and not R.ding_nah(p[0], p[2], .7): N.dinge.append(['brocken', p[0], -.02, p[2], zu.random() * 6, zu.uniform(.05, .18)])

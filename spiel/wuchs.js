@@ -23,7 +23,7 @@ window.baueWuchs = function (THREE, W) {
 
   // ---------- Netz ----------
   class Netz {
-    constructor() { this.p = []; this.f = []; this.i = []; this.k = new Map(); }
+    constructor() { this.p = []; this.f = []; this.i = []; this.k = new Map(); this.b = []; }
     neu(x, y, z, f) { this.p.push(x, y, z); this.f.push(f[0], f[1], f[2], f[3] || 0); return this.p.length / 3 - 1; }
     // Rechteck ab o, aufgespannt von u und v, außen ist u x v. Gleiche Punkte werden verschweißt.
     flaeche(o, u, v, nu, nv, H, male) {
@@ -37,9 +37,10 @@ window.baueWuchs = function (THREE, W) {
     // Wurzel oder Ranke entlang einer Kurve
     rohr(weg, dicke, ringe, seiten, f, rippen = .18) {
       const basis = this.p.length / 3, k = new THREE.CatmullRomCurve3(weg.map(q => new THREE.Vector3(...q)), false, 'centripetal'), m = new THREE.Vector3(), r = new THREE.Vector3(), q = new THREE.Vector3(1, 0, 0), h = new THREE.Vector3();
+      let lang = 0, mitte = 0; const vor = new THREE.Vector3(); for (const t of [.1, .4, .7]) mitte += dicke(t) / 3;
       for (let j = 0; j <= ringe; j++) {
-        const t = j / ringe; k.getPoint(t, m); k.getTangent(t, r); q.addScaledVector(r, -q.dot(r)); if (q.length() < .05) q.crossVectors(r, h.set(0, 1, .31)); q.normalize(); h.crossVectors(r, q); const d = dicke(t);
-        for (let i = 0; i < seiten; i++) { const w = i / seiten * Math.PI * 2, rl = Math.sin(w * 3 + t * 5) * .6 + Math.sin(w * 5 - t * 3) * .4, e = d * (1 + rippen * rl), c = Math.cos(w) * e, s = Math.sin(w) * e, b = .82 + .18 * rl; this.neu(m.x + q.x * c + h.x * s, m.y + q.y * c + h.y * s, m.z + q.z * c + h.z * s, [f[0] * b, f[1] * b, f[2] * b, f[3]]); }
+        const t = j / ringe; k.getPoint(t, m); k.getTangent(t, r); q.addScaledVector(r, -q.dot(r)); if (q.length() < .05) q.crossVectors(r, h.set(0, 1, .31)); q.normalize(); h.crossVectors(r, q); const d = dicke(t); if (j) lang += vor.distanceTo(m); vor.copy(m);
+        for (let i = 0; i < seiten; i++) { const w = i / seiten * Math.PI * 2, rl = Math.sin(w * 3 + t * 5) * .6 + Math.sin(w * 5 - t * 3) * .4, e = d * (1 + rippen * rl), c = Math.cos(w) * e, s = Math.sin(w) * e, b = .82 + .18 * rl; this.neu(m.x + q.x * c + h.x * s, m.y + q.y * c + h.y * s, m.z + q.z * c + h.z * s, [f[0] * b, f[1] * b, f[2] * b, f[3]]); this.b[this.p.length / 3 - 1] = [Math.abs(2 * i / seiten - 1) * Math.max(.12, Math.PI * mitte / 1.5), lang / 1.8]; }
       }
       for (let j = 0; j < ringe; j++) for (let i = 0; i < seiten; i++) { const a = basis + j * seiten + i, b = basis + j * seiten + (i + 1) % seiten; this.i.push(a, b, b + seiten, a, b + seiten, a + seiten); }
     }
@@ -124,11 +125,12 @@ window.baueWuchs = function (THREE, W) {
   }
 
   // Einzelne Gewächse (hohl.js). f zeichnet in ein Netz, kul ist der Werkstoff der fertigen Kulisse, sonst gilt der eigene.
+  // Entlang einer Röhre läuft die Rinde der Länge nach, rundum gespiegelt, damit keine Naht entsteht.
   // Die Rinde klebt am Gewächs und nicht am Raum, sonst liefe sie über eine Hand hinweg, die sich bewegt
   function bau(f, art = 'rinde', kul = null) {
     const n = new Netz(); f(n); if (!kul) return n.mesh(stoffe()[art]);
     const q = n.mesh(kul), p = n.p, m = p.length / 3, uv = new Float32Array(m * 2), c = new Float32Array(m * 3);
-    for (let i = 0; i < m; i++) { uv[i * 2] = (p[i * 3] - p[i * 3 + 2]) / 1.5; uv[i * 2 + 1] = p[i * 3 + 1] / 2; for (let k = 0; k < 3; k++) c[i * 3 + k] = Math.min(1, n.f[i * 4 + k]); }
+    for (let i = 0; i < m; i++) { const b = n.b[i]; uv[i * 2] = b ? b[0] : (p[i * 3] - p[i * 3 + 2]) / 1.5; uv[i * 2 + 1] = b ? b[1] : p[i * 3 + 1] / 2; for (let k = 0; k < 3; k++) c[i * 3 + k] = Math.min(1, n.f[i * 4 + k]); }
     q.geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); q.geometry.setAttribute('color', new THREE.BufferAttribute(c, 3)); return q;
   }
 

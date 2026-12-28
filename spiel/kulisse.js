@@ -4,7 +4,7 @@
 window.baueKulisse = function (THREE, U) {
   const ORT = 'kulissen/', NL = 10, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), W2E = 1 / (4 * Math.PI * Math.PI), warm = [1, .54, .24], FARBEN = [warm, [.55, .72, 1], [1, .30, .12], [.45, .75, 1]];
   // Manche Orte sind so dunkel gerechnet, dass man auf dem Telefon nichts sieht: dort das Licht anheben
-  const hellFuer = n => n.startsWith('mine') ? 2.4 : n.startsWith('schrein') ? 2 : n.startsWith('brunnen') ? 1.4 : 1;
+  const hellFuer = n => n.startsWith('mine') ? 2.4 : n.startsWith('schrein') ? 2 : n.startsWith('brunnen') ? 1.4 : n === 'baum_krone' ? 1.5 : 1;
   const vielV = n => ({ value: Array.from({ length: n }, () => V()) });
   Object.assign(U, {
     kAn: { value: 0 }, lOrt: vielV(NL), lFarbe: vielV(NL), lFlack: { value: new Float32Array(NL).fill(1) }, lDyn: { value: new Float32Array(NL) }, lSchl: { value: 0 }, mondR: { value: V(0, 1, 0) }, mondF: { value: V() },
@@ -46,7 +46,7 @@ Lw*=mix(mn,relief,max(waerme,.35))*mix(1.,flack,waerme)*(1.-(1.-fs)*anteil*.92*w
 Lw=frei_*.42*(.6+.4*max(0.,Nw.y))+vec3(.035,.042,.058)*(.7+.3*Nw.y)*(1.+kTag*3.)+mondF*mond(vWelt+Nw*.05)*max(0.,dot(Nw,mondR))/3.14159;
 #endif
 {float o=1.;for(int i=0;i<6;i++){vec3 d=vWelt-fuss[i];o*=1.-.72*exp(-dot(d.xz,d.xz)*55.-abs(d.y)*9.);}for(int i=0;i<3;i++){vec3 d=vWelt-leib[i];o*=1.-.38*exp(-dot(d.xz,d.xz)*4.5-abs(d.y)*2.);}Lw*=o;}
-if(mo>0.)reflectedLight.directSpecular+=mondF*mo*glanz*.5*BRDF_GGX(normalize((viewMatrix*vec4(mondR,0.)).xyz),geometryViewDir,normal,material);
+if(mo>0.)reflectedLight.directSpecular+=mondF*min(mo,max(0.,dot(Nw,mondR)))*glanz*.5*BRDF_GGX(normalize((viewMatrix*vec4(mondR,0.)).xyz),geometryViewDir,normal,material);
 irradiance=Lw*PI;
 #ifdef USE_ENVMAP
 radiance+=getIBLRadiance(geometryViewDir,geometryNormal,material.roughness)*min(1.,dot(Lw,vec3(3.))+.15);
@@ -127,7 +127,7 @@ reflectedLight.indirectDiffuse=vLi*diffuseColor.rgb*RECIPROCAL_PI;float ge=max(0
       f = f.replace('#include <lights_fragment_maps>', '').replace('#include <lights_fragment_end>', '').replace('#include <lights_fragment_begin>', `float glanz=${(o.glanz ?? 1).toFixed(2)};\n` + (o.beide ? 'if(kAn>.5){' + RAUM + '}else{\n#include <lights_fragment_begin>\n#include <lights_fragment_maps>\n#include <lights_fragment_end>\n}' : (o.aussen ? RAUM_A : RAUM).replace('#include <lights_fragment_maps>', '').replace('#include <lights_fragment_end>', '')));
       f = f.replace('#include <opaque_fragment>', (o.ende || '') + (o.beide ? `\nif(kAn<=.5)outgoingLight*=${(o.alt ?? .55).toFixed(2)};` : '') + '\nif(!(dot(outgoingLight,vec3(1.))>=0.))outgoingLight=vec3(0.);outgoingLight=min(outgoingLight,vec3(9.));\n#include <opaque_fragment>' + (o.asche ? GLIMM : '')); s.fragmentShader = f;
     };
-    m.customProgramCacheKey = () => 'kul4' + m.name + (o.karte ? 'k' : '') + (o.aussen ? 'a' : '') + (o.beide ? 'b' : '') + (o.asche ? 'g' : ''); return m;
+    m.customProgramCacheKey = () => 'kul5' + m.name + (o.karte ? 'k' : '') + (o.aussen ? 'a' : '') + (o.beide ? 'b' : '') + (o.asche ? 'g' : ''); return m;
   }
   // ---------- Laden ----------
   const hol = async n => { const d = window.FIGURDATEN?.[n]; if (d) return new Blob([Uint8Array.from(atob(d), c => c.charCodeAt(0))]); const a = await fetch(ORT + n + (window.FIGURFASSUNG || '')); if (!a.ok) throw new Error(n); return a.blob(); };
@@ -271,7 +271,7 @@ float D=distance(vW,cameraPosition);k=mix(k,nebelF,1.-exp(-pow(D/nebelK.y*1.7,1.
   let tag = -1; const stelleTag = v => { if (v === tag) return; tag = v; U.kTag.value = v; himmelM().color.setRGB(1.5 + 2.4 * v, 1.6 + 1.9 * v, 1.9 + 1.0 * v); if (an?.k.mond) { const f = an.k.mond.loch ? [1, 1, 1] : an.k.mondfarbe || [1, 1, 1]; U.mondF.value.set((.55 + .45 * v) * f[0], (.72 + .2 * v) * f[1], (1 - .22 * v) * f[2]).multiplyScalar(5.5 + 9 * v); mondB.copy(U.mondF.value); } };
   const dornM = licht(new THREE.MeshStandardMaterial({ name: 'dorn', roughness: .7 }), { glanz: .8, farbe: 'diffuseColor.rgb=vec3(.10,.062,.042)*(.6+.8*fract(sin(dot(floor(vWelt*vec3(9.,3.,9.)),vec3(12.9,78.2,37.7)))*43758.5));' }); dornM.userData.t = 1;
   // Rinde und Harz für Gewächse, die sich bewegen (hohl.js). Die Bilder kommen aus wuchs.js
-  const gewaechs = {}; function holz(WU, art, aussen) { return gewaechs[art + aussen] ||= licht(new THREE.MeshStandardMaterial({ name: 'gewaechs' + art, vertexColors: true, map: WU.tex(art + 'F', 1), normalMap: WU.tex(art + 'N'), roughness: art === 'harz' ? .22 : .8, ...(art === 'harz' ? { emissive: 0xff3208, emissiveIntensity: .75 } : {}) }), { glanz: art === 'harz' ? 1.4 : .6, aussen }); }
+  const gewaechs = {}, rindenbild = {}; function holz(WU, art, aussen) { const tex = (n, f) => rindenbild[n] ||= WU.tex(n, f); return gewaechs[art + aussen] ||= licht(new THREE.MeshStandardMaterial({ name: 'gewaechs' + art, vertexColors: true, map: tex(art + 'F', 1), normalMap: tex(art + 'N'), roughness: art === 'harz' ? .22 : .8, ...(art === 'harz' ? { emissive: 0xff3208, emissiveIntensity: .75 } : {}) }), { glanz: art === 'harz' ? 1.4 : .6, aussen, ende: aussen ? '' : 'outgoingLight+=diffuseColor.rgb*vec3(.13,.115,.13);' }); }
   function leib(leute) {
       const F = U.fuss.value, B = U.leib.value; for (let i = 0; i < 3; i++) { const e = leute[i]; if (e) { B[i].set(e.x, e.y || 0, e.z); F[i * 2].copy(e.l); F[i * 2 + 1].copy(e.r); } else { B[i].y = F[i * 2].y = F[i * 2 + 1].y = -9; } } }
   const API = {
@@ -281,7 +281,7 @@ float D=distance(vW,cameraPosition);k=mix(k,nebelF,1.-exp(-pow(D/nebelK.y*1.7,1.
     buehne(o, tempo = 1.6, jetzt) { if (!o) Object.assign(flamme, FL0); Object.assign(bSoll, VOLL, o); bTempo = tempo; if (jetzt) Object.assign(bIst, bSoll); },
     set tag(v) { stelleTag(v); },
     da: n => window.KULISSEN?.[n], lade, U, flammen, licht, netz, hole: bild, STOFF, viereck, get an() { return an; }, richte(r, s) { ren = r; szene = s; },
-    zeige(e, vater, held) { an = e; vater.add(e.gr); U.kAn.value = 1; U.tLicht.value = e.karte; U.kHell.value = hellFuer(e.n); const f = e.k.mond, au = e.k.aussen; U.kAus.value = au ? 1 : 0; if (au) { const [x, z, b, h] = e.k.plan; U.tOrt.value = e.plan; U.ortU.value.set(x, z, 1 / b, 1 / h); U.mondR.value.copy(HIMMEL_R); jetzt.neu = 1; API.zeit(API.art || 'nacht', 1, 1); } else { U.kLampe.value = 1; U.kNass.value = 1; } U.fA.value = f ? f.loch ? -1 : f.v.length : 0; U.kStab.value = e.k.stab ?? 1; const mf = e.k.mondfarbe || [1, 1, 1]; U.mondT.value.set(.34 * mf[0], .50 * mf[1], .85 * mf[2]); if (f?.loch) { U.fO.value.set(f.x, 0, f.z); U.fN.value.set(f.gitter ? 1 : 0, 0); U.fM.value.set(f.r0, f.y, 0, 0); U.mondR.value.set(...f.r); U.mondF.value.set(.55, .72, 1).multiplyScalar(5.5); } else if (f) { U.fO.value.set(f.x, 0, f.z); U.fN.value.set(f.nx, f.nz); U.fM.value.set(f.b, f.u, f.k, f.h); U.fV.value.set(f.v[0], f.v[1] ?? 0, f.v[2] ?? 0); U.mondR.value.set(...f.r); U.mondF.value.set(.55 * mf[0], .72 * mf[1], mf[2]).multiplyScalar(5.5); } else if (!au) U.mondF.value.set(0, 0, 0); if (!au) { const v = tag; tag = -1; stelleTag(Math.max(0, v)); } merkeMond(); API.lampen(held, []); spiegelung(held); },
+    zeige(e, vater, held) { an = e; vater.add(e.gr); U.kAn.value = 1; U.tLicht.value = e.karte; U.kHell.value = hellFuer(e.n); const f = e.k.mond, au = e.k.aussen; U.kAus.value = au ? 1 : 0; if (au) { const [x, z, b, h] = e.k.plan; U.tOrt.value = e.plan; U.ortU.value.set(x, z, 1 / b, 1 / h); U.mondR.value.copy(HIMMEL_R); jetzt.neu = 1; API.zeit(API.art || 'nacht', 1, 1); } else { U.kLampe.value = 1; U.kNass.value = 1; } U.fA.value = f ? f.loch ? -1 : f.v.length : 0; U.kStab.value = e.k.stab ?? 1; const mf = e.k.mondfarbe || [1, 1, 1]; U.mondT.value.set(.34 * mf[0], .50 * mf[1], .85 * mf[2]); if (f?.loch) { U.mondT.value.multiplyScalar(f.strahl || 1); U.fO.value.set(f.x, 0, f.z); U.fN.value.set(f.gitter ? 1 : 0, 0); U.fM.value.set(f.r0, f.y, 0, 0); U.mondR.value.set(...f.r); U.mondF.value.set(.55, .72, 1).multiplyScalar(f.frei ? 3.2 : 5.5); } else if (f) { U.fO.value.set(f.x, 0, f.z); U.fN.value.set(f.nx, f.nz); U.fM.value.set(f.b, f.u, f.k, f.h); U.fV.value.set(f.v[0], f.v[1] ?? 0, f.v[2] ?? 0); U.mondR.value.set(...f.r); U.mondF.value.set(.55 * mf[0], .72 * mf[1], mf[2]).multiplyScalar(5.5); } else if (!au) U.mondF.value.set(0, 0, 0); if (!au) { const v = tag; tag = -1; stelleTag(Math.max(0, v)); } merkeMond(); API.lampen(held, []); spiegelung(held); },
     // Trugwände: im Mondspiegel nicht da
     trug(an) { if (an === trugAn) return; trugAn = an; for (const m of trugStoff) m.visible = an; },
     weg() { Object.assign(flamme, FL0); Object.assign(bSoll, VOLL); Object.assign(bIst, VOLL); if (!an) return; U.kPuls.value = 1; an.gr.parent?.remove(an.gr); an = null; U.kAn.value = 0; U.kAus.value = 0; U.fA.value = 0; if (szene) szene.environmentIntensity = 0; },

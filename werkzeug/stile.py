@@ -39,6 +39,12 @@ def fuer(R):
         o.update(decke='flach' if d['raum'] in ('amt', 'ott', 'konrad', 'naeherin') else 'dach', nacht=.7, dichte=17)
         if d.get('ruine'): o.update(nacht=2.2, himmel_kraft=1.2, mondkraft=1.3)
         return 'stil_haus', o
-    if s == 'wurzel': return 'stil_wurzel', dict(nacht=3.2, dichte=13, mondkraft=1.3)
+    if s == 'wurzel':
+        o.update(nacht=3.2, dichte=13, mondkraft=1.3)
+        if raum == 'decke': o.update(nacht=3.6, mond=False, mondkraft=1.5, loch=(6, 7), reif=False, kerzen=.8, kerzenwatt=28, saeulenkerzen=30, haenge=26, dichte=12)                       # unten Kerzen, oben schwarz
+        if raum == 'nest': o.update(nacht=5.5, mondkraft=1.2, kerzen=0, tropfen=2.4, flecht=1, reif=False)                       # nur Harz, die Wand ist geflochten
+        if raum == 'herz': o.update(nacht=3, mond=False, kerzen=0, tropfen=2.4, reif=False, haenge=10, gesicht=(7, 3))            # das Herz leuchtet selbst
+        if raum == 'krone': return 'stil_krone', dict(nacht=2.6, dichte=12, mondkraft=1.25, himmel=(.10, .16, .28), himmel_kraft=1.1)
+        return 'stil_wurzel', o
     if s in ('dorf', 'friedhof', 'wald', 'moor', 'hof', 'feld'): raise SystemExit('Orte im Freien baut aussenbacken.py')
     raise SystemExit('kein Stil: ' + s)

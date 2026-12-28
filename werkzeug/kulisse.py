@@ -28,6 +28,11 @@ for n, x, y, z, w, s in N.dinge:
         with bpy.data.libraries.load(VORL + n + '.blend') as (von, zu): zu.meshes = [von.meshes[0]]
         netze[n] = zu.meshes[0]; netze[n].materials.clear(); netze[n].materials.append(stoff(n, {'leuchter': (.25, .16, .06), 'brocken': (.15, .14, .13)}.get(n, (.3, .28, .25))))
     k = bpy.data.objects.new(n, netze[n]); col.objects.link(k); k.matrix_world = Matrix.Translation((x, -z, y)) @ Matrix.Rotation(w, 4, 'Z') @ Matrix.Scale(s, 4); k.visible_shadow = n != 'leuchter'
+# Äste, die nur Schatten werfen: das Netz dazu baut erst das Spiel (Krone)
+for pt, dick in getattr(R, 'schatten', []):
+    ku = bpy.data.curves.new('Ast', 'CURVE'); ku.dimensions = '3D'; ku.bevel_depth = dick; sp = ku.splines.new('POLY'); sp.points.add(len(pt) - 1)
+    for k, (x, y, z) in enumerate(pt): sp.points[k].co = (x, -z, y, 1); sp.points[k].radius = 1 - .8 * k / (len(pt) - 1)
+    q = bpy.data.objects.new('Ast', ku); col.objects.link(q); q.visible_diffuse = False
 # Licht
 LF = [(1, .54, .24), (.55, .72, 1), (1, .30, .12), (.45, .75, 1)]
 w = bpy.data.worlds.new('W'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (*opt.get('himmel', (.10, .16, .28)), 1); w.node_tree.nodes['Background'].inputs[1].default_value = opt.get('himmel_kraft', .35)
