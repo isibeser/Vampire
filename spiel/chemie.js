@@ -96,7 +96,7 @@ window.baueChemie = function (A, G, H) {
   // Nasses Pulver: Bei Regen versagt fast jeder zweite Schuss
   G.nass = e => { if (!regen() || Math.random() > .45) return false; K.click?.(); O().spritz(e.x, 1.4, e.z, 3, 3, .4); lerne('pulver'); return true; };
   function schritt(dt) {
-    n.ruf = Math.max(0, n.ruf - dt); if (n.strahl && (n.strahl.t -= dt) < 0) { n.strahl.m.parent?.remove(n.strahl.m); n.strahl = null; } else if (n.strahl) n.strahl.m.visible = Math.sin(n.strahl.t * 90) > -.3; if ((n.wt -= dt) < 0 && n.wort.length && !A.sz && !G.fest) { n.wt = 3.6; n.wort.shift()(); } brennt(dt); eis(dt); baelle(dt); gewitter(dt); rauchBild(dt);
+    n.ruf = Math.max(0, n.ruf - dt); if (n.strahl && (n.strahl.t -= dt) < 0) { n.strahl.m.parent?.remove(n.strahl.m); n.strahl = null; } else if (n.strahl) n.strahl.m.visible = Math.sin(n.strahl.t * 90) > -.3; if ((n.wt -= dt) < 0 && n.wort.length && !A.sz && !G.fest) { n.wt = 5.2; n.wort.shift()(); } brennt(dt); eis(dt); baelle(dt); gewitter(dt); rauchBild(dt);
     for (const q of [...n.blut]) if ((q.t -= dt) <= 0) { q.m.parent?.remove(q.m); n.blut = n.blut.filter(w => w !== q); } const hp = S().hp; if (n.hp - hp > 4 && !G.fest) lache(P.x, P.z); n.hp = hp; for (const e of O().fe) if ((e.hp <= 0 || e.tot) && !e.lache && !e.trug) { e.lache = 1; if (!['krieger', 'puppe', 'fleder', 'geist'].includes(e.art)) lache(e.x, e.z); }
   }
   { const a = G.schritt; G.schritt = dt => { a(dt); if (S() && !S().mensch && n.r === O().gr && draussen()) schritt(dt); }; }
