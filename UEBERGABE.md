@@ -120,6 +120,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - **Folgen** (`morgen`, `abend`): verkaufte Geheimnisse stehen im Boten, eine Nadel steckt im Sarg, Eifersüchtige suchen dich nachts, wer zweimal versetzt wird, geht. Zwei Verabredungen in einer Nacht vergleichen ihre Notizen. Der Gefährte gibt jede zweite Nacht freiwillig Blut und warnt vor Ködern.
 - **Befehl statt Zuneigung** ergibt nur eine leere Puppe, und alles beginnt von vorn. Das ist eine der festen Grenzen.
 - **Behoben, war auch online:** `wahl()` in `spiel.js` zeigt gesperrte Antworten jetzt wirklich gesperrt. Vorher konnte man sie trotzdem antippen, etwa Blut geben, das man nicht hat, oder ein Ende wählen, dessen Bedingung fehlt.
+- **Lädt auf langsamen Geräten viel schneller:** `lauf()` in `spiel.js` macht am Titel Pausen, solange noch Figuren geladen werden. Gemessen ohne Grafikkarte: 48 Sekunden vorher, 4,5 nachher.
 - Neuer Test: `node tests/werbetest.js [weg|ende|folgen]`.
 - Wer einen Gefährten hat, bekommt Neid unter den eigenen Vampiren (Treue −3). Mira sagt nie etwas dazu, sie fragt nur nach der Musik.
 - Bewusst später: dass andere Vampire den Gefährten angreifen. Andere Dörfer kommen in 30.
@@ -200,7 +201,7 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 28.12.2026, morgens. `FASSUNG` steht auf 27, online ist 27.
+Letzter Stand: 28.12.2026, mittags. `FASSUNG` steht auf 28, online ist 27. Fassung 28 ist fertig und getestet und wartet auf Isis Ja zum Hochladen.
 
 1. Rückmeldungen von Isi gehen immer vor.
-2. **28 bis 30 aus „Die große Vision“** in `PROMPT.md`, beginnend mit 28 „Nähe“ (`werben.js`: sechs Muster, Einladungen, Gefährten). Reihenfolge steht dort unter „12. Reihenfolge“.
+2. **29 und 30 aus „Die große Vision“** in `PROMPT.md`, beginnend mit 29 „Hinter Gittern“ (`kerker.js`: Verhör als Rätsel, eigene Vampire in Gefangenschaft, Glockenturm). Reihenfolge steht dort unter „12. Reihenfolge“.

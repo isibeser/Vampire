@@ -45,6 +45,7 @@ Was man nicht aus dem Code lesen kann.
 
 - **Eine gesperrte Antwort muss wirklich gesperrt sein.** `wahl()` nahm den vierten Wert einer Antwort an und tat nichts damit. Der Testspieler merkte es nicht, weil er immer die erste Antwort nimmt.
 - **Ein Spiegelbild braucht keinen Spiegel.** Die Kamera steht dort, wo das Wasser wäre, und sieht zurück. Der Held ist ausgeblendet, ein runder Rahmen darüber, fertig. Kostet nichts und wirkt stärker als ein echter Spiegel.
+- **Das Titelbild bremst das Laden.** Ohne schnelle Grafik dauerte es 48 Sekunden, bis alle Figuren da waren, mit angehaltenem Titelbild 4,5. Seit Fassung 28 macht `lauf()` in `spiel.js` beim Laden nach jedem zähen Bild eine Pause, und alle Tests halten das Bild sofort an (`p.geladen()` in `tests/umgebung.js`).
 - **Im Großbild stört der eigene Mantel.** Steht die Kamera zwischen Held und Gegenüber, muss der Held ausgeblendet sein (`ich: 1`).
 
 ## Bekannte Schwächen

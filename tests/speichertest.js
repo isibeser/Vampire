@@ -1,4 +1,4 @@
-const t1=require('./umgebung.js');(async()=>{const p=await t1.open({width:844,height:390});const E=(f,a)=>p.evaluate(f,a),neu=async()=>{await p.reload();await p.waitForFunction(() => window.nachtsiegel && nachtsiegel.W.modelle.alle !== false, null, { timeout: 120000 });await E(()=>nachtsiegel.stop())};
+const t1=require('./umgebung.js');(async()=>{const p=await t1.open({width:844,height:390});const E=(f,a)=>p.evaluate(f,a),neu=async()=>{await p.reload();await p.geladen();await E(()=>nachtsiegel.stop())};
 const lg=(...a)=>console.log(...a);
 const st=()=>E(()=>{const n=nachtsiegel,O=n.ort,P=n.P,S=n.S;return S&&{ort:O.id+'/'+O.rid,i:+((P.x-O.X(0))/O.Q).toFixed(2),j:+((P.z-O.Zz(0))/O.Q).toFixed(2),ry:+P.ry.toFixed(2),q:S.q,sub:S.sub,mensch:S.mensch,name:S.name,seelen:S.seelen,modus:n.modus,sz:!!n.sz,zeit:S.zeit|0}});
 const klick=async(re)=>{const r=await E(r=>{const b=[...document.querySelectorAll('button')].filter(b=>b.offsetParent&&new RegExp(r).test(b.textContent));if(!b.length)return 'KEIN KNOPF '+r;b[0].click();return b[0].textContent.slice(0,40)},re);await p.waitForTimeout(150);return r};

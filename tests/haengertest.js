@@ -3,7 +3,7 @@
 const t1 = require('./umgebung.js'), DAUER = (+process.argv[2] || 60) * 1000;
 (async () => {
   const p = await t1.open({ width: 320, height: 200 }), E = f => p.evaluate(f), roh = t1.stand('st6_15.json'), s = typeof roh === 'string' ? JSON.parse(roh) : roh;
-  await p.evaluate(s => { localStorage.setItem('nachtsiegel-5-auto', JSON.stringify({ v: 5, zeit: Date.now(), info: 'Test', S: s })); Storage.prototype.setItem = () => {}; }, s); await p.reload(); await p.waitForFunction(() => window.nachtsiegel && nachtsiegel.W.modelle.alle !== false, null, { timeout: 120000 }); await p.addScriptTag({ path: require('path').join(__dirname, 'bot6.js') });
+  await p.evaluate(s => { localStorage.setItem('nachtsiegel-5-auto', JSON.stringify({ v: 5, zeit: Date.now(), info: 'Test', S: s })); Storage.prototype.setItem = () => {}; }, s); await p.reload(); await p.geladen(); await p.addScriptTag({ path: require('path').join(__dirname, 'bot6.js') });
   await E(() => { const n = nachtsiegel; n.stop(); document.getElementById('cont').click(); for (let i = 0; i < 40; i++) { n.schritt(.05); if (n.sz) { n.sz.n = 999; n.weiter(); } } window.BO = window.Bot(); });
   const t0 = Date.now(); let k = 0, fest = 0;
   while (Date.now() - t0 < DAUER && fest < 3) {

@@ -21,7 +21,7 @@ Ergebnisse landen in `ausgabe/`.
 | `node haengertest.js [sekunden]` | Bricht Kämpfe mittendrin ab, wechselt den Raum und prüft, ob der Held noch laufen kann | 1 Minute |
 | `node jagdtest.js 12 [hoch]` | Jagt zwölfmal hintereinander im nächtlichen Dorf mit vier Launen. Meldet `HÄNGT`, `ZU LANG` und Fehler |
 | `node mustertest.js [datei.json]` | Was das Dorf glaubt: fünf Spielweisen über zehn Nächte ergeben fünf verschiedene Lieder. Dazu Lied, Karte, alle Antworten an Henrike Vogt, Verfolgung in allen Stufen, Falle, alte Stände | 1 Minute |
-| `node werbetest.js [weg\|ende\|folgen]` | Nähe: sieben Menschen von Blick bis Vertrauen, einmal klug und einmal arglos (muss hereinfallen), jede Absicht mit jeder Antwort, Tanz, Befehl, Versetzen, Eifersucht, Zeitung, Gefährte, alte Stände, Textlängen. Die drei Teile können gleichzeitig laufen | je 3 Minuten |
+| `node werbetest.js [weg\|ende\|folgen]` | Nähe: sieben Menschen von Blick bis Vertrauen, einmal klug und einmal arglos (muss hereinfallen), jede Absicht mit jeder Antwort, Tanz, Befehl, Versetzen, Eifersucht, Zeitung, Gefährte, alte Stände, Textlängen. Die drei Teile können gleichzeitig laufen | je 1 Minute |
 | `node anfangstest.js /tmp/seite [390 760]` | Spielt den Anfang im gebauten Ordner (`python3 web/seite.py /tmp/seite`) mit echten Fingern: Fenster, Tür, hinaus ins Dorf. Bilder in `ausgabe/` ansehen | 1 bis 2 Minuten |
 | `node tuerbilder.js /tmp/seite [390 760]` | Geht durch jede Tür der Welt und meldet schwarze Bilder. Hochkant und quer laufen lassen | 1 bis 2 Minuten |
 | `node kampfprobe.js "knecht;ghul,ghul" 3 .7` | Kampf gegen einzelne Gegner: Gruppen, Läufe, Können von 0 bis 1 | Sekunden |
@@ -31,6 +31,8 @@ Ergebnisse landen in `ausgabe/`.
 **Gut zu wissen**
 
 - `tuerbilder.js` meldet hochkant `DUNKEL heimweg λ`. Das ist kein Fehler: Durch diese Tür kommt im Spiel niemand herein, sie führt nur hinaus.
+- Nach `p.reload()` immer `await p.geladen()` aufrufen. Es hält das Titelbild an, bis alle Figuren da sind. Ohne das dauert jedes Laden etwa 45 Sekunden länger.
+- Alle Abschnitte der Geschichte liefen am 28. Dezember 2026 (Fassung 28) mit `klar 1` durch.
 - `spieltest.js 9 11` und `12 13` nicht gleichzeitig laufen lassen. Der erste schreibt `ausgabe/st6_12.json` mitten im Verlies, der zweite endet dann sofort mit `klar 0`.
 - Der Testspieler der Geschichte (`bot6.js`, `plan6.js`) **kann nicht sterben** und bekommt für die Burgkämpfe genug Diener. Er beweist, dass alles schaffbar ist, nicht dass es richtig schwer ist.
 - Die ganze Geschichte läuft am besten in Abschnitten: `0 2`, `3 8`, `9 11`, `12 13`, `14 14`, `15 16`, `17 18`. Am 26. Dezember 2026 kam der Testspieler in allen durch. Steht am Ende `klar 1`, hat alles geklappt. `klar 0` heißt, er kam nicht weiter, der Grund steht darüber.
