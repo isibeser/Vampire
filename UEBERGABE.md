@@ -96,7 +96,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 ## Stand der Arbeit
 
 - **Online ist Fassung 27** (28.12.2026, 10:01 Uhr). Reihenfolge und Einzelheiten stehen in `PROMPT.md`.
-- **Fassung 27 „Was das Dorf glaubt“** ist online. Vor jedem Hochladen auf `main` wird Isi gefragt, ein Ja gilt nur für diese eine Fassung. Vor der nächsten Fassung `FASSUNG` auf 28 stellen.
+- **Fassung 27 „Was das Dorf glaubt“** ist online. Vor jedem Hochladen auf `main` wird Isi gefragt, ein Ja gilt nur für diese eine Fassung. Vor der nächsten Fassung `FASSUNG` erhöhen.
 - **In 26 steckt auch die Reparatur des Spielanfangs** (Isi, 28.12.2026: kam nicht aus dem Haus, zu dunkel, Start blieb scheinbar stehen):
   - `handlungen()` in `spiel.js`: Eine Stelle aus `G.stelle` verschwindet nie mehr hinter Schrank, Uhr oder Person. Sie bekommt den zweiten Knopf, mit `erst: 1` den einzigen.
   - Erste Nacht: Ziel und Pfeil zeigen zum Fenster, Mira ruft von der Tür zurück (`ruf` in `erstenacht.js`), Stube und offene Haustür sind heller.
@@ -124,6 +124,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - Bilder im Großformat bleiben jetzt auch bei Gedanken scharf (`G.kam.an` in `spiel.js`).
 - Neuer Test: `node tests/kerkertest.js [raetsel|fort|rueck]`.
 - Bewusst später: zwei Bauwege für den Kerker (Plan aus 24).
+- Geprüft am 28.12.2026: Testspieler von Aufgabe 0 bis 18 (Aufgabe 15 und 16 blieb beim ersten Mal an Eis hängen, beim zweiten Mal nicht), 79 Räume, 59 Türen hoch und quer, Speichern, 17 alte Spielstände, Einstellungen, Handel, Geflecht, Muster, Nähe, Jagd, Hänger, Geschwindigkeit. Alle Szenen hoch angesehen, die meisten auch quer. **Nicht geprüft: ein echtes Handy.**
 
 ### Neu in Fassung 28
 
@@ -220,9 +221,7 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 28.12.2026, mittags. `FASSUNG` steht auf 28, online ist 27. Fassung 28 ist fertig und getestet und wartet auf Isis Ja zum Hochladen. Der fertige Stand 28 ist der Commit `b716c67`. Alles danach gehört schon zu 29.
-
-Zwischenstand 29: Der Kerker (`kerker.js`, `kerkertexte.js`, Räume `kerker`, `glockefuss`, `glockestube`) ist spielbar: fangen, heimbringen, verhören, Tafel, zuschlagen. Es fehlt `glocke.js`: Geheimnisse anvertrauen, eigene Vampire in Gefangenschaft, der Glockenturm.
+Letzter Stand: 28.12.2026, 13 Uhr. `FASSUNG` steht auf 29, online ist 27. Fassung 28 (Commit `b716c67`) und Fassung 29 (neuester Stand auf `quelle`) sind fertig und getestet und warten auf Isis Ja zum Hochladen. 29 enthält 28.
 
 1. Rückmeldungen von Isi gehen immer vor.
-2. **29 und 30 aus „Die große Vision“** in `PROMPT.md`, beginnend mit 29 „Hinter Gittern“ (`kerker.js`: Verhör als Rätsel, eigene Vampire in Gefangenschaft, Glockenturm). Reihenfolge steht dort unter „12. Reihenfolge“.
+2. **Fassung 30 aus „Die große Vision“** in `PROMPT.md`. Reihenfolge steht dort unter „12. Reihenfolge“.
