@@ -31,7 +31,7 @@ window.baueEinlass = function (A, G, H) {
   const D = (u, y, w) => { const d = n.d; return [d.x - d.dx * w - d.dz * u, y, d.z - d.dz * w + d.dx * u]; }, dreh = w => Math.atan2(n.d.dx, n.d.dz) + (w || 0);
   const kam = (p, z, f, o = {}) => { const q = typeof z === 'function' ? z : () => D(...z); kamera({ p: () => D(...p), z: q, f: innerHeight > innerWidth ? f * 1.12 : f, atem: .002, scharf: true, ...o }); }, kopf = f => () => teil(f, 4, 0, 0, 0);
   function beginne(d) {
-    const s = S(), c = d.c, k = werDa(c), b = TB(); if (!k) return; b.p[c] = nacht(); K.knock(1, d); G.fest = true; A.stickAus(); A.lid(1, 4); n = { c, k, w: WER[k], name: L.name(k), aussen: [d.x - d.dx * 2.3, d.z - d.dz * 2.3], ry: Math.atan2(d.dx, d.dz), v: clamp(46 - b.warn * 9 - L.merk(k).furcht * .3, 14, 60), ns: s.nichtSpeichern, t: 0, z: '', r: 0, rZ: 0, takt: [] };
+    const s = S(), c = d.c, k = werDa(c), b = TB(); if (!k) return; b.p[c] = nacht(); K.knock(1, d); G.fest = true; A.stickAus(); A.lid(1, 4); n = { c, k, w: WER[k], name: L.name(k), aussen: [d.x - d.dx * 2.3, d.z - d.dz * 2.3], ry: Math.atan2(d.dx, d.dz), v: clamp(46 - b.warn * 9 - L.merk(k).furcht * .3, 14, 60), art: wendung(b), ns: s.nichtSpeichern, t: 0, z: '', r: 0, rZ: 0, takt: [] };
     spaeter(.6, () => { s.nichtSpeichern = 1; G.ohneKasimir = true; const h = HAUS[c][0]; O().starte('welt', h, [3, 2, 0]); G.fest = true; A.lid(1, 99, 1); const los = () => O().kul?.wart ? spaeter(.2, los) : bau(); los(); });
   }
   function bau() {
@@ -48,13 +48,40 @@ window.baueEinlass = function (A, G, H) {
 
   // ---------- Klopfen: Der Spieler schlägt selbst, im eigenen Takt ----------
   function klopfen() {
-    kam([.75, 1.62, .95], [.04, 1.42, .05], 34); const schlag = () => { n.takt.push(n.t); K.knock(1, n.d); n.beb = 1; n.hopV = 1; A.ruettel(.16); if (n.takt.length === 1) kam([.16, 1.56, .95], () => an(1.12, KL().RIEGEL_Y, .1), 30); if (n.takt.length < 3) spaeter(.12, () => A.tat('Klopfen', schlag)); else spaeter(1.2, antwort); };
+    kam([.75, 1.62, .95], [.04, 1.42, .05], 34); const schlag = () => { n.takt.push(n.t); K.knock(1, n.d); n.beb = 1; n.hopV = 1; A.ruettel(.16); if (n.takt.length === 1) kam([.16, 1.56, .95], () => an(1.12, KL().RIEGEL_Y, .1), 30); if (n.takt.length < 3) spaeter(.12, () => A.tat('Klopfen', schlag)); else spaeter(1.2, n.art === 'leer' ? vonSelbst : n.art === 'falle' ? freundlich : antwort); };
     A.tat('Klopfen', schlag);
   }
   function antwort() {
     const q = n.takt, ab = (q[2] - q[0]) / 2, eilig = ab < .55, passt = eilig === !!n.w.klopft; n.v += passt ? 12 : -4; if (ab < .22) { n.v -= 12; A.verdacht(3); } n.tick = 0; K.stille(0); stell(.55, 1.5, .1); n.ke.wo = () => D(-.10, .02, 1.35);
     kam([-.35, 1.5, .55], kopf(n.e.fig), 30); W.sk.miene?.(n.e.fig, { schreck: passt ? .2 : .6, lider: 0 });
     spaeter(.8, () => { const warn = TB().warn > 1; szene([warn ? sie(pick(WARNT)) : sie(n.w.wer), sie(`${n.w.hoert}`, () => { K.stille(1); n.tick = .6; kam([.10, 1.55, .45], kopf(n.e.fig), 24, { weich: 1.2 }); }), ich('Guten Abend. Verzeihen Sie die Stunde.', () => kam([1.0, 1.45, 1.8], [.24, 1.34, 0], 34)), ich('Hier war das einzige Licht.', () => kam([.8, 1.42, 1.4], [.26, 1.34, 0], 32, { weich: .9 }))], () => runde(0)); });
+  }
+
+  // ---------- Zwei Türen, die anders sind ----------
+  // leer: Niemand ist da, und jemand öffnet. falle: Sie haben ihn erwartet. Selten, nie zweimal in einer Woche
+  function wendung(b) { if (n?.art) return n.art; if (b.zahl < 2 || S().tag - (b.dreht ?? -9) < 6 || Math.random() > .3) return ''; b.dreht = S().tag; b.mal = (b.mal || 0) + 1; return b.warn >= 2 && b.mal % 2 === 0 && andere().length > 1 ? 'falle' : 'leer'; }
+  const andere = () => ['konrad', 'barbara', 'hanne', 'ansgar', 'veit', 'adelheid', 'korbinian'].filter(k => k !== n?.k && L.lebt(k)).slice(0, 3), stimme = (t, f) => ({ w: 'Eine Stimme', t, f: () => { K.whisper(P); f?.(); } });
+  function vonSelbst() {
+    n.tick = 0; K.stille(0); n.e.fig.g.visible = false; n.e.geist = 1; aufRiegel(30);
+    folge([2.6, () => { n.rZ = 1; K.riegel(n.d); aufRiegel(24, { weich: 1 }); }], [2.2, oeffnen]);
+  }
+  function freundlich() {
+    n.tick = 0; K.stille(0); stell(.55, 1.0, .1); W.sk.miene?.(n.e.fig, { laecheln: .9, lider: 0 }); kam([-.35, 1.5, .55], kopf(n.e.fig), 28);
+    spaeter(.8, () => szene([sie('Ach, Sie sind es. Kommen Sie nur.'), ich('Sie kennen mich doch gar nicht.', () => { stell(.35, .75, .05); kam([-.5, 1.5, .3], kopf(n.e.fig), 26); }), sie('Es ist offen. Es war den ganzen Abend offen.', () => kam([-.42, 1.53, .3], kopf(n.e.fig), 21, { weich: 1.4 }))], () => { n.rZ = 1; K.riegel(n.d); aufRiegel(26); spaeter(1.6, oeffnen); }));
+  }
+  function leerDrin() {
+    n.geht = null; [P.x, , P.z] = D(-.2, 0, 1.75); P.ry = dreh(0); n.d.tempoZu = .5; n.d.spalt = 0; K.creak(n.d); kam([.1, 1.62, 1.6], [.25, 1.1, 5], 46, { ich: 1 }); n.kalt.int = 0; A.lichtNeu();
+    folge([2.2, () => { K.thud(n.d); A.ruettel(.2); }], [1.0, () => { n.rZ = 0; K.riegel(n.d); aufRiegel(28); }], [2.4, () => szene([ged('Ich habe den Riegel nicht berührt.', () => kam([-.75, 1.5, .5], kopf(P.fig), 26)), stimme('Setzen Sie sich doch. Sie sitzen ja schon.')], () => {
+      n.nacht.visible = false; kam([.75, 1.62, 1.75], [.04, 1.42, .05], 36); const poch = () => { K.knock(1, n.d); n.beb = 1; n.hopV = 1; A.ruettel(.22); }; folge([1.6, poch], [.9, poch], [.9, poch], [1.8, () => szene([stimme('Guten Abend. Verzeihen Sie die Stunde.', () => kam([.45, 1.5, 1.1], [.05, 1.38, 0], 28, { weich: .8 })), ged('Das ist meine Stimme.', () => { K.heart(1.3); kam([-.55, 1.55, .5], kopf(P.fig), 20); })], () => {
+        aufRiegel(30); A.tat('Den Riegel festhalten', () => { A.tat(); K.heart(1.5); szene([stimme('Bitte.')], () => { n.rZ = 1; K.riegel(n.d); aufRiegel(20, { weich: .5 }); spaeter(1.3, () => { n.ke.int = 0; n.licht.int = 0; n.ke.g.visible = false; A.lichtNeu(); K.dumpf(.4, 1.6); A.ruettel(.7); A.lid(1, 40, 1); K.stille(0); ende('leer'); }); }); }, 'rot'); })]);
+    })]);
+  }
+  function falle() {
+    const o = O(), l = andere(); n.geht = null; [P.x, , P.z] = D(-.1, 0, 1.45); P.ry = dreh(0); stell(.1, 2.3, Math.PI); n.e.blick = null; n.e.ry = dreh(Math.PI); n.ke.int = 10; n.licht.int = 0; A.lichtNeu(); n.d.tempoZu = 5; n.d.spalt = 0; K.stille(0);
+    n.mehr = l.map((k, i) => { const [x, , z] = D([-.62, .78, .16][i], 0, [2.9, 3.0, 3.7][i]), e = o.person(T.leute[k].typ || k, 0, x, z, { p: k, n: L.name(k), stumm: 1, fest: 1, geist: 1, r: .1 }); e.ry = dreh(0); e.fig.g.visible = false; return e; });
+    kam([.2, 1.6, .7], [.1, 1.4, 2.4], 40, { ich: 1 });
+    folge([.8, () => { K.thud(n.d); A.ruettel(.5); }], [1.6, () => szene([ich('Sie drehen mir den Rücken zu.'), sie('Rupert sagt, man soll ihm nicht in die Augen sehen.')], () => { n.mehr.forEach(e => { e.fig.g.visible = true; W.sk.miene?.(e.fig, { lider: 1 }); }); W.sk.miene?.(n.e.fig, { lider: 1, laecheln: 0 }); stell(.1, 2.3, 0); kam([.2, 1.6, .6], [.1, 1.42, 2.4], 50, { ich: 1 }); n.licht.int = 40; [n.licht.x, , n.licht.z] = D(.2, 0, 1.3); A.lichtNeu(); A.stich(1); A.ruettel(.3);
+      folge([1.8, () => szene([{ w: n.mehr[0].n, an: n.mehr[0], t: 'Jetzt.', f: () => K.bell(2) }], () => { A.schmerz(Math.max(0, Math.min(18, S().hp - 8)), null, true); A.verdacht(12); K.gasp(); A.ruettel(.9); A.lid(1, 40, 1); TB().warn = 1; ende('falle'); })]); })]);
   }
 
   // ---------- Schmeicheln ----------
@@ -92,9 +119,9 @@ window.baueEinlass = function (A, G, H) {
   }
   const leer = an => { for (const w of [P.fig.waffe, P.fig.fackel]) if (w) w.visible = !an; };
   function darf() {
-    const e = n.e; K.whisper(n.d); n.licht.int = 14; n.ke.int = 46; A.lichtNeu(); szene([sie(n.w.ja, () => { stell(.55, 1.1, -.15); W.sk.miene?.(e.fig, { laecheln: .5, lider: .1 }); kam([-.45, 1.52, .15], kopf(e.fig), 26); })], () => {
+    const e = n.e, leer = n.art === 'leer'; K.whisper(n.d); n.licht.int = 14; n.ke.int = 46; A.lichtNeu(); szene([leer ? stimme('Sie müssen nicht fragen. Sie waren schon hier.', () => kam([-.25, 1.6, -.2], [.3, 1.2, 4], 44, { ich: 1 })) : sie(n.art ? 'Aber ja. Wir bitten darum.' : n.w.ja, () => { stell(.55, 1.1, -.15); W.sk.miene?.(e.fig, { laecheln: .5, lider: .1 }); kam([-.45, 1.52, .15], kopf(e.fig), 26); })], () => {
       // Der Schuh auf der Schwelle, wie damals
-      stell(-.95, 1.9, .5); kam([.72, .15, 1.0], [.0, .12, -.02], 36); n.geht = { t: 0 }; folge([1.9, () => { K.stille(0); K.thud(n.d); A.ruettel(.12); }], [1.6, () => szene([ich('Danke.', () => kam([.55, 1.58, 2.5], kopf(P.fig), 25)), ich('Schließen Sie bitte ab. Man weiß nie, wer noch kommt.', () => kam([.45, 1.56, 2.2], kopf(P.fig), 21, { weich: .8 }))], abschliessen)]);
+      stell(-.95, 1.9, .5); kam([.72, .15, 1.0], [.0, .12, -.02], 36); n.geht = { t: 0 }; folge([1.9, () => { K.stille(0); K.thud(n.d); A.ruettel(.12); }], [1.6, () => leer ? szene([ich('Guten Abend?', () => kam([.55, 1.58, 2.5], kopf(P.fig), 25))], leerDrin) : n.art === 'falle' ? falle() : szene([ich('Danke.', () => kam([.55, 1.58, 2.5], kopf(P.fig), 25)), ich('Schließen Sie bitte ab. Man weiß nie, wer noch kommt.', () => kam([.45, 1.56, 2.2], kopf(P.fig), 21, { weich: .8 }))], abschliessen)]);
     });
   }
   function abschliessen() {
@@ -121,7 +148,7 @@ window.baueEinlass = function (A, G, H) {
   function aufraeumen() { const q = n; n = null; if (!q) return; if (q.ns) S().nichtSpeichern = q.ns; else delete S().nichtSpeichern; if (q.d) { q.d.sinn = q.sinn; q.d.spalt = null; } if (q.e?.fig) q.e.fig.hin = null; A.tat(); G.pWeg = 0; G.ohneKasimir = false; leer(0); P.fig.g.visible = true; P.fig.los?.('hypnose'); W.sk.miene?.(P.fig, { laecheln: 0 }); document.querySelectorAll('#raum,#karte').forEach(q => q.style.opacity = ''); }
   function ende(wie) {
     const q = n; if (!q || q.aus) return; q.aus = 1; G.fest = true; A.lid(1, 3); spaeter(.7, () => { aufraeumen(); A.buehne(); kamera(); O().starte('welt', 'dorf', [12, 8, 0]); [P.x, P.z] = q.aussen; P.v = P.vx = P.vz = 0; P.ry = q.ry + Math.PI; A.cv.yaw = P.ry + Math.PI; A.cv.neu = 1; K.stille(1); G.fest = false; A.lid(0, 2.4); A.speichern();
-      if (wie === 'gut' || wie === 'tot' || wie === 'schwach') spaeter(1.2, () => { K.riegel?.(P); }); if (wie === 'nein') spaeter(1, () => sag('Hinter der Tür hält jemand den Atem an.', 3)); const f = G.nachTod; G.nachTod = null; if (f) spaeter(3, f); });
+      if (wie === 'gut' || wie === 'tot' || wie === 'schwach') spaeter(1.2, () => { K.riegel?.(P); }); if (wie === 'nein') spaeter(1, () => sag('Hinter der Tür hält jemand den Atem an.', 3)); if (wie === 'leer') spaeter(1, () => sag('Die Tür ist zu. Dahinter hat nie Licht gebrannt.', 4)); if (wie === 'falle') spaeter(1, () => sag('Drinnen lacht niemand. Sie zählen nach, ob alle noch da sind.', 4)); const f = G.nachTod; G.nachTod = null; if (f) spaeter(3, f); });
   }
 
   // ---------- Jeder Augenblick ----------

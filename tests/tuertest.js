@@ -3,7 +3,7 @@
 const t1 = require('./umgebung.js'); (async () => {
   const p = await t1.open({ width: 390, height: 780 }); const r = await p.evaluate(async stand => {
     const n = nachtsiegel, A = n.A, G = n.G, P = n.P, F = [], L = []; addEventListener('error', e => F.push(e.message)); n.stop(); n.W.ren.render = () => { }; const warte = ms => new Promise(r => setTimeout(r, ms)), s = q => { for (let t = 0; t < q; t += .05) n.schritt(.05); }, $ = q => document.querySelector(q);
-    n.S = JSON.parse(stand); n.beginne(); Object.assign(n.S.f, { jagd1: 1, jagd2: 1, jagd3: 1, mutig: 1, trinken: 1, stimmen: 1, fenster1: 1, gier: 1 }); n.S.mensch = 0; n.S.q = 12; G.unterwegs = () => false; const E = G.einlass;
+    n.S = JSON.parse(stand); n.beginne(); Object.assign(n.S.f, { jagd1: 1, jagd2: 1, jagd3: 1, mutig: 1, trinken: 1, stimmen: 1, fenster1: 1, gier: 1 }); n.S.mensch = 0; n.S.q = 12; G.unterwegs = () => false; const E = G.einlass; n.S.tb = { zahl: 0, warn: 0, p: {}, dreht: 1e9 };
     for (const c of 'БГДЖЗ') for (const art of ['bleibt', 'nein', 'trinkt', 'geht']) {
       const S = n.S; S.phase = 'nacht'; S.tag++; S.blut = 60; S.verdacht = 0; S.hp = 100; for (const k in S.leute) S.leute[k].lebt = 1; for (const k in S.lt?.p || {}) { delete S.lt.p[k].tot; S.lt.p[k].furcht = 0; S.lt.p[k].marke = 0; } n.ort.starte('welt', 'dorf', [12, 7, 0]); s(1); for (let k = 0; k < 60 && n.sz; k++) { n.sz.n = 999; n.weiter(); s(.1); } G.fest = false; G.angst.AN().ruhe = 9e9;
       const d = n.ort.tu.find(t => t.c === c); if (!E.geht(d)) { L.push(c + ' ' + art + ' GEHT NICHT'); continue; } E.beginne(d); const wer = E.n.name; let t = 0, erg = ''; while (t < 170 && (E.n || t < 3)) {

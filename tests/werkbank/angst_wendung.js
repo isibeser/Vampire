@@ -1,0 +1,6 @@
+// Die zwei Türen, die anders sind: TEIL=leer oder falle
+go(); await warte(300); weg(); const S0 = STAND; n.S = S0; n.beginne(); await warte(300); weg(); S0.phase = 'nacht'; S0.wetter = 'klar'; S0.q = 12; Object.assign(S0.f, { jagd1: 1, jagd2: 1, jagd3: 1, mutig: 1, trinken: 1, stimmen: 1, fenster1: 1, augen: 1, gier: 1 }); S0.blut = S0.maxBlut = 90;
+n.ort.starte('welt', 'dorf', [12, 8, 0]); await warte(600); S(1); weg(); S(.4); weg(); G.angst.AN().klein = G.angst.AN().ruhe = 9e9; G.unterwegs = () => false;
+const falle = /falle/.test(/TEILE/.source), E = G.einlass, d = n.V.tu.find(t => t.c === 'Г'), alt = Math.random; S0.tb = { zahl: 4, warn: falle ? 3 : 0, p: {}, mal: falle ? 1 : 0 }; Math.random = () => .1; E.beginne(d); Math.random = alt; LL('art', E.n?.art); S(.8); for (let i = 0; i < 60 && !E.n?.gr; i++) { await warte(200); S(.25); } S(3.2);
+for (let i = 0; i < 3; i++) { bis(() => !document.getElementById('tat').hidden, 4); T(); S(.3); }
+let zul = '', bild = 0; for (let i = 0; i < 130 && (E.n || i < 9); i++) { S(.5); const da = !document.getElementById('tat').hidden; if (n.sz) { n.sz.n = 999; S(.1); const t = TX().slice(0, 80); if (t !== zul) { zul = t; await B(t); } n.weiter(); } else if (da) { await B('taste'); T(); } else if (i % 3 === 0) await B('.'); } S(3); LL(n.V.rid, G.fest, n.modus, 'hp', S0.hp); await B('draußen');

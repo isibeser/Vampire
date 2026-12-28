@@ -1,7 +1,8 @@
 // Der Angstregisseur: ein unsichtbarer Druck von 0 bis 100 entscheidet, was gerade passieren darf. Siehe PROMPT-ANGST.md, Kapitel 3.
 // Vorzeichen (ZEICHEN) sind klein und ohne Text. Große Schrecken (GROSS) gibt es jeden nur ein einziges Mal, danach ist Ruhe.
+// Hiebe (HIEB) sind plötzlich, kurz und kommen immer wieder, alle vier bis acht Minuten in der Dunkelheit. Manchmal verstummt nur alles, und der Hieb kommt erst, wenn man aufatmet.
 // Nichts hiervon stört Kampf, Gespräch, Jagd oder Bauen, und nichts nimmt Leben oder Dinge weg.
-// Stand in S.an: { z: { zeichen: wie oft }, g: { schreck: Tag }, ruhe: Sekunden bis zum nächsten großen, klein: bis zum nächsten kleinen }
+// Stand in S.an: { z: { zeichen: wie oft }, g: { schreck: Tag }, ruhe: Sekunden bis zum nächsten großen, klein: bis zum nächsten kleinen, hieb: bis zum nächsten Hieb, hz: wie viele schon, hl: der letzte }
 window.baueAngst = function (A, G, H) {
   const { THREE, W, K, P, cv, rnd, pick, clamp, denkt } = A, { ged, szene, kamera, spaeter, folge, fig, weg, teil } = H, { Bau, FM, ringe } = W.bauzeug, S = () => A.S, O = () => A.ort;
   const AN = () => S().an ||= { z: {}, g: {}, ruhe: 240, klein: 60 }, weit = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), hoch = () => innerHeight > innerWidth;
@@ -62,6 +63,34 @@ window.baueAngst = function (A, G, H) {
     const f = new THREE.Group(), o = (dx, dz, r, l) => { for (const [m, e, h] of [[nassM, 1.12, 0], [glanzM, .8, .003]]) { const c = new THREE.Mesh(kreis, m); c.rotation.x = -Math.PI / 2; c.position.set(dx, h, dz); c.scale.set(r * e, l * e, 1); c.renderOrder = 4; f.add(c); } };
     o(0, -.075, .036, .046); o(.006 * s, .045, .045, .058); for (let i = 0; i < 5; i++) o((-.036 + i * .018) * s, .118 - i * .008, .010 + (i ? 0 : .005), .012); f.position.set(x + Math.cos(ry) * s * .10, .036, z - Math.sin(ry) * s * .10); f.rotation.y = ry; return f;
   }
+
+  // ---------- Hiebe ----------
+  const wesen = () => S().q >= 18 || Math.random() < .6 ? 'bleiche' : 'fremder';
+  function stellt(typ, q, ry) { const e = fig(typ, 0, 0, { geist: 1 }); e.x = q.x; e.z = q.z; e.ry = ry ?? Math.atan2(P.x - q.x, P.z - q.z); O().stelle(e); W.sk.grausig?.(e.fig, typ === 'fremder' ? { schwarz: .6, satt: .4 } : {}); W.sk.miene?.(e.fig, { schreck: 1, kiefer: 1, lider: 0 }); e.fig.maul?.(1); const l = e.schein = O().lampe(q.x, 1.7, q.z, 0xa9c4ea, 0, 4); l.wichtig = 9; dinge.push(() => fort_(e)); return e; }
+  // Die verzerrten Köpfe sind eigene Kopien und müssen wieder aus dem Speicher
+  function fort_(e) { if (e.weg_) return; e.weg_ = 1; e.schein.int = 0; e.schein.aus = 1; A.lichtNeu(); if (e.fig.grausig) for (const h of e.fig.modell.teile) if (h.morphTargetDictionary?.kiefer !== undefined) h.geometry.dispose(); weg(e); }
+  const schein = (e, int) => { const d = weit(e, P) || 1; e.schein.x = e.x + (P.x - e.x) / d * .9 + .3; e.schein.z = e.z + (P.z - e.z) / d * .9; e.schein.int = int; };
+  const linie = (a, b) => { const l = weit(a, b), m = Math.ceil(l / .6); for (let i = 0; i <= m; i++) if (!frei({ x: a.x + (b.x - a.x) * i / m, z: a.z + (b.z - a.z) * i / m })) return false; return true; }, knall = (v = 1) => { K.stich(v); K.traube(150, 1.1, .5 * v); A.ruettel(.6 * v); };
+  const zuck = (e, sek = .12) => { A.finsterJetzt(1); fort_(e); spaeter(sek, () => A.finster(0)); };
+  // Jeder Hieb gibt null zurück, wenn es hier nicht geht, sonst einen Schritt (dt) => fertig?
+  const HIEB = {
+    // Ein Lidschlag Dunkelheit. Danach steht es zwischen einem selbst und dem, der zusieht
+    blitz: () => { const w = pick([-1, 1]), s = hoch() ? .30 : .55, v = frei(dort(w * s, 1.75)) ? w : -w, q = dort(v * s, 1.75); if (!frei(q)) return null; let e = null; A.finsterJetzt(1); K.hauch(P); return uhr(.95, t => { if (t > .2 && !e) { e = stellt('bleiche', q, cv.yaw - v * .10); e.schein.x = q.x + Math.sin(cv.yaw) * .8; e.schein.z = q.z + Math.cos(cv.yaw) * .8; e.schein.int = 9; A.lichtNeu(); A.finsterJetzt(0); knall(1); } }, () => zuck(e, .3)); },
+    // Es steht mit dem Rücken zu einem. Sieht man es an, dreht es sich um und rennt
+    rennt: () => { let q = null; for (const d of [13, 11, 9, 7]) for (let i = 0; i < 6 && !q; i++) { const z = dort(Math.PI + (S().f.kasimir ? 1 : pick([-1, 1])) /* rechts hängt Kasimirs Laterne im Bild */ * rnd(.07, hoch() ? .17 : .4), d); if (linie(z, P) && sichtbar(z)) q = z; } if (!q) return null; const e = stellt(wesen(), q, Math.atan2(q.x - P.x, q.z - P.z)), w = (Math.sin(cv.yaw - Math.atan2(P.x - q.x, P.z - q.z)) > 0 ? 1 : -1) * (hoch() ? .5 : .75); let t = 0, sah = 0, los = 0, T = 0;
+      return dt => { t += dt; if (winkel(e) < (hoch() ? .24 : .5)) sah += dt; if (!los) { if (sah > 1.5 || weit(e, P) < 5) { los = .001; K.gelenk(e, 6); } else if (t > 14) { fort_(e); return true; } return false; } los += dt; e.ry += clamp(wd_(Math.atan2(P.x - e.x, P.z - e.z), e.ry), -dt * 9, dt * 9); if (los < .55) return false; const zx = P.x + Math.cos(cv.yaw) * w, zz = P.z - Math.sin(cv.yaw) * w, d = Math.hypot(zx - e.x, zz - e.z) || 1, v = 8.6; e.v = v; e.x += (zx - e.x) / d * v * dt; e.z += (zz - e.z) / d * v * dt; schein(e, 10); if ((T -= dt) < 0) { T = .17; K.step(1.8, O().aussen ? 'erde' : 'stein', e); } if (d < 1.45) { knall(1); A.weh(.5); zuck(e, .45); return true; } if (los > 4) { fort_(e); return true; } return false; }; },
+    // Etwas läuft dicht vor einem vorbei
+    quer: () => { const w = pick([-1, 1]), a = dort(Math.PI - w * .8, 4.2), b = dort(Math.PI + w * .8, 4.2); if (!linie(a, b)) return null; const e = stellt(wesen(), a, Math.atan2(b.x - a.x, b.z - a.z)); e.schein.x = (a.x + P.x) / 2; e.schein.z = (a.z + P.z) / 2; e.schein.int = 14; A.lichtNeu(); knall(.75); return uhr(.62, (t, dt) => { e.v = 9; const k = Math.min(1, t / .6); e.x = a.x + (b.x - a.x) * k; e.z = a.z + (b.z - a.z) * k; }, () => { zuck(e, .1); K.step(1.4, O().aussen ? 'erde' : 'stein', b); }); },
+    // Alle Türen und Läden schlagen zugleich zu
+    schlag: () => { const l = O().tu.filter(d => weit(d, P) < 16); if (!l.length) return null; const q = l.sort((a, b) => weit(a, P) - weit(b, P))[0]; K.thud(q); K.metall(null, .7); K.stich(.8); A.ruettel(.5); A.finsterJetzt(.8); spaeter(.4, () => A.finster(0)); spaeter(1.6, () => K.whisper(P)); return () => true; },
+    // Das Gesicht selbst. Selten, sonst verliert es seine Kraft
+    gesicht: () => { if ((AN().hz || 0) % 4 !== 3) return null; A.schreck(S().q >= 18 ? 'mira' : 'bleich', null, true, { roll: rnd(-.3, .3), dauer: .8 }); return () => true; }
+  };
+  const wd_ = A.wd;
+  // Erst wird es still. Beim vierten Teil der Male geschieht dann nichts, und der Hieb kommt kurz danach
+  function ausholen(k) { const a = AN(); let t = 0, f = null; const leer = !k && Math.random() < .25 && !a.leer; a.leer = leer ? 1 : 0; K.stille(0); still = 99; const dauer = rnd(2.4, 4.6);
+    return dt => { t += dt; if (f) { if (!f(dt)) return false; still = 0; K.stille(1); a.hz = (a.hz || 0) + 1; a.hieb = rnd(200, 400); druck = Math.max(0, druck - 18); nach = 7; a.klein = Math.max(a.klein, 40); a.ruhe = Math.max(a.ruhe, 60); return true; }
+      if (t < dauer) return false; if (leer) { still = 0; K.stille(1); a.hieb = rnd(14, 34); return true; } const l = k ? [k] : Object.keys(HIEB).filter(q => q !== a.hl).sort((p, q) => (q === 'gesicht') - (p === 'gesicht') || Math.random() - .5); for (const q of l) if (f = HIEB[q]()) { a.hl = q; return false; } still = 0; K.stille(1); a.hieb = 25; return true; }; }
 
   // ---------- Große Schrecken ----------
   const vorbei = k => { const a = AN(); a.g[k] = S().tag || 1; ruhig(); };
@@ -132,6 +161,7 @@ window.baueAngst = function (A, G, H) {
     if (O().rid === 'dorf' && O().id === 'welt' && !AN().g.loch) { const d = O().tu.find(q => q.c === 'Г'); if (d) { const st = G.stelle(0, 0, 'Durch das Schlüsselloch sehen', q => schluesselloch(q), { rid: 'dorf', w: 1.9, wenn: () => A.nacht() && S().q >= 9 && AN().ruhe <= 0 && !beschaeftigt() && !kampf() }); st.x = d.x - d.dx * .9; st.z = d.z - d.dz * .9; } } }
   function schritt(dt) {
     const s = S(); if (!s || !O()?.raum) return; n.loch?.(dt); const a = AN(); seit += dt; a.ruhe = Math.max(0, a.ruhe - dt); if (raum !== O().rid + O().id) wechsel();
+    a.hieb ??= 170; if (nachtOrt() && !beschaeftigt()) a.hieb -= dt;
     const letzte = pfad[pfad.length - 1]; if (!letzte || Math.hypot(letzte[0] - P.x, letzte[1] - P.z) > .62) { pfad.push([P.x, P.z]); if (pfad.length > 40) pfad.shift(); }
     ernstT = Math.max(0, ernstT - dt); G.ernst = ernstT > 0 || druck > 55 || !!gross; nach = Math.max(0, nach - dt);
     if (still > 0 && still < 90 && (still -= dt) <= 0) K.stille(1);
@@ -146,9 +176,10 @@ window.baueAngst = function (A, G, H) {
     if (laeuft) { if (laeuft(dt) || (n.zt += dt) > 70) laeuft = null; return; }
     if (beschaeftigt() || kampf() || nach > 0 || seit < ERST) return;
     if (druck > 62 && a.ruhe <= 0) { a.ruhe = 80; if (Math.random() < .2) { druck = 40; return; } const l = Object.keys(GROSS).filter(k => !a.g[k] && GROSS[k].geht()); if (l.length && starte(pick(l))) return; a.ruhe = 45; }
+    if (a.hieb <= 0 && druck > 16 && nachtOrt()) { n.zt = 0; laeuft = ausholen(); return; }
     if (druck > 18 && (a.klein -= dt) <= 0) { if (!nachtOrt()) { a.klein = 30; return; } const l = Object.keys(ZEICHEN).filter(k => k !== a.zl && (a.z[k] || 0) < 6).sort((p, q) => (a.z[p] || 0) - (a.z[q] || 0) || Math.random() - .5); a.klein = 25; for (const k of l.slice(0, 7)) if (zeichen(k)) break; }
   }
   function zeichen(k) { const r = ZEICHEN[k](); if (!r) return false; const a = AN(); a.z[k] = (a.z[k] || 0) + 1; a.zl = k; a.klein = rnd(...KLEIN); druck = Math.min(100, druck + 8); n.zt = 0; laeuft = typeof r === 'function' ? r : null; return true; }
   function starte(k) { const f = GROSS[k].los(); if (!f) return false; gross = { k, f }; return true; }
-  return { schritt, zeichen, starte, ruhig, sarg, schluesselloch, oben, abdruck, ZEICHEN, GROSS, hutBau, get druck() { return druck; }, set druck(v) { druck = v; }, get laeuft() { return !!laeuft; }, get gross() { return gross?.k; }, n, AN, warum: () => ({ fest: G.fest, kam: !!G.kam, sz: !!A.sz, schl: !!A.B?.schlacht, lager: !!G.krieg?.n?.lager, jagt: jagt(), jagd: !!G.jagd?.n?.jagd, brut: !!G.brut?.n?.jagd, verl: !!G.verloren?.(O().rid), kampf: !!kampf(), hell: !nachtOrt() }), ernst: sek => { ernstT = Math.max(ernstT, sek); }, seitJetzt: v => { seit = v; } };
+  return { hieb: k => { n.zt = 0; laeuft = ausholen(k); }, HIEB, schritt, zeichen, starte, ruhig, sarg, schluesselloch, oben, abdruck, ZEICHEN, GROSS, hutBau, get druck() { return druck; }, set druck(v) { druck = v; }, get laeuft() { return !!laeuft; }, get gross() { return gross?.k; }, n, AN, warum: () => ({ fest: G.fest, kam: !!G.kam, sz: !!A.sz, schl: !!A.B?.schlacht, lager: !!G.krieg?.n?.lager, jagt: jagt(), jagd: !!G.jagd?.n?.jagd, brut: !!G.brut?.n?.jagd, verl: !!G.verloren?.(O().rid), kampf: !!kampf(), hell: !nachtOrt() }), ernst: sek => { ernstT = Math.max(ernstT, sek); }, seitJetzt: v => { seit = v; } };
 };

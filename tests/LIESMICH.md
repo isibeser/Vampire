@@ -20,6 +20,7 @@ Ergebnisse landen in `ausgabe/`.
 | `node geflechttest.js [nächte]` | Die fünf Mächte über viele Nächte in vier Spielweisen, jeder eigene Zug, Überfälle, Wagen und Lügen | unter 1 Minute |
 | `node haengertest.js [sekunden]` | Bricht Kämpfe mittendrin ab, wechselt den Raum und prüft, ob der Held noch laufen kann | 1 Minute |
 | `node angsttest.js 10` | Eine Stunde im Zeitraffer an sechs Orten, listet jedes Vorzeichen und jeden Schreck. Meldet zu dichte Schrecken und Fehler | 20 bis 90 Sekunden |
+| `node tuertest.js` | Klopft an allen fünf Haustüren, je vier Ausgänge, meldet Hänger | 2 Minuten |
 | `node jagdtest.js 12 [hoch]` | Jagt zwölfmal hintereinander im nächtlichen Dorf mit vier Launen. Meldet `HÄNGT`, `ZU LANG` und Fehler |
 | `node mustertest.js [datei.json]` | Was das Dorf glaubt: fünf Spielweisen über zehn Nächte ergeben fünf verschiedene Lieder. Dazu Lied, Karte, alle Antworten an Henrike Vogt, Verfolgung in allen Stufen, Falle, alte Stände | 1 Minute |
 | `node werbetest.js [weg\|ende\|folgen]` | Nähe: sieben Menschen von Blick bis Vertrauen, einmal klug und einmal arglos (muss hereinfallen), jede Absicht mit jeder Antwort, Tanz, Befehl, Versetzen, Eifersucht, Zeitung, Gefährte, alte Stände, Textlängen. Die drei Teile können gleichzeitig laufen | je 1 Minute |

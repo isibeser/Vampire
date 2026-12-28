@@ -565,6 +565,8 @@ Die Kinder im Dorf sind nie Beute und nie Zeugen einer Tat. Wer Eltern leert, si
 
 ### 4.7 Was bleibt
 
+> **Stand Fassung 32:** 4.2, die Stimmen in der Halle, die Falle und die leere Tür sind gebaut. Offen: der Tag danach, Beute, die zuerst lächelt.
+
 - **Der Tag danach** ist der zweite Teil jeder Jagd. Einer deckt für zwei. Einer ruft über den Hof. Ein Hund liegt vor einer Tür. Der Spieler darf als höflicher Herr mitten darunter stehen, und die Frau des Toten bietet ihm einen Stuhl an.
 - **Die Stimmen gehen mit.** In der Halle flüstert nachts der letzte Satz eines Toten. Nur einer je Nacht, nie zweimal hintereinander derselbe.
 - **Das Dorf lernt.** Nach drei Besuchen an der Tür rufen sie sich zu: „Nicht antworten, wenn er höflich ist.“ Dann stellt jemand eine Falle: Eine freundliche Stimme bittet einen herein, und drinnen warten sie.

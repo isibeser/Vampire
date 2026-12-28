@@ -125,5 +125,14 @@ window.baueGrauen = function (A, G, H) {
 
   // ---------- Handlungstaste ----------
   { const a = G.vorrang; G.vorrang = () => { const q = a?.(); if (q || g || g2 || tot) return q || null; const e = N()?.e; if (!e || !mein(e) || G.fest || A.sz || A.modus !== 'spiel' || N().blick) return null; if (darfBrechen(e)) return ['Vor ' + (L.frau(e.j.k) ? 'ihr' : 'ihm') + ' da sein', () => brechen(e), 'rot']; if (darfLassen(e)) return ['Laufen lassen', () => lassen(e)]; return null; }; }
+  // ---------- Die Toten gehen mit ----------
+  // Einmal in jeder Nacht flüstert in der Halle der letzte Satz eines Toten. Nie zweimal nacheinander derselbe Mensch
+  let warteT = 0;
+  function halle(dt) {
+    const s = S(); if (!s || s.mensch || O().rid !== 'halle' || O().id !== 'welt' || !A.nacht()) { warteT = 0; return; } const l = s.lt; if (!l || l.fluestert === s.tag || G.fest || G.gast || A.sz || A.modus !== 'spiel') return; if ((warteT += dt) < 16) return;
+    const tot = Object.keys(l.p || {}).filter(k => l.p[k].tot && L.name(k) !== k), wahl_ = tot.length > 1 ? tot.filter(k => k !== l.fluesterer) : tot; l.fluestert = s.tag; if (!wahl_.length) return; const k = l.fluesterer = pick(wahl_), t = (SATZ[k] || JEDER).ende, i = l.p[k].gesagt?.ende?.at(-1) ?? 0; K.stille(0); A.stich?.(.25);
+    H.spaeter(1.4, () => { K.whisper(P); A.sag(`${L.name(k)}: „${t[i] || t[0]} …“`, 4.5); }); H.spaeter(6, () => K.stille(1));
+  }
+  { const a = G.schritt; G.schritt = dt => { a(dt); halle(dt); }; }
   return { satz, sagt, stufe, ausAugen, anTuer, haemmert, lassen, brechen, hoffe, freund, ruft, daFreund, gier, tod, schritt, abbruch, SATZ, JEDER, get zu() { return zu; }, get blickt() { return !!(g || g2 || tot); } };
 };

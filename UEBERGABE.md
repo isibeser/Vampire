@@ -108,6 +108,16 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
 
+### Neu in Fassung 32 (gebaut, wartet auf Isis Ja für `main`)
+
+- **An der Haustür klopfen** `spiel/einlass.js` (`G.einlass`, Stand `S.tb`): der erste Besuch, umgekehrt. Sechs Menschen, fünf Haustüren in Rabenfurt. Dreimal klopfen im eigenen Takt, zwei Runden schmeicheln, „Bitte.“ genau in dem Augenblick, in dem der Atem angehalten wird, dann bittet der Mensch selbst herein. Danach trinken, zuhören oder gehen. Je Tür einmal in der Nacht. Die Tür, der Riegel und die Kerze kommen aus `klopfen.js` und gelten für jede Tür.
+- **Zwei Wendungen** an der Tür (`wendung()`, frühestens beim dritten Besuch, höchstens einmal in sechs Tagen): `leer` und `falle`.
+- **Hiebe** in `angst.js` (`HIEB`, `G.angst.hieb('blitz')`): plötzliche Schrecken, die sich wiederholen, etwa sechs je Stunde in der Dunkelheit. Davor wird es still, bei jedem vierten Mal kommt der Schreck erst, wenn man aufatmet.
+- **Die Toten gehen mit**: In der Halle flüstert jede Nacht der letzte Satz eines Toten (`halle()` in `grauen.js`).
+- **Jagd früher**: `offen()` in `leute.js` gilt jetzt schon in Aufgabe 9, sobald der erste Diener da ist.
+- **Behoben:** Der Morgen brach laufende Szenen ab. Er wartet jetzt, solange `G.fest` gilt oder ein Besuch an der Tür läuft.
+- Tests: `node tests/tuertest.js` (alle Türen, je vier Ausgänge), Bilder: `angst_einlass`, `angst_wendung`, `angst_hieb` in der Werkbank.
+
 ### Neu in Fassung 31 (online seit 28.12.2026, abends)
 
 „Die Angst kommt zurück“, erster Teil: der erste Besuch des Fremden, ganz neu gebaut in `spiel/klopfen.js` (`window.baueKlopfen`, benutzt von `erstenacht.js`, erreichbar über `G.ersteNacht.tuer`).
@@ -264,7 +274,7 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 28.12.2026, abends. Online ist Fassung 31 (Isi hat am 28.12. gewählt: erst zusammen mit dem Horrorsystem). Laufender Auftrag von Isi: alles kritisch prüfen, den Prompt schärfen und das Spiel danach „unfassbar“ verbessern, vor allem den Horror. Der Bauauftrag dazu ist `PROMPT-ANGST.md`.
+Letzter Stand: 28.12.2026, abends. Fassung 32 liegt fertig auf `quelle` und braucht für `main` ein eigenes Ja. Online ist Fassung 31 (Isi hat am 28.12. gewählt: erst zusammen mit dem Horrorsystem). Laufender Auftrag von Isi: alles kritisch prüfen, den Prompt schärfen und das Spiel danach „unfassbar“ verbessern, vor allem den Horror. Der Bauauftrag dazu ist `PROMPT-ANGST.md`.
 
 1. Rückmeldungen von Isi gehen immer vor.
-2. Weiter nach der Reihenfolge in `PROMPT-ANGST.md`. Schritt A (erster Besuch) und B (Angst) sind fertig, von C (Jagd) fehlen 4.2 (an der Haustür klopfen), 4.7 (der Tag danach) und 4.8 (früher jagen). Was dort Fassung 32 und 33 hieß, steckt schon in 31.
+2. Weiter nach der Reihenfolge in `PROMPT-ANGST.md`. Schritt A (erster Besuch) und B (Angst) sind fertig, von C (Jagd) fehlen nur noch Teile von 4.7 (der Tag danach) und 4.8 (Straßen, Wald, Krähenfels, Hohenfahl). Als Nächstes D (jedes Wort). Was dort Fassung 32 und 33 hieß, steckt schon in 31.
