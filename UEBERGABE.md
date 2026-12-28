@@ -93,7 +93,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 ## Stand der Arbeit
 
 - **Online ist Fassung 26** (28.12.2026, 4:00 Uhr). Reihenfolge und Einzelheiten stehen in `PROMPT.md`.
-- **Fassung 26 „Du bist das Monster“** ist online. Vor jedem Hochladen auf `main` wird Isi gefragt, ein Ja gilt nur für diese eine Fassung. Vor der nächsten Fassung `FASSUNG` auf 27 stellen.
+- **Fassung 26 „Du bist das Monster“** ist online. Vor jedem Hochladen auf `main` wird Isi gefragt, ein Ja gilt nur für diese eine Fassung. `FASSUNG` steht schon auf 27.
 - **In 26 steckt auch die Reparatur des Spielanfangs** (Isi, 28.12.2026: kam nicht aus dem Haus, zu dunkel, Start blieb scheinbar stehen):
   - `handlungen()` in `spiel.js`: Eine Stelle aus `G.stelle` verschwindet nie mehr hinter Schrank, Uhr oder Person. Sie bekommt den zweiten Knopf, mit `erst: 1` den einzigen.
   - Erste Nacht: Ziel und Pfeil zeigen zum Fenster, Mira ruft von der Tür zurück (`ruf` in `erstenacht.js`), Stube und offene Haustür sind heller.
@@ -103,6 +103,18 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
   - Hochkant stehen Gedanke und Hinweis untereinander (`msgPlatz`).
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
+
+### Neu in Fassung 27
+
+„Was das Dorf glaubt“: Aus den Taten wird eine Erklärung, aus der Erklärung ein Lied, und das Dorf benimmt sich danach. Alles gilt ab Aufgabe 10 in Rabenfurt. Kein Teil davon hält die Hauptgeschichte auf.
+
+- `spiel/muster.js` (`G.muster`, `S.mu`): Fünf Erklärungen: Wölfe, Fieber, „Alle laufen davon“, ein Mörder mit eigenem Namen („der Laternenmann“, „der Rufer“, „der Schneider“ …) und der Herr von der Burg. Jede verändert Straßen, Gespräche, Bote, Verdacht und die fünf Mächte. Wen das Muster trifft, der geht zu zweit und trägt Silber. Eine Methode, von der alle singen, wirkt nur halb.
+- `spiel/moritat.js`: Philine Zeisig singt am Tag auf dem Markt. Strophen, sechs Melodien und 28 Holzschnitte setzen sich aus den echten Taten zusammen. Man kann das nächste Lied kaufen, lachen oder ihr die Stimme nehmen. Dann singt am nächsten Tag das ganze Dorf (`chor`).
+- **Theklas Karte** hängt im Krug. Einmal je Nacht steckt man für 6 Blut eine Nadel um oder zieht eine heraus.
+- `spiel/fahndung.js` (`G.fahndung`, `S.fa`): Fünf Laternen links oben. Ab zwei laufen Häscher, ab drei hängt der Steckbrief, ab vier kommen Netz und Armbrust, bei fünf läutet die Glocke. Entkommen: Sicht brechen, Nebel, Häuser, der fremde Mantel auf der Leine. Wie hoch es steigt, hängt von der Erklärung ab (`deckel`). Ab und zu ist die Beute ein Köder.
+- `spiel/ermittlerin.js` (`G.vogt`): Henrike Vogt kommt, wenn das Muster zu deutlich wird, und sitzt nachts an deinem Tisch. Drei Fragen aus echten Taten, drei Ausgänge (`S.mu.vg.st`: freund, offen, feind). Sie kommt erst nach einem ruhigen Aufenthalt in der Halle (`S.mu.ruhig`), sonst stößt sie mit einer Szene der Hauptgeschichte zusammen.
+- Neuer Test: `node tests/mustertest.js`.
+- Bewusst später: der Nachahmer, die Hexe, der falsche Schuldige, die Menschenhändler, Dächer und Fluss als Fluchtweg. Andere Dörfer kommen in 30.
 
 ### Neu in Fassung 26
 
@@ -168,8 +180,8 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 28.12.2026, nachts. `FASSUNG` steht auf 26.
+Letzter Stand: 28.12.2026, morgens. `FASSUNG` steht auf 27, online ist 26.
 
-1. Rückmeldungen von Isi zu Fassung 26 gehen vor.
-2. Kapitel 15 und 16 im Hochformat ansehen. Der Testspieler kommt durch (28.12.2026).
-3. Danach **27 bis 30 aus „Die große Vision“** in `PROMPT.md`, beginnend mit 27 „Was das Dorf glaubt“. Die Taten dafür stehen schon in `S.mu.taten` (Art, Ort, Person, Mittel, Zeugen). Reihenfolge steht dort unter „12. Reihenfolge“.
+1. Rückmeldungen von Isi gehen immer vor.
+2. Fassung 27 ist gebaut und geprüft. Sie wartet auf Isis Ja zum Hochladen.
+3. Danach **28 bis 30 aus „Die große Vision“** in `PROMPT.md`, beginnend mit 28 „Nähe“ (`werben.js`: sechs Muster, Einladungen, Gefährten). Reihenfolge steht dort unter „12. Reihenfolge“.

@@ -1,7 +1,7 @@
 // Was das Dorf glaubt: Aus deinen Taten wird eine Erklärung, aus der Erklärung ein Lied, und beides verändert, wie sich Rabenfurt verhält.
 // Stand in S.mu: taten (schreibt beute.js), theorie, name, seit, lenk (vom Spieler gelegte Fährte), stumm, lied, vogt (ermittlerin.js).
 window.baueMuster = function (A, G, H) {
-  const { szene, ged, du, KAS, kamera, spaeter, wahl, mk } = H, { THREE, W, K, P, cv, pick, clamp, sag, kasimir, sofort: erz } = A, S = () => A.S, O = () => A.ort, L = G.leben, M = window.baueMoritat(A);
+  const { szene, ged, du, KAS, kamera, spaeter, wahl, mk, teil } = H, { THREE, W, K, P, cv, pick, clamp, sag, kasimir, sofort: erz } = A, S = () => A.S, O = () => A.ort, L = G.leben, M = window.baueMoritat(A);
   const NACHT = 260, weit = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), pos = (i, j) => [O().X(i), O().Zz(j)];
   const MU = () => { const m = S().mu ||= {}; m.taten ??= []; m.theorie ??= ''; m.name ??= ''; m.seit ??= 0; m.lenk ??= null; m.stumm ??= 0; m.nadel ??= 0; m.koeder ??= 0; m.vogt ??= 0; m.lied ??= null; m.frueher ??= []; return m; };
   const offen = () => L.offen(), imDorf = () => O().id === 'welt' && O().rid === 'dorf';
@@ -130,8 +130,10 @@ window.baueMuster = function (A, G, H) {
 
   // Wer ihr die Stimme nimmt, hört das Lied am nächsten Tag von allen. Sie bleiben stehen, drehen sich um und singen
   function chor(dt) {
-    const m = MU(), s = S(); if (n.chor > 0) { n.chor -= dt; for (const e of n.sing || []) { e.ziel = null; e.blick = P; e.wT = 3; } if (n.chor <= 0) { K.stille(1); n.sing = null; if (!s.f.chor1) { s.f.chor1 = 1; spaeter(.8, () => kasimir('Du hast ihr das Lied genommen. Jetzt gehört es allen.')); } } return; }
-    if (m.stumm <= s.tag || m.chor === s.tag || A.sz || G.fest || A.modus !== 'spiel') return; const l = O().npcs.filter(e => e.p && !e.liegt && !e.stumm && !e.j && weit(e, P) < 17); if (l.length < 2) return; m.chor = s.tag; A.verdacht(6); K.stille(0); n.sing = l; n.chor = 11.5; l.forEach(e => { e.ziel = null; e.blick = P; }); const t = lied(), z = t.strophen.at(-1).z;
+    const m = MU(), s = S(); if (n.chor > 0) { n.chor -= dt; (n.sing || []).forEach((e, i) => { e.ziel = null; e.blick = P; e.wT = 3; W.sk?.miene?.(e.fig, { kiefer: n.chor > 0 && n.chor < 10 ? .06 + .16 * Math.abs(Math.sin(n.chor * 4.6 + i * .2)) : 0 }); }); if (n.chor <= 0) { K.stille(1); n.sing = null; if (!s.f.chor1) { s.f.chor1 = 1; spaeter(.8, () => kasimir('Du hast ihr das Lied genommen. Jetzt gehört es allen.')); } } return; }
+    if (m.stumm <= s.tag || m.chor === s.tag || s.phase !== 'tag') return; if (A.sz || G.fest || G.kam || A.modus !== 'spiel') { n.ruhe = 0; return; } if ((n.ruhe = (n.ruhe || 0) + dt) < 2.5) return; const l = O().npcs.filter(e => e.p && !e.liegt && !e.stumm && !e.j && weit(e, P) < 17); if (l.length < 2) return; m.chor = s.tag; A.verdacht(6); K.stille(0); n.sing = l; n.chor = 11.5; l.forEach(e => { e.ziel = null; e.blick = P; }); const t = lied(), z = t.strophen.at(-1).z;
+    // Ein kurzer Blick auf die Gesichter. Die Steuerung bleibt frei
+    const hoch = innerHeight > innerWidth, e = l.sort((q, r) => weit(q, P) - weit(r, P))[0], w = Math.atan2(P.x - e.x, P.z - e.z) + .28, d = 1.4, u = [e.x + Math.sin(w) * d, e.z + Math.cos(w) * d]; if (O().begehbar(O().I(u[0]), O().J(u[1])) && weit(e, P) > 2.5) spaeter(1.3, () => { if (!imDorf() || A.sz || G.kam) return; kamera({ p: () => [u[0], teil(e.fig, 4)[1] + .03, u[1]], z: () => teil(e.fig, 4, 0, hoch ? -.12 : 0, 0), f: hoch ? 44 : 34, atem: .006 }); spaeter(3.2, () => { if (!A.sz && G.kam && !G.fest) kamera(); }); });
     spaeter(1.6, () => { if (!imDorf()) return; const w = M.singe(t.th, 0, l[0], .7); l.slice(1, 4).forEach((e, i) => spaeter(.05 + i * .06, () => M.singe(t.th, 0, e, .55))); erz(`„${z[0]} ${z[1]}“`, w); spaeter(w + .3, () => { if (!imDorf()) return; const v = M.singe(t.th, 1, l[0], .8); l.slice(1, 4).forEach((e, i) => spaeter(.05 + i * .06, () => M.singe(t.th, 1, e, .6))); erz(`„${z[2]} ${z[3]}“`, v); }); });
   }
 

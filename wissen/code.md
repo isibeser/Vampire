@@ -33,6 +33,7 @@
 | `rabenfurt.js` | Kapitel 5, Nachtbericht, Dorfbrett, Hunde und Fieber |
 | `wahrheit.js` | Miras Geheimnis: Hinweise, Enthüllung, Wiedersehen, letzte Tür |
 | `leute.js`, `beute.js`, `fenster.js` | Nächtliche Jagd, siehe eigener Abschnitt unten |
+| `muster.js`, `moritat.js`, `fahndung.js`, `ermittlerin.js` | Was das Dorf glaubt, siehe eigener Abschnitt unten |
 | `letzte.js` | Gefilmte Enden der ersten zwei Bosse (`LW.kuester`, `LW.spinne`), gerufen aus `G.bossTot(art, wer)` |
 | `knochen.js` | Die Grubenmutter: Schädelkopf, Gelenkbeine, Panzer zum Aufklappen, Haltung `leer` |
 | `burg.js` | Gebäude, Diener, Aufgaben, Eroberungen, Schlachten |
@@ -122,6 +123,17 @@ Vier Dateien, die alles verbinden: Eine Tat ändert das Blut, das Blut ändert d
 - `fenster.js` lädt den echten Raum des Hauses und stellt Fensterkreuz und Glas (`G.ersteNacht.glas`) vor die Kamera. Haus und Fensterspalte stehen in `HAUS`.
 - Figur mit Fackel: Typ mit `!` davor, zum Beispiel `person('!hanne', …)`.
 - Text sofort statt der Reihe nach: `A.sofort(text, sekunden)`.
+
+**Was das Dorf glaubt: `muster.js`, `moritat.js`, `fahndung.js`, `ermittlerin.js`**
+
+- Jede Tat steht in `S.mu.taten` (schreibt `tat` in `beute.js`): Art, Ort, Uhrzeit, Mittel in der Reihenfolge des Gebrauchs. `spuren()` nimmt die letzten zehn Tage und je Mensch und Nacht das Schlimmste, `werte()` rechnet fünf Punktzahlen, `deute()` wählt. Das passiert jeden Morgen (`morgen`).
+- Neue Erklärung: Eintrag in `werte`, `WORT`, `MACHT`, `RUHE`, `KOPF`, `REDE`, dazu Strophen und Melodie in `moritat.js` und eine Obergrenze in `fahndung.js` (`deckel`).
+- `lenke(th, k, most)` legt eine falsche Fährte für vier Tage. Sie gewinnt heute, jede neue Tat arbeitet gegen sie.
+- Die Mächte heißen in `G.geflecht` wie bisher. `G.muster.kennt(mittel)`, `betrifft(k)` und `koederNacht()` fragt die Jagd ab.
+- `G.fahndung.steige(wer, viel)` und `senke(x, text)` sind die einzigen Wege, die Laternen zu ändern. Häscher stehen in `n.l`, ihr Zustand in `e.h.z`: runde, stutzt, jagt, sucht, schlaeft, fort.
+- `G.gast = 1` hält andere Ereignisse aus der Halle fern, solange dort jemand sitzt (gesetzt in `mahl.js`).
+- `H.teil` und Freunde kommen nur an, wenn `geschichte.js` sie beim Aufruf mitgibt. Fehlt eines, stürzt erst die Kamera ab, nicht der Aufbau.
+- Eine Leinwand in einem Blatt braucht `position: static; height: auto`, sonst füllt sie den ganzen Schirm.
 
 **`stimmen.js`, Stand `S.bs`**
 

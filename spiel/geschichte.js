@@ -323,7 +323,7 @@ window.baueGeschichte = function (A) {
   window.baueMahl(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueFinale(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   G.leben = window.baueLeute(A, G, { szene, ged, du, KAS });
-  G.muster = window.baueMuster(A, G, { szene, ged, du, KAS, kamera, spaeter, wahl, mk });
+  G.muster = window.baueMuster(A, G, { szene, ged, du, KAS, kamera, spaeter, wahl, mk, teil });
   G.pirsch = window.baueBeute(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, frei_, teil });
   G.fahndung = window.baueFahndung(A, G, { szene, ged, du, KAS, kamera, spaeter, wahl, teil });
   G.vogt = window.baueErmittlerin(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, teil });

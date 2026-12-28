@@ -39,6 +39,9 @@ Was man nicht aus dem Code lesen kann.
 - **Ein Testspieler mit Launen** (`jagdtest.js`) zeigt, ob ein System trägt: Vor der Abstimmung brauchte eine Mutige 35 Regieanweisungen bis zur Panik, jetzt fünf bis zwölf. Auf Bildern sieht man das nicht.
 - **Auswahlringe neben die Gesichter stellen** (`#ring.seite`), nicht darüber. Die Gesichter sind der Grund für die Entscheidung.
 - **Ein Fenster braucht keinen Außenraum.** Kamera in den Raum, Kreuz und Glas davor, dunkle Bretter drum herum: Es sieht aus, als stünde man draußen.
+- **Ein Test ohne Bild übersieht Abstürze der Kamera.** `mustertest.js` lief fehlerfrei, obwohl die Kamera im Dorfchor abstürzte, weil er nie zeichnete. Seitdem ruft er bei jeder Einstellung `n.bild` auf.
+- **Wer eine Szene beim Betreten eines Ortes startet, wartet erst zwei ruhige Sekunden.** `spaeter` wird verworfen, sobald eine andere Szene anfängt. So verschwand der Gesang des Dorfes lautlos.
+- **Eine gekaufte Lüge muss am nächsten Morgen wirken.** Mit fester Stärke gewann trotzdem das alte Muster, und das Geld war weg.
 
 ## Bekannte Schwächen
 

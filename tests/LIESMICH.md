@@ -20,6 +20,7 @@ Ergebnisse landen in `ausgabe/`.
 | `node geflechttest.js [nächte]` | Die fünf Mächte über viele Nächte in vier Spielweisen, jeder eigene Zug, Überfälle, Wagen und Lügen | unter 1 Minute |
 | `node haengertest.js [sekunden]` | Bricht Kämpfe mittendrin ab, wechselt den Raum und prüft, ob der Held noch laufen kann | 1 Minute |
 | `node jagdtest.js 12 [hoch]` | Jagt zwölfmal hintereinander im nächtlichen Dorf mit vier Launen. Meldet `HÄNGT`, `ZU LANG` und Fehler |
+| `node mustertest.js [datei.json]` | Was das Dorf glaubt: fünf Spielweisen über zehn Nächte ergeben fünf verschiedene Lieder. Dazu Lied, Karte, alle Antworten an Henrike Vogt, Verfolgung in allen Stufen, Falle, alte Stände | 1 Minute |
 | `node anfangstest.js /tmp/seite [390 760]` | Spielt den Anfang im gebauten Ordner (`python3 web/seite.py /tmp/seite`) mit echten Fingern: Fenster, Tür, hinaus ins Dorf. Bilder in `ausgabe/` ansehen | 1 bis 2 Minuten |
 | `node tuerbilder.js /tmp/seite [390 760]` | Geht durch jede Tür der Welt und meldet schwarze Bilder. Hochkant und quer laufen lassen | 1 bis 2 Minuten |
 | `node kampfprobe.js "knecht;ghul,ghul" 3 .7` | Kampf gegen einzelne Gegner: Gruppen, Läufe, Können von 0 bis 1 | Sekunden |
