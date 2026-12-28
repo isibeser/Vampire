@@ -322,6 +322,8 @@ window.baueGeschichte = function (A) {
   window.baueJagd(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueMahl(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueFinale(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
+  G.leben = window.baueLeute(A, G, { szene, ged, du, KAS });
+  G.beute = window.baueBeute(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, frei_, teil });
   Object.defineProperty(G, 'm', { get: () => m }); Object.assign(G, { auf, erwachen, hunger, ueberfall, finale, abkuerzung });
   // Zugang für Tests: einzelne Szenen direkt starten
   G.szenen = { abend, nachtwache, inGruft, griff, begraben, erwachen, hunger, ottSzene, ottBiss, aufstieg, schwelle, stube, brief, thronsaal, finale };
