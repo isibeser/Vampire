@@ -174,5 +174,5 @@ void main(){float re=regen(p,34.,3.4)*.5+regen(p+7.,19.,2.6)*.9;if(vor>.5){float
   }
   // Falscher Alarm: der Laden schlägt gegen das Glas. Sie lacht. Es ist der einzige Witz der Nacht
   function falsch() { n.schreck1 = 1; A.ruettel(.7); A.kick(.8); P.fig.spiel('treffer', { neu: 1 }); K.gasp(); spaeter(.9, () => { P.fig.los('treffer'); szene([Mo('Sieben Jahre. Und er kriegt dich jedes Mal.')], null, { mono: 1 }); }); }
-  return { abend, nachtwache: dunkel, schritt, fenster, amGlas, umdrehen, klopfen, gast, tisch, leererStuhl, leer, get n() { return n; }, haube };
+  return { abend, nachtwache: dunkel, schritt, fenster, amGlas, umdrehen, klopfen, gast, tisch, leererStuhl, leer, get n() { return n; }, haube, glas };
 };

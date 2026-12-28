@@ -12,12 +12,14 @@ window.baueLeute = function (A, G, H) {
     konrad: { von: 'Б', nach: 'Ж', warum: 'Er geht noch auf ein Bier.', wunsch: 'Einmal einen Zettel selbst lesen können.', furcht: 'stille', angst: 'Auf seinem Hof ist es nie still. Nie.', freunde: ['hanne', 'veit'], mut: .9, art: 'neugierig', geheim: 'Drei tote Kühe liegen hinter Konrads Scheune. Alle drei ohne Blut.' },
     hanne: { von: 'Б', nach: 'U', warum: 'Sie holt Wasser für morgen.', wunsch: 'Einmal das Meer sehen.', furcht: 'licht', angst: 'Sie zählt die Schritte bis zur nächsten Laterne.', freunde: ['konrad', 'adelheid'], mut: 1.1, art: 'neugierig', geheim: 'Hanne schreibt Konrad Zettel. Sie weiß längst, dass er nicht lesen kann.' },
     benedikt: { von: 'В', nach: 'α', warum: 'Er geht zu den Gräbern, beten.', wunsch: 'Ein Zeichen. Er nähme auch ein kleines.', furcht: 'name', angst: 'Er wartet seit Jahren, dass ihn jemand ruft.', freunde: ['walburga', 'ott'], mut: 1, art: 'fromm', geheim: 'Der Messwein ist seit Ostern Kirschsaft.' },
-    barbara: { von: 'Г', nach: 'Ж', warum: 'Sie bringt Veit ein Messer.', wunsch: 'Ein Schwert schmieden, das keiner bestellt hat.', furcht: 'schritte', angst: 'Was sie nicht sieht, kann sie nicht schlagen.', freunde: ['veit', 'korbinian'], mut: .62, art: 'mutig', geheim: 'Zwölf Speerspitzen ohne Rechnung. Barbara hat sie gezählt.' },
+    barbara: { von: 'Г', nach: 'Ж', warum: 'Sie bringt Veit ein Messer.', wunsch: 'Ein Schwert schmieden, das keiner bestellt hat.', furcht: 'schritte', angst: 'Was sie nicht sieht, kann sie nicht schlagen.', freunde: ['veit', 'korbinian'], mut: .78, art: 'mutig', geheim: 'Zwölf Speerspitzen ohne Rechnung. Barbara hat sie gezählt.' },
     ansgar: { von: 'Д', nach: 'В', warum: 'Er will beichten. Wieder einmal.', wunsch: 'Eine Nacht ohne Briefe.', furcht: 'name', angst: 'Jemand könnte die Liste laut vorlesen.', freunde: ['korbinian', 'benedikt'], mut: 1.15, art: 'misstrauisch', geheim: 'Unter Ansgars Schreibtisch liegt schwarze Tinte für zehn Jahre.' },
     veit: { von: 'Ж', nach: 'U', warum: 'Er kippt saures Bier in den Brunnen.', wunsch: 'Ein Gast, der nie wieder geht.', furcht: 'laden', angst: 'In seinem Keller klopft ein Fass.', freunde: ['konrad', 'barbara'], mut: .95, art: 'betrunken', geheim: 'Hinter dem dritten Fass hängt der Schlüssel zu Veits Kasse.' },
     korbinian: { von: 'Ж', nach: [5, 12], warum: 'Er sieht nach seinem Pferd.', wunsch: 'Weiter fahren, als die Straße reicht.', furcht: 'laden', angst: 'In Moorbach standen alle Türen offen.', freunde: ['barbara', 'rupert'], mut: 1, art: 'neugierig', geheim: 'Korbinian hat in Moorbach eine fremde Suppe gegessen. Sie war noch warm.' },
     adelheid: { von: 'З', nach: 'Д', warum: 'Sie liefert einen Mantel ab.', wunsch: 'Ein Kleid nähen, das niemand bezahlt.', furcht: 'schritte', angst: 'Alle zehn Schritte sieht sie sich um.', freunde: ['hanne', 'walburga'], mut: 1.1, art: 'misstrauisch', geheim: 'Adelheid hat ein Hochzeitskleid in Miras Größe genäht. Bezahlt hat ein Zylinder.' },
-    rupert: { von: 'β', nach: 'Ж', warum: 'Er kommt aus dem Wald. Ohne Beute.', wunsch: 'Einmal etwas Echtes erlegen.', furcht: 'stille', angst: 'Im Wald ist Stille die Warnung.', freunde: ['korbinian', 'veit'], mut: .74, art: 'mutig', silber: 1, geheim: 'Ruperts drei Vampire waren Dachse.' }
+    rupert: { von: 'β', nach: 'Ж', warum: 'Er kommt aus dem Wald. Ohne Beute.', wunsch: 'Einmal etwas Echtes erlegen.', furcht: 'stille', angst: 'Im Wald ist Stille die Warnung.', freunde: ['korbinian', 'veit'], mut: .82, art: 'mutig', silber: 1, geheim: 'Ruperts drei Vampire waren Dachse.' },
+    // Sie geht selten und fürchtet nichts: nie ist sie Beute
+    walburga: { von: 'А', nach: 'α', warum: 'Sie bringt den Toten Suppe. Alte Sitte.', wunsch: 'Alle ihre Kinder an einem Tisch.', furcht: '', angst: 'Sie sieht sich kein einziges Mal um.', freunde: ['benedikt', 'adelheid'], mut: 0, art: 'mutig', nie: 1, geheim: '' }
   };
   // Zugezogene bekommen ihr Wesen aus ihrer Nummer, damit es jede Nacht dasselbe ist
   const NEU = [
@@ -35,9 +37,9 @@ window.baueLeute = function (A, G, H) {
   const offen = () => { const s = S(); return !!s && !s.mensch && s.q >= 10 && s.f.trinken; };
   let zaehlt = false; // solange heute() auswählt, darf G.wo nicht wieder hier landen
   function heute() {
-    const l = LT(), s = S(); if (l.nacht.tag === s.tag) return l.nacht.wer; zaehlt = true; const kann = [...Object.keys(WER), ...s.neu.map(q => 'neu' + q.id)].filter(k => { const d = daten(k); return d?.lebt && !(d.schwach > 0) && !(d.geh > 0) && merk(k).furcht < 72 && !(k === 'ansgar' && s.q < 14) && G.wo?.(k) === undefined; }); zaehlt = false;
+    const l = LT(), s = S(); if (l.nacht.tag === s.tag) return l.nacht.wer; zaehlt = true; const kann = [...Object.keys(WER), ...s.neu.map(q => 'neu' + q.id)].filter(k => { const d = daten(k); return d?.lebt && !WER[k]?.nie && !(d.schwach > 0) && !(d.geh > 0) && merk(k).furcht < 72 && !(k === 'ansgar' && s.q < 14) && G.wo?.(k) === undefined; }); zaehlt = false;
     const wer = []; while (wer.length < 3 && kann.length) { const k = kann.splice(Math.random() * kann.length | 0, 1)[0], q = { k, ab: wer.length * .3 + Math.random() * .2 }; if (merk(k).furcht > 34) { const m = freunde(k).find(f => kann.includes(f)); if (m) { q.mit = m; kann.splice(kann.indexOf(m), 1); } } wer.push(q); }
-    l.nacht = { tag: s.tag, wer }; return wer;
+    if (lebt('walburga') && s.tag % 4 === 1) wer.push({ k: 'walburga', ab: .25 }); l.nacht = { tag: s.tag, wer }; return wer;
   }
   // Wer unterwegs ist, liegt nicht zugleich im Bett
   const unterwegs = k => { const s = S(); if (!offen() || s.phase !== 'nacht') return false; return heute().some(q => !q.fort && (q.k === k || q.mit === k)); };

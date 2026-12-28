@@ -1,7 +1,7 @@
 // Die Jagd: In der ersten Nacht stand etwas am Fenster. Jetzt ist es der Spieler, und er führt Regie über die Angst der anderen.
 // Ablauf: folgen und belauschen, allein erwischen, Angst machen, zupacken, entscheiden. Die Menschen stehen in leute.js, Taten in S.mu.taten (für muster.js).
 window.baueBeute = function (A, G, H) {
-  const { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, frei_, teil } = H, { THREE, W, K, P, cv, rnd, pick, clamp, wd, sag, erz, kasimir } = A, L = G.leben, S = () => A.S, O = () => A.ort, FX = () => A.fx, T = window.TEXTE;
+  const { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, frei_, teil } = H, { THREE, W, K, P, cv, rnd, pick, clamp, wd, sag, kasimir, sofort: erz } = A, L = G.leben, S = () => A.S, O = () => A.ort, FX = () => A.fx, T = window.TEXTE;
   const weit = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
   let n = null; // { gr, l: Leute auf der Straße, e: Beute, spur, ruf, folge, still, druck }, nur im nächtlichen Dorf
 
@@ -27,14 +27,14 @@ window.baueBeute = function (A, G, H) {
   function sieht(e) { const j = e.j; if (P.nebel > 0 || ['starr', 'versteckt', 'faellt', 'gepackt'].includes(j.z)) return false; const d = weit(e, P); if (d > (j.licht ? 7.5 : 4.6)) return false; return Math.abs(wd(Math.atan2(P.x - e.x, P.z - e.z), e.ry)) < 1.05 && O().freiSicht(e, P, true); }
   function gesicht(e) { const m = L.merk(e.j.k); if (!m.weiss.some(w => w.was === 'gesicht' && !w.weiter)) m.weiss.push({ n: S().tag, was: 'gesicht' }); A.verdacht(6); K.cry(e); sag(`${e.n} hat dein Gesicht gesehen.`, 3.4); furcht(e, 15); }
   function entdeckt(e) {
-    const j = e.j; if (j.kennt || j.marke) return; j.kennt = 1;
+    const j = e.j; if (j.kennt || j.marke || j.w.nie) return; j.kennt = 1;
     if (j.stufe) return gesicht(e); j.vor = j.z; j.z = 'gruss'; j.t = 2.6; e.ziel = null; e.blick = P; K.murmel(e.n, 5, e); erz(pick([`${e.n}: „Abend. Auch noch wach?“`, `${e.n}: „Du bist das. Gott sei Dank.“`, `${e.n}: „Schleich nicht so. Ich habe ein Herz.“`]), 2.8);
   }
 
   // ---------- Furcht ----------
   const RUF1 = ['Wer ist da?', 'Hallo?', 'Das ist nicht lustig.', 'Konrad? Bist du das?', 'Ich habe ein Messer.'], RUF2 = ['Bitte.', 'Nein. Nein. Nein.', 'Hilfe! Macht auf!', 'Ich habe nichts gesehen!', 'Gregor!'];
   function furcht(e, v) {
-    const j = e.j; if (j.marke) return; j.furcht = clamp(j.furcht + v, 0, 100); const st = j.furcht >= 100 ? 3 : j.furcht >= 67 ? 2 : j.furcht >= 34 ? 1 : 0; if (st <= j.stufe) { if (st < j.stufe && j.furcht < [0, 22, 55, 90][j.stufe]) { j.stufe = st; if (!st) { heiter(e); } } return; }
+    const j = e.j; if (j.marke || j.w.nie) return; j.furcht = clamp(j.furcht + v, 0, 100); const st = j.furcht >= 100 ? 3 : j.furcht >= 67 ? 2 : j.furcht >= 34 ? 1 : 0; if (st <= j.stufe) { if (st < j.stufe && j.furcht < [0, 22, 55, 90][j.stufe]) { j.stufe = st; if (!st) { heiter(e); } } return; }
     j.stufe = st; e.blick = null; if (st === 1) { K.gasp(); K.murmel(e.n, 4, e); erz(`${e.n}: „${pick(RUF1)}“`, 2.2); los(e, 'heim'); if (!S().f.jagd3) { S().f.jagd3 = 1; spaeter(1.6, () => kasimir('Hörst du das Herz? Es läuft schon vor dir weg.')); } }
     if (st === 2) { K.cry(e); erz(`${e.n}: „${pick(RUF2)}“`, 1.8); los(e, 'flieht'); }
     if (st === 3) { j.z = 'starr'; e.ziel = null; e.fig.spiel('knien', { neu: 1 }); K.stille(0); spaeter(1.6, () => K.stille(1)); erz(pick(['Die Beine hören auf.', 'Kein Schrei mehr. Dafür ist keine Luft da.', 'Sie zählen nicht mehr. Sie warten.'].slice(0, 2)), 2.6); }
@@ -56,7 +56,7 @@ window.baueBeute = function (A, G, H) {
   }
   function drin(e) {
     const j = e.j, m = L.merk(j.k); K.creak(e); K.thud(e); K.riegel?.(e); j.q.fort = 1; m.nacht = S().tag; m.furcht = clamp(m.furcht + j.furcht * .55, 0, 100); if (j.letztes) m.mittel = j.letztes; if (j.lampe) j.lampe.aus = 1, j.lampe.int = 0; const war = n.e === e; if (j.mit) { j.mit.j.bei = null; drin(j.mit); } fort(e);
-    if (war && j.furcht > 20) { sag('Der Riegel fällt. Drinnen geht ein Licht an.', 3.6); tat('entkommen', e); } A.speichern();
+    if (war && j.furcht > 20) { m.flucht = S().tag; m.schreck = Math.round(j.furcht); sag('Der Riegel fällt. Drinnen geht ein Licht an.', 3.6); tat('entkommen', e); } A.speichern();
   }
   function fort(e) { n.l = n.l.filter(q => q !== e); if (n.e === e) { n.e = null; n.spur = []; n.ruf = []; } if (e.j.lampe) { e.j.lampe.int = 0; e.j.lampe.aus = 1; A.lichtNeu(); } O().persoenlich(e); }
   function gehe(e, dt) {
@@ -79,12 +79,12 @@ window.baueBeute = function (A, G, H) {
   // Jedes Mittel tut etwas anderes: anlocken, dunkel machen, wegtreiben, Beine machen, umdrehen, verdoppeln
   const svg = p => `<svg viewBox="0 0 32 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
   const MITTEL = {
-    name: { n: 'Flüstern', w: 'lockt an', blut: 2, f: 11, i: svg('<path d="M5 6c6-3 11 0 11 5s-5 7-9 5M20 8c2 2 2 6 0 8M24 5c4 4 4 10 0 14M5 6v16"/>') },
-    licht: { n: 'Auslöschen', w: 'macht dunkel', blut: 3, f: 14, i: svg('<path d="M16 26c-5 0-8-3-8-7 0-5 5-6 5-12 4 2 6 5 5 8 2-1 3-2 3-4 2 3 3 5 3 8 0 4-3 7-8 7zM4 4l24 21"/>') },
-    laden: { n: 'Zuschlagen', w: 'treibt weg', blut: 3, f: 13, i: svg('<path d="M4 4h10v20H4zM18 6l10-3v22l-10-3zM7 8h4M7 12h4M7 16h4M7 20h4"/>') },
-    schritte: { n: 'Schritte', w: 'macht Beine', blut: 2, f: 10, i: svg('<path d="M7 5c3 0 4 3 3 7l-1 4H6l-1-4C4 8 5 5 7 5zM6 19h3v3H6zM22 3c3 0 4 3 3 7l-1 4h-3l-1-4c-1-4 0-7 2-7zM21 17h3v3h-3z"/>') },
-    gestalt: { n: 'Dastehen', w: 'dreht um', blut: 8, f: 22, i: svg('<circle cx="16" cy="6" r="3.4"/><path d="M8 26c0-10 3-14 8-14s8 4 8 14M12 26l1-6M20 26l-1-6"/>') },
-    stille: { n: 'Stille', w: 'danach doppelt', blut: 2, f: 5, i: svg('<path d="M4 14h5M23 14h5M13 14h1M18 14h1"/><circle cx="16" cy="14" r="11" stroke-dasharray="3 5"/>') }
+    name: { n: 'Flüstern', w: 'lockt an', blut: 2, f: 15, i: svg('<path d="M5 6c6-3 11 0 11 5s-5 7-9 5M20 8c2 2 2 6 0 8M24 5c4 4 4 10 0 14M5 6v16"/>') },
+    licht: { n: 'Auslöschen', w: 'macht dunkel', blut: 3, f: 18, i: svg('<path d="M16 26c-5 0-8-3-8-7 0-5 5-6 5-12 4 2 6 5 5 8 2-1 3-2 3-4 2 3 3 5 3 8 0 4-3 7-8 7zM4 4l24 21"/>') },
+    laden: { n: 'Zuschlagen', w: 'treibt weg', blut: 3, f: 17, i: svg('<path d="M4 4h10v20H4zM18 6l10-3v22l-10-3zM7 8h4M7 12h4M7 16h4M7 20h4"/>') },
+    schritte: { n: 'Schritte', w: 'macht Beine', blut: 2, f: 14, i: svg('<path d="M7 5c3 0 4 3 3 7l-1 4H6l-1-4C4 8 5 5 7 5zM6 19h3v3H6zM22 3c3 0 4 3 3 7l-1 4h-3l-1-4c-1-4 0-7 2-7zM21 17h3v3h-3z"/>') },
+    gestalt: { n: 'Dastehen', w: 'dreht um', blut: 8, f: 27, i: svg('<circle cx="16" cy="6" r="3.4"/><path d="M8 26c0-10 3-14 8-14s8 4 8 14M12 26l1-6M20 26l-1-6"/>') },
+    stille: { n: 'Stille', w: 'danach doppelt', blut: 2, f: 7, i: svg('<path d="M4 14h5M23 14h5M13 14h1M18 14h1"/><circle cx="16" cy="14" r="11" stroke-dasharray="3 5"/>') }
   };
   for (const k in MITTEL) A.ICON['r_' + k] = MITTEL[k].i;
   const geht = k => { const e = n.e, m = MITTEL[k]; if (!e) return 'Niemand da.'; if (e.j.marke && k !== 'name') return 'Ein Wort genügt.'; if (S().blut < m.blut) return 'Zu wenig Blut.'; if (k === 'licht' && !e.j.licht) return 'Es ist schon dunkel.'; if (n.folge.at(-1) === k && n.folge.at(-2) === k) return `Das kennt ${e.n} jetzt.`; return ''; };
@@ -93,9 +93,9 @@ window.baueBeute = function (A, G, H) {
     const l = ['stille', 'schritte', 'laden', 'name'].filter(kann); return l[(n.ruf.length + n.l.length) % (l.length || 1)] || 'name';
   }
   function regie(k) {
-    const e = n?.e; if (!jagd() || n.cd > 0) return false; const nein = geht(k); if (nein) { K.falsch(); sag(nein, 1.8); return false; } if (weit(e, P) > 17) { sag('Zu weit weg.', 1.6); return false; }
+    const e = n?.e; if (!jagd() || n.cd > 0 || ['gepackt', 'tot'].includes(e.j.z)) return false; if (e.j.w.nie) return furchtlos(e, k); const nein = geht(k); if (nein) { K.falsch(); sag(nein, 1.8); return false; } if (weit(e, P) > 17) { sag('Zu weit weg.', 1.6); return false; }
     const j = e.j, m = MITTEL[k], sah = sieht(e), noch = n.folge.at(-1) === k; A.blut(-m.blut); n.cd = 1.1; n.folge.push(k); n.ruf.push({ t: n.t, k }); j.letztes = k; j.arten = { ...j.arten, [k]: 1 }; if (j.marke) { K.whisper(e); erz(`„${vorname(e)}.“`, 1.6); los(e, 'kommt', [P.x, P.z]); return true; }
-    let v = m.f * (j.w.furcht === k ? 1.8 : 1) * (noch ? .5 : 1) * (n.still > 0 && k !== 'stille' ? 2 : 1) * j.w.mut * (imLicht(e) ? .6 : 1) * (j.kennt && !j.stufe ? .5 : 1) * (j.licht ? .85 : 1.1); if (k !== 'stille' && n.still > 0) { n.still = 0; K.stille(1); } if (sah && !j.kennt) { entdeckt(e); v *= .3; }
+    let v = m.f * (j.w.furcht === k ? 1.8 : 1) * (noch ? .5 : 1) * (n.still > 0 && k !== 'stille' ? 2 : 1) * j.w.mut * (imLicht(e) ? .6 : 1) * (j.kennt && !j.stufe ? .75 : 1) * (j.licht ? .85 : 1.1); if (k !== 'stille' && n.still > 0) { n.still = 0; K.stille(1); } if (sah && !j.kennt) { entdeckt(e); v *= .3; }
     if (j.w.furcht === k && !j.traf) { j.traf = 1; FX()?.stern(e, 1); }
     const fest = ['starr', 'schluessel', 'versteckt'].includes(j.z);
     if (k === 'name') { K.whisper(P); erz(`„${vorname(e)} …“`, 1.8); if (!fest) { if (j.stufe < 2) { halt(e, 'horcht', 1.1, { x: P.x, z: P.z }); const p = [P.x, P.z]; if (j.w.art !== 'misstrauisch' || j.w.furcht === 'name' || Math.random() < .4) spaeter(1.1, () => { if (da() && n.l.includes(e) && j.z === 'horcht' && j.stufe < 2) { const d = weit(e, { x: p[0], z: p[1] }), q = Math.min(1, 6.5 / d); los(e, 'sucht', [e.x + (p[0] - e.x) * q, e.z + (p[1] - e.z) * q]); } }); } else los(e, 'flieht'); } }
@@ -107,6 +107,8 @@ window.baueBeute = function (A, G, H) {
     if (j.w.art === 'fromm' && j.furcht > 45 && j.stufe < 2 && !fest && Math.random() < .4) { halt(e, 'betet', 3); e.fig.spiel('beten', { neu: 1 }); }
     furcht(e, v); return true;
   }
+  // Walburga fürchtet nichts mehr. Sie hat ihn schon gewickelt
+  function furchtlos(e, k) { const j = e.j; n.cd = 1.6; n.folge.push(k); A.blut(-1); if (k === 'licht') { K.hauch(e); } else if (k === 'laden') K.laeden(e, 1); else K.whisper(P); halt(e, 'horcht', 2.4, P); j.mal = (j.mal || 0) + 1; const t = ['Ich weiß, dass du da bist, Junge.', 'Das konntest du mit sechs schon besser.', 'Bist du fertig? Es gibt noch Suppe.'][Math.min(2, j.mal - 1)]; spaeter(.7, () => { K.murmel(e.n, 5, e); erz(`${e.n}: „${t}“`, 3); if (j.mal >= 3) { j.fertig = 1; n.e = null; n.pause = 4; } }); return true; }
   const vorname = e => e.n.split(' ').at(-1);
   // Vom Lärm weg, höchstens sieben Meter, dorthin, wo Platz ist
   function flucht(e, von, z, t) { const a0 = Math.atan2(e.x - von.x, e.z - von.z); for (const q of [0, .5, -.5, 1, -1, 1.5, -1.5]) for (const d of [7, 5, 3]) { const x = e.x + Math.sin(a0 + q) * d, y = e.z + Math.cos(a0 + q) * d; if (O().begehbar(O().I(x), O().J(y)) && O().freiSicht(e, { x, z: y }, true)) return los(e, z, [x, y], t); } weiter(e); }
@@ -122,20 +124,23 @@ window.baueBeute = function (A, G, H) {
 
   // ---------- Zupacken und entscheiden ----------
   // Wer ruhig ist und dich sieht, mit dem redet man. Alle anderen kann man greifen
-  const packbar = e => { const j = e.j; if (weit(e, P) > 2.2 || j.z === 'gepackt') return false; return j.marke ? j.z === 'starr' : !sieht(e) || j.stufe > 0; };
+  const packbar = e => { const j = e.j; if (weit(e, P) > 2.2 || j.z === 'gepackt') return false; return j.w.nie ? false : j.marke ? j.z === 'starr' : !sieht(e) || j.stufe > 0; };
+  // Beide Gesichter neben dem Ring: im Hochformat darüber, im Querformat links davon
+  function griffKam(e, w) { const hoch = innerHeight > innerWidth, q = hoch ? 0 : .42; document.getElementById('ring').classList.add('seite'); kamera({ p: () => [e.x + Math.sin(w) * 1.75, 1.5, e.z + Math.cos(w) * 1.75], z: () => { const [x, y, z] = teil(e.fig, 4, 0, -.06, 0); return [x + Math.cos(w) * q, y - (hoch ? .30 : .02), z - Math.sin(w) * q]; }, f: hoch ? 50 : 36, atem: .012 }); }
   function packen(e) {
     const j = e.j; if (j.falsch && j.stufe) return doppelt(e); if (j.silber && j.stufe > 1 && !j.silberWeg) return silber(e);
-    if (j.mit) { j.mit.j.bei = null; j.mit.j.z = 'geht'; const b = j.mit; j.mit = null; gesicht(b); los(b, 'flieht'); } if (n.e !== e) { n.e = e; neu(e); } for (const q of n.l) if (q !== e && !q.j.fertig && !q.j.marke && weit(q, e) < 10 && sieht(q)) { gesicht(q); los(q, 'flieht'); } j.z = 'gepackt'; e.ziel = null; e.blick = null; e.starr = 0; G.fest = true; A.stickAus(); K.stille(0); K.gasp(); K.husch(); n.still = 0; const a = Math.atan2(e.x - P.x, e.z - P.z); e.ry = a; P.ry = a; P.x = e.x - Math.sin(a) * .62; P.z = e.z - Math.cos(a) * .62; e.fig.spiel(j.marke ? 'hypnose' : 'schreck', { neu: 1 }); loesche(e);
-    const w = frei_(e.x, e.z, a, .5, 1.75, 1.5); kamera({ p: () => [e.x + Math.sin(w) * 1.75, 1.5, e.z + Math.cos(w) * 1.75], z: () => teil(e.fig, 4, 0, -.06, 0), f: innerHeight > innerWidth ? 50 : 34, atem: .012 }); A.rot(.18); spaeter(.9, () => entscheide(e, true));
+    if (j.mit) { j.mit.j.bei = null; j.mit.j.z = 'geht'; const b = j.mit; j.mit = null; gesicht(b); los(b, 'flieht'); } if (n.e !== e) { n.e = e; neu(e); } for (const q of n.l) if (q !== e && !q.j.fertig && !q.j.marke && weit(q, e) < 10 && sieht(q)) { gesicht(q); los(q, 'flieht'); } j.z = 'gepackt'; j.gt = -1; e.ziel = null; e.blick = null; e.starr = 0; G.fest = true; A.stickAus(); K.stille(0); K.gasp(); K.husch(); n.still = 0; const a = Math.atan2(e.x - P.x, e.z - P.z); e.ry = a; P.ry = a; P.x = e.x - Math.sin(a) * .62; P.z = e.z - Math.cos(a) * .62; e.fig.spiel(j.marke ? 'hypnose' : 'schreck', { neu: 1 }); loesche(e);
+    const w = frei_(e.x, e.z, a, .5, 1.75, 1.5); griffKam(e, w); A.rot(.18); spaeter(.9, () => entscheide(e, true));
   }
   function entscheide(e, vorher) {
     const j = e.j, o = []; if (!da() || !n.l.includes(e)) return frei(); if (vorher) o.push(['trinken', 'Trinken', gueteWort(guete(e))]); if (!j.marke) o.push(['r_vergiss', 'Vergessen lassen', '8 Blut', 'schlaf'], ['r_marke', 'Zeichnen', j.wissen >= 3 ? 'kommt, wenn du rufst' : 'erst belauschen', 'wappen']); o.push(['r_lass', j.marke ? 'Schlafen schicken' : 'Loslassen', '', 'schritt']);
+    document.getElementById('ring').classList.add('seite');
     A.ringAuf(o, `${e.n}<small>${j.marke ? 'hört nur dich' : j.furcht > 66 ? 'atmet kaum noch' : j.furcht > 33 ? 'wagt nicht, sich umzudrehen' : 'steht ganz still'}</small>`, k => {
-      if (k === 'trinken') { kamera(); G.fest = false; K.stille(1); const d = L.daten(j.k); G.stimmen.setze(d, j.marke ? 'liebe' : j.furcht > 25 ? 'angst' : G.stimmen.stimme(d, j.k)); d.st_ = 0; return A.trinken(e); }
+      document.getElementById('ring').classList.remove('seite'); if (k === 'trinken') { kamera(); G.fest = false; K.stille(1); const d = L.daten(j.k); G.stimmen.setze(d, j.marke ? 'liebe' : j.furcht > 25 ? 'angst' : G.stimmen.stimme(d, j.k)); d.st_ = 0; return A.trinken(e); }
       if (k === 'r_marke' && j.wissen < 3 || k === 'r_vergiss' && S().blut < 8) { K.falsch(); sag(k === 'r_marke' ? 'Du weißt zu wenig. Belausche jemanden, bevor du ihn zeichnest.' : 'Zu wenig Blut.', 2.6); return spaeter(.2, () => entscheide(e, vorher)); }
       if (k === 'r_vergiss') return vergiss(e); if (k === 'r_marke') return zeichne(e); lass(e); });
   }
-  const frei = () => { kamera(); G.fest = false; K.stille(1); };
+  const frei = () => { document.getElementById('ring').classList.remove('seite'); kamera(); G.fest = false; K.stille(1); };
   const guete = e => 40 + e.j.furcht * .4 + Object.keys(e.j.arten || {}).length * 5, gueteWort = g => g > 95 ? 'vollkommen' : g > 78 ? 'stark' : g > 58 ? 'warm' : 'dünn';
   // Nach Hause schicken: Die Figur geht ihren Weg, der Spieler hat wieder die Hand frei
   function entlasse(e, z = 'heim') { const j = e.j; j.z = 'x'; j.stufe = 0; j.furcht = Math.min(j.furcht, 30); j.kennt = 1; e.starr = 0; e.alarm = 0; j.zurueck = 1; e.fig.los(); los(e, z); if (z === 'heim') e.tempo = 1.1; j.fertig = 1; n.e = null; n.spur = []; n.ruf = []; n.folge = []; n.pause = 6; frei(); A.speichern(); }
@@ -151,7 +156,7 @@ window.baueBeute = function (A, G, H) {
 
   // Nach dem Biss: Wer lebt, wird entlassen, vergisst oder trägt das Zeichen
   { const a = G.bissTeil; G.bissTeil = b => a(b) * (b.e.j?.z === 'gepackt' ? guete(b.e) / 60 : 1); }
-  { const a = G.gebissen; G.gebissen = (e, gold) => { if (!e.j || e.j.z !== 'gepackt') return a?.(e, gold); const j = e.j, g = guete(e), l = L.LT(); j.gebissen = 1; l.beste = Math.max(l.beste, Math.round(g)); e.alarm = 0; e.starr = 99; if (g > 95 && gold) { S().seelen++; A.heil(999); sag('Vollkommen. +1 Seele', 3.5); K.macht?.(); } tat('schluck', e); spaeter(.3, () => { if (!da() || !n.l.includes(e)) return; G.fest = true; A.stickAus(); if (j.marke) return lass(e); const a = e.ry, w = frei_(e.x, e.z, a, .5, 1.75, 1.5); kamera({ p: () => [e.x + Math.sin(w) * 1.75, 1.5, e.z + Math.cos(w) * 1.75], z: () => teil(e.fig, 4, 0, -.06, 0), f: innerHeight > innerWidth ? 50 : 34, atem: .012 }); entscheide(e, false); }); }; }
+  { const a = G.gebissen; G.gebissen = (e, gold) => { if (!e.j || e.j.z !== 'gepackt') return a?.(e, gold); const j = e.j, g = guete(e), l = L.LT(); j.gebissen = 1; j.gt = -4; l.beste = Math.max(l.beste, Math.round(g)); e.alarm = 0; e.starr = 99; if (g > 95 && gold) { S().seelen++; A.heil(999); sag('Vollkommen. +1 Seele', 3.5); K.macht?.(); } tat('schluck', e); spaeter(.3, () => { if (!da() || !n.l.includes(e)) return; G.fest = true; A.stickAus(); if (j.marke) return lass(e); const a = e.ry, w = frei_(e.x, e.z, a, .5, 1.75, 1.5); griffKam(e, w); entscheide(e, false); }); }; }
   { const a = G.gestorben; G.gestorben = e => { if (!e.j || !da()) return a?.(e); const j = e.j, m = L.merk(j.k); j.z = 'tot'; m.tot = S().tag; j.q.fort = 1; tat('getoetet', e); if (j.lampe) { j.lampe.int = 0; j.lampe.aus = 1; } e.ziel = null; e.fest = 1; blick(e, fund => leiche(e, fund, () => { n.l = n.l.filter(q => q !== e); n.e = null; n.spur = []; n.ruf = []; n.pause = 5; a?.(e); A.speichern(); })); }; }
 
   // ---------- Der letzte Blick ----------
@@ -188,6 +193,8 @@ window.baueBeute = function (A, G, H) {
   function zurueck(b) {
     const { alt, e, er } = b, s = S(); O().persoenlich(er); b.hand.removeFromParent(); b.tor.removeFromParent(); b.li.aus = 1; b.li.int = 0; A.lichtNeu(); G.figur = alt.fig; A.gestalt(); G.ohneKasimir = alt.kas; P.x = alt.x; P.z = alt.z; P.ry = alt.ry; cv.yaw = alt.yaw; if (alt.ns) s.nichtSpeichern = alt.ns; else delete s.nichtSpeichern; n.blick = null; e.fig.g.visible = true; kamera(); A.lid(0, 2); K.stille(1); G.fest = false; b.fertig(b.fund);
   }
+  // Wechselt der Ort mitten im Blick, wird alles zurückgestellt, sonst speichert das Spiel nie wieder
+  function blickAb() { const b = n?.blick; if (!b) return; G.figur = b.alt.fig; A.gestalt(); G.ohneKasimir = b.alt.kas; if (b.alt.ns) S().nichtSpeichern = b.alt.ns; else delete S().nichtSpeichern; n.blick = null; kamera(); A.lid(0, 3); K.stille(1); G.fest = false; }
   // Was bleibt: ein Fund aus dem letzten Blick und ein Körper auf der Straße
   function leiche(e, fund, fertig) {
     const j = e.j, s = S(), l = []; if (fund) { const m = 14 + (Math.random() * 16 | 0); if (fund.art === 'tuer') { s.muenzen = (s.muenzen || 0) + m; l.push(ged('Der dritte Stein ist locker.'), ged(`Darunter liegen ein Schlüssel und ${m} Münzen.`)); } if (fund.art === 'brunnen') { s.phiolen++; s.muenzen = (s.muenzen || 0) + 6; l.push(ged('Am Brunnenrand steckt ein Beutel. Eine Phiole, sechs Münzen, ein Kamm.')); } if (fund.art === 'freund') { s.geheim++; if (s.bs) s.bs.wissen = (s.bs.wissen || 0) + 1; l.push(ged(j.w.geheim)); } }
@@ -199,12 +206,12 @@ window.baueBeute = function (A, G, H) {
 
   // ---------- Jeder Augenblick ----------
   function schritt(dt) {
-    if (!da()) { n = null; G.schulter = 0; return; } n.t += dt; n.cd -= dt; if (n.still > 0 && (n.still -= dt) <= 0) K.stille(1); if (n.pause > 0) n.pause -= dt; if (n.blick) return blickSchritt(dt); if (A.sz || A.modus !== 'spiel') { n.herz.visible = false; for (const e of n.l) if (e.ziel && !G.fest) e.x += 0; return; }
+    if (!da()) { blickAb(); n = null; G.schulter = 0; return; } n.t += dt; n.cd -= dt; if (n.still > 0 && (n.still -= dt) <= 0) K.stille(1); if (n.pause > 0) n.pause -= dt; if (n.blick) return blickSchritt(dt); if (A.sz || A.modus !== 'spiel') { n.herz.visible = false; for (const e of n.l) if (e.ziel && !G.fest) e.x += 0; return; }
     for (const e of [...n.l]) {
       const j = e.j; if (e.fig.fackel) { e.fig.fackel.visible = j.z !== 'gepackt' && j.z !== 'tot'; e.fig.g.userData.f.visible = !!j.licht; } if (j.z === 'tot') continue; if (j.z === 'gepackt') { if (!G.fest && A.modus === 'spiel' && (j.gt = (j.gt || 0) + dt) > .7) { j.gt = 0; j.z = 'x'; e.starr = 0; los(e, 'flieht'); } continue; } gehe(e, dt); if (!n || !n.l.includes(e)) continue; const l = j.lampe; l.x = e.x + Math.sin(e.ry - .5) * .5; l.z = e.z + Math.cos(e.ry - .5) * .5; if (j.licht) l.int = 9 + Math.sin(n.t * 11 + e.x) * .8;
       if (!j.licht && !j.marke) { j.dunkel = (j.dunkel || 0) + dt; if (j.dunkel > 6.5 && j.stufe < 2 && ['geht', 'heim', 'horcht'].includes(j.z)) { halt(e, 'zuendet', 1.4); K.zunder?.(e); j.dunkel = 0; } }
-      if (j.furcht > 0) furcht(e, -(imLicht(e) ? 6 : j.licht ? 2 : .8) * (j.stufe > 1 ? .4 : 1) * dt);
-      if (!j.fertig && sieht(e)) { j.sah = (j.sah || 0) + dt; if (j.sah > .35) entdeckt(e); } else j.sah = 0; if (!j.fertig && !j.marke && P.v > 4.6 && weit(e, P) < 6 && ['geht', 'wartet', 'heim'].includes(j.z) && !(j.hoert > n.t)) { j.hoert = n.t + 4; furcht(e, 6); halt(e, 'horcht', 1.4, { x: P.x, z: P.z }); }
+      if (j.furcht > 0) furcht(e, -(imLicht(e) ? 3.2 : j.licht ? 1.1 : .4) * (j.stufe > 1 ? .4 : 1) * dt);
+      if (!j.fertig && sieht(e)) { j.sah = (j.sah || 0) + dt; if (j.sah > .35) entdeckt(e); } else j.sah = 0; if (j.kennt && !j.stufe && weit(e, P) > 9 && (j.vergisst = (j.vergisst || 0) + dt) > 5) { j.kennt = 0; j.vergisst = 0; }  if (!j.fertig && !j.marke && P.v > 4.6 && weit(e, P) < 6 && ['geht', 'wartet', 'heim'].includes(j.z) && !(j.hoert > n.t)) { j.hoert = n.t + 4; furcht(e, 6); halt(e, 'horcht', 1.4, { x: P.x, z: P.z }); }
       if (j.stufe) { const g = O().npcs.find(q => q.p === 'gregor'); if (g && weit(g, e) < 4 && !j.gerettet) { j.gerettet = 1; erz(`${e.n}: „Gregor! Da hinten! Da ist etwas!“`, 3); A.verdacht(12); g.blick = null; g.ziel = [P.x, P.z]; g.tempo = 2.6; furcht(e, -50); if (n.e === e) tat('entkommen', e); } }
       atmen(e, dt);
     }
@@ -234,17 +241,20 @@ window.baueBeute = function (A, G, H) {
   // ---------- Knöpfe ----------
   // Der große Knopf wird während der Jagd zum Regieknopf: antippen nimmt das Passende, halten zeigt alle
   const hit = document.getElementById('hit'), klinge = hit.firstElementChild; let zeigt = '';
-  function knopf() { const an = jagd() && weit(n.e, P) < 17 && (n.e.j.wissen > 0 || n.e.j.stufe || n.e.j.marke), k = an ? vorschlag() : ''; if (an) { G.schussNeu = MITTEL[k].n; if (zeigt !== k) { zeigt = k; const d = document.createElement('div'); d.innerHTML = MITTEL[k].i; hit.replaceChild(d.firstElementChild, hit.firstElementChild); } } else if (zeigt) { zeigt = ''; G.schussNeu = null; hit.replaceChild(klinge, hit.firstElementChild); } if (n) n.k = k; return an; }
+  function knopf() { const an = jagd() && weit(n.e, P) < 17 && !['gepackt', 'tot'].includes(n.e.j.z) && (n.e.j.wissen > 0 || n.e.j.stufe || n.e.j.marke || n.e.j.kennt), k = an ? vorschlag() : ''; if (an) { G.schussNeu = MITTEL[k].n; if (zeigt !== k) { zeigt = k; const d = document.createElement('div'); d.innerHTML = MITTEL[k].i; hit.replaceChild(d.firstElementChild, hit.firstElementChild); } } else if (zeigt) { zeigt = ''; G.schussNeu = null; hit.replaceChild(klinge, hit.firstElementChild); } if (n) n.k = k; return an; }
   { const a = G.hieb; G.hieb = () => { if (!n?.k || !jagd()) return a?.() || false; n.druck = 1; n.dt = 0; return true; }; }
   const lose = () => { if (!n?.druck) return; n.druck = 0; if (n.k && jagd()) regie(n.k); }; addEventListener('pointerup', lose); addEventListener('pointercancel', () => { if (n) n.druck = 0; }); addEventListener('keyup', e => { if ([' ', 'j'].includes(e.key.toLowerCase())) lose(); });
   { const a = G.vorrang; G.vorrang = () => { const g = a?.(); if (g || !da()) return g || null; if (n.blick) return [null, null]; if (!ruhig()) return null; const e = n.l.filter(e => !e.j.fertig && packbar(e)).sort((a, b) => weit(a, P) - weit(b, P))[0]; return e ? ['Zupacken', () => packen(e), 'rot'] : null; }; }
 
   // ---------- Haken ----------
-  { const a = G.bevoelkern; G.bevoelkern = r => { a(r); n = null; G.schulter = 0; if (r === 'dorf' && O().rid === r && O().id === 'welt' && L.offen() && A.nacht() && !S().blutmondAn) aufstellen(); }; }
+  { const a = G.bevoelkern; G.bevoelkern = r => { a(r); blickAb(); n = null; G.schulter = 0; if (r === 'dorf' && O().rid === r && O().id === 'welt' && L.offen() && A.nacht() && !S().blutmondAn) aufstellen(); }; }
   { const a = G.schritt; G.schritt = dt => { a(dt); if (!S() || !n) return; schritt(dt); knopf(); }; }
   { const a = G.blutTempo; G.blutTempo = () => n?.blick ? .52 : a(); }
   { const a = G.rede; G.rede = e => { const m = e.p && S().lt?.p?.[e.p]; if (m?.doppelt && S().phase === 'tag' && S().tag - m.doppelt <= 2) { m.doppelt = 0; return [{ w: e.n, an: e, t: 'Gestern Nacht? Da lag ich im Bett. Warum fragst du?' }]; } return a?.(e); }; }
   { const a = G.lade; G.lade = () => { if (n?.blick) { G.kam = null; G.ich = false; G.figur = null; G.ohneKasimir = false; } n = null; a?.(); }; }
 
-  return { get n() { return n; }, regie, MITTEL, packen, guete, vorschlag, aufstellen, furcht, blick };
+  // Vom Fenster zurück: Die Tür geht von innen auf, und jemand kommt heraus
+  function oeffnet(k, f, arten) { if (!n) aufstellen(); const e = einer({ k, ab: 0 }, k, 0), j = e.j, aus = P.ry + Math.PI; j.q = L.heute().find(q => q.k === k) || j.q; e.x = P.x + Math.sin(aus) * .8; e.z = P.z + Math.cos(aus) * .8; j.furcht = f; j.stufe = f > 66 ? 2 : 1; j.wissen = 3; j.arten = arten; j.silber = j.falsch = 0; j.letztes = Object.keys(arten).at(-1); packen(e); }
+
+  return { get n() { return n; }, oeffnet, regie, MITTEL, packen, guete, vorschlag, aufstellen, furcht, blick };
 };

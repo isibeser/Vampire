@@ -196,6 +196,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 #quest{background:none;border:0;padding:0;font-size:16px;color:#f0eadccc;text-shadow:0 0 5px #000,0 1px 3px #000,0 0 12px #000}
 #hud>.bar i{border-radius:6px;height:7px;box-shadow:0 0 0 1px #000a,0 0 0 2px #f1eadb30;background:#0008}#hud>.bar b{border-radius:6px;background:linear-gradient(#ff5a68,#a01024)}#lage span{background:#0a0c1299;border:1px solid #f1eadb33;border-radius:16px}
 #ring button{background:#0c0e15e8;border:1px solid #d8b56a88;box-shadow:0 6px 24px #000b}#ring button.rot{background:#7a0f20}#ring .mitte{color:var(--gold)}
+#ring.seite{background:linear-gradient(90deg,#04080b00 40%,#04080b99 75%)}#ring.seite .mitte,#ring.seite button{left:74%}@media(orientation:portrait){#ring.seite{background:linear-gradient(#04080b00 40%,#04080b99 65%)}#ring.seite .mitte,#ring.seite button{left:50%;top:69%}}
+#scheibe{position:fixed;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));z-index:9;display:grid;grid-template-columns:repeat(6,72px);gap:10px;justify-content:center;transition:opacity .4s}#scheibe.warten{opacity:.45}#scheibe button{height:72px;border-radius:50%;background:#0c0e15d8;border:1px solid #d8b56a66;color:#efe6d2;font-size:13px;line-height:1.05;display:grid;place-content:center;justify-items:center;gap:3px;padding:4px;box-shadow:0 6px 20px #000a}#scheibe svg{width:26px;height:23px}#scheibe .matt{opacity:.35}#scheibe .weg,#scheibe .zeig{position:absolute;bottom:calc(100% + 12px);height:44px;border-radius:22px;padding:0 18px;font-size:15px}#scheibe .weg{left:max(14px,env(safe-area-inset-left))}#scheibe .zeig{right:max(14px,env(safe-area-inset-right));background:#7a0f20;font-weight:600}#scheibe [hidden]{display:none}body.amfenster #hud #erz{top:auto!important;bottom:104px!important}@media(orientation:landscape){#scheibe .weg,#scheibe .zeig{bottom:14px}}@media(orientation:portrait){body.amfenster #hud #erz{bottom:238px!important}#scheibe{grid-template-columns:repeat(3,92px);gap:10px 14px}#scheibe button{height:68px;border-radius:34px}#scheibe .weg,#scheibe .zeig{height:46px}}
 #bissKnopf{border:1px solid #ff7a88;box-shadow:0 0 40px #c0183055,0 6px 24px #000;font:600 28px/1 "Grenze Gotisch",serif}#biss p{background:none;font-style:italic;text-shadow:0 0 6px #000,0 1px 3px #000,0 0 20px #000}
 #title{background:linear-gradient(#04060a66,#0000 35%,#04060ae6 78%)}#title h1{text-shadow:0 0 60px #000,0 3px 14px #000;color:#f3ead6}#title button{border:1px solid #ff7a8866;border-radius:28px;box-shadow:0 4px 20px #0008;background:#8a1226}#title button.second{background:#ffffff14;border-color:#f1eadb33}#title #go{font:600 28px/1 "Grenze Gotisch",serif}.grad span{border-radius:22px}#title input[type=text]{border-radius:14px}
 .bote{border:0;transform:none;background:radial-gradient(#e2d5b0,#c2ae80);border-radius:6px;box-shadow:0 6px 24px #000a}
@@ -364,6 +366,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 <script src="letzte.js"></script>
 <script src="leute.js"></script>
 <script src="beute.js"></script>
+<script src="fenster.js"></script>
 <script src="burg.js"></script>
 <script src="kulissenliste.js"></script>
 <script src="kulisse.js"></script>
