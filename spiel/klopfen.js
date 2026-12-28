@@ -79,18 +79,23 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
  float al=d*dicht*(1.+.4*blitz);
  if(hand.z>0.){vec2 h=(p-hand.xy)/vec2(.095,.130);float r=length(h)+(rn(p*30.)-.5)*.26,ri=exp(-(r-1.18)*(r-1.18)*26.)*hand.z;al=mix(al,al*.10,smoothstep(1.08,.72,r)*hand.z);al=max(al,ri*.42);c+=vec3(.16,.21,.27)*ri*(.35+.6*w);}
  al*=1.-smoothstep(.10,1.,fall);gl_FragColor=vec4(c,clamp(al,0.,.975));}`;
-  function schicht(x, b, o) {
+  // q: eine Haustür mit der Richtung nach draußen (anTuer), aussen: so weit vor der Tür
+  function schicht(q, aussen, b, o, h = 3.2) {
     const u = { t: { value: Math.random() * 40 }, dicht: { value: 0 }, fall: { value: 0 }, wand: { value: 0 }, blitz: { value: 0 }, skala: { value: 1.6 }, farbe: { value: new THREE.Vector3(.075, .100, .130) }, glut: { value: new THREE.Vector3(0, 1.72, 0) }, hand: { value: new THREE.Vector3(0, 1.3, 0) } }; for (const k in o) u[k].value = o[k];
-    const g = new THREE.PlaneGeometry(b, 3.2); g.translate(0, 1.6, 0); const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ name: 'nebel', uniforms: u, transparent: true, depthWrite: false, side: THREE.DoubleSide, vertexShader: 'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: NEBEL })); m.material.userData.t = 1; m.position.set(x, .02, TUER.z); m.rotation.y = -Math.PI / 2; m.renderOrder = 2 + (7 - x); m.visible = false; O().gr.add(m); return { m, u };
+    const g = new THREE.PlaneGeometry(b, h); g.translate(0, h / 2, 0); const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ name: 'nebel', uniforms: u, transparent: true, depthWrite: false, side: THREE.DoubleSide, vertexShader: 'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: NEBEL })); m.material.userData.t = 1; m.position.set(aussen, .02, 0); m.rotation.y = -Math.PI / 2; m.renderOrder = 3.5 - aussen; m.visible = false; anTuer(q).add(m); return { m, u };
   }
   // Was über die Schwelle fällt: Schwaden, die an der Tür oben anfangen, zu Boden sinken und ins Zimmer laufen. Rechnet allein die Grafikkarte
-  function schwaden(N_ = 30) {
+  function schwaden(q = TUER, N_ = 30) {
     const g = new THREE.BufferGeometry(), p = [], s = [], ix = []; for (let i = 0; i < N_; i++) { const a = [Math.random(), i / N_, Math.random(), Math.random()]; for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { p.push(x, y, 0); s.push(...a); } const k = i * 4; ix.push(k, k + 1, k + 2, k, k + 2, k + 3); }
     g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('saat', new THREE.Float32BufferAttribute(s, 4)); g.setIndex(ix); const u = { T: { value: 0 }, t: { value: 0 } };
     const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ name: 'schwaden', uniforms: u, transparent: true, depthWrite: false, side: THREE.DoubleSide, vertexShader: `attribute vec4 saat;uniform float T;varying vec2 q;varying float al,y0;varying vec2 sa;void main(){q=position.xy;sa=saat.xz*17.;float alt=T-saat.y*1.5,e=1.-exp(-max(alt,0.)*(.75+.5*saat.x)),gr=mix(.26,.95,1.-exp(-max(alt,0.)*.8))*(.75+.5*saat.w);vec3 o=vec3(-.05-e*(1.0+4.1*saat.z),.10+.16*saat.w+(.3+1.5*saat.x)*exp(-max(alt,0.)*2.1),(saat.w-.5)*.9+(saat.x-.5)*3.4*e);al=smoothstep(0.,.35,alt)*exp(-max(alt-1.2,0.)*.17);vec4 k=modelViewMatrix*vec4(o,1.);k.xy+=q*gr*vec2(1.45,.50);al*=smoothstep(.7,2.1,-k.z);y0=o.y+q.y*gr*.50;gl_Position=projectionMatrix*k;}`,
-      fragmentShader: `varying vec2 q;varying float al,y0;varying vec2 sa;uniform float t;${RAUSCH}void main(){float r=dot(q,q);if(r>1.||al<.004)discard;float w=wolke(q*1.5+sa+vec2(t*.10,-t*.06));float a=(1.-r)*(1.-r)*smoothstep(.24,.78,w)*al*.30*smoothstep(-.02,.14,y0);gl_FragColor=vec4(vec3(.21,.26,.33)*(.55+.8*w),a);}` })); m.material.userData.t = 1; m.position.set(TUER.x, 0, TUER.z); m.frustumCulled = false; m.renderOrder = 9; O().gr.add(m); return { m, u };
+      fragmentShader: `varying vec2 q;varying float al,y0;varying vec2 sa;uniform float t;${RAUSCH}void main(){float r=dot(q,q);if(r>1.||al<.004)discard;float w=wolke(q*1.5+sa+vec2(t*.10,-t*.06));float a=(1.-r)*(1.-r)*smoothstep(.24,.78,w)*al*.30*smoothstep(-.02,.14,y0);gl_FragColor=vec4(vec3(.21,.26,.33)*(.55+.8*w),a);}` })); m.material.userData.t = 1; m.frustumCulled = false; m.renderOrder = 9; anTuer(q).add(m); return { m, u, schritt(dt) { u.T.value += dt; u.t.value += dt; } };
   }
-  function nebelBauen() { const fern = [.050, .070, .095], V = a => new THREE.Vector3(...a); v.neb = { hinten: schicht(6.80, 4.4, { skala: 1.1, farbe: V(fern) }), um: schicht(6.38, 3.0, { skala: 1.5 }), davor: schicht(5.98, 2.2, { skala: 1.9 }), tuer: schicht(TUER.x + .02, 1.52, { skala: 2.3, wand: 1, farbe: V([.085, .108, .135]) }) }; }
+  function nebelBauen() { const fern = [.050, .070, .095], V = a => new THREE.Vector3(...a); v.neb = { hinten: schicht(TUER, 1.30, 4.4, { skala: 1.1, farbe: V(fern) }), um: schicht(TUER, .88, 3.0, { skala: 1.5 }), davor: schicht(TUER, .48, 2.2, { skala: 1.9 }), tuer: schicht(TUER, .02, 1.52, { skala: 2.3, wand: 1, farbe: V([.085, .108, .135]) }) }; }
+  // Dieselbe Wand vor einer anderen Haustür (geschichte.js: das eigene Haus). hand: der Punkt, an dem jemand drückt, oder nichts. fall: Jemand hat ihn hereingebeten
+  function wand(q, { aussen = .10, b = 1.32, h = 2.2, zu = .8 } = {}) {
+    const s = schicht(q, aussen, b, { skala: 2.3, wand: 1, farbe: new THREE.Vector3(.085, .108, .135) }, h), u = s.u, w = { hand: null, fall: 0, zu, sch: null, bitte() { w.fall = .001; w.sch = schwaden(q); }, schritt(dt) { const n = (o, k, z, t) => { o[k] += (z - o[k]) * Math.min(1, dt * t); }; u.t.value += dt; n(u.dicht, 'value', w.zu, 1.6); n(u.hand.value, 'z', w.hand ? 1 : 0, 3); const p = w.hand?.(); if (p) { u.hand.value.x = (p[2] - q.z) * q.dx - (p[0] - q.x) * q.dz; u.hand.value.y = p[1] + .06; } if (w.fall) { w.fall = Math.min(1, w.fall + dt * .55); u.fall.value = w.fall; w.sch.schritt(dt); } } }; s.m.visible = true; return w;
+  }
   const nebelZeigen = q => { for (const k in v.neb) v.neb[k].m.visible = !!q; };
   // Werte weich dorthin führen: nach('name', Uniform, Feld, Ziel, Tempo)
   const nach = (n, o, k, z, tempo = 2) => { (v.nach ||= {})[n] = { o, k, z, tempo }; };
@@ -206,8 +211,8 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
   }
   // ---------- 17: Der Spiegel ----------
   function imSpiegel() {
-    K.stille(0); vor(-1.9, 1.75, 1.55, 2, 2.6); aufIhn({ p: () => [TX + .55, 1.40, TZ - .42], z: () => [P.x, 1.17, TZ - .02], f: 24 }); P.fig.blick = -.35;
-    folge([1.0, () => { heldLicht(16); buehne({ karte: .08, lampe: 0, mond: .3, umgeb: .28 }, 9, 1); /* Er und der Spiegel in einem Bild: vorn sitzt er, dahinter ist der Stuhl leer */ kamera({ p: auge, z: () => [2.75, 1.34, TZ + (hoch() ? .26 : .16)], f: 29, b: 1.1, ich: 1, atem: .004 }); }], [1.6, () => szene([ged('Im Spiegel ist sein Stuhl leer.', () => { G.hinweis('spiegel', 1); K.heart(1); }), ged('Und hinter mir steht eine Magd in Schwarz.', () => { kamera({ p: auge, z: () => [2.75, 1.41, TZ + .52], f: 15, ich: 1, atem: .003, weich: 1.6 }); K.phon(233, 3, .07); })], ende)]);
+    K.stille(0); vor(-1.9, 1.75, 1.55, 3.5, 2.6); aufIhn({ p: () => [TX + .55, 1.40, TZ - .42], z: () => [P.x, 1.17, TZ - .02], f: 24 }); P.fig.blick = -.35;
+    folge([1.0, () => { heldLicht(16); buehne({ karte: .08, lampe: 0, mond: .3, umgeb: .42 }, 9, 1); /* Er und der Spiegel in einem Bild: vorn sitzt er, dahinter ist der Stuhl leer */ kamera({ p: auge, z: () => [2.75, 1.34, TZ + (hoch() ? .26 : .16)], f: 29, b: 1.1, ich: 1, atem: .004 }); }], [1.6, () => szene([ged('Im Spiegel ist sein Stuhl leer.', () => { G.hinweis('spiegel', 1); K.heart(1); }), ged('Und hinter mir steht eine Magd in Schwarz.', () => { kamera({ p: auge, z: () => [2.75, 1.41, TZ + .52], f: 15, ich: 1, atem: .003, weich: 1.6 }); K.phon(233, 3, .07); })], ende)]);
   }
   // ---------- 18: Sein Stuhl ist leer. Er steht hinter mir ----------
   function ende() {
@@ -231,7 +236,7 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
     // Seine Hand am Holz
     if (v.h) { const h = v.h; h.t += dt; if (h.los) h.y += (h.zy - h.y) * Math.min(1, dt * (h.lang ? 1.1 : 3.2)); if (h.offen) h.offen = Math.min(1, h.offen + dt * 1.8); }
     if (v.neb) { v.wl = Math.max(0, (v.wl || 0) - dt * 2.6); if (v.fall) v.fall = Math.min(1, v.fall + dt * .55); for (const k in v.neb) { const u = v.neb[k].u; u.t.value += dt; u.blitz.value = v.wl * (.55 + .45 * Math.sin(v.wl * 31)) * (k === 'hinten' ? 1.2 : .45); u.fall.value = k === 'hinten' ? (v.fall || 0) * .35 : v.fall || 0; } if (v.druckt && m.fremd?.fig.hin?.R) { const o = m.fremd.fig.hin.R.o(), h = v.neb.tuer.u.hand.value; h.x = o[2] - TUER.z; h.y = o[1] + .085; } }
-    if (v.schw) { v.schw.u.T.value += dt; v.schw.u.t.value += dt; }
+    v.schw?.schritt(dt);
     for (const n in v.nach || {}) { const q = v.nach[n]; q.o[q.k] = nah(q.o[q.k], q.z, q.tempo); }
     if (v.nein) neinSchritt(dt);
     if (v.beb > 0 && v.d?.m) { v.beb = Math.max(0, v.beb - dt * 4); const d = v.d.m; d.userData.x0 ??= d.position.x; d.position.x = d.userData.x0 - .016 * v.beb * Math.abs(Math.sin(v.beb * 21)); }
@@ -246,5 +251,5 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
     if (v.mi) for (const [f, q] of v.mi) { if (!f.modell) { v.mi.delete(f); continue; } for (const k in q.z) q.ist[k] += (q.z[k] - q.ist[k]) * Math.min(1, dt * q.tempo * 2.5); W.sk.miene(f, q.ist); }
     if (v.ke) kerzeLauf(v.ke, dt);
   }
-  return { spaltAn, riegelAn, kerzeBauen, kerzeLauf, WEG, RIEGEL_Y, klopfen, tisch, leer, schritt, get v() { return v; } };
+  return { spaltAn, riegelAn, kerzeBauen, kerzeLauf, WEG, RIEGEL_Y, wand, klopfen, tisch, leer, schritt, get v() { return v; } };
 };
