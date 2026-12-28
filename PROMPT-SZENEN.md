@@ -159,6 +159,8 @@ Schuhe im Türspalt, tippender Finger, die Kutsche, das lange Gespräch durch di
 
 ## 7. Die übrigen Schlüsselszenen
 
+**Stand 28.12.2026, Fassung 34:** 1, 2, 3, 5, 7 und 9 sind gebaut und gefilmt. 4 ist angesehen und so geblieben. Offen sind 6 und 8.
+
 Reihenfolge der Arbeit. Je Szene zuerst filmen, dann das Szenenblatt (Kapitel 8) ausfüllen, dann bauen.
 
 | Nr. | Szene | Datei | Frage | Das Bild, das bleibt | Grenze | Auftrag |

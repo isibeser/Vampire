@@ -1,0 +1,1 @@
+go(); await warte(300); weg(); const S0 = STAND; n.S = S0; n.beginne(); await warte(300); weg(); S0.phase='nacht'; S0.wetter='sturm'; S0.mensch=1; S0.q=3; S0.sub=0; S0.f.antwort='a'; await warte(300); weg(); G.szenen.inGruft(); await warte(900);

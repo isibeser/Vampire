@@ -61,8 +61,8 @@ void main(){float x=p.x;float s=schuh*max(fuss(x,-.02,.085),fuss(x,.23,.085)),re
   const lauf = (e, x, z, tempo, dann) => { e.geist = 1; e.blick = null; e.tempo = tempo; e.ziel = [x, z]; e.da = dann; };
   const dreh = (e, ry, tempo = 1.5) => { v.dreh = { e, ry, tempo }; };
   const kaltesLicht = int => { const l = v.kalt ||= O().lampe(TUER.x + .55, 2.05, TUER.z + .35, 0x9dbbe6, 0, 6); l.wichtig = 8; l.x = TUER.x + .55; l.y = 2.05; l.z = TUER.z + .35; l.int = int; l.aus = int <= .01; A.lichtNeu(); };
-  // Beide Hände am Riegel
-  const amRiegel = f => { const z = (q, dy = 0) => () => { const p = an(q - WEG * glatt(v.r || 0), RIEGEL_Y + dy, .165); const w = (v.zitter || 0) * .004; return [p[0] + Math.sin(t * 47 + q * 9) * w, p[1] + .05 + Math.sin(t * 61 + q) * w, p[2]]; }; f.hin = { R: { o: z(1.22), fi: [.86, -.42, -.10], ha: [-.42, -.86, 0], el: [-.4, -.8, .5] }, L: { o: z(.98), fi: [.86, -.42, .10], ha: [-.42, -.86, 0], el: [-.4, -.8, -.5] } }; haende(f, { detail: .9 }); f.haende({ griffR: .95, griffL: .95 }); };
+  // Beide Hände am Riegel. v.d.aus: nach draußen, wenn die Tür nicht nach Osten geht
+  const amRiegel = f => { const [ox, oz] = v.d.aus || [1, 0], w3 = (a, y, l) => [ox * a - oz * l, y, oz * a + ox * l], z = (q, dy = 0) => () => { const p = an(q - WEG * glatt(v.r || 0), RIEGEL_Y + dy, .165); const w = (v.zitter || 0) * .004; return [p[0] + Math.sin(t * 47 + q * 9) * w, p[1] + .05 + Math.sin(t * 61 + q) * w, p[2]]; }; f.hin = { R: { o: z(1.22), fi: w3(.86, -.42, -.10), ha: w3(-.42, -.86, 0), el: w3(-.4, -.8, .5) }, L: { o: z(.98), fi: w3(.86, -.42, .10), ha: w3(-.42, -.86, 0), el: w3(-.4, -.8, -.5) } }; haende(f, { detail: .9 }); f.haende({ griffR: .95, griffL: .95 }); };
   // Die Kerze in Miras rechter Hand, vor der Brust
   const traegt = e => { const f = e.fig; haende(f, { detail: .9 }); f.haende({ griffR: .55 }); const o = (s, vorn, y) => () => { const c = Math.cos(e.ry), q = Math.sin(e.ry); return [e.x + q * vorn - c * s, y, e.z + c * vorn + q * s]; }; f.hin = { R: { o: o(.10, .34, 1.08), get fi() { return [Math.sin(e.ry), .05, Math.cos(e.ry)]; }, ha: [0, 1, 0], el: [0, -1, 0] } }; v.ke.wo = () => { const p = o(.08, .44, 1.115)(); return p; }; };
 
@@ -79,18 +79,23 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
  float al=d*dicht*(1.+.4*blitz);
  if(hand.z>0.){vec2 h=(p-hand.xy)/vec2(.095,.130);float r=length(h)+(rn(p*30.)-.5)*.26,ri=exp(-(r-1.18)*(r-1.18)*26.)*hand.z;al=mix(al,al*.10,smoothstep(1.08,.72,r)*hand.z);al=max(al,ri*.42);c+=vec3(.16,.21,.27)*ri*(.35+.6*w);}
  al*=1.-smoothstep(.10,1.,fall);gl_FragColor=vec4(c,clamp(al,0.,.975));}`;
-  function schicht(x, b, o) {
+  // q: eine Haustür mit der Richtung nach draußen (anTuer), aussen: so weit vor der Tür
+  function schicht(q, aussen, b, o, h = 3.2) {
     const u = { t: { value: Math.random() * 40 }, dicht: { value: 0 }, fall: { value: 0 }, wand: { value: 0 }, blitz: { value: 0 }, skala: { value: 1.6 }, farbe: { value: new THREE.Vector3(.075, .100, .130) }, glut: { value: new THREE.Vector3(0, 1.72, 0) }, hand: { value: new THREE.Vector3(0, 1.3, 0) } }; for (const k in o) u[k].value = o[k];
-    const g = new THREE.PlaneGeometry(b, 3.2); g.translate(0, 1.6, 0); const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ name: 'nebel', uniforms: u, transparent: true, depthWrite: false, side: THREE.DoubleSide, vertexShader: 'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: NEBEL })); m.material.userData.t = 1; m.position.set(x, .02, TUER.z); m.rotation.y = -Math.PI / 2; m.renderOrder = 2 + (7 - x); m.visible = false; O().gr.add(m); return { m, u };
+    const g = new THREE.PlaneGeometry(b, h); g.translate(0, h / 2, 0); const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ name: 'nebel', uniforms: u, transparent: true, depthWrite: false, side: THREE.DoubleSide, vertexShader: 'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: NEBEL })); m.material.userData.t = 1; m.position.set(aussen, .02, 0); m.rotation.y = -Math.PI / 2; m.renderOrder = 3.5 - aussen; m.visible = false; anTuer(q).add(m); return { m, u };
   }
   // Was über die Schwelle fällt: Schwaden, die an der Tür oben anfangen, zu Boden sinken und ins Zimmer laufen. Rechnet allein die Grafikkarte
-  function schwaden(N_ = 30) {
+  function schwaden(q = TUER, N_ = 30) {
     const g = new THREE.BufferGeometry(), p = [], s = [], ix = []; for (let i = 0; i < N_; i++) { const a = [Math.random(), i / N_, Math.random(), Math.random()]; for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { p.push(x, y, 0); s.push(...a); } const k = i * 4; ix.push(k, k + 1, k + 2, k, k + 2, k + 3); }
     g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('saat', new THREE.Float32BufferAttribute(s, 4)); g.setIndex(ix); const u = { T: { value: 0 }, t: { value: 0 } };
     const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ name: 'schwaden', uniforms: u, transparent: true, depthWrite: false, side: THREE.DoubleSide, vertexShader: `attribute vec4 saat;uniform float T;varying vec2 q;varying float al,y0;varying vec2 sa;void main(){q=position.xy;sa=saat.xz*17.;float alt=T-saat.y*1.5,e=1.-exp(-max(alt,0.)*(.75+.5*saat.x)),gr=mix(.26,.95,1.-exp(-max(alt,0.)*.8))*(.75+.5*saat.w);vec3 o=vec3(-.05-e*(1.0+4.1*saat.z),.10+.16*saat.w+(.3+1.5*saat.x)*exp(-max(alt,0.)*2.1),(saat.w-.5)*.9+(saat.x-.5)*3.4*e);al=smoothstep(0.,.35,alt)*exp(-max(alt-1.2,0.)*.17);vec4 k=modelViewMatrix*vec4(o,1.);k.xy+=q*gr*vec2(1.45,.50);al*=smoothstep(.7,2.1,-k.z);y0=o.y+q.y*gr*.50;gl_Position=projectionMatrix*k;}`,
-      fragmentShader: `varying vec2 q;varying float al,y0;varying vec2 sa;uniform float t;${RAUSCH}void main(){float r=dot(q,q);if(r>1.||al<.004)discard;float w=wolke(q*1.5+sa+vec2(t*.10,-t*.06));float a=(1.-r)*(1.-r)*smoothstep(.24,.78,w)*al*.30*smoothstep(-.02,.14,y0);gl_FragColor=vec4(vec3(.21,.26,.33)*(.55+.8*w),a);}` })); m.material.userData.t = 1; m.position.set(TUER.x, 0, TUER.z); m.frustumCulled = false; m.renderOrder = 9; O().gr.add(m); return { m, u };
+      fragmentShader: `varying vec2 q;varying float al,y0;varying vec2 sa;uniform float t;${RAUSCH}void main(){float r=dot(q,q);if(r>1.||al<.004)discard;float w=wolke(q*1.5+sa+vec2(t*.10,-t*.06));float a=(1.-r)*(1.-r)*smoothstep(.24,.78,w)*al*.30*smoothstep(-.02,.14,y0);gl_FragColor=vec4(vec3(.21,.26,.33)*(.55+.8*w),a);}` })); m.material.userData.t = 1; m.frustumCulled = false; m.renderOrder = 9; anTuer(q).add(m); return { m, u, schritt(dt) { u.T.value += dt; u.t.value += dt; } };
   }
-  function nebelBauen() { const fern = [.050, .070, .095], V = a => new THREE.Vector3(...a); v.neb = { hinten: schicht(6.80, 4.4, { skala: 1.1, farbe: V(fern) }), um: schicht(6.38, 3.0, { skala: 1.5 }), davor: schicht(5.98, 2.2, { skala: 1.9 }), tuer: schicht(TUER.x + .02, 1.52, { skala: 2.3, wand: 1, farbe: V([.085, .108, .135]) }) }; }
+  function nebelBauen() { const fern = [.050, .070, .095], V = a => new THREE.Vector3(...a); v.neb = { hinten: schicht(TUER, 1.30, 4.4, { skala: 1.1, farbe: V(fern) }), um: schicht(TUER, .88, 3.0, { skala: 1.5 }), davor: schicht(TUER, .22, 2.0, { skala: 1.9 }), tuer: schicht(TUER, .02, 1.52, { skala: 2.3, wand: 1, farbe: V([.085, .108, .135]) }) }; }
+  // Dieselbe Wand vor einer anderen Haustür (geschichte.js: das eigene Haus). hand: der Punkt, an dem jemand drückt, oder nichts. fall: Jemand hat ihn hereingebeten
+  function wand(q, { aussen = .10, b = 1.32, h = 2.2, zu = .8 } = {}) {
+    const s = schicht(q, aussen, b, { skala: 2.3, wand: 1, farbe: new THREE.Vector3(.085, .108, .135) }, h), u = s.u, w = { hand: null, fall: 0, zu, sch: null, weg() { for (const m of [s.m, w.sch?.m]) if (m) { const g = m.parent; g?.parent?.remove(g); m.geometry.dispose(); m.material.dispose(); } }, bitte() { w.fall = .001; w.sch = schwaden(q); }, schritt(dt) { const n = (o, k, z, t) => { o[k] += (z - o[k]) * Math.min(1, dt * t); }; u.t.value += dt; n(u.dicht, 'value', w.zu, 1.6); n(u.hand.value, 'z', w.hand ? 1 : 0, 3); const p = w.hand?.(); if (p) { u.hand.value.x = (p[2] - q.z) * q.dx - (p[0] - q.x) * q.dz; u.hand.value.y = p[1] + .06; } if (w.fall) { w.fall = Math.min(1, w.fall + dt * .55); u.fall.value = w.fall; w.sch.schritt(dt); } } }; s.m.visible = true; return w;
+  }
   const nebelZeigen = q => { for (const k in v.neb) v.neb[k].m.visible = !!q; };
   // Werte weich dorthin führen: nach('name', Uniform, Feld, Ziel, Tempo)
   const nach = (n, o, k, z, tempo = 2) => { (v.nach ||= {})[n] = { o, k, z, tempo }; };
@@ -105,13 +110,13 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
     // Ein Schleier Regen zwischen Kamera und Hand, das Licht kommt kalt von der Seite
     const re = N.n.nachtM?.[1]; if (re) { re.visible = true; re.position.set(6.2, 1.66, TUER.z + 1.0); re.rotation.y = Math.PI; } if (N.n.nachtM) N.n.nachtM[0].visible = false; const l = v.aussen = O().lampe(6.25, 2.35, TUER.z - 1.15, 0xa9c4ea, 40, 5), l2 = v.holz = O().lampe(6.30, 2.10, TUER.z + 1.15, 0x9dbbe6, 60, 5); l.wichtig = l2.wichtig = 9; A.lichtNeu(); K.stille(1); vor(0, 0, 0, 0);
     kamera({ p: () => [6.12, 1.60, TUER.z - .92 + Math.min(.16, (v.zug = (v.zug || 0) + .0007))], z: () => [5.67, 1.45, TUER.z - .02], f: 33, atem: .001 });
-    const zuschlagen = () => { v.h.t = 0; spaeter(.20, () => { schlag(); W.blut.funken?.(5.64, 1.52, TUER.z - .04, 7, [.5, .62, .8], .5, .16); }); };
+    const zuschlagen = () => { v.h.t = 0; spaeter(.20, schlag); };
     folge([1.5, () => { v.h.zy = 1.50; v.h.los = 1; }], [1.0, () => { g.haende({ griffR: .95 }); }], [.7, zuschlagen], [.95, zuschlagen], [.95, zuschlagen], [.75, () => { K.stille(0); v.h.offen = .001; g.haende({ griffR: .04 }); v.h.ab = .035; }], [.8, () => { v.h.zy = 1.30; v.h.lang = 1; K.hauch(TUER); }], [1.7, drinnen]);
   }
   // Ausholen, zuschlagen, zurückfedern
   const schwung = q => q < .14 ? .065 * glatt(q / .14) : q < .20 ? lerp(.065, -.068, (q - .14) / .06) : q < .27 ? -.068 : q < .5 ? lerp(-.068, 0, glatt((q - .27) / .23)) : 0;
   function gast() { const m = M(); weg(m.fremd); const f = m.fremd = fig('fremder', 5, 2, { ry: -Math.PI / 2, geist: 1 }); f.blick = null; haende(f.fig, { naegel: 1.1 }); return f; }
-  function schlag() { K.knock(1, TUER); v.beb = 1; A.ruettel(.22); O().spritz(5.66, 1.5, TUER.z + A.rnd(-.1, .1), 3, 7, .25); }
+  function schlag() { K.knock(1, TUER); v.beb = 1; A.ruettel(.22); }
 
   // ---------- 3: Drinnen. Vier Sätze ----------
   const vonHinten = (o = {}) => kamera({ p: () => [TX - 1.78, 1.52, TZ + .74], z: () => [4.6, 1.16, TUER.z + .12], f: 31, b: 1.25, atem: .003, ...o }), profil = (f = 23, hart) => { const e = M().mira; vor(4.55, 1.85, TUER.z + .95, 5.5, 3); kamera({ p: () => [5.24, 1.54, TUER.z + .96], z: () => teil(e.fig, 4, .04, .01, 0), f, atem: .002, ...(hart ? {} : { weich: 1.4 }) }); };
@@ -141,16 +146,16 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
 
   // ---------- 7 und 8: Leer. Dann steht er da. Dann beugt er sich ins Licht ----------
   function erDa() {
-    const m = M(), e = m.mira, f = m.fremd, g = f.fig; f.x = 6.16; f.z = TUER.z - .02; f.ry = -Math.PI / 2; f.hoehe = 0; g.hin = null; g.haende({ griffR: .2 }); g.los(); g.g.scale.setScalar(1.09); g.blick = 0; miene(g, { lider: 1, laecheln: 0 }, 30); g.g.visible = false; dicht({ tuer: .34, davor: .42, um: .55 }, 1.1); v.ke.zug = .5;
-    folge([1.1, () => { wetterleuchten(1); K.donner(.35); }], [.75, () => { schein(.10, 5); nach('ke', v.ke, 'int', 2.5, 4); kaltesLicht(0); K.hauch(TUER); }], [1.3, () => { K.stille(0); g.g.visible = true; buehne({ karte: 0, lampe: 0, mond: 0, umgeb: .008 }, 9, 1); nach('ke', v.ke, 'int', .6, 9); schwarz(g, 1, 40); wetterleuchten(1.25); v.neb.hinten.u.glut.value.z = 1; schein(1.25, .5); dicht({ tuer: .20, davor: .30, um: .42 }, .7); K.thud(TUER); K.traube(55, 4.5, .34); K.heart(1.2); }],
+    const m = M(), e = m.mira, f = m.fremd, g = f.fig; f.x = 6.20; f.z = TUER.z - .02; f.ry = -Math.PI / 2; f.hoehe = 0; g.hin = null; g.haende({ griffR: .2 }); g.los(); g.g.scale.setScalar(1.09); g.blick = 0; miene(g, { lider: 1, laecheln: 0 }, 30); g.g.visible = false; dicht({ tuer: .34, davor: .42, um: .55 }, 1.1); v.ke.zug = .5;
+    folge([1.1, () => { wetterleuchten(1); K.donner(.35); }], [.75, () => { schein(.10, 5); nach('ke', v.ke, 'int', 2.5, 4); kaltesLicht(0); K.hauch(TUER); }], [1.3, () => { K.stille(0); g.g.visible = true; buehne({ karte: 0, lampe: 0, mond: 0, umgeb: .008 }, 9, 1); nach('ke', v.ke, 'int', .6, 9); schwarz(g, 1, 40); v.wl = 1.25; /* nur der Nebel leuchtet auf. A.blitz würde die Kleidung von vorn anstrahlen */ v.neb.hinten.u.glut.value.z = 1; schein(1.25, .5); dicht({ tuer: .20, davor: .30, um: .42 }, .7); K.thud(TUER); K.traube(55, 4.5, .34); K.heart(1.2); }],
       // Vier Sekunden lang nur der Umriss
-      [2.7, () => { K.heart(.8); kamera({ p: () => [4.86, 1.44, TUER.z + .16], z: () => { const k = teil(g, 4); return [k[0], k[1] - .02, k[2]]; }, f: 33, b: 1.08, atem: .001 }); }], [1.0, () => { g.spiel('insLicht', { neu: 1 }); buehne({ karte: .05, lampe: 0, mond: .3, umgeb: .09 }, .5); schwarz(g, 0, .9); K.knarren(f); nach('ke', v.ke, 'int', 20, .75); v.ke.zug = 0; }], [1.9, () => miene(g, { laecheln: .9 }, 1.1)], [.8, () => miene(g, { lider: 0 }, 3.5)], [.9, () => szene([Fo('Guten Abend.', () => K.stille(1))], schmeicheln)]);
+      [2.7, () => { K.heart(.8); kamera({ p: () => [4.86, 1.44, TUER.z + .16], z: () => { const k = teil(g, 4); return [k[0], k[1] - .02, k[2]]; }, f: 33, b: 1.08, atem: .001 }); }], [1.0, () => { g.spiel('insLicht', { neu: 1 }); dicht({ davor: 0 }, 2.2); /* sonst schneidet die Schicht durch den Hut */ buehne({ karte: .05, lampe: 0, mond: .3, umgeb: .09 }, .5); schwarz(g, 0, .9); K.knarren(f); nach('ke', v.ke, 'int', 20, .75); v.ke.zug = 0; }], [1.9, () => miene(g, { laecheln: .9 }, 1.1)], [.8, () => miene(g, { lider: 0 }, 3.5)], [.9, () => szene([Fo('Guten Abend.', () => K.stille(1))], schmeicheln)]);
   }
 
   // ---------- 9: Er schmeichelt ihr ----------
-  const sein = (q = 24) => () => { const g = M().fremd.fig; vor(4.95, 1.42, TUER.z + .50, 1.6, 2.4); if (v.druckt) dicht({ tuer: .20, davor: .16 }, 9); kamera({ p: () => [4.98, 1.50, TUER.z + .34], z: () => teil(g, 4, 0, -.01, 0), f: q, atem: .002 }); }, ihr = (q = 25) => () => { const e = M().mira; vor(5.30, 1.50, TUER.z + .75, .9, 2.2); kamera({ p: () => [5.38, 1.52, TUER.z + .62], z: () => teil(e.fig, 4, 0, -.01, 0), f: q, atem: .002 }); }, ich_ = (q = 22) => { const h = P.fig; heldLicht(13); kamera({ p: () => [TX + .20, 1.34, TZ - .30], z: () => teil(h, 4, 0, -.05, 0), f: q, atem: .003 }); };
+  const sein = (q = 24) => () => { const g = M().fremd.fig; vor(4.95, 1.42, TUER.z + .50, 1.6, 2.4); if (v.druckt) dicht({ tuer: .20, davor: .04 }, 9); kamera({ p: () => [4.98, 1.50, TUER.z + .34], z: () => teil(g, 4, 0, -.01, 0), f: q, atem: .002 }); }, ihr = (q = 25) => () => { const e = M().mira; vor(5.30, 1.50, TUER.z + .75, .9, 2.2); kamera({ p: () => [5.38, 1.52, TUER.z + .62], z: () => teil(e.fig, 4, 0, -.01, 0), f: q, atem: .002 }); }, ich_ = (q = 22) => { const h = P.fig; heldLicht(13); kamera({ p: () => [TX + .20, 1.34, TZ - .30], z: () => teil(h, 4, 0, -.05, 0), f: q, atem: .003 }); };
   function schmeicheln() {
-    const m = M(), e = m.mira, g = m.fremd.fig; e.x = 4.74; e.z = TUER.z + .20; e.ry = Math.PI / 2 - .05; miene(e.fig, { laecheln: .3, lider: .1 }, 1); dicht({ tuer: .13, davor: .22, um: .5 }, 1); schein(.75, 1); kaltesLicht(5); delete v.nach?.ke; v.ke.int = 11;
+    const m = M(), e = m.mira, g = m.fremd.fig; e.x = 4.74; e.z = TUER.z + .20; e.ry = Math.PI / 2 - .05; miene(e.fig, { laecheln: .3, lider: .1 }, 1); dicht({ tuer: .13, davor: .04, um: .5 }, 1); schein(.75, 1); kaltesLicht(5); delete v.nach?.ke; v.ke.int = 11;
     szene([Mo('Sie sind ja gar nicht nass.', ihr(27)), Fo('Der Regen ist höflich zu mir.', sein(27)), Fo('Sie haben heute am Brunnen gesungen. Ich bin stehen geblieben.', () => { miene(e.fig, { laecheln: .7, lider: .22 }, .8); sein(23)(); }), Mo('Das hat niemand gehört.', ihr(23))], () => szene([Fo('Ihr Mann nicht. Ich schon.', () => { miene(g, { laecheln: 1.2 }, 1.5); sein(20)(); })], rufen));
   }
 
@@ -206,8 +211,8 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
   }
   // ---------- 17: Der Spiegel ----------
   function imSpiegel() {
-    K.stille(0); vor(-1.9, 1.75, 1.55, 2, 2.6); aufIhn({ p: () => [TX + .55, 1.40, TZ - .42], z: () => [P.x, 1.17, TZ - .02], f: 24 }); P.fig.blick = -.35;
-    folge([1.0, () => { heldLicht(16); buehne({ karte: .08, lampe: 0, mond: .3, umgeb: .28 }, 9, 1); /* Er und der Spiegel in einem Bild: vorn sitzt er, dahinter ist der Stuhl leer */ kamera({ p: auge, z: () => [2.75, 1.34, TZ + (hoch() ? .26 : .16)], f: 29, b: 1.1, ich: 1, atem: .004 }); }], [1.6, () => szene([ged('Im Spiegel ist sein Stuhl leer.', () => { G.hinweis('spiegel', 1); K.heart(1); }), ged('Und hinter mir steht eine Magd in Schwarz.', () => { kamera({ p: auge, z: () => [2.75, 1.41, TZ + .52], f: 15, ich: 1, atem: .003, weich: 1.6 }); K.phon(233, 3, .07); })], ende)]);
+    K.stille(0); vor(-1.9, 1.75, 1.55, 3.5, 2.6); aufIhn({ p: () => [TX + .55, 1.40, TZ - .42], z: () => [P.x, 1.17, TZ - .02], f: 24 }); P.fig.blick = -.35;
+    folge([1.0, () => { heldLicht(16); buehne({ karte: .08, lampe: 0, mond: .3, umgeb: .42 }, 9, 1); /* Er und der Spiegel in einem Bild: vorn sitzt er, dahinter ist der Stuhl leer */ kamera({ p: auge, z: () => [2.75, 1.34, TZ + (hoch() ? .26 : .16)], f: 29, b: 1.1, ich: 1, atem: .004 }); }], [1.6, () => szene([ged('Im Spiegel ist sein Stuhl leer.', () => { G.hinweis('spiegel', 1); K.heart(1); }), ged('Und hinter mir steht eine Magd in Schwarz.', () => { kamera({ p: auge, z: () => [2.75, 1.41, TZ + .52], f: 15, ich: 1, atem: .003, weich: 1.6 }); K.phon(233, 3, .07); })], ende)]);
   }
   // ---------- 18: Sein Stuhl ist leer. Er steht hinter mir ----------
   function ende() {
@@ -225,13 +230,22 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
       [1.6, () => A.tat('Ihr nach!', () => { P.fig.los(); P.py = 0; P.x = TX - 1.2; P.z = TZ - 1.2; P.ry = Math.PI / 2; cv.yaw = -Math.PI / 2 + .2; kamera(); G.fest = false; /* Die Tür bleibt offen und ist das Hellste im Raum: Dort geht es hinaus */ { const l = O().lampe(TUER.x - .5, 1.75, TUER.z, 0x9dbbe6, 11, 7); l.wichtig = 9; } buehne({ karte: .95, lampe: .7, mond: 1, umgeb: 1.6 }, 1.4); K.clank(); A.lichtNeu(); v.band.visible = false; denkt('Der Hals pocht. Es regnet auf den Boden.', 2.6); A.speichern(); A.sag(touch() ? 'Links ziehen, um zu gehen. Weit ziehen, um zu rennen.' : 'WASD gehen, E handeln, Leertaste schlagen, Umschalt ausweichen.', 5); })]);
   }
 
+  // ---------- Die letzte Tür (wahrheit.js) ----------
+  // Dieselbe Tür noch einmal: Bretter, Riegel, Nebel dahinter. x: Mitte, z: Wand, sie geht nach Norden hinaus
+  function letzteTuer(x, z) {
+    const o = O(), q = { x, z: z + .10, dx: 0, dz: -1 }, dm = new THREE.Group(); dm.position.set(x - .69, 0, z + .20); o.gr.add(dm);
+    dm.add(o.mesh(b => { b.k(3); for (let i = 0; i < 7; i++) b.box([0x3a2618, 0x33210f, 0x3f2a1a, 0x372316][i % 4], .10 + i * .195, 1.12, 0, .188, 2.2, .06); for (const y of [.42, 1.86]) b.box(0x2a1a10, .69, y, .045, 1.3, .14, .04); b.k(8); for (const y of [.42, 1.86]) b.box(0x3c3935, .36, y, .072, .70, .055, .014); }, 0, 0, 0)); o.mesh(b => { b.k(3); for (const s of [-1, 1]) b.box(0x2b1b10, s * .79, 1.2, 0, .20, 2.4, .26); b.box(0x2b1b10, 0, 2.38, 0, 1.78, .24, .26); }, x, 0, z + .14); { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 2.28), new THREE.MeshBasicMaterial({ color: 0x020203, fog: false })); m.position.set(x, 1.14, z + .06); o.gr.add(m); }
+    v = { gr: o.gr, r: 0, d: { m: dm, auf: 0, aus: [0, -1] }, tick: 0 }; v.stange = riegelAn(v.d, q); stelleRiegel(); const w = v.wand = wand(q, { aussen: .02, b: 1.4, h: 2.24, zu: .95 });
+    return { hand: amRiegel, von: (h = .62, f = 32, o = {}) => { const a = an(1.14, RIEGEL_Y + h, .62), b = an(1.10, RIEGEL_Y + .03, .12); kamera({ p: () => a, z: () => b, f, b: 1.1, atem: .001, ...o }); }, riegel(k) { v.rZ = k; K.riegel(q); }, zittern(k) { v.zitter = k; }, auf() { v.aufZ = 1; K.door(q); K.creak(q); }, fall() { w.bitte(); K.hauch(q); K.thud(q); K.knarren(q); A.ruettel(.35); }, get q() { return q; } };
+  }
+
   // ---------- Jeder Augenblick ----------
   function schritt(dt, zeit) {
     t = zeit; if (!v.gr) return; if (v.gr !== O().gr) { v = {}; return; } const m = M(), nah = (a, z, k) => a + (z - a) * Math.min(1, dt * k);
     // Seine Hand am Holz
     if (v.h) { const h = v.h; h.t += dt; if (h.los) h.y += (h.zy - h.y) * Math.min(1, dt * (h.lang ? 1.1 : 3.2)); if (h.offen) h.offen = Math.min(1, h.offen + dt * 1.8); }
     if (v.neb) { v.wl = Math.max(0, (v.wl || 0) - dt * 2.6); if (v.fall) v.fall = Math.min(1, v.fall + dt * .55); for (const k in v.neb) { const u = v.neb[k].u; u.t.value += dt; u.blitz.value = v.wl * (.55 + .45 * Math.sin(v.wl * 31)) * (k === 'hinten' ? 1.2 : .45); u.fall.value = k === 'hinten' ? (v.fall || 0) * .35 : v.fall || 0; } if (v.druckt && m.fremd?.fig.hin?.R) { const o = m.fremd.fig.hin.R.o(), h = v.neb.tuer.u.hand.value; h.x = o[2] - TUER.z; h.y = o[1] + .085; } }
-    if (v.schw) { v.schw.u.T.value += dt; v.schw.u.t.value += dt; }
+    v.schw?.schritt(dt); v.wand?.schritt(dt); if (v.aufZ) { const d = v.d; d.auf += (v.aufZ - d.auf) * Math.min(1, dt * 1.6); d.m.rotation.y = -1.45 * d.auf; }
     for (const n in v.nach || {}) { const q = v.nach[n]; q.o[q.k] = nah(q.o[q.k], q.z, q.tempo); }
     if (v.nein) neinSchritt(dt);
     if (v.beb > 0 && v.d?.m) { v.beb = Math.max(0, v.beb - dt * 4); const d = v.d.m; d.userData.x0 ??= d.position.x; d.position.x = d.userData.x0 - .016 * v.beb * Math.abs(Math.sin(v.beb * 21)); }
@@ -246,5 +260,5 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
     if (v.mi) for (const [f, q] of v.mi) { if (!f.modell) { v.mi.delete(f); continue; } for (const k in q.z) q.ist[k] += (q.z[k] - q.ist[k]) * Math.min(1, dt * q.tempo * 2.5); W.sk.miene(f, q.ist); }
     if (v.ke) kerzeLauf(v.ke, dt);
   }
-  return { spaltAn, riegelAn, kerzeBauen, kerzeLauf, WEG, RIEGEL_Y, klopfen, tisch, leer, schritt, get v() { return v; } };
+  return { spaltAn, riegelAn, kerzeBauen, kerzeLauf, WEG, RIEGEL_Y, wand, letzteTuer, klopfen, tisch, leer, schritt, get v() { return v; } };
 };

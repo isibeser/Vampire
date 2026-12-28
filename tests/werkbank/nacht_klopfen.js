@@ -1,5 +1,5 @@
 // „Die Schwelle“ von seiner Hand am Holz bis „Ihr nach!“. Ein Bild zu jeder Zeile und DICHT Sekunden nach dem letzten; die Zeit steht dabei.
-// AB und BIS wählen einen Teil in Sekunden: Davor läuft die Szene ohne Bilder durch. So kann man drei Teile gleichzeitig drehen (teile.sh)
+// AB und BIS wählen einen Teil in Sekunden: Davor läuft die Szene ohne Bilder durch. So kann man drei Teile gleichzeitig drehen (film.py)
 go(); await warte(900); weg(); G.szenen.nachtwache(); await warte(500); n.warte.length=0; weg(); const E=G.ersteNacht; G.fest=true; n.A.finsterJetzt(0); E.n.auf=.9; E.n.miraWeg=0; n.V.npcs.forEach(e=>e.fig.g.visible=true); P.fig.spiel('sitzen',{neu:1}); P.py=.06; n.A.buehne({karte:.06,lampe:0,mond:.2,umgeb:.14},9,1);
 const AB=0, BIS=999, DICHT=1.5;
 E.tuer.klopfen(); let lk=null,seit=0,zeile='',tat=0,x=0,saetze=0;

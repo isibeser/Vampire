@@ -123,9 +123,11 @@ void main(){vec2 p=(u-vec2(.5,.36))*vec2(2.4,1.5);float a=exp(-dot(p,p)*3.2)*(.6
     bau(b => { b.k(8).add(new THREE.CylinderGeometry(.040, .044, .19, 18), 0x16241a, 0, 0, 0).add(new THREE.CylinderGeometry(.014, .036, .06, 16), 0x16241a, 0, .125, 0).add(new THREE.CylinderGeometry(.013, .013, .08, 12), 0x16241a, 0, .19, 0); b.k(6).add(new THREE.CylinderGeometry(.016, .016, .03, 12), 0x5a1512, 0, .235, 0); }, .335, 1.20, .47);
     // Der Hausherr von hinten. Sein Gesicht sieht man nicht, auch später nie
     const h = wer('m', 4, -.62, -1.55, .55); h.hin = {}; lampe(0, -.2, 1.9, -1.2, 11, 0xffa24f, 6); K.stille(0); ka([-1.35, 1.72, -2.9], [.30, 1.30, .6], 40);
-    folge([.7, () => denkt('Die Magd hat nur den Riegel gehoben.', 2.4)], [2.6, () => { K.clank?.(); ka([-.10, 1.52, -.75], () => teil(f, 4, 0, -.12, 0), 38); denkt('Hereinbitten kann ihn nur der Hausherr.', 2.6); }], [2.4, () => A.tat('„Nur herein.“', () => {
-      A.tat(); K.schlag(.8); ka([-.45, .20, -.75], [.52, .16, .34], 40); lampe(0, -.15, .95, -.75, 14, 0xffa24f, 4); f.hin = null; let s = 0, da = 0; n.jeder = dt => { s = Math.min(1, s + dt / 1.7); f.g.position.z = n.z + misch(.92, -.18, s); f.lauf = s < 1 ? .8 : 0; if (s > .55 && !da) { da = 1; K.step(1.2, 'stein', P); A.ruettel(.12); } };
-      folge([1.9, () => { K.stich(.8); A.lid(1, 6); }], [.5, () => zu(weiter)]); })]);
+    // Derselbe Nebel wie an der eigenen Haustür, hundert Jahre früher. Den Satz sagt diesmal, wer hier drückt
+    const w = G.ersteNacht.tuer.wand({ x: n.x + .52, z: n.z + .02, dx: 0, dz: 1 }, { aussen: .04, b: 1.36, h: 2.24, zu: .30 }); n.jeder = dt => w.schritt(dt);
+    folge([.7, () => denkt('Die Magd hat nur den Riegel gehoben.', 2.4)], [2.6, () => { K.clank?.(); ka([-.10, 1.52, -.75], () => teil(f, 4, 0, -.12, 0), 38); denkt('Hereingebeten hat ihn ein anderer.', 2.6); }], [2.4, () => A.tat('„Bitte. Treten Sie ein.“', () => {
+      A.tat(); K.schlag(.8); w.bitte(); K.sog(.7); ka([-.45, .20, -.75], [.52, .16, .34], 40); lampe(0, -.15, .95, -.75, 30, 0xffa24f, 4); f.hin = null; let s = 0, da = 0; n.jeder = dt => { w.schritt(dt); s = Math.min(1, s + dt / 1.7); f.g.position.z = n.z + misch(.92, -.18, s); f.lauf = s < 1 ? .8 : 0; if (s > .55 && !da) { da = 1; K.step(1.2, 'stein', P); A.ruettel(.12); } };
+      folge([1.9, () => { K.stich(.8); A.lid(1, 6); }], [.5, () => { w.weg(); zu(weiter); }]); })]);
   }
 
   // ---------- Der Spiegel in der Hand ----------

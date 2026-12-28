@@ -1,0 +1,1 @@
+go(); await warte(300); weg(); const S0 = STAND; n.S = S0; n.beginne(); await warte(300); weg(); S0.phase='nacht'; S0.wetter='klar'; S0.f.lied=1; S0.f.wahr=1; S0.mk=60; S0.f.mira=1; await warte(300); weg(); G.szenen.finale(); await warte(900);
