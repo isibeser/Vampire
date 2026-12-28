@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
+if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
 // Natur: Bäume, Wiese, Farne, Pilze, Steine und Glühwürmchen. Ersetzt die Pflanzen aus bauten.js und bepflanzt jeden Ort im Freien.
 window.baueNatur = function (THREE, W, BT) {
   const { Bau, SPH, cyl, LM, laubM, laubT, rr } = W.bauzeug, U = W.U, merk = {}, fest = (n, f) => merk[n] || (merk[n] = f()), teil = g => { g.userData.teil = 1; return g; };

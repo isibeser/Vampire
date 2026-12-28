@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
+if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
 // Müßiggang: Dinge, die man in einer Nacht einfach so tun kann. Nichts davon ist eine Aufgabe, und nichts davon steht im Buch.
 // Hier: Stirnkarte im Krug, Gräber auf dem Friedhof, der eigene Steckbrief, die Beichte. Das Theater steht in theater.js.
 // Stand in S.ms: karte { abende, gewinn, tag, starr, gast }, grab { n, tag }, beichte { tag, busse, bis }, bild (eigene Zeichnung).
@@ -83,7 +83,7 @@ window.baueMusse = function (A, G, H) {
   function ertappt(q) {
     const k = MS().karte; k.starr += 2; PU.an('angst'); K.knarren?.(q.e); q.e.fig.los('sitzen'); nah(q.e, { d: 1.6, w: .3 }); szene([J(q.e)('Der sieht einem in den Kopf.'), ged('Niemand lacht. Die Karte fällt ihm von der Stirn.'), J(n.sp.find(o => o !== q).e)('Geh heim, Uhrmacher. Sofort.')], () => { A.verdacht(6); L.merk(q.k).furcht = clamp(L.merk(q.k).furcht + 25, 0, 100); G.fahndung?.steige?.(q.e); schluss(1); });
   }
-  function schluss(still) { PU.aus(); kartenWeg(); if (n.gast) { n.gast.m?.parent?.remove(n.gast.m); n.gast = null; } A.schwarz(1); n.sieht = null; n.karten = 0; n.siege = n.starr = 0; spaeter(.3, () => { P.fig.los('sitzen'); ruhig(); A.neuLaden(); if (!still && MS().karte.abende === 1) spaeter(1.6, () => kasimir('Du hörst ihre Herzen und spielst trotzdem um Kleingeld? Ich bin gerührt.')); }); }
+  function schluss(still) { PU.aus(); kartenWeg(); if (n.gast) { n.gast.m?.parent?.remove(n.gast.m); n.gast = null; } A.schwarz(1); n.sieht = null; n.karten = 0; n.siege = n.starr = 0; spaeter(.3, () => { P.fig.los('sitzen'); ruhig(); A.neuLaden(); if (!still && MS().karte.abende === 1) spaeter(1.6, () => kasimir('Jedes Herz am Tisch. Du hast sie gezählt, bevor du die Karten gezählt hast.')); }); }
 
   // Der Stuhl, der leer war
   function gast() {

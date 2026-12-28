@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
+if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
 // Die Jagd: In der ersten Nacht stand etwas am Fenster. Jetzt ist es der Spieler, und er führt Regie über die Angst der anderen.
 // Ablauf: folgen und belauschen, allein erwischen, Angst machen, zupacken, entscheiden. Die Menschen stehen in leute.js, Taten in S.mu.taten (für muster.js).
 window.baueBeute = function (A, G, H) {

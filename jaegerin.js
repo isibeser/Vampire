@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
+if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
 // Eine Nacht auf der anderen Seite: Im Traum jagt der Spieler als Jägerin einen Vampir durch Salzbrunn.
 // Stand in S.jn: st 0 nichts, 1 läuft (wird nie gespeichert), 2 vorbei. tag. art 'schuss' | 'gnade'. wer 'jorinde' | 'adelgund'.
 window.baueJagd = function (A, G, H) {

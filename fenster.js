@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
+if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
 // Am Fenster: Wer nach Hause entkommt, ist noch nicht entkommen. Was der Gast in der ersten Nacht mit Mira gemacht hat, macht jetzt der Spieler.
 // Man steht draußen und sieht hinein. Ziel ist, dass jemand von selbst ans Glas kommt und öffnet. Straße und Ausgänge stehen in beute.js.
 window.baueFenster = function (A, G, H) {
@@ -77,7 +77,7 @@ window.baueFenster = function (A, G, H) {
   function ende(wie) {
     const q = n, s = S(), m = L.merk(q.k); q.aus = 1; tafel(false); A.lid(1, 3); m.furcht = clamp(m.furcht + q.f * .3, 0, 100); m.mittel = { hauch: 'stille', klopf: 'schritte' }[q.folge.at(-1)] || q.folge.at(-1) || m.mittel; m.nacht = s.tag;
     spaeter(.7, () => { A.buehne(); G.kam = null; G.ich = false; G.fov = 0; G.ohneKasimir = false; if (q.ns) s.nichtSpeichern = q.ns; else delete s.nichtSpeichern; n = null; document.querySelectorAll('#raum,#karte').forEach(q => q.style.opacity = ''); O().starte('welt', 'dorf', [12, 8, 0]); P.x = q.tuer[0]; P.z = q.tuer[1]; P.ry = q.ry; A.cv.yaw = q.ry + Math.PI; kamera(); K.stille(1); G.fest = false; A.lid(0, 2.4);
-      if (wie === 'offen') return G.pirsch.oeffnet(q.k, q.f, q.arten); A.speichern(); if (wie === 'schrei') spaeter(1, () => sag('In drei Häusern geht Licht an.', 3)); if (wie === 'gruss') spaeter(1, () => szene([KAS('Du hast dir ein Lächeln erjagt. Wie nahrhaft.')], null)); });
+      if (wie === 'offen') return G.pirsch.oeffnet(q.k, q.f, q.arten); A.speichern(); if (wie === 'schrei') spaeter(1, () => sag('In drei Häusern geht Licht an.', 3)); if (wie === 'gruss') spaeter(1, () => szene([KAS('Jemand hat aufgemacht und gelächelt. Weißt du noch, wer das immer zuerst tut?')], null)); });
   }
 
   // ---------- Jeder Augenblick ----------

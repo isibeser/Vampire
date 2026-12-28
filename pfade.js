@@ -1,11 +1,11 @@
-if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
+if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
 // Vier Arten, ein Vampir zu sein: Bestie, Schatten, Hirte, König. Es gibt keinen Baum und keine Punkte auf dem Bildschirm.
 // In der Halle hängt ein Bild vom Helden. Es malt sich selbst weiter, je nachdem, was er nachts wirklich tut. Wird es eindeutig, lernt er daraus eine Kunst.
 // Gezählt wird im Morgengrauen aus S.mu.taten, Burgen, Dienern und Menschlichkeit. Stand in S.pf { z: {…}, weg, neu, snap: {…} }.
 window.bauePfade = function (A, G, H) {
   const { szene, ged, du, KAS, kamera, spaeter, folge, fundBlatt, teil } = H, { THREE, W, K, P, rnd, pick, clamp, sag, kasimir } = A, S = () => A.S, O = () => A.ort, FX = () => A.fx, FA = G.fahndung, L = G.leben, hoch = () => innerHeight > innerWidth;
   const WEG = {
-    bestie: { n: 'Die Bestie', kunst: 'nachtruf', blick: ['Das Bild hat Zähne bekommen.', 'Es ist besser getroffen, als mir lieb ist.'], kas: 'Es sieht hungrig aus. Häng es nicht in die Küche.' },
+    bestie: { n: 'Die Bestie', kunst: 'nachtruf', blick: ['Das Bild hat Zähne bekommen.', 'Es ist besser getroffen, als mir lieb ist.'], kas: 'Es sieht hungrig aus. Gestern hing es noch gerade.' },
     schatten: { n: 'Der Schatten', kunst: 'faden', blick: ['Der Rahmen ist noch da. Ich bin es kaum.', 'Nur die Augen hat es behalten.'], kas: 'Wo bist du auf dem Bild? Ah. Hinter dir.' },
     hirte: { n: 'Der Hirte', kunst: 'segen', blick: ['Auf dem Bild stehen Leute hinter mir.', 'Keiner von ihnen hält einen Pflock.'], kas: 'Du siehst aus wie jemand, dem man Schafe leiht.' },
     koenig: { n: 'Der König', kunst: 'nieder', blick: ['Auf dem Bild sitze ich. Alle anderen nicht.', 'Den Stuhl kenne ich. Er gehört Aurel.'], kas: 'Ich verneige mich. Innerlich. Mir fehlt der Rest.' }

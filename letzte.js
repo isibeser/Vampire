@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
+if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
 // Was die großen Gegner hinterlassen: die letzten Sätze des Küsters und das, was die Grubenmutter gefressen hat.
 // G.bossTot (geschichte.js) ruft LW.kuester(gegner, fertig) und LW.spinne(gegner, fertig) auf. gegner darf fehlen, etwa nach dem Laden
 window.baueLetzte = function (A, G, H) {
@@ -38,7 +38,7 @@ window.baueLetzte = function (A, G, H) {
     const licht = o.lampe(x + sx * 1.9 + quer[0] * .8, 1.9, z + sz * 1.9 + quer[1] * .8, 0xffb060, 4.5, 7); Object.assign(licht, { wichtig: 9 }); A.lichtNeu();
     kamera({ p: () => [x + sx * 4.1 + quer[0] * 1.9, .62, z + sz * 4.0 + quer[1] * 1.9], z: () => [x + sx * .9, hoch ? .75 : .62, z + sz * .9], f: hoch ? 62 : 40, atem: .005 }); K.stein?.({ x, z });
     const zaehlen = () => kamera({ p: () => { const k = Math.min(1, (sp ? sp.t - t0 : 1) / 3.2); return [x + sx * 3.0 + quer[0] * (1.0 - k * 2.0), 1.75, z + sz * 3.0 + quer[1] * (1.0 - k * 2.0)]; }, z: () => { const k = Math.min(1, (sp ? sp.t - t0 : 1) / 3.2); return [x + sx * 2.0 + quer[0] * (.9 - k * 1.8), 0, z + sz * 2.0 + quer[1] * (.9 - k * 1.8)]; }, f: hoch ? 58 : 42, atem: .004 }); let t0 = 0;
-    spaeter(2.6, () => szene([ged('Aus dem Panzer fallen Grubenlampen. Elf Stück.'), ged('Ich zähle zweimal.', () => { t0 = sp?.t || 0; zaehlen(); }), KAS('Zwischen den Zähnen: mein Ring! Bitte vorher abwischen.')], () => {
+    spaeter(2.6, () => szene([ged('Aus dem Panzer fallen Grubenlampen. Elf Stück.'), ged('Ich zähle zweimal.', () => { t0 = sp?.t || 0; zaehlen(); }), KAS('Zwischen den Zähnen. Mein Ring.')], () => {
       // Der Ring des Hauses Rabenfurt steckt zwischen den Fängen
       const w = new THREE.Vector3(), kopf = f.kopf, r = new Bau(); r.k(8).add(new THREE.TorusGeometry(.036, .0085, 10, 30), 0xb08a3a, 0, 0, 0).k(8).add(SPH, 0x7a0a16, 0, .044, 0, 0, 0, 0, .017, .012, .014); const ring = r.mesh(FM); ring.position.set(.03, -.40, .455); ring.rotation.set(.5, .45, .25); kopf.add(ring); const gl = W.schein(0xff4030, .16, .8); gl.position.set(0, .044, .01); ring.add(gl); ring.getWorldPosition(w); const v = new THREE.Vector3(0, 0, 1).transformDirection(kopf.matrixWorld);
       kamera({ p: () => [w.x + v.x * .8 + v.z * .22, w.y + .16, w.z + v.z * .8 - v.x * .22], z: () => [w.x, w.y + (hoch ? 0 : .02), w.z], f: hoch ? 46 : 32, atem: .003 }); K.funkel?.(w); K.whisper?.({ x: w.x, z: w.z });

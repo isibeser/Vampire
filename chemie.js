@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
+if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
 // Nachtchemie: Feuer, Wasser, Frost, Blut, Nebel und Wind folgen draußen überall denselben Regeln. Nichts davon ist eine Aufgabe.
 // Feuer frisst Holz und trockenes Gras und läuft mit dem Wind. Regen löscht. Frost auf Nässe wird Glatteis, auf Blut werden es rote Splitter, auf Feuer wird es Dampf.
 // Schlafnebel brennt. Fässer platzen. Blut lockt Hunde. Nasses Pulver schießt nicht. Der Blitz nimmt den höchsten Baum. Feuer nimmt Spuren.

@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
+if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
 // Das Grauen der eigenen Jagd. beute.js regelt, wie ein Mensch läuft und was ihm Angst macht. Hier steht, was es für ihn bedeutet:
 // eigene Sätze bis zum letzten, der Blick aus seinen Augen, falsche Hoffnung, fremde Türen, die zubleiben, und die Hände beim Trinken.
 // Regeln: keine Wunde im Bild, nichts wird erklärt, nach einem Tod bleibt es still.
@@ -101,7 +101,7 @@ window.baueGrauen = function (A, G, H) {
   { const a = G.bissLos; G.bissLos = () => { a?.(); const b = A.biss, e = b?.e; if (!e || e.liegt) return; zu = { b, e, t: 0, wort: 0, f: 0 }; const f = e.fig; W.sk.haende?.(f, { detail: .9 }); f.haende?.({ griffR: .9, griffL: .9 }); // Er steht hinter ihr. Ihre Hände greifen nach seinem Arm vor der eigenen Brust, dann sinken sie
       const hand = s => ({ o: () => { const k = clamp(((zu?.f || 0) - (s > 0 ? .5 : .66)) / .26, 0, 1), c = Math.cos(e.ry), q = Math.sin(e.ry), v = .24 - k * .16, d = s * (.07 + k * .20); return [e.x + c * d + q * v, 1.27 - k * k * .47 + Math.sin(A.zeit * 27 + s) * .006 * (1 - k), e.z - q * d + c * v]; }, get fi() { const k = zu?.f > (s > 0 ? .62 : .78) ? 1 : 0; return k ? [0, -1, 0] : [-Math.cos(e.ry) * s, .4, Math.sin(e.ry) * s]; }, get ha() { return [-Math.sin(e.ry), 0, -Math.cos(e.ry)]; }, el: [0, -1, 0] }); f.hin = { R: hand(-1), L: hand(1) };
       if (!G.kam) { const w = frei_(P.x, P.z, P.ry + Math.PI, .85, 1.15, 1.5); zu.kam = 1; tuerenZu(P); leer(P.fig, 1); zu.l = O().lampe(P.x + Math.sin(w) * 1.3 + .3, 2.15, P.z + Math.cos(w) * 1.3, 0xffb27a, 7, 3.6); zu.l.wichtig = 9; A.lichtNeu(); document.body.classList.add('handbiss'); kamera({ p: () => [P.x + Math.sin(w) * 1.15, 1.66, P.z + Math.cos(w) * 1.15], z: () => [P.x, 1.42 - .22 * clamp(((zu?.f || 0) - .6) * 2, 0, 1), P.z], f: innerHeight > innerWidth ? 56 : 42, atem: .008, weich: 4 }); } }; }
-  { const a = G.bissDenkt; G.bissDenkt = f => { a?.(f); if (!zu) return; zu.f = f; const k = clamp((f - .5) / .4, 0, 1); zu.e.fig.haende?.({ griffR: .9 - k * .85, griffL: .9 - Math.min(1, k * 1.25) * .85 }); const e = zu.e, j = e.j, T = document.getElementById('bissText'); if (!j || G.m?.ottBiss) return; const w = f > .84 ? 3 : f > .56 ? 2 : f > .16 ? 1 : 0; if (w <= zu.wort) return; zu.wort = w; if (w === 1) T.textContent = 'Zwei Hände halten sich an dir fest.'; if (w === 2) T.textContent = 'Eine lässt los.'; if (w === 3) { K.murmel(e.n, 3, e); T.textContent = `„${satz(e, 'ende')}—“`; K.stille(0); } }; }
+  { const a = G.bissDenkt; G.bissDenkt = f => { a?.(f); if (!zu) return; zu.f = f; const k = clamp((f - .5) / .4, 0, 1); zu.e.fig.haende?.({ griffR: .9 - k * .85, griffL: .9 - Math.min(1, k * 1.25) * .85 }); const e = zu.e, wen = e.j ? e : G.einlass?.gast(e), T = document.getElementById('bissText'); if (!wen || G.m?.ottBiss) return; const w = f > .84 ? 3 : f > .56 ? 2 : f > .16 ? 1 : 0; if (w <= zu.wort) return; zu.wort = w; if (w === 1) T.textContent = 'Zwei Hände halten sich an dir fest.'; if (w === 2) T.textContent = 'Eine lässt los.'; if (w === 3) { K.murmel(e.n, 3, e); T.textContent = `„${satz(wen, 'ende')}—“`; K.stille(0); } }; }
   function losgelassen() { const q = zu; zu = null; if (!q) return; q.e.fig.hin = null; q.e.fig.haende?.({ griffR: 0, griffL: 0 }); document.body.classList.remove('handbiss'); leer(P.fig, 0); tuerenAuf(); if (q.l) { q.l.int = 0; q.l.aus = 1; A.lichtNeu(); } if (q.kam) kamera(); }
   // Zu großer Durst: Die Hände hören eine halbe Sekunde später auf als der Wille. Beim ersten Mal tötet das nie
   function gier(b) { if (S().blut >= 15 || b.gier || b.glas || G.m?.ottBiss || b.f >= 1) return false; b.gier = .5; if (!S().f.gier) { S().f.gier = 1; b.deckel = .96; } document.getElementById('bissText').textContent = 'Ich habe losgelassen. Mein Mund nicht.'; K.heart(1.3); return true; }
@@ -126,5 +126,14 @@ window.baueGrauen = function (A, G, H) {
 
   // ---------- Handlungstaste ----------
   { const a = G.vorrang; G.vorrang = () => { const q = a?.(); if (q || g || g2 || tot) return q || null; const e = N()?.e; if (!e || !mein(e) || G.fest || A.sz || A.modus !== 'spiel' || N().blick) return null; if (darfBrechen(e)) return ['Vor ' + (L.frau(e.j.k) ? 'ihr' : 'ihm') + ' da sein', () => brechen(e), 'rot']; if (darfLassen(e)) return ['Laufen lassen', () => lassen(e)]; return null; }; }
+  // ---------- Die Toten gehen mit ----------
+  // Einmal in jeder Nacht flüstert in der Halle der letzte Satz eines Toten. Nie zweimal nacheinander derselbe Mensch
+  let warteT = 0;
+  function halle(dt) {
+    const s = S(); if (!s || s.mensch || O().rid !== 'halle' || O().id !== 'welt' || !A.nacht()) { warteT = 0; return; } const l = s.lt; if (!l || l.fluestert === s.tag || G.fest || G.gast || A.sz || A.modus !== 'spiel') return; if ((warteT += dt) < 16) return;
+    const tot = Object.keys(l.p || {}).filter(k => l.p[k].tot && L.name(k) !== k), wahl_ = tot.length > 1 ? tot.filter(k => k !== l.fluesterer) : tot; l.fluestert = s.tag; if (!wahl_.length) return; const k = l.fluesterer = pick(wahl_), t = (SATZ[k] || JEDER).ende, i = l.p[k].gesagt?.ende?.at(-1) ?? 0; K.stille(0); A.stich?.(.25);
+    H.spaeter(1.4, () => { K.whisper(P); A.sag(`${L.name(k)}: „${t[i] || t[0]} …“`, 4.5); }); H.spaeter(6, () => K.stille(1));
+  }
+  { const a = G.schritt; G.schritt = dt => { a(dt); halle(dt); }; }
   return { satz, sagt, stufe, ausAugen, anTuer, haemmert, lassen, brechen, hoffe, freund, ruft, daFreund, gier, tod, schritt, abbruch, SATZ, JEDER, get zu() { return zu; }, get blickt() { return !!(g || g2 || tot); } };
 };
