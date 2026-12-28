@@ -34,7 +34,7 @@ window.baueLeute = function (A, G, H) {
   const freunde = k => fern(k) ? G.fremde.freunde(k).filter(lebt) : (wesen(k)?.freunde || S().neu.filter(l => l.lebt && 'neu' + l.id !== k).slice(0, 2).map(l => 'neu' + l.id)).filter(lebt);
 
   // ---------- Wer geht heute Nacht vor die Tür? ----------
-  const offen = () => { const s = S(); return !!s && !s.mensch && s.q >= 10 && s.f.trinken; };
+  const offen = () => { const s = S(); return !!s && !s.mensch && (s.q >= 10 || s.q === 9 && s.sub > 0) && s.f.trinken; };
   let zaehlt = false; // solange heute() auswählt, darf G.wo nicht wieder hier landen
   function heute() {
     const l = LT(), s = S(); if (l.nacht.tag === s.tag) return l.nacht.wer; zaehlt = true; const kann = [...Object.keys(WER), ...s.neu.map(q => 'neu' + q.id)].filter(k => { const d = daten(k); return d?.lebt && !WER[k]?.nie && !(d.schwach > 0) && !(d.geh > 0) && merk(k).furcht < 72 && !(k === 'ansgar' && s.q < 14) && !G.werben?.trifft(k) && G.wo?.(k) === undefined; }); zaehlt = false;

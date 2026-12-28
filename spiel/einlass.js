@@ -22,7 +22,7 @@ window.baueEinlass = function (A, G, H) {
   // ---------- Vor der Tür ----------
   const nacht = () => S().tag, TB = () => { const s = S(), b = s.tb ||= {}; b.zahl ??= 0; b.warn ??= 0; b.p ||= {}; return b; };
   function werDa(c) { const h = HAUS[c]; return h && h[1].find(k => L.lebt(k) && !G.unterwegs(k) && !(L.daten(k).geh > 0) && !L.merk(k).marke) || null; }
-  const geht = d => !!d && d.art === 'haus' && O().rid === 'dorf' && L.offen() && S().q > 10 && A.nacht() && !!werDa(d.c) && TB().p[d.c] !== nacht();
+  const geht = d => !!d && d.art === 'haus' && O().rid === 'dorf' && L.offen() && S().q > 9 && A.nacht() && !!werDa(d.c) && TB().p[d.c] !== nacht();
   function nah() { if (n || G.fest || A.sz || A.modus !== 'spiel' || !S() || O().rid !== 'dorf' || O().id !== 'welt' || G.pirsch.n?.e?.j.stufe) return null; const d = O().tu.find(t => t.art === 'haus' && Math.hypot(t.x - t.dx * 1.1 - P.x, t.z - t.dz * 1.1 - P.z) < 1.5); return d && geht(d) ? d : null; }
   { const a = G.vorrang; G.vorrang = () => { const g = a?.(); if (g) return g; const d = nah(); if (!d) return null; const q = O().aktion(), std = Array.isArray(q?.[0]) ? q[0] : q; return [['Höflich klopfen', () => beginne(d)], std && !/klopfen/i.test(std[0]) ? std : null]; }; }
 
