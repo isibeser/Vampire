@@ -20,7 +20,7 @@ cd tests && npm install          # einmalig, holt Playwright
 node tuercheck.js                # schneller Test, baut alle Räume
 ```
 
-Danach lesen: `CLAUDE.md` (Regeln), `PROMPT.md` (der große Bauauftrag, daran wird gerade gearbeitet), `wissen/code.md` (Aufbau des Codes), `tests/LIESMICH.md`.
+Danach lesen: `CLAUDE.md` (Regeln), `PROMPT-ANGST.md` (der laufende Bauauftrag), `PROMPT.md` (der große Bauauftrag davor, ganz gebaut), `wissen/code.md` (Aufbau des Codes), `tests/LIESMICH.md`.
 
 Weiteres Wissen: `wissen/bauplan.md` (der ganze Bauplan, zwölf Teile, **enthält alle Auflösungen der Geschichte**), `wissen/wuensche.md` (alle Wünsche und was daraus wurde), `wissen/verlauf.md` (Entscheidungen, Lehren, Schwächen), `werkzeug/LIESMICH.md` (wie Räume und Figuren entstehen), `tests/werkbank/` (schnelle Bildproben).
 
