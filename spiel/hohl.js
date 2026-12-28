@@ -9,7 +9,7 @@ window.baueHohl = function (A, G, H) {
   const zuP = e => Math.atan2(P.x - e.x, P.z - e.z), schwarzM = o => new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: o, depthWrite: false });
 
   // Alles, was die Figur oder das Bild festhält, geht hier wieder los. Läuft bei jedem Raumwechsel.
-  function frei() { if (gehalten) { gehalten = 0; G.fest = false; G.kam = null; G.fov = G.scharf = 0; G.ohneKasimir = false; P.py = 0; cv.neu = 1; } if (dunkel) { dunkel = 0; A.finster(0); } K.dumpf?.(0, .3); P.laehm = 0; if (sturz) { W.scene.remove(sturz); sturz = null; } zug = film = null; G.kasHoch = 0; }
+  function frei() { if (gehalten) { gehalten = 0; G.fest = false; G.kam = null; G.fov = G.scharf = 0; G.ohneKasimir = G.pWeg = false; P.py = 0; cv.neu = 1; } if (dunkel) { dunkel = 0; A.finster(0); } K.dumpf?.(0, .3); P.laehm = 0; if (sturz) { W.scene.remove(sturz); sturz = null; } zug = film = null; G.kasHoch = 0; }
   function halt(allein) { gehalten = 1; G.fest = true; if (allein) G.ohneKasimir = true; }
   const sanft = k => { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); };
 
@@ -65,7 +65,7 @@ window.baueHohl = function (A, G, H) {
   function schattenBauen() { const g = new THREE.Group(); for (const [r, o] of [[1.55, .28], [1.25, .34], [.9, .42]]) { const m = new THREE.Mesh(new THREE.CircleGeometry(r, 26), schwarzM(o)); m.rotation.x = -Math.PI / 2; m.renderOrder = 4; m.position.y = .05 + r * .004; g.add(m); } g.visible = false; O().gr.add(g); return g; }
   function handSchritt(dt) {
     const h = hand; if (!h) return; if (h.key && O().Z.tr[h.key]) { G.kasHoch = 0; h.m && (h.m.visible = h.e ? true : false); if (h.s) h.s.visible = false; if (!h.aus) { h.aus = 1; K.dumpf?.(0, .8); A.sag('Oben wird es still. Es bleibt still.', 4); A.speichern(); } return; }
-    if (!h.m) { h.m = handBauen(); h.m.visible = false; O().gr.add(h.m); h.s = schattenBauen(); }
+    if (!h.m) { h.m = handBauen(); h.m.name = 'greifhand'; h.m.visible = false; O().gr.add(h.m); h.s = schattenBauen(); }
     h.t -= dt; const s = h.s;
     // Drei Vorzeichen: der zweite Schatten, die Fäden heben sich, Kasimir sieht nach oben und sagt nichts mehr
     const droht = ['sucht', 'steht'].includes(h.z) ? 1 : 0; kasA += (droht - kasA) * Math.min(1, dt * 4); G.kasHoch = droht || kasA > .05 ? kasA : 0; for (const m of faeden) m.scale.y = 1 - .6 * kasA;
@@ -77,6 +77,10 @@ window.baueHohl = function (A, G, H) {
     if (h.z === 'hoch') { h.m.position.y += dt * 24; if (h.t <= 0) { h.m.visible = false; h.z = 'ruhe'; h.t = h.lang || (h.key ? 14 : 12); h.lang = 0; if (h.hp <= 0) h.hp = 44; } return; }
     if (h.z === 'traegt') { h.m.position.y += dt * 5.5; P.py = h.m.position.y; if (h.t <= 0) { h.m.visible = false; h.z = 'ruhe'; h.t = 9; frei(); A.dunkel(1.5); K.stille(1); const q = start || O().sicher; P.x = q.x; P.z = q.z; P.ry = q.ry ?? P.ry; P.vx = P.vz = 0; P.schutz = 2; cv.yaw = P.ry + Math.PI; cv.neu = 1; } }
   }
+  // Stirbt sie, während die Hand noch greift, zieht die Hand sich zurück. Im Schlussbild darf nichts davon stehen bleiben
+  function handAb(h) { const l = O().fe, i = h.e ? l.indexOf(h.e) : -1; if (i >= 0) l.splice(i, 1); if (h.e && O().wahl === h.e) O().wahl = null; h.e = null; if (h.s) h.s.visible = false; G.kasHoch = 0; }
+  function handWeg() { const h = hand; hand = null; if (h) { handAb(h); if (h.m) h.m.visible = false; } }
+  function handZurueck() { const h = hand; if (h.z === 'traegt' || h.z === 'hoch') return; if (!h.m?.visible) { if (h.z === 'sucht' || h.z === 'steht') K.stille(1); return handWeg(); } handAb(h); h.z = 'hoch'; h.t = .5; }
   // Danebengegriffen: die Finger stecken im Boden, und man kann zuschlagen
   function offen(h) { h.z = 'offen'; h.t = 2.4; if (!h.key) h.hp = 30; h.e = { art: 'hand', x: h.x, z: h.zz, ry: 0, hp: h.hp, max: 44, dmg: 0, halt_: 1e6, hMax: 1e6, key: h.key, z_: 'offen', t: 9, cd: 9, v: 0, vx: 0, vz: 0, r: .8, ho: 1, knochig: 1, wach: 1, fig: leer() }; O().fe.push(h.e); if (!S().f.handtipp2) { S().f.handtipp2 = 1; A.sag('Sie steckt fest. Jetzt!', 2.5); } }
   function erwischt(h) {
@@ -248,7 +252,7 @@ window.baueHohl = function (A, G, H) {
   function auftrittKam(e) {
     const x = mutter.g.position.x, z0 = mutter.g.position.z, px = P.x, pz = P.z;
     G.scharf = 14; G.kam = cam => { const q = e.dauer - e.t, k = e.kurz ? 2 : q < 3.9 ? 0 : q < 6.6 ? 1 : 2, w = (cv.shake || 0) * .1; G.fov = [31, 34, 44][k];
-      if (k === 0) { const u = q / 3.9; cam.position.set(px + .62, 1.25, Math.min(pz + 4.4, O().Zz(12.6)) - .5 * u); cam.lookAt(lerp(px, x, .8) + .1, 2.9 + .4 * u, z0 + 2); }
+      if (k === 0) { const u = q / 3.9; cam.position.set(px + (cam.aspect < 1 ? .62 : 1.45), 1.25, Math.min(pz + 4.4, O().Zz(12.6)) - .5 * u); cam.lookAt(lerp(px, x, .8) + .1, 2.9 + .4 * u, z0 + 2); }
       else if (k === 1) { const u = (q - 3.9) / 2.7; cam.position.set(x + .15, 4.3, z0 + 9.6 - 1.2 * u); cam.lookAt(x, 4.55, z0); }
       else { cam.position.set(x - 1.5 + rnd(-w, w), 1.2 + rnd(-w, w), z0 + 9.2); cam.lookAt(x, 3.9, z0); } };
   }
@@ -286,24 +290,24 @@ window.baueHohl = function (A, G, H) {
   }
   // Was übrig bleibt, wenn sie aufmacht. Eine Frage: „Ist er weg?“
   function ende() {
-    frei(); hand = null; halt(1); A.dunkel(1.2); K.stille(.3); const s = S(), e = O(), x = e.X(7), z = e.Zz(3) + .95, m = mutter; let f = null, T = 0;
+    frei(); handWeg(); for (const q of risse) { q.t = -10; q.w.visible = q.s.visible = false; } halt(1); A.dunkel(1.2); K.stille(.3); const s = S(), e = O(), x = e.X(7), z = e.Zz(3) + .95, m = mutter; let f = null, T = 0;
     spaeter(.45, () => {
-      if (raum !== 'herz') return frei(); P.x = x - .1; P.z = z + 2.15; P.ry = Math.PI; P.vx = P.vz = 0; P.fig.los(); m.zu = 1; m.hz.visible = false;
+      if (raum !== 'herz') return frei(); P.x = x - .1; P.z = z + 2.15; P.ry = Math.PI; P.vx = P.vz = 0; P.fig.los(); P.fig.kampf = P.fig.kampfZ = 0; e.wahl = null; for (const q of e.tropf) { q.x = P.x; q.z = P.z; } m.zu = 1; m.hz.visible = false;
       // In der Höhle brennt noch ihr Licht. Davor steht sie, sehr klein
       const loch = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.ShaderMaterial({ fog: false, uniforms: { hell: { value: 1 } }, vertexShader: 'varying vec2 u;void main(){u=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u;uniform float hell;' + RAUSCH + `void main(){vec2 p=u*vec2(1.05,1.25)+vec2(-.10,.34);float f=r(vec3(u*vec2(5.,2.2),1.))*.6+r(vec3(u*vec2(14.,4.),4.))*.4,l=length(p)+.22*(f-.5);vec3 c=mix(vec3(.50,.19,.05),vec3(.085,.022,.006),smoothstep(.02,.50,l));c=mix(c,vec3(.006,.002,.001),smoothstep(.36,.92,l));c*=hell;gl_FragColor=vec4(c*(.65+.7*f),1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
       }` })); loch.scale.set(1.12, 1.42, 1); loch.position.set(x, 1.22, z - .30); e.gr.add(loch);
       const rand = WB(n => { for (let k = 0; k < 4; k++) { const w = []; for (let i = 0; i <= 16; i++) { const a = -2.5 + i / 16 * 5.0, r = 1 + .05 * Math.sin(a * 5 + k * 2) + .07 * k; w.push([Math.sin(a) * 1.16 * r, 1.22 + Math.cos(a) * 1.46 * r, .12 * Math.sin(a * 3 + k * 2.1) - .05 * k]); } n.rohr(w, u => .11 + .05 * Math.sin(u * 9 + k), 50, 8, [.8 - .1 * k, .66 - .09 * k, .56 - .08 * k]); } }); rand.position.set(x, 0, z - .22); e.gr.add(rand);
-      m.hoehle = loch.material.uniforms.hell; const li = e.lampe(x + 1.0, 2.2, z + 1.5, 0xffb478, 0, 6); li.wichtig = 9; m.licht = li;
+      m.hoehle = loch.material.uniforms.hell; const li = e.lampe(x + .85, 1.75, z + .85, 0xffb478, 0, 5); li.wichtig = 9; m.licht = li;
       f = W.neu('hedwig'); f.g.position.set(x, 0, z); f.g.scale.multiplyScalar(.74); W.tinte(f.g); e.gr.add(f.g); f.spiel?.('beten');
       // Über die Schulter, ganz langsam näher, während die Hände aufgehen
       kamera({ p: () => { T += .016; const u = sanft(T / 5); return [x + .85 - .2 * u, 1.62 - .1 * u, z + 4.1 - .9 * u]; }, z: () => [x + .1, .98, z], f: 40, scharf: 3 });
-      spaeter(1.1, () => { m.zu = 0; K.creak(P); K.holz(); film = dt => { li.int = Math.min(1.2 * m.kr, li.int + dt * .8 * m.kr); }; }); spaeter(2.6, () => K.hauch(P)); spaeter(3.4, reden);
+      spaeter(1.1, () => { m.zu = 0; K.creak(P); K.holz(); film = dt => { li.int = Math.min(0.62 * m.kr, li.int + dt * .45 * m.kr); }; }); spaeter(2.6, () => K.hauch(P)); spaeter(3.4, reden);
     });
-    const HE = t => ({ w: 'Hedwig', an: { x, z, fig: f, ry: 0, liegt: 0 }, t }), nah = () => kamera({ p: () => [x + .42, 1.12, z + 1.45], z: () => [x - .02, 1.0, z], f: 36, atem: .004, scharf: true });
+    const HE = t => ({ w: 'Hedwig', an: { x, z, fig: f, ry: 0, liegt: 0 }, t }), nah = () => { G.pWeg = true; kamera({ p: () => [x + .42, 1.12, z + 1.45], z: () => [x - .02, 1.0, z], f: 36, atem: .004, scharf: true }); };
     // Sie wird zu Laub. Die Kamera bleibt stehen, bis das letzte Blatt liegt
-    const laub = weiter => { kamera({ p: () => [x + .7, 1.35, z + 3.0], z: () => [x, .85, z], f: 40, scharf: 3 }); K.stille(0); spaeter(1.0, () => { f.g.parent?.remove(f.g); blaetter(e.gr, x, z); K.hauch(P); K.blatt?.(); for (let k = 1; k <= 24; k++) spaeter(.9 + k * .06, () => { const v = 1 - k / 24; m.hoehle.value = v * v; m.licht.int = 1.2 * m.kr * (.25 + .75 * v); }); }); spaeter(4.4, () => { K.stille(1); weiter(); }); };
+    const laub = weiter => { kamera({ p: () => [x + .7, 1.35, z + 3.0], z: () => [x, .85, z], f: 40, scharf: 3 }); K.stille(0); spaeter(1.0, () => { f.g.parent?.remove(f.g); blaetter(e.gr, x, z); K.hauch(P); K.blatt?.(); for (let k = 1; k <= 24; k++) spaeter(.9 + k * .06, () => { const v = 1 - k / 24; m.hoehle.value = v * v; m.licht.int = 0.62 * m.kr * (.25 + .75 * v); }); }); spaeter(4.4, () => { K.stille(1); weiter(); }); };
     const danach = mehr => { s.f.hedwig = mehr ? 2 : 1; s.f.kraeuter = 1; s.phiolen = (s.phiolen || 0) + 2; fundBlatt('Ein ganzes Herz', `<p>Du hast jetzt ein Herz mehr.</p><p><b>Hedwigs Kräuterbuch:</b> Neben jeder Pflanze steht, gegen wen sie hilft. Bei der letzten steht: „Gegen Höflichkeit wächst nichts.“ Zwischen den Seiten stecken zwei Phiolen. Jede rettet dich einmal, wenn du fällst.</p>${mehr ? '<p><b>Herzholz:</b> Es sitzt jetzt im Griff deiner Klinge. Sie schneidet tiefer.</p>' : ''}<p class="sub">Hinter dir fällt Licht durch einen Spalt. Vorher war da keiner.</p>`, () => { kamera(); frei(); cv.yaw = P.ry; A.speichern(); }); };
     function reden() { nah(); szene([HE('Ist er weg?')], () => wahl('„Ist er weg?“', 'Hedwig sitzt seit 1612 hinter dieser Tür.', [['„Ja. Er ist weg.“', 'Das ist gelogen. Es ist freundlich.'], ['„Noch nicht. Ich gehe zu ihm.“', 'Das ist die Wahrheit.']], k => k ? szene([du('Noch nicht. Ich gehe zu ihm.'), HE('Dann klopf nicht an.'), ged('Sie legt mir ein Stück Holz in die Hand. Es ist warm.')], () => laub(() => { s.f.herzholz = 1; danach(1); }), { mono: 1 }) : szene([du('Ja. Er ist weg.'), HE('Dann kann ich ja nach Hause.')], () => laub(() => { mk(4); danach(0); }), { mono: 1 }))); }
   }
@@ -321,7 +325,7 @@ window.baueHohl = function (A, G, H) {
     t += dt; if (O().id === 'welt') return lichtung(dt); if (O().id !== 'baum') return; film?.(dt); zugSchritt(dt); klopfen(dt); if (himmelU) { himmelU.t.value = t; if (himmelU.nebel) himmelU.nebel.value = t; }
     if (raum === 'krone' && t > 7 && klopfN > 1 && !S().f.klopfAus && !A.sz && !gehalten) { S().f.klopfAus = 1; A.denkt('Es klopft nicht mehr. Seit wann nicht?', 4); }
     if (!start) start = { x: P.x, z: P.z, ry: P.ry }; if (P.laehm > 0) P.laehm = Math.max(0, P.laehm - dt); for (const m of faeden) { m.rotation.x = Math.sin(t * .6 + m.userData.a) * .05; m.rotation.z = Math.cos(t * .47 + m.userData.a) * .05; }
-    handSchritt(dt); if (O().raum?.krone) kroneSchritt(dt); if (mutter) { rissSchritt(dt); mutterBild(dt); }
+    if (hand && mutter?.e?.z_ === 'tot') handZurueck(); handSchritt(dt); if (O().raum?.krone) kroneSchritt(dt); if (mutter) { rissSchritt(dt); mutterBild(dt); }
     if (O().raum?.starrer && !O().geloest && O().zuT && starrerRuhe()) O().zuT = 0;
   }
   // Der Baum im Wald, von außen
