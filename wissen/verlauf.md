@@ -47,6 +47,9 @@ Was man nicht aus dem Code lesen kann.
 - **Ein Spiegelbild braucht keinen Spiegel.** Die Kamera steht dort, wo das Wasser wäre, und sieht zurück. Der Held ist ausgeblendet, ein runder Rahmen darüber, fertig. Kostet nichts und wirkt stärker als ein echter Spiegel.
 - **Das Titelbild bremst das Laden.** Ohne schnelle Grafik dauerte es 48 Sekunden, bis alle Figuren da waren, mit angehaltenem Titelbild 4,5. Seit Fassung 28 macht `lauf()` in `spiel.js` beim Laden nach jedem zähen Bild eine Pause, und alle Tests halten das Bild sofort an (`p.geladen()` in `tests/umgebung.js`).
 - **Im Großbild stört der eigene Mantel.** Steht die Kamera zwischen Held und Gegenüber, muss der Held ausgeblendet sein (`ich: 1`).
+- **Eine Folter, die immer dasselbe Ergebnis hat, ist eine Belohnung.** Der erste Schmerz sagte wegen einer geraden Nummer immer die Wahrheit. Erst der Test mit zwölf neuen Spielen zeigte es. Seit Fassung 29 ist die erste Antwort immer falsch und danach jede zweite, ohne dass man es merkt.
+- **Wer schleichen soll, braucht einen Platz zum Zusehen.** Am Einstieg in den Glockenturm lief nach 17 Sekunden eine Laterne vorbei. Wer stehen blieb, um die Wege zu lernen, wurde bestraft. Jetzt ist das Schallloch sicher.
+- **Sitzt jemand in der Halle, sitzt er vor einer hohen Lehne.** Kam der Spieler von hinten, zeigte das Großbild nur Holz. `auf(e)` in `glocke.js` lässt aufstehen und stellt den Spieler nach vorn.
 
 ## Bekannte Schwächen
 

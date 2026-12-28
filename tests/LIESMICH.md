@@ -8,7 +8,7 @@ Ergebnisse landen in `ausgabe/`.
 
 | Befehl | Was er prüft | Dauer |
 | --- | --- | --- |
-| `node tuercheck.js` | Baut alle 76 Räume und meldet Türen, vor denen etwas steht | Sekunden |
+| `node tuercheck.js` | Baut alle 79 Räume und meldet Türen, vor denen etwas steht | Sekunden |
 | `node einstellungstest.js [android iphone computer]` | Einstellungen und Vollbild auf drei nachgestellten Geräten, mit Bildern | 1 Minute |
 | `node speichertest.js` | Speichern, Laden, drei Plätze, Code für ein anderes Gerät | unter 1 Minute |
 | `node alte-staende.js [2 3 5 …]` | Lädt 17 Stände aus Version 5. Wartet je Stand auf alle Figuren, darum am besten auf drei gleichzeitige Läufe verteilen | bis 10 Minuten |
@@ -22,6 +22,7 @@ Ergebnisse landen in `ausgabe/`.
 | `node jagdtest.js 12 [hoch]` | Jagt zwölfmal hintereinander im nächtlichen Dorf mit vier Launen. Meldet `HÄNGT`, `ZU LANG` und Fehler |
 | `node mustertest.js [datei.json]` | Was das Dorf glaubt: fünf Spielweisen über zehn Nächte ergeben fünf verschiedene Lieder. Dazu Lied, Karte, alle Antworten an Henrike Vogt, Verfolgung in allen Stufen, Falle, alte Stände | 1 Minute |
 | `node werbetest.js [weg\|ende\|folgen]` | Nähe: sieben Menschen von Blick bis Vertrauen, einmal klug und einmal arglos (muss hereinfallen), jede Absicht mit jeder Antwort, Tanz, Befehl, Versetzen, Eifersucht, Zeitung, Gefährte, alte Stände, Textlängen. Die drei Teile können gleichzeitig laufen | je 1 Minute |
+| `node kerkertest.js [raetsel\|fort\|rueck]` | Hinter Gittern: 400 Fälle auf Eindeutigkeit, zwei Spielweisen im Verhör, alle Mittel und Schicksale, Zuschlagen an fünf Orten, Geheimnisse, drei Nächte, Glockenturm auf drei Wegen, Tausch, alle vier Arten der Rückkehr, Überfall, alte Stände | 1 Minute |
 | `node anfangstest.js /tmp/seite [390 760]` | Spielt den Anfang im gebauten Ordner (`python3 web/seite.py /tmp/seite`) mit echten Fingern: Fenster, Tür, hinaus ins Dorf. Bilder in `ausgabe/` ansehen | 1 bis 2 Minuten |
 | `node tuerbilder.js /tmp/seite [390 760]` | Geht durch jede Tür der Welt und meldet schwarze Bilder. Hochkant und quer laufen lassen | 1 bis 2 Minuten |
 | `node kampfprobe.js "knecht;ghul,ghul" 3 .7` | Kampf gegen einzelne Gegner: Gruppen, Läufe, Können von 0 bis 1 | Sekunden |

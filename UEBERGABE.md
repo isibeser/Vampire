@@ -88,6 +88,7 @@ Auf der Titelseite gibt es Knöpfe für Kostproben (`probe` bis `probe9`), die d
 | leute.js, beute.js, fenster.js | „Du bist das Monster“: nächtliche Jagd in Rabenfurt | `S.lt`, `S.mu.taten` |
 | muster.js, moritat.js, fahndung.js, ermittlerin.js | „Was das Dorf glaubt“: Erklärung, Lied, Häscher, Henrike Vogt | `S.mu`, `S.fa` |
 | puls.js, werbetexte.js, werben.js | „Nähe“: Umwerben, Puls, Tanz, Verrat, Gefährten | `S.wb` |
+| kerker.js, kerkertexte.js, glocke.js | „Hinter Gittern“: Verhör, Tafel, Geheimnisse, Glockenturm, Rückkehr | `S.ke`, `d.weiss`, `d.zur` |
 | letzte.js, knochen.js | gefilmte Enden von Küster und Grubenmutter, der Bau der Grubenmutter | |
 
 Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false` setzen, sonst hängt das Spiel. Abläufe immer mit `spaeter(sekunden, f)` oder `folge(...)`, nie mit `setTimeout`.
@@ -105,6 +106,24 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
   - Hochkant stehen Gedanke und Hinweis untereinander (`msgPlatz`).
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
+
+### Neu in Fassung 29
+
+„Hinter Gittern“: Ab Aufgabe 10 öffnet Kasimir die Klappe in der Halle. Darunter liegt ein Kerker, und bald sitzt auch einer der Eigenen hinter fremden Gittern. Keine Aufgabe der Hauptgeschichte hängt daran.
+
+- `spiel/kerker.js` (`G.kerker`, `S.ke`), Texte in `spiel/kerkertexte.js`. Drei neue gebackene Räume: `kerker`, `glockefuss`, `glockestube`.
+- **Das Verhör ist ein Rätsel.** Der Orden plant alle paar Nächte etwas, an einem von fünf Orten und zu einer von fünf Stunden. Jeder Gefangene weiß Teile davon, lügt anders und hat eine eigene Angst. Aussagen landen als Karten auf der Tafel mit Karte und Uhr. Zwei Karten, die sich widersprechen, kann man vorhalten. Jeder Fall ist eindeutig lösbar (400 Fälle gerechnet).
+- **Schmerz bringt immer eine Antwort, aber in der Hälfte der Fälle die, die man hören will.** Beim allerersten Mal ist sie immer falsch. Man sieht dabei nichts: Tür zu, Kerze flackert, Schnitt.
+- **Gefangene holen:** im Wald auflauern, taumeln lassen, „Fesseln“. Danach vier Heimwege. Wer im Dorf im Hinterhalt „Mitnehmen“ wählt (`beute.js`), bringt auch Dorfleute hinunter.
+- **Zuschlagen** (`zuschlagen(ort, stunde)`): richtig, falscher Ort oder falsche Stunde, jeweils mit eigener Szene an fünf Orten.
+- `spiel/glocke.js` (`G.glocke`, `S.ke.weg`, `d.weiss`, `d.zur`): **Geheimnisse.** Man kann einem Vampir eines von fünf anvertrauen: wovor man sich fürchtet, wer die anderen sind, das zweite Tor, den Sarg, oder etwas Falsches. Er wird treuer und hilft damit.
+- **Wer etwas weiß, wird irgendwann geholt** (Orden, Aurel oder Henrike Vogt). In der Halle stehen dann drei Kerzen. Jede Nacht geht eine aus, und man hört durch das Blutband, wie die eigenen Worte wiederholt werden, Wort für Wort. Jedes verratene Geheimnis hat eine Folge.
+- **Zurückholen:** Glockenturm leise (Klöppel zuerst festbinden), laut (alle neun Sekunden schlägt die Glocke, hinter Säulen ist man sicher) oder verkleidet (Losung aus dem Verhör), Tausch auf der Brücke, Abendessen bei Aurel, ein Geständnis bei Henrike Vogt, eine vorbereitete Falle, oder das Band zuziehen.
+- **Wer zurückkommt, ist nicht derselbe:** dankbar, gebrochen, voll Hass oder umgedreht. Drei kleine Zeichen in drei Nächten verraten, was es ist. Umgedrehte zeigen in der vierten Nacht den Sarg.
+- Spiegelzelle: Aurels Bote als Dauergast, der ausbrechen kann, und der Ort, an dem Umgedrehte in zwei Nächten wieder zu sich kommen.
+- Bilder im Großformat bleiben jetzt auch bei Gedanken scharf (`G.kam.an` in `spiel.js`).
+- Neuer Test: `node tests/kerkertest.js [raetsel|fort|rueck]`.
+- Bewusst später: zwei Bauwege für den Kerker (Plan aus 24).
 
 ### Neu in Fassung 28
 

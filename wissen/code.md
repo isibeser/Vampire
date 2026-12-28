@@ -35,6 +35,7 @@
 | `leute.js`, `beute.js`, `fenster.js` | Nächtliche Jagd, siehe eigener Abschnitt unten |
 | `muster.js`, `moritat.js`, `fahndung.js`, `ermittlerin.js` | Was das Dorf glaubt, siehe eigener Abschnitt unten |
 | `puls.js`, `werbetexte.js`, `werben.js` | Nähe, siehe eigener Abschnitt unten |
+| `kerkertexte.js`, `kerker.js`, `glocke.js` | Hinter Gittern, siehe eigener Abschnitt unten |
 | `letzte.js` | Gefilmte Enden der ersten zwei Bosse (`LW.kuester`, `LW.spinne`), gerufen aus `G.bossTot(art, wer)` |
 | `knochen.js` | Die Grubenmutter: Schädelkopf, Gelenkbeine, Panzer zum Aufklappen, Haltung `leer` |
 | `burg.js` | Gebäude, Diener, Aufgaben, Eroberungen, Schlachten |
@@ -124,6 +125,15 @@ Vier Dateien, die alles verbinden: Eine Tat ändert das Blut, das Blut ändert d
 - `fenster.js` lädt den echten Raum des Hauses und stellt Fensterkreuz und Glas (`G.ersteNacht.glas`) vor die Kamera. Haus und Fensterspalte stehen in `HAUS`.
 - Figur mit Fackel: Typ mit `!` davor, zum Beispiel `person('!hanne', …)`.
 - Text sofort statt der Reihe nach: `A.sofort(text, sekunden)`.
+
+**Hinter Gittern: `kerkertexte.js`, `kerker.js`, `glocke.js`**
+
+- `S.ke = { auf, st, z, fall, karten, strich, siege, wort, rock, losung, haupt, weg, raub, heilt, luege, post, … }`. `z` sind die Gefangenen mit Zelle `c` (0 bis 2, die Spiegelzelle ist 3), Willen, Angst und Vertrauen. `weg` ist der eigene Vampir in Gefangenschaft, er steht so lange nicht in `S.diener`.
+- Ein Fall ist `{ art, ort, zeit, o, z, bis }`. `o` und `z` sind die Merkmale, die zusammen genau einen Ort und eine Stunde übrig lassen. Neuer Ort: Eintrag in `KERKERTEXTE.ORT` mit allen Merkmalen, danach `kerkertest.js raetsel` laufen lassen, er rechnet die Eindeutigkeit nach.
+- `buehne(ort, bau)` lädt einen vorhandenen Außenraum als Schauplatz. `gesicht(e, {a, w, d})` filmt ein Gesicht: `a` ist die Blickrichtung, `w` der Winkel daneben, `d` der Abstand. Danach zeigt `G.kam.an` auf die Figur, damit die Schärfe dort bleibt.
+- In `glocke.js` beginnt jede Reise mit `hin(raum, platz, los)`. `los.bau` stellt den Raum zu, solange er schwarz ist, `los` läuft danach. Zurück geht es immer mit `zurueck(f)`. `nah(e)` filmt mit warmem Licht, `ruhig()` räumt Kamera, Licht und `G.fest` auf.
+- `heim(g, art)` bringt jemanden zurück und setzt `d.zur = { art, n, … }`. `abendZur()` zählt die Nächte, `ZEICHEN` enthält die kleinen Hinweise.
+- `deckel(x, z)` baut die Sicht aus dem Sarg weit über dem Raum auf und gibt die Funktion zurück, die sie wieder abräumt.
 
 **Nähe: `puls.js`, `werbetexte.js`, `werben.js`**
 
