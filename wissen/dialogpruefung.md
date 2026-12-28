@@ -9,10 +9,12 @@ Hilfe: `node tests/satzliste.js` zählt und meldet Formfehler, `node tests/satzl
 | `einlass` | An der Haustür | neu | ja, Fassung 32 |
 | `dornhag` | Die Nacht: drei ruhige Begegnungen (Lene, Hinnerk, Vroni) | neu | ja, Fassung 33 |
 | `dornhag` | Fest, Jorinde, Heimweg | bleibt | gelesen |
-| `dornhag` | Raban danach (`rabanRede`) | kürzen | offen |
+| `dornhag` | Raban danach (`rabanRede`) | kürzen | ja, Fassung 33 |
 | `mahl` | Glocke, Tür, Urteil: Witze an den ernsten Stellen durch Beobachtungen ersetzt | kürzen | ja, Fassung 33 |
 | `krieg` | Angriff, Brief, Niederlage | kürzen | ja, Fassung 33 |
 | `geschichte` | Der Überfall und seine drei Niederlagen (Schrank, Sofa, Tisch sind weg) | neu | ja, Fassung 33 |
-| `finale`, `letzte` | Kasimirs Zwischenrufe | kürzen | zwei Zeilen, Rest offen |
-| `rudel`, `reich`, `burg`, `besuch`, `jaegerin`, `turm` | alle | | offen |
-| Rang 9 bis 12 aus Kapitel 5.4 | alle | | offen |
+| `finale`, `letzte` | Kasimirs Zwischenrufe | kürzen | ja, Fassung 33 |
+| `rudel`, `reich`, `burg`, `besuch`, `turm` | Kasimirs Zwischenrufe, Niederlagen, Ereignisse | kürzen | ja, Fassung 33 |
+| `jaegerin`, `stimmen`, `moritat`, `ermittlerin`, `wahrheit`, `verwandlung`, `erwachen`, `rueckblick`, `erinnerung`, `kerkertexte`, `werbetexte` | alle | bleibt | gelesen |
+| `texte`, `muster`, `fahndung`, `wege`, `brut`, `fremde`, `kerker`, `glocke`, `werben`, `rabenfurt`, `geschichte`, `spiel`, `schreine`, `hohl`, `pfade`, `uhr`, `fenster` | einzelne Zeilen | neu | ja, Fassung 33 |
+| `musse`, `theater`, Tauschkette | heiter | bleibt | gelesen |

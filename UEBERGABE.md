@@ -108,9 +108,12 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
 
-### In Arbeit: Fassung 33 (Schritt D, jedes Wort)
+### Neu in Fassung 33 (Schritt D, jedes Wort; gebaut, wartet auf Isis Ja für `main`)
 
 - Dornhag: drei ruhige Begegnungen in der Nacht (`TREFF` in `dornhag.js`, gemerkt in `S.dh.treff`). Test: `tests/szenen/dornhag_treff.js` mit `dornhag_kopf.js` davor.
+- Alle Spieldateien mit Texten gelesen, rund 140 Zeilen neu. Vor allem Kasimirs Witze, die eine düstere Szene brachen, und Gedanken und Gerede im Dorf. Bewusst heiter blieben Stirnkarte im Krug, Wandertheater und Tauschkette (Luft zwischen den Schrecken).
+- `nachttest.js pfade`: Der Test maß das Blut erst nach zehn Sekunden Heilung und schlug zufällig fehl. Er misst jetzt sofort.
+- Einzelszenen `reich_saal`, `rudel_runa`, `turm_elf`, `finale_*`: Die Testskripte selbst sind veraltet (gleiche Meldung schon bei Fassung 32).
 - Witze an ernsten Stellen gestrichen in `mahl`, `krieg`, `geschichte` (Überfall). Liste: `wissen/dialogpruefung.md`, Hilfe: `node tests/satzliste.js`.
 
 ### Neu in Fassung 32 (gebaut, wartet auf Isis Ja für `main`, Stand 01b6266)
