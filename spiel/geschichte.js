@@ -92,13 +92,28 @@ window.baueGeschichte = function (A) {
   // Fußspuren von der Haustür zum Friedhof
   function spuren() { const r = O().rid; if (S().q !== 3 || !S().f.leer) return; const w = { dorf: [[3, 15], [5.5, 15.2], [5.4, 11], [5.2, 6.2], [9, 6], [13, 5.8], [13.1, 3], [13, 0]], friedhof: [[11, 15], [11.1, 12], [10.9, 8], [11.1, 5.6], [11, 4.2]] }[r]; if (!w) return; const g = W.spur(w.map(([i, j]) => pos(i, j))); g.visible = true; W.scene.remove(g); O().gr.add(g); if (r === 'dorf') spaeter(1.2, () => { denkt('Barfüßig. Sie ist nicht gerannt. Sie ist spaziert.', 3.4); }); if (r === 'friedhof') { m.fremd = fig('fremder', 11, 3.4, { ry: 0 }); m.fremd.z -= .8; m.fremd.blick = P; } }
 
+  // Zwei alte Punkte an ihrem Hals: dort, wo ein Strahl von vorn die Haut trifft. Sie hängen am Kopf und gehen mit
+  function narbe(e) {
+    const haut = e.fig.modell?.teile[0], kn = e.fig.kn[4]; if (!haut || e.fig.narbe) return; e.fig.narbe = 1; O().gr.updateMatrixWorld(true); const [x, y, z] = teil(e.fig, 4), a = e.ry + .62, von = new THREE.Vector3(x + Math.sin(a) * .5, y - .115, z + Math.cos(a) * .5), ray = new THREE.Raycaster(), ma = new THREE.MeshBasicMaterial({ color: 0x3c1012 });
+    for (const s of [-1, 1]) { const o = von.clone().add(new THREE.Vector3(0, s * .013, 0)), d = new THREE.Vector3(x, y - .115 + s * .013, z).sub(o).normalize(); ray.set(o, d); haut.computeBoundingSphere?.(); const t = ray.intersectObject(haut, false)[0]; if (!t) continue; const q = new THREE.Mesh(new THREE.SphereGeometry(.0025, 10, 8), ma); q.position.copy(t.point); O().gr.add(q); kn.attach(q); }
+  }
   // In der Gruft: Er zwingt dich, sein Blut zu trinken, und tötet dich
+  // Der Spieler sieht ihn, bevor der Held ihn sieht: erst scharf auf Mira, dann auf den Umriss hinter dem Helden
   function inGruft() {
-    const s = S(); A.schwarz(1.6); O().starte('gruft', 'treppe', [4, 5, Math.PI]); G.fest = true; K.stille(0); m.mira = fig('frauleer', 4, 2, { ry: 0 }); m.mira.fig.spiel('hypnose'); m.fremd = null;
-    spaeter(.7, () => szene([du('Mira. Wir gehen nach Hause.'), ged('Sie sieht durch mich hindurch. An ihrem Hals sind zwei kleine Punkte. Sie sehen alt aus.', () => { G.hinweis('narbe', 1); })], () => {
-      m.fremd = fig('fremder', 5, 6, { ry: Math.PI }); const f = m.fremd; f.blick = P; K.hauch(P); cv.yaw = Math.PI;
-      szene([F('Sie sind uns gefolgt. Barfuß, im Regen. Das tun sie sonst nie.', () => f.fig.spiel('geste1')), ...(s.f.antwort ? [F({ a: 'Sie wollten wissen, wer ich bin. Jetzt sehen Sie es.', b: 'Sie wollten, dass ich gehe. Und nun kommen Sie zu mir.', c: 'So still waren Sie vorhin. Ich habe Sie trotzdem gehört.' }[s.f.antwort])] : [])], () => wahl('Der Fremde', 'Er steht zwischen dir und dem Ausgang. Du hast keine Schritte gehört.', [['„Lassen Sie sie gehen. Nehmen Sie mich.“'], ['„Ich bringe Sie um.“'], ['„Mira, lauf!“']], k => { s.f.wahl = 'abc'[k]; if (k !== 1) mk(5); szene([[F('Wie rührend. Hundert Jahre, und zum ersten Mal bin ich neugierig.')], [F('Womit? Mit einem Schraubenzieher? Behalten Sie den Zorn. Sie werden viel Zeit dafür haben.')], [F('Sie hört Sie nicht. Noch nicht.')]][k], griff); }));
-    }));
+    const s = S(); A.schwarz(1.6); O().starte('gruft', 'treppe', [4, 5, Math.PI]); G.fest = true; K.stille(0); const e = m.mira = fig('frauleer', 4, 2.4, { ry: 0 }); e.fig.spiel('hypnose'); m.fremd = null;
+    const licht = O().lampe(e.x + .9, 2.2, e.z + 1.0, 0x9dbbe6, 15, 4.5), hinten = O().lampe(P.x + .3, 1.9, P.z + 4.2, 0x9dbbe6, 0, 6); licht.wichtig = 9; hinten.wichtig = 8; A.lichtNeu(); const hoch = innerHeight > innerWidth ? 1.12 : 1;
+    geladen(() => {
+      P.ry = Math.PI; kamera({ p: () => [P.x + .52, 1.62, P.z + 1.15], z: () => [e.x - .02, 1.36, e.z], f: 34 * hoch, atem: .005 });
+      spaeter(.9, () => szene([du('Mira. Wir gehen nach Hause.'), ged('Sie sieht durch mich hindurch.', () => kamera({ p: () => [e.x + .16, 1.50, e.z + .95], z: () => teil(e.fig, 4, 0, -.02, 0), f: 26 * hoch, atem: .003, scharf: true })), ged('Zwei kleine Punkte am Hals. Sie sehen alt aus.', () => { G.hinweis('narbe', 1); narbe(e); kamera({ p: () => [e.x + .52, 1.50, e.z + .62], z: () => teil(e.fig, 4, .02, -.15, .02), f: 17 * hoch, atem: .002, weich: 1.6, scharf: true }); })], () => {
+        const f = m.fremd = fig('fremder', 4, 5, { ry: Math.PI, geist: 1 }); f.blick = null; f.x = P.x + .62; f.z = P.z + 2.5; W.sk.miene(f.fig, { laecheln: .5 }); licht.int = 5; hinten.int = 26; let sch = .9;
+        kamera({ p: () => [P.x + .20, 1.56, P.z - 1.05], z: () => [P.x + .24, 1.52, P.z], f: 38 * hoch, atem: .003, scharf: .95 });
+        // Die Schärfe wandert vom Gesicht des Helden nach hinten
+        folge([1.3, () => { K.thud(f); K.traube(55, 4, .3); kamera({ p: () => [P.x + .20, 1.56, P.z - 1.05], z: () => [P.x + .27, 1.54, P.z], f: 36 * hoch, atem: .003, scharf: 3.55 }); }], [1.5, () => {
+          P.ry = Math.atan2(f.x - P.x, f.z - P.z); K.hauch(P); A.ruettel(.2); licht.int = 0; hinten.int = 9; hinten.x = f.x - .9; hinten.z = f.z - 1.1; hinten.y = 1.9; A.lichtNeu(); const an = () => kamera({ p: () => [f.x - .20, 1.34, f.z - 1.02], z: () => teil(f.fig, 4, 0, hoch > 1 ? -.02 : -.08, 0), f: 30 * hoch, atem: .003, scharf: true }); an(); cv.yaw = Math.PI;
+          szene([F('Sie sind uns gefolgt. Barfuß, im Regen.'), ...(s.f.antwort ? [F({ a: 'Sie wollten wissen, wer ich bin. Jetzt sehen Sie es.', b: 'Sie wollten, dass ich gehe. Und nun kommen Sie zu mir.', c: 'So still waren Sie vorhin. Ich habe Sie trotzdem gehört.' }[s.f.antwort])] : [])], () => wahl('Der Fremde', 'Er steht zwischen dir und dem Ausgang. Du hast keine Schritte gehört.', [['„Lassen Sie sie gehen. Nehmen Sie mich.“'], ['„Ich bringe Sie um.“'], ['„Mira, lauf!“']], k => { s.f.wahl = 'abc'[k]; if (k !== 1) mk(5); W.sk.miene(f.fig, { laecheln: 1.1 }); szene([[F('Wie rührend. Hundert Jahre, und zum ersten Mal bin ich neugierig.')], [F('Womit? Mit einem Schraubenzieher? Behalten Sie den Zorn. Sie werden viel Zeit dafür haben.')], [F('Sie hört Sie nicht. Noch nicht.')]][k], () => { for (const l of [licht, hinten]) { l.int = l.wichtig = 0; l.aus = 1; } A.lichtNeu(); griff(); }); }));
+        }]);
+      }));
+    });
   }
   // Ort eines Körperteils in der Welt: 4 Kopf, 7 rechte Hand
   const vK = new THREE.Vector3(), teil = (fig, k = 4, dx = 0, dy = 0, dz = 0) => { vK.setFromMatrixPosition(fig.kn[k].matrixWorld); return [vK.x + dx, vK.y + dy, vK.z + dz]; };
