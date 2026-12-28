@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
+if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
 // Alle Orte als Karten. Ein Zeichen ist ein Feld von 2,2 Metern.
 // Feste Zeichen innen: # Wand, . Boden, o Abgrund, G Gitter (nur Nebel kommt durch), i unsichtbarer Weg.
 // Feste Zeichen draußen: # Wald oder Fels, . Wiese, , Weg, : Pflaster, ~ Wasser (mit Frost begehbar), H Gebäude, F Fels, M Mauer, Z Zaun, T Tanne, t toter Baum, " Gestrüpp, * Dornen (brennen), g Grab, L Laterne, f Fass, b Bank, K Wegkreuz.
@@ -156,6 +156,40 @@ window.KARTEN = {
         '#k...........k#',
         '###############'],
         o: { T: ['thron'], B: ['regal'], S: ['ruhe'], D: ['dach'] } },
+      // Unter der Halle: vier Zellen, ein Tisch, eine Treppe. Man kommt nur durch die Klappe im Hallenboden hierher
+      kerker: { n: 'Der Kerker', stil: 'halle', k: [1, -1], fern: 1, m: [
+        '#############',
+        '#..#..#..#..#',
+        '#..#..#..#..#',
+        '#G##G##G##G##',
+        '#...........#',
+        '#k.........k#',
+        '#...........#',
+        '#...........#',
+        '#k.........k#',
+        '#############'] },
+      // Der Glockenturm des Ordens steht auf keiner Karte. Unten die Wachen, oben die Glocke
+      glockefuss: { n: 'Der Glockenturm', stil: 'halle', k: [6, -1], fern: 1, m: [
+        '###########',
+        '#k.......k#',
+        '#.........#',
+        '#..s...s..#',
+        '#.........#',
+        '#.........#',
+        '#..s...s..#',
+        '#.........#',
+        '#k.......k#',
+        '###########'] },
+      glockestube: { n: 'Unter der Glocke', stil: 'halle', k: [6, -2], fern: 1, m: [
+        '#########',
+        '#.......#',
+        '#.......#',
+        '#.......#',
+        '#.......#',
+        '#.......#',
+        '#.......#',
+        '#.......#',
+        '#########'] },
       // Hohenfahl, hinter der Tür im Thronsaal: drei Särge und ein leerer
       saerge: { n: 'Hinter der Tür', stil: 'halle', k: [5, -1], fern: 1, m: [
         '#############',

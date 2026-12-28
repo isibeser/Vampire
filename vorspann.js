@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
+if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
 // Der Vorspann: Regen, Nacht, ein Haus mit Licht. Wir sehen es durch die Augen dessen, der davor steht.
 // Wer hier „Näher“ drückt, weiß noch nicht, für wen er geht.
 window.baueVorspann = function (A, G, H) {

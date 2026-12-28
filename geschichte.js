@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
+if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
 // Die Geschichte: Hauptaufgaben in Reihenfolge (SCHRITT), Szenen, Nebenaufgaben und Ausnahmen von den Regeln.
 window.baueGeschichte = function (A) {
   const { THREE, W, K, P, cv, szene, sag, denkt, erz, spaeter, kasimir, wahl, fundBlatt, mk, blut } = A, T = TEXTE, D = 'Du', S = () => A.S, O = () => A.ort, nacht = A.nacht;
@@ -13,7 +13,7 @@ window.baueGeschichte = function (A) {
   G.hinweise = () => Object.keys(HINWEIS).filter(k => S().hw?.[k]).map(k => HINWEIS[k]); G.hinweis = (k, still) => { const s = S(); s.hw = s.hw || {}; if (s.hw[k]) return false; s.hw[k] = 1; if (!still && s.f.kasimir) spaeter(1.2, () => { K.leier(null, 3, .55); sag('Im Buch steht etwas Neues über Mira.', 3.5); }); return true; };
   // Stellen im Raum, an denen man etwas tun kann, ohne dass die Karte davon wissen muss: { x, z, w: Weite, label, f, wenn }
   G.stelle = (i, j, label, f, o = {}) => { const q = { x: O().X(i), z: O().Zz(j), w: 2, label, f, rid: O().rid, ...o }; (m.st = m.st || []).push(q); return q; };
-  const stelleAktion = () => { let b = null, n = 1e9; for (const q of m.st || []) { if (q.weg || q.rid !== O().rid || q.wenn && !q.wenn()) continue; const d = Math.hypot(P.x - q.x, P.z - q.z); if (d < q.w && d < n) { n = d; b = q; } } return b ? [b.label, () => b.f(b), '', b.erst] : null; };
+  const stelleAktion = () => { let b = null, n = 1e9; for (const q of m.st || []) { if (q.weg || q.rid !== O().rid || q.wenn && !q.wenn()) continue; const d = Math.hypot(P.x - q.x, P.z - q.z); if (d < q.w && d < n) { n = d; b = q; } } return b ? [(typeof b.label === 'function' ? b.label() : b.label), () => b.f(b), '', b.erst] : null; };
   // Ein paar Schritte gehen, ohne dass jemand steuert
   function gehen(x, z, sek, f) { const x0 = P.x, z0 = P.z, n = Math.ceil(sek / .04); P.ry = Math.atan2(x - x0, z - z0); let i = 0; m.gang = { v: Math.hypot(x - x0, z - z0) / sek, x0, z0, x, z, t: 0, sek, f }; }
 
@@ -328,6 +328,15 @@ window.baueGeschichte = function (A) {
   G.pirsch = window.baueBeute(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, frei_, teil });
   G.fahndung = window.baueFahndung(A, G, { szene, ged, du, KAS, kamera, spaeter, wahl, teil });
   G.vogt = window.baueErmittlerin(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, teil });
+  G.werben = window.baueWerben(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, teil, frei_, geladen, fundBlatt });
+  G.kerker = window.baueKerker(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, teil, frei_, geladen, fundBlatt, pos });
+  G.glocke = window.baueGlocke(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, teil, geladen, fundBlatt, pos });
+  G.musse = window.baueMusse(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, teil, geladen, pos });
+  G.theater = window.baueTheater(A, G, { szene, ged, du, kamera, spaeter, folge, wahl, mk, teil, pos });
+  G.turmuhr = window.baueUhr(A, G, { szene, ged, du, kamera, spaeter, folge, wahl, mk, pos });
+  G.chemie = window.baueChemie(A, G, { spaeter });
+  G.pfade = window.bauePfade(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, fundBlatt, teil });
+  G.fremde = window.baueFremde(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, frei_, teil });
   G.scheibe = window.baueFenster(A, G, { szene, ged, KAS, kamera, spaeter, folge });
   Object.defineProperty(G, 'm', { get: () => m }); Object.assign(G, { auf, erwachen, hunger, ueberfall, finale, abkuerzung });
   // Zugang für Tests: einzelne Szenen direkt starten

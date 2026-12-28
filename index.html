@@ -213,6 +213,18 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 #lied{position:fixed;left:50%;bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));transform:translateX(-50%);z-index:9;width:min(94vw,600px);min-height:150px;padding:14px 20px 16px;text-align:center;font-family:"Nacht Sans",Candara,sans-serif;font-style:italic;font-size:22px;line-height:1.22;color:#f3ead6;text-shadow:0 0 6px #000,0 1px 3px #000,0 0 22px #000;background:radial-gradient(closest-side,#06070bd9,#06070b99 70%,#0000);touch-action:manipulation;cursor:pointer;display:grid;align-content:center}#lied[hidden]{display:none}#lied p{margin:0;opacity:0;transform:translateY(5px);transition:opacity .6s,transform .6s}#lied p.an{opacity:1;transform:none}#lied b{font-style:normal;font:600 32px/1.1 "Grenze Gotisch",serif}
 #liedAus{display:none;position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));z-index:9;min-height:44px;padding:8px 18px;border-radius:22px;background:#07080dcc;color:#efe6d2;border:1px solid #d8b56a66;font:inherit}#lied:not([hidden])~#liedAus{display:block}#lied:not([hidden])~#hud{opacity:0;pointer-events:none}
 #fahndung{display:flex;gap:3px;margin-top:6px;align-items:center;color:#efe6d255}#fahndung[hidden]{display:none}#fahndung svg{width:15px;height:23px}#fahndung svg.an{color:#ffb84d;filter:drop-shadow(0 0 5px #ff9a30)}#fahndung.jagd svg.an{color:#ff5a48;filter:drop-shadow(0 0 6px #ff2a20);animation:flack .5s steps(2) infinite}#fahndung.neu{animation:neulat .9s}#fahndung i{font-size:14px;color:#cfc6ae;margin-left:6px}@keyframes flack{50%{opacity:.55}}@keyframes neulat{0%{transform:scale(1.6);transform-origin:0 50%}}#hud.szene #fahndung,#hud.verlies #fahndung,#hud.krieg #fahndung,#hud.pro #fahndung{display:none}
+#puls{position:fixed;left:max(12px,env(safe-area-inset-left));right:auto;top:max(8px,env(safe-area-inset-top));bottom:auto;width:min(54vw,330px);height:46px;z-index:11;pointer-events:none;filter:drop-shadow(0 0 5px #ff303088)}#puls[hidden]{display:none}@media(max-height:520px){#puls{height:38px;top:4px;width:min(38vw,330px)}}
+#blick{position:fixed;inset:0;z-index:9;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer;background:radial-gradient(ellipse at 50% 38%,#0000 calc(46% - var(--b,0)*26%),#050305e8 calc(92% - var(--b,0)*42%))}#blick[hidden]{display:none}#blick p{position:absolute;left:0;right:0;bottom:max(64px,calc(env(safe-area-inset-bottom) + 40px));margin:0;padding:0 24px;text-align:center;font-size:20px;color:#efe6d2;text-shadow:0 1px 4px #000,0 0 14px #000}
+#glas{position:fixed;inset:0;pointer-events:none}#glas[hidden]{display:none}#glas:before{content:"";position:absolute;left:50%;top:42%;width:min(92vw,66vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 200vmax #030407f4}
+#glas.wasser:before{background:radial-gradient(circle,#0b2c4d26 45%,#06182ec0 88%,#02060a 100%),repeating-radial-gradient(ellipse at 40% 78%,#9fc4e608 0 9px,#0a1c300a 16px 30px);-webkit-backdrop-filter:blur(.7px) saturate(.55) brightness(.92);backdrop-filter:blur(.7px) saturate(.55) brightness(.92);animation:welle 5s ease-in-out infinite}#glas.wasser.wurf:before{animation:wurf 1.4s ease-out forwards}
+#glas.spiegel:before{width:min(80vw,54vh);aspect-ratio:.78;border-radius:50%;background:linear-gradient(115deg,#ffffff14,#0000 32%,#0000 70%,#ffffff0d);box-shadow:inset 0 0 26px #000c,0 0 0 9px #5b3d1c,0 0 0 12px #a97c3a,0 0 0 15px #3a2511,0 0 0 200vmax #050303f0;-webkit-backdrop-filter:saturate(.8) contrast(1.05);backdrop-filter:saturate(.8) contrast(1.05)}
+#glas.wasser:after{content:"";position:absolute;left:calc(50% - min(24vw,17vh));top:calc(42% - min(26vw,19vh));width:min(13vw,9.5vh);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 42% 40%,#f4f1df,#d9d8c6 58%,#b9bdb4);filter:blur(1.2px);opacity:.86;box-shadow:0 0 22px 7px #cfdcf055;animation:mond 5s ease-in-out infinite}#glas.wasser.wurf:after{filter:blur(7px);opacity:.35;transform:scale(1.7,.6);transition:all .5s}@keyframes mond{50%{transform:scale(1.05,.95) translateY(1px)}}
+@keyframes welle{50%{transform:translate(-50%,-50%) scale(1.012,.988)}}@keyframes wurf{30%{-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}to{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}}
+#balz.tanz #balzText{transform:translateY(-34px)}@media(max-height:520px){#balz.tanz{padding-left:52vw}#balz.tanz #balzText{transform:translateY(-8px)}}#balz.tanz{background:linear-gradient(#0000 45%,#0a0104b0 85%)}
+.karte29{position:relative;margin:6px 0 8px}.karte29 canvas{position:static;display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 3px 14px #0009}.karte29 button{position:absolute;transform:translate(-50%,-20%);background:#f3e6c4d9;color:#2a1a0e;border:1.5px solid #4a3420;border-radius:5px;font:600 13px/1.1 inherit;font-family:inherit;padding:7px 8px;min-height:32px;white-space:nowrap}.karte29 button.fort,.uhr29 button.fort{opacity:.62;color:#7a5a4a;text-decoration:line-through 3px #a3161c;background:#d8c8a0b0}
+.uhr29{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:4px 0 6px}.uhr29 button{background:#f3e6c4;color:#2a1a0e;border:1.5px solid #4a3420;border-radius:5px;font-family:inherit;font-size:16px;font-weight:600;min-height:42px;padding:4px 0}
+.satz29{display:block;width:100%;text-align:left;background:#efe2bf;color:#24170c;border:0;border-left:5px solid #8a7440;border-radius:4px;font-family:inherit;font-size:16px;line-height:1.3;padding:10px 12px;margin:0 0 7px}.satz29 small{display:block;color:#6a5030;font-size:13px;margin-top:3px}.satz29.an{outline:3px solid #c8a24a;background:#fff3cf}.satz29.rot{border-left-color:#b3122a}.satz29.rot small::after{content:" · passt nicht";color:#a3161c;font-weight:700}
+.gedanken{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.gedanken canvas{position:static;width:100%;height:auto;border-radius:50%;box-shadow:0 0 18px #7a0c18}
 #tk{display:grid;justify-items:center;margin:2px 0 8px}#tk canvas{position:static;height:auto;width:min(100%,560px);border-radius:4px;box-shadow:0 3px 16px #000c}#tk.hoch canvas{width:min(56%,210px)}@media(max-height:520px){#lied{font-size:19px;min-height:104px;bottom:8px;padding:8px 18px}#tk canvas{width:min(62%,340px)}#tk.hoch canvas{width:130px}}
 #scheibe{position:fixed;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));z-index:9;display:grid;grid-template-columns:repeat(6,72px);gap:10px;justify-content:center;transition:opacity .4s}#scheibe.warten{opacity:.45}#scheibe button{height:72px;border-radius:50%;background:#0c0e15d8;border:1px solid #d8b56a66;color:#efe6d2;font-size:13px;line-height:1.05;display:grid;place-content:center;justify-items:center;gap:3px;padding:4px;box-shadow:0 6px 20px #000a}#scheibe svg{width:26px;height:23px}#scheibe .matt{opacity:.35}#scheibe .weg,#scheibe .zeig{position:absolute;bottom:calc(100% + 12px);height:44px;border-radius:22px;padding:0 18px;font-size:15px}#scheibe .weg{left:max(14px,env(safe-area-inset-left))}#scheibe .zeig{right:max(14px,env(safe-area-inset-right));background:#7a0f20;font-weight:600}#scheibe [hidden]{display:none}body.amfenster #hud #erz{top:auto!important;bottom:104px!important}@media(orientation:landscape){#scheibe .weg,#scheibe .zeig{bottom:14px}}@media(orientation:portrait){body.amfenster #hud #erz{bottom:238px!important}#scheibe{grid-template-columns:repeat(3,92px);gap:10px 14px}#scheibe button{height:68px;border-radius:34px}#scheibe .weg,#scheibe .zeig{height:46px}}
 #bissKnopf{border:1px solid #ff7a88;box-shadow:0 0 40px #c0183055,0 6px 24px #000;font:600 28px/1 "Grenze Gotisch",serif}#biss p{background:none;font-style:italic;text-shadow:0 0 6px #000,0 1px 3px #000,0 0 20px #000}
@@ -259,9 +271,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
+<canvas id="c"></canvas><div id="glas" hidden></div>
 <div id="shade"></div><div id="laute" aria-hidden="true"></div><div id="lidO"></div><div id="lidU"></div><div id="hurt"></div><div id="black"></div><div id="laedt" role="status">Lädt …</div>
 <button id="tat" hidden></button>
+<canvas id="puls" hidden></canvas><div id="blick" hidden><p></p></div>
 <div id="lied" hidden></div><button id="liedAus" class="klein">Genug</button>
 <div id="hud" hidden>
   <div id="herzen" aria-hidden="true"></div>
@@ -334,68 +347,80 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
     <p style="font-size:14px;color:#c9c5b4">Am besten im Dunkeln mit Kopfhörern. Enthält Jumpscares, Blut und kurze Lichtblitze.</p>
   </div>
 </div>
-<script>window.FIGURFASSUNG='?v=27';if(location.search==='?neu=27')history.replaceState(null,'',location.pathname)</script>
-<script src="./texte.js?v=27"></script>
-<script src="./klang.js?v=27"></script>
-<script src="./effekt.js?v=27"></script>
-<script src="./oberflaeche.js?v=27"></script>
-<script src="./material.js?v=27"></script>
-<script src="./gesicht.js?v=27"></script>
-<script src="./modell.js?v=27"></script>
-<script src="./koerper.js?v=27"></script>
-<script src="./zeug.js?v=27"></script>
-<script src="./blut.js?v=27"></script>
-<script src="./schreck.js?v=27"></script>
-<script src="./karten.js?v=27"></script>
-<script src="./bauten.js?v=27"></script>
-<script src="./natur.js?v=27"></script>
-<script src="./rindenbild.js?v=27"></script>
-<script src="./wuchs.js?v=27"></script>
-<script src="./knochen.js?v=27"></script>
-<script src="./kampf.js?v=27"></script>
-<script src="./ort.js?v=27"></script>
-<script src="./speichern.js?v=27"></script>
-<script src="./schreine.js?v=27"></script>
-<script src="./dornhag.js?v=27"></script>
-<script src="./erinnerung.js?v=27"></script>
-<script src="./stimmung.js?v=27"></script>
-<script src="./erstenacht.js?v=27"></script>
-<script src="./verwandlung.js?v=27"></script>
-<script src="./erwachen.js?v=27"></script>
-<script src="./vorspann.js?v=27"></script>
-<script src="./flug.js?v=27"></script>
-<script src="./rueckblick.js?v=27"></script>
-<script src="./geschichte.js?v=27"></script>
-<script src="./rabenfurt.js?v=27"></script>
-<script src="./wahrheit.js?v=27"></script>
-<script src="./handel.js?v=27"></script>
-<script src="./brut.js?v=27"></script>
-<script src="./wege.js?v=27"></script>
-<script src="./stimmen.js?v=27"></script>
-<script src="./magie.js?v=27"></script>
-<script src="./krieg.js?v=27"></script>
-<script src="./reich.js?v=27"></script>
-<script src="./rudel.js?v=27"></script>
-<script src="./geflecht.js?v=27"></script>
-<script src="./wagen.js?v=27"></script>
-<script src="./turm.js?v=27"></script>
-<script src="./besuch.js?v=27"></script>
-<script src="./jaegerin.js?v=27"></script>
-<script src="./mahl.js?v=27"></script>
-<script src="./finale.js?v=27"></script>
-<script src="./letzte.js?v=27"></script>
-<script src="./leute.js?v=27"></script>
-<script src="./moritat.js?v=27"></script>
-<script src="./muster.js?v=27"></script>
-<script src="./beute.js?v=27"></script>
-<script src="./fahndung.js?v=27"></script>
-<script src="./ermittlerin.js?v=27"></script>
-<script src="./fenster.js?v=27"></script>
-<script src="./burg.js?v=27"></script>
-<script src="./kulissenliste.js?v=27"></script>
-<script src="./kulisse.js?v=27"></script>
-<script src="./dinge.js?v=27"></script>
-<script src="./einstellungen.js?v=27"></script>
-<script src="./spiel.js?v=27"></script>
+<script>window.FIGURFASSUNG='?v=30';if(location.search==='?neu=30')history.replaceState(null,'',location.pathname)</script>
+<script src="./texte.js?v=30"></script>
+<script src="./klang.js?v=30"></script>
+<script src="./effekt.js?v=30"></script>
+<script src="./oberflaeche.js?v=30"></script>
+<script src="./material.js?v=30"></script>
+<script src="./gesicht.js?v=30"></script>
+<script src="./modell.js?v=30"></script>
+<script src="./koerper.js?v=30"></script>
+<script src="./zeug.js?v=30"></script>
+<script src="./blut.js?v=30"></script>
+<script src="./schreck.js?v=30"></script>
+<script src="./karten.js?v=30"></script>
+<script src="./bauten.js?v=30"></script>
+<script src="./natur.js?v=30"></script>
+<script src="./rindenbild.js?v=30"></script>
+<script src="./wuchs.js?v=30"></script>
+<script src="./knochen.js?v=30"></script>
+<script src="./kampf.js?v=30"></script>
+<script src="./ort.js?v=30"></script>
+<script src="./speichern.js?v=30"></script>
+<script src="./schreine.js?v=30"></script>
+<script src="./dornhag.js?v=30"></script>
+<script src="./erinnerung.js?v=30"></script>
+<script src="./stimmung.js?v=30"></script>
+<script src="./erstenacht.js?v=30"></script>
+<script src="./verwandlung.js?v=30"></script>
+<script src="./erwachen.js?v=30"></script>
+<script src="./vorspann.js?v=30"></script>
+<script src="./flug.js?v=30"></script>
+<script src="./rueckblick.js?v=30"></script>
+<script src="./geschichte.js?v=30"></script>
+<script src="./rabenfurt.js?v=30"></script>
+<script src="./wahrheit.js?v=30"></script>
+<script src="./handel.js?v=30"></script>
+<script src="./brut.js?v=30"></script>
+<script src="./wege.js?v=30"></script>
+<script src="./stimmen.js?v=30"></script>
+<script src="./magie.js?v=30"></script>
+<script src="./krieg.js?v=30"></script>
+<script src="./reich.js?v=30"></script>
+<script src="./rudel.js?v=30"></script>
+<script src="./geflecht.js?v=30"></script>
+<script src="./wagen.js?v=30"></script>
+<script src="./turm.js?v=30"></script>
+<script src="./besuch.js?v=30"></script>
+<script src="./jaegerin.js?v=30"></script>
+<script src="./mahl.js?v=30"></script>
+<script src="./finale.js?v=30"></script>
+<script src="./letzte.js?v=30"></script>
+<script src="./leute.js?v=30"></script>
+<script src="./moritat.js?v=30"></script>
+<script src="./muster.js?v=30"></script>
+<script src="./beute.js?v=30"></script>
+<script src="./fahndung.js?v=30"></script>
+<script src="./ermittlerin.js?v=30"></script>
+<script src="./puls.js?v=30"></script>
+<script src="./werbetexte.js?v=30"></script>
+<script src="./werben.js?v=30"></script>
+<script src="./kerkertexte.js?v=30"></script>
+<script src="./kerker.js?v=30"></script>
+<script src="./glocke.js?v=30"></script>
+<script src="./musse.js?v=30"></script>
+<script src="./theater.js?v=30"></script>
+<script src="./uhr.js?v=30"></script>
+<script src="./chemie.js?v=30"></script>
+<script src="./pfade.js?v=30"></script>
+<script src="./fremde.js?v=30"></script>
+<script src="./fenster.js?v=30"></script>
+<script src="./burg.js?v=30"></script>
+<script src="./kulissenliste.js?v=30"></script>
+<script src="./kulisse.js?v=30"></script>
+<script src="./dinge.js?v=30"></script>
+<script src="./einstellungen.js?v=30"></script>
+<script src="./spiel.js?v=30"></script>
 </body>
 </html>

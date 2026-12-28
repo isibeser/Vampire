@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
+if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
 // Notenblätter für K.musik: [Sekunden je Schlag, Spuren]
 const STUECK = (() => { const H = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, H: 11 }, t = n => { if (n === '-') return 0; if (/^[\d.]+$/.test(n)) return +n; const [, a, v, o] = n.match(/^([A-H])([#b]?)(\d)$/); return 440 * 2 ** ((H[a] + (v === '#') - (v === 'b') + (+o - 4) * 12 - 9) / 12); }, S = (a, l) => [a, l.trim().split(/\s+/).map(t)];
   return {
@@ -7,6 +7,8 @@ const STUECK = (() => { const H = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, H: 11 },
     dorf: [.43, [S('p', 'D2 - - - - - Ab2 - - - - - G2 - - - - - A2 - - Eb2 - -'), S('s', 'D5 - F5 E5 - - - - Ab4 C5 - - Hb4 - D5 C#5 - - - - - - - - D5 - A5 Ab5 - - F5 - - D5 - C5 - - - Hb4 A4 - - - Eb5 - - -'), S('q', '- - - - - - - - - - - - - - - - - - - - - 1 - - - - - - - - - - - - - - - - - - -')]],
     // Kohlenfest in Dornhag: ein Stampftanz, den Kaspar immer wieder von vorn spielt
     fest: [.2, [S('p', 'D2 - A2 - D2 - A2 - G2 - D3 - A2 - E2 - D2 - A2 - D2 - A2 - C3 - G2 - D2 - D2 -'), S('s', 'D5 F5 A5 - A5 G5 F5 E5 G5 - Hb5 A5 G5 - E5 - D5 F5 A5 - C6 A5 F5 D5 E5 G5 E5 C5 D5 - - -'), S('k', '.7 - .3 .3 .7 - .3 - .7 - .3 .3 .7 .3 .3 .3')]],
+    // Tanzabend im Krug: ein Walzer, bei dem der dritte Schritt immer ein wenig zu spät kommt
+    tanz: [.29, [S('p', 'D2 F3 F3 A1 E3 E3 D2 F3 F3 G1 D3 D3 C2 E3 E3 F2 A3 A3 E2 C#3 C#3 A1 E3 G3'), S('s', 'A4 - D5 - - E5 F5 - - E5 - D5 C#5 - - A4 - - - - - - - - Hb4 - D5 - - F5 A5 - - G5 - F5 E5 - - C#5 - - D5 - - - - -'), S('k', '.55 .2 .15 .4 .2 .15')]],
     dorfN: [.74, [S('o', 'D2 - - - - - - - - - - - Ab1 - - - - - - - - - - -'), S('y', '- - - - - - - - - - - - - - - - 311 - - - - - - - - - - - - - - - - - - - - - - -'), S('s', '- - - - D5 - F5 - E5 - - - - - - - - - - - - - Ab4 - - - - - - - - - - - - - - - -'), S('w', '- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 415 - - - - - - - - -')]],
     wald: [.62, [S('o', 'E2 - - - - - - - - - - - - - - - F2 - - - - - - - - - - - - - - -'), S('y', '- - - - - - - - 233 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 247 - - - - - - - - - -'), S('w', '- - - - - - - - - - - - - - - - - - - 370 - - - - - - - - - - - - - - - 554 - - - -'), S('k', '- - - - - - - - - - - - - .5 .3 - - - - - - - - .4 - - - - - - - - - - -')]],
     moor: [.66, [S('o', 'C2 - - - - - - - - - - - F#1 - - - - - - - - - - -'), S('y', '277 - - - - - - - - - - - - - - - - - - - - - 294 - - - - - - - - - - - - - -'), S('w', '- - - - - - - - - 466 - - - - - - - - - - - - - - 330 - - - - -'), S('s', '- - - - - - - - - - - - - - - - - - - - - - - - - - - Eb5 - D5 - - - - - - - - - - - Hb4 - - - - - -')]],
@@ -220,6 +222,9 @@ window.Klang = (() => {
     // Wie unter Wasser, 0 bis 1
     dumpf(v = 0, t = .35) { dumpfV = v; if (an && dumpfF) dumpfF.frequency.setTargetAtTime(19000 * (260 / 19000) ** v, now(), t); },
     blatt() { noise('bandpass', 2600, 900, 1.2, .3, .5, 0, .06); noise('highpass', 3200, 5200, 1, .18, .2, .1, .03); }, strich() { noise('bandpass', 1700, 700, 2.2, .16, .28, 0, .04); tone('sine', 170, 90, .1, .18); }, schlag() { noise('lowpass', 900, 80, 1, .3, .9, 0, .003); tone('sine', 120, 40, .4, .7, 0, .004); for (const f of [233, 247, 370]) rau(f, f * .96, .4, .05, 48); },
+    // Hände: viele kurze, trockene Schläge, erst wenige, dann alle. Vorhang: Stoff auf einer Stange. Leierlied: acht Töne für das Wandertheater
+    klatsch(n = 30) { for (let i = 0; i < n; i++) noise('bandpass', 900 + R() * 1100, 800, 1.7, .045, .1 + R() * .16, .1 + R() * (1 + n / 34) * (.4 + R() * .6), .002); }, vorhang() { noise('bandpass', 700, 1900, 1.3, .8, .2, 0, .25); for (let i = 0; i < 7; i++) noise('bandpass', 3200 + R() * 1500, 2600, 9, .03, .16, .06 + i * .1 + R() * .04, .002); },
+    leierlied(p) { [0, 3, 7, 5, 3, 2, -2, 0].forEach((h, i) => setTimeout(() => an && this.drehleier(196 * 2 ** (h / 12), i % 4 === 3 ? .62 : .34, p, .8), i * 330)); }, muenzen() { for (let i = 0; i < 6; i++) tone('triangle', 2100 + R() * 1500, 1900, .09, .07, i * .055 + R() * .03, .002); },
     knarren(p) { const z = O(p), a = 90 + R() * 70; for (let i = 0; i < 9; i++) tone('sawtooth', a * (1 + i * .06 + R() * .05), a * (1.05 + i * .07), .06, .09, i * .07 + R() * .03, .01, z); noise('bandpass', 500, 900, 7, .7, .14, 0, .2, z); },
     // Kiefer und Gelenke
     gelenk(p, n = 5) { const z = O(p); for (let i = 0; i < n; i++) noise('bandpass', 1300 + R() * 1500, 600, 9, .035, .8, i * .075 + R() * .03, .002, z); },

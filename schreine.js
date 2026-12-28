@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
+if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
 // Die Künste des Blutes: wer sie lehrt, wo man sie findet und was sie kosten. Dazu die Fechtmeisterin in der Halle.
 window.KUENSTE = {
   kette: { n: 'Blutkette', p: ['blut', 'eisen'], t: 'Zieht dich an Eisenringe und reißt Schilde fort. Löscht Kerzen aus der Ferne.', wo: 'Jemand in der Siegelgruft hütet sie.', ab: 5, plus: '' },
@@ -15,6 +15,10 @@ window.KUENSTE = {
   halt: { n: 'Stillstand', p: ['schatten', 'glut'], t: 'Drei Sekunden steht alles still, nur du nicht. Deine Treffer sammeln sich und schlagen danach auf einmal ein.', wo: 'Es fehlt noch eine Uhr.', ab: 12, plus: 'Die Zeit steht länger.' },
   wappen: { n: 'Blutwappen', p: ['blut', 'frost'], t: 'Ein Schild aus Blut fängt den nächsten Angriff. Er wirft ihn zurück.', wo: 'Über dem Tor von Krähenfels hängt ein leeres Wappen.', ab: 14, plus: 'Es hält länger.' },
   rudel: { n: 'Ruf des Rudels', p: ['schatten', 'schatten'], t: 'Du brüllst, und zwei Grauwinter springen aus dem Schatten. Sie jagen fünfzehn Sekunden lang für dich.', wo: 'Im Krähenwald schuldet dir noch niemand etwas.', ab: 15, plus: 'Sie bleiben länger und beißen härter.' },
+  nachtruf: { n: 'Nachtruf', p: null, t: 'Ein Schrei, und jedes Licht geht aus. Wer es hört, vergisst kurz, was er wollte.', wo: 'Das Bild in der Halle ist noch nicht fertig. So ein Gesicht hätte es auch malen können.', ab: 99, plus: '' },
+  faden: { n: 'Marionette', p: null, t: 'Jemand anderes geht für dich. Im Dorf schickt er die Wache fort, im Kampf hilft er dir.', wo: 'Das Bild in der Halle zeigt dich noch zu deutlich.', ab: 99, plus: '' },
+  segen: { n: 'Blutsegen', p: null, t: 'Heilt dich und deinen Begleiter. Menschen lassen die Waffen sinken.', wo: 'Auf dem Bild in der Halle ist hinter dir noch Platz.', ab: 99, plus: '' },
+  nieder: { n: 'Nieder', p: null, t: 'Ein Wort, und alle knien.', wo: 'Auf dem Bild in der Halle stehst du noch.', ab: 99, plus: '' },
   spiegel: { n: 'Mondspiegel', p: null, t: 'Wirft Mondlicht zurück und zeigt, was verborgen ist.', wo: 'Sidonie hatte einen, bevor sie ertrank.', ab: 15, plus: '' }
 };
 // Jeder Schrein gehört einem Menschen, den Aurel geholt hat. Zusammen erzählen sie, wer er ist.

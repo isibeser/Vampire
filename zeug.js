@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
+if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
 // Werkzeugkasten: Bauhelfer, Figuren, Himmel, Schreckgesicht, Lichter. Die Orte selbst baut ort.js aus karten.js.
 window.baueZeug = function (THREE, canvas) {
   let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + R() * (b - a);
@@ -149,6 +149,7 @@ window.baueZeug = function (THREE, canvas) {
     saengerin: () => ({ frau: 1, i: 1, kleid: 0x7c2a1c, k2: 0x2c4a48, rock: 3, mantel: 0, haar: 0xc27a2c, lang: 1, schal: 0xe0b84a, haut: 0xd2a488, gr: 1.03 }),
     fremdmantel: () => ({ ...TYP.held(), farbig: 1, kleid: 0x5a4632, innen: 0x3a2c1c, hemd: 0x6b5a40, uf: 0x4a3824, futter: 0x3a2c1c, schal: 0x7a6a4c, hut: 0x2e2620, straehne: 0x14101a, glut: 0 }),
     thekla: () => ({ frau: 1, i: 2, kleid: 0x2f3f52, k2: 0x4a4438, rock: 1, kap: 0x26303c, schuerze: 1, haar: 0x4a3626, lang: 0, schal: 0xb9b2a0, haut: 0xc79a78, gr: .94 }),
+    ebba: () => ({ frau: 1, i: 4, alt: 1, kleid: 0x6b675e, k2: 0x514e47, rock: 2, mantel: 1, haar: 0xb8b2a6, lang: 0, schal: 0x8a1c22, stiefel: 0x1c1816, haut: 0xc7a58e, gr: 1, bucklig: .12 }),
     vogt: () => ({ frau: 1, i: 3, kleid: 0x23272e, k2: 0x23272e, rock: 1, mantel: 1, haar: 0x6d675f, lang: 0, schal: 0xe2ddcf, uhr: 1, handschuh: 0x15171b, stiefel: 0x101114, haut: 0xc9a48c, gr: 1.06, bucklig: 0 }) });
   TYP.buergermeister = () => ({ i: 1, kleid: 0x4c2430, mantel: 1, dick: .42, haar: 0x9a958a, bart: 1, alt: 1, hut: 0x1c1618, zyl: 1, band: 0x9a8850, haut: 0xcf9f82, gr: 1.04, schal: 0xd8cfae, bucklig: .1 });
   Object.assign(TYP, {

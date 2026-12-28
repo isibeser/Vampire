@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
+if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
 // Material: die eine Oberfläche, aus der alles besteht. Relief, Glanz, Moos, Nässe, Haut, Stoff und Haar entstehen hier.
 // Jeder Eckpunkt trägt in "art", was er ist: 0 Stoff, 1 Stein, 2 Putz, 3 Holz, 4 Dach, 5 Erde, 6 Haut, 7 Haar, 8 Knochen und Metall, 9 Gras, 10 Laub.
 // Ein Bruchteil über .2 heißt: weicht aus, wenn es zwischen Kamera und Figur steht.

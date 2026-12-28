@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
+if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
 // Eine Nacht auf der anderen Seite: Im Traum jagt der Spieler als Jägerin einen Vampir durch Salzbrunn.
 // Stand in S.jn: st 0 nichts, 1 läuft (wird nie gespeichert), 2 vorbei. tag. art 'schuss' | 'gnade'. wer 'jorinde' | 'adelgund'.
 window.baueJagd = function (A, G, H) {
@@ -80,5 +80,5 @@ window.baueJagd = function (A, G, H) {
   const faellig = () => { const s = S(), k = s.kg; return s.be?.st === 2 && s.tag > s.be.tag && JN().st < 2 && !s.schnell && !s.mensch && k?.da && !k.krieg && !k.auf?.length && ![13, 17, 18].includes(s.q) && !s.hf?.tor && !s.hf?.lauf && !s.bericht; };
   { const a = G.traum; G.traum = w => { if (S() && O().id === 'welt' && O().rid === 'halle' && faellig()) { start(w); return true; } return a(w); }; }
   G.jagdNacht = () => start(null);
-  G.jagd = { get n() { return n; }, start, stufe1, stufe2, stufe3, knie, schiessen, streuen, faellig, buehne };
+  G.jagd = { get n() { return n; }, heustellen, start, stufe1, stufe2, stufe3, knie, schiessen, streuen, faellig, buehne };
 };
