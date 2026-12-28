@@ -85,15 +85,28 @@ Auf der Titelseite gibt es Knöpfe für Kostproben (`probe` bis `probe9`), die d
 | stimmen.js, wege.js | Blutstimmen, Gläser, Labor, Ritual, zwei Wege je Haus | `S.bs`, `S.hof[…].weg` |
 | geflecht.js, wagen.js | die fünf Mächte, Handel zwischen ihnen | `S.gf` |
 | finale.js | Särge, Endkampf in drei Formen, sechs Enden | `S.fn` |
+| letzte.js, knochen.js | gefilmte Enden von Küster und Grubenmutter, der Bau der Grubenmutter | |
 
 Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false` setzen, sonst hängt das Spiel. Abläufe immer mit `spaeter(sekunden, f)` oder `folge(...)`, nie mit `setTimeout`.
 
 ## Stand der Arbeit
 
 - **Online ist Fassung 22** (27.12.2026, 17:30 Uhr). Reihenfolge und Einzelheiten stehen in `PROMPT.md`.
-- **Fassung 23 „Dialoge und Film“ und Fassung 24 „Das Blut erinnert sich“ sind fertig gebaut und liegen auf `quelle`.** `FASSUNG` steht auf 24. Vor dem Hochladen auf `main` wird Isi gefragt.
+- **Fassung 23 „Dialoge und Film“, 24 „Das Blut erinnert sich“ und 25 „Feinschliff“ sind fertig gebaut und liegen auf `quelle`.** `FASSUNG` steht auf 25. Vor dem Hochladen auf `main` wird Isi gefragt. 25 enthält 23 und 24.
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
+
+### Neu in Fassung 25
+
+- **Jede Textzeile der Kapitel 0 bis 14 und 17 bis 20 wurde als Bild angesehen**, quer und hoch (`BILDER=…`, siehe `tests/LIESMICH.md`). Die Kapitel 15 und 16 nur im Querformat der Fassung 24 und das Treffen im Moor.
+- **Hänger behoben, der auch in Fassung 22 online ist:** Auf dem Friedhof konnten zwei Szenen gleichzeitig beginnen, dann blieb die Steuerung für immer stehen. `szene()` reiht sich jetzt hinter einer laufenden Szene ein.
+- `spiel/letzte.js`: gefilmte Enden für den Küster und die Grubenmutter. Aufruf aus `G.bossTot(art, wer)`.
+- Grubenmutter neu gebaut (`spiel/knochen.js`), Kasimir mit echtem Schädel und geschmiedeter Laterne, Küster mit Kerzenkrone (`krone` in `ort.js`), rundes Geschirr beim Festmahl, klares Harz.
+- **Gesprächskamera** (`spiel.js`): sucht die freie Seite, zeigt das Gesicht des Helden, wenn er spricht, hält Abstand, weicht Grabkreuzen, Torpfosten und Wänden aus. Gespräche durch eine Tür werden von der Seite gefilmt.
+- **Schneller:** Leute außerhalb des Bildes werden nicht gezeichnet. Dorf 408.000 Dreiecke, Halle 447.000, alle Orte unter der Grenze von 550.000.
+- „Weiterspielen“ wartet bis zu acht Sekunden, bis alle Figuren geladen sind.
+- Der Kriegstisch sagt, wie stark das Heer sein muss. Jede verlorene Schlacht macht den nächsten Versuch leichter.
+- Geprüft am 28.12.2026: Testspieler 0 bis 14 und 17 bis 20, 76 Räume, Speichern, 17 alte Spielstände, Einstellungen, Handel, Geflecht, Hänger. **Nicht geprüft: Kapitel 15 und 16 mit dem Testspieler auf dem Stand 25, ein echtes Handy.**
 
 ### Neu in Fassung 24
 
@@ -135,8 +148,8 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 
 ### Hier genau weitermachen
 
-Letzter Stand: 27.12.2026, spätabends. `FASSUNG` steht auf 24.
+Letzter Stand: 28.12.2026, nachts. `FASSUNG` steht auf 25.
 
-1. **Fassung 24 veröffentlichen** (enthält auch 23), sobald Isi zugestimmt hat (Anleitung oben unter „Eine neue Fassung veröffentlichen“).
-2. **Fassung 25 „Feinschliff“**: jede Szene einmal ansehen, hoch und quer, und abhaken. Bekannte Schwächen stehen in `wissen/verlauf.md`. Damit anfangen.
-3. Danach **26 bis 30 aus „Die große Vision“** in `PROMPT.md`.
+1. **Fassung 25 veröffentlichen** (enthält auch 23 und 24), sobald Isi zugestimmt hat (Anleitung oben unter „Eine neue Fassung veröffentlichen“).
+2. Einmal `node tests/spieltest.js 15 16` laufen lassen (dauert lange) und Kapitel 15 und 16 im Hochformat ansehen.
+3. Danach **26 bis 30 aus „Die große Vision“** in `PROMPT.md`, beginnend mit 26. Reihenfolge steht dort unter „12. Reihenfolge“.

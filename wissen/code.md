@@ -32,6 +32,8 @@
 | `rueckblick.js` | Miras Geheimnis als Film (`G.rueckblick`): `kueche`, `daheim`, `wein`, `handspiegel(x, y, z, ry)`. `gemaelde(ganz, fertig)` malt aus vier Figuren ein Ölbild, mit zerkratztem Gesicht oder heil |
 | `rabenfurt.js` | Kapitel 5, Nachtbericht, Dorfbrett, Hunde und Fieber |
 | `wahrheit.js` | Miras Geheimnis: Hinweise, Enthüllung, Wiedersehen, letzte Tür |
+| `letzte.js` | Gefilmte Enden der ersten zwei Bosse (`LW.kuester`, `LW.spinne`), gerufen aus `G.bossTot(art, wer)` |
+| `knochen.js` | Die Grubenmutter: Schädelkopf, Gelenkbeine, Panzer zum Aufklappen, Haltung `leer` |
 | `burg.js` | Gebäude, Diener, Aufgaben, Eroberungen, Schlachten |
 | `wege.js`, `stimmen.js`, `geflecht.js`, `wagen.js` | „Das Blut erinnert sich“, siehe eigener Abschnitt unten |
 | `spiel.js` | Steuerung, Kamera, Menschen, Biss, Künste, Oberfläche, Menü, Hauptschleife. Stellschrauben oben in `REGEL` und `ZAUBER` |
@@ -83,6 +85,14 @@ szene([                                          // Gespräch, Satz für Satz
 - Steht der Satz direkt nach einer Entscheidung (`wahl`) oder einem Szenenknopf (`A.tat`), spricht der Held sofort. Der Spieler hat ja gerade schon gewählt.
 - In Szenen mit `tafel` oder `mono` bleibt alles wie früher.
 - Darum gilt beim Schreiben: spätestens nach vier fremden Sätzen kommt einer vom Helden.
+
+### Die Gesprächskamera
+
+- Ohne eigene `kamera(...)` filmt `spiel.js` jedes Gespräch selbst. `seite()` wählt je Satz die Seite mit freier Sicht, `abstand()` hält den Helden 1,35 Meter vor der Person, `kasSicht()` sucht den Platz für Kasimir.
+- `O().kamera(x, h, z, sx, sy, sz, weite)` gibt die freie Strecke bis zur nächsten Wand. `O().blickFrei(ax, az, bx, bz)` sagt, ob Gräber, Möbel oder ein Tor im Weg stehen. `frei_(x, z, a, w, weite)` in `geschichte.js` gibt den ersten freien Winkel zurück.
+- Startet eine Szene, während eine andere läuft, wartet sie auf deren Ende.
+- `tuerKamera(d)` filmt Gespräche durch eine geschlossene Tür von der Seite.
+- `aussortieren()` nimmt vor jedem Bild Leute heraus, die nicht zu sehen sind. Es benutzt `layers`, nicht `visible`. Szenen dürfen `visible` also weiter selbst setzen.
 
 ## Orte und Figuren
 

@@ -595,7 +595,7 @@ Zuerst kommen diese Fassungen, danach 26 bis 30 aus „Die große Vision“. Die
 | 22 Hellere Verwandlung (online) | Zwei parallel gebaute Fassungen zusammengeführt | Erledigt |
 | 23 Der Film (gebaut) | Dialoge und Szenen neu geschrieben, Comicseiten durch gefilmte Einstellungen ersetzt | Jede Szene der Hauptgeschichte erfüllt die sieben Satzregeln |
 | 24 Das Blut erinnert sich (gebaut) | Blutstimmen, Phiolen, neues Ritual, Elixiere, Raumwege, Geflecht der fünf Mächte | Eine Tat im Dorf verändert spürbar Diener, Handel, Krieg und mindestens zwei Mächte |
-| 25 Feinschliff | Alle übrigen Szenen, Licht, Haare, Gesichter, Geschwindigkeit auf dem Handy | Jede Szene einmal angesehen und abgehakt |
+| 25 Feinschliff (gebaut) | Alle übrigen Szenen, Licht, Haare, Gesichter, Geschwindigkeit auf dem Handy | Jede Szene einmal angesehen und abgehakt |
 
 **Prüfung vor jedem Hochladen**
 
