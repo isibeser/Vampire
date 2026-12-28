@@ -41,6 +41,7 @@ def fuer(R):
         return 'stil_haus', o
     if s == 'wurzel':
         o.update(nacht=3.2, dichte=13, mondkraft=1.3)
+        if raum == 'wurzel': o.update(nacht=3.6, mond=False, mondkraft=1.7, loch=(7, 6), haenge=22)                       # der Mond fällt mitten in den Harzsee
         if raum == 'decke': o.update(nacht=3.6, mond=False, mondkraft=1.5, loch=(6, 7), reif=False, kerzen=.8, kerzenwatt=28, saeulenkerzen=30, haenge=26, dichte=12)                       # unten Kerzen, oben schwarz
         if raum == 'nest': o.update(nacht=5.5, mondkraft=1.2, kerzen=0, tropfen=2.4, flecht=1, reif=False)                       # nur Harz, die Wand ist geflochten
         if raum == 'herz': o.update(nacht=3, mond=False, kerzen=0, tropfen=2.4, reif=False, haenge=10, gesicht=(7, 3))            # das Herz leuchtet selbst

@@ -4,7 +4,7 @@
 window.baueKulisse = function (THREE, U) {
   const ORT = 'kulissen/', NL = 10, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), W2E = 1 / (4 * Math.PI * Math.PI), warm = [1, .54, .24], FARBEN = [warm, [.55, .72, 1], [1, .30, .12], [.45, .75, 1]];
   // Manche Orte sind so dunkel gerechnet, dass man auf dem Telefon nichts sieht: dort das Licht anheben
-  const hellFuer = n => n.startsWith('mine') ? 2.4 : n.startsWith('schrein') ? 2 : n.startsWith('brunnen') ? 1.4 : n === 'baum_krone' ? 1.5 : 1;
+  const hellFuer = n => n.startsWith('mine') ? 2.4 : n.startsWith('schrein') ? 2 : n.startsWith('brunnen') ? 1.4 : n === 'baum_krone' ? 1.5 : n === 'baum_nest' ? 1.9 : n === 'baum_herz' ? 1.6 : 1;
   const vielV = n => ({ value: Array.from({ length: n }, () => V()) });
   Object.assign(U, {
     kAn: { value: 0 }, lOrt: vielV(NL), lFarbe: vielV(NL), lFlack: { value: new Float32Array(NL).fill(1) }, lDyn: { value: new Float32Array(NL) }, lSchl: { value: 0 }, mondR: { value: V(0, 1, 0) }, mondF: { value: V() },
@@ -173,8 +173,8 @@ reflectedLight.indirectDiffuse=vLi*diffuseColor.rgb*RECIPROCAL_PI;float ge=max(0
       float sl=sin(a.x*2.3+a.y*3.+2.6*sin(a.z*.9+.8*sin(a.x*1.7)))*.5+.5;sl*=sl*sl;
       vec2 z=a.xz*2.6+a.y*1.7,zi=floor(z),zf=fract(z)-.5;float ha=fract(sin(dot(zi,vec2(12.9,78.2)))*437.5),hb=fract(ha*57.3);zf-=(vec2(ha,hb)-.5)*.6;float bl=length(zf),br=.03+.09*hb*hb;
       float blase=(smoothstep(br,br*.82,bl)-.75*smoothstep(br*.82,br*.4,bl))*step(.55,ha),ein=smoothstep(.16,.05,length(zf*vec2(1.,2.6)+.06*sin(z.yx*4.)))*step(ha,.16);
-      float r=mix(exp(-dot(vWelt.xz,vWelt.xz)*.045)*1.5*kPuls+.10,.55,w),l=r*(.32+.68*wo)*(1.-.45*sl)*(1.-.8*ein);
-      vec3 h=mix(vec3(.30,.030,.004),vec3(1.,.30,.035),smoothstep(.05,.55,l));h=mix(h,vec3(1.15,.62,.20),smoothstep(.5,1.35,l));
+      float r=mix(exp(-dot(vWelt.xz,vWelt.xz)*.055)*1.25*kPuls+.085,.55,w),l=r*(.32+.68*wo)*(1.-.45*sl)*(1.-.8*ein);
+      vec3 h=mix(vec3(.34,.055,.008),vec3(.92,.33,.045),smoothstep(.05,.6,l));h=mix(h,vec3(1.1,.62,.22),smoothstep(.55,1.35,l));
       outgoingLight+=h*l*.62+vec3(.9,.5,.2)*blase*(.05+.35*l);}` },
     metall: { rauh: .5, metall: .85, glanz: 1.6, farbe: NAH + 'diffuseColor.rgb=vec3(.16,.15,.14);' }, tuch: { b: 'tuch', n: 1.2, glanz: .3, farbe: 'diffuseColor.rgb=vec3(.13,.016,.022)*(.7+.45*(sin(vWelt.x*5.+sin(vWelt.z*3.))*sin(vWelt.z*4.3+sin(vWelt.x*2.7))*.5+.5));' }, glas: { rauh: .3, glanz: 1, farbe: 'diffuseColor.rgb=vec3(.02,.03,.05);', ende: '{vec2 q=vec2(vWelt.x+vWelt.z,vWelt.y)*7.;q=vec2(q.x+q.y,q.x-q.y);vec2 r=abs(fract(q)-.5);float s=1.-smoothstep(.43,.47,max(r.x,r.y)),h=.75+.5*fract(sin(dot(floor(q),vec2(12.9,78.2)))*437.);outgoingLight=outgoingLight*.5+mix(vec3(.05,.10,.23),vec3(.95,1.05,1.1),kTag)*s*h;}' }
   };

@@ -43,6 +43,11 @@ window.baueWuchs = function (THREE, W) {
         for (let i = 0; i < seiten; i++) { const w = i / seiten * Math.PI * 2, rl = Math.sin(w * 3 + t * 5) * .6 + Math.sin(w * 5 - t * 3) * .4, e = d * (1 + rippen * rl), c = Math.cos(w) * e, s = Math.sin(w) * e, b = .82 + .18 * rl; this.neu(m.x + q.x * c + h.x * s, m.y + q.y * c + h.y * s, m.z + q.z * c + h.z * s, [f[0] * b, f[1] * b, f[2] * b, f[3]]); this.b[this.p.length / 3 - 1] = [Math.abs(2 * i / seiten - 1) * Math.max(.12, Math.PI * mitte / 1.5), lang / 1.8]; }
       }
       for (let j = 0; j < ringe; j++) for (let i = 0; i < seiten; i++) { const a = basis + j * seiten + i, b = basis + j * seiten + (i + 1) % seiten; this.i.push(a, b, b + seiten, a, b + seiten, a + seiten); }
+      // Dicke Enden schließen sich rund, sonst sieht man in ein Rohr
+      for (const e of [0, 1]) { const d = dicke(e); if (d < .035) continue; k.getPoint(e, m); k.getTangent(e, r); if (!e) r.negate(); const st = basis + e * ringe * seiten, n = this.p.length / 3, v = st * 3, uv = this.b[st] || [0, 0];
+        for (let i = 0; i < seiten; i++) { const a = v + i * 3, f3 = (st + i) * 4; this.neu(m.x + (this.p[a] - m.x) * .7 + r.x * d * .5, m.y + (this.p[a + 1] - m.y) * .7 + r.y * d * .5, m.z + (this.p[a + 2] - m.z) * .7 + r.z * d * .5, this.f.slice(f3, f3 + 4)); this.b[n + i] = [(this.b[st + i] || uv)[0], uv[1] + (e ? 1 : -1) * d * .3]; }
+        const c = this.neu(m.x + r.x * d * .74, m.y + r.y * d * .74, m.z + r.z * d * .74, this.f.slice(st * 4, st * 4 + 4)); this.b[c] = [uv[0], uv[1] + (e ? 1 : -1) * d * .45];
+        for (let i = 0; i < seiten; i++) { const a = st + i, b = st + (i + 1) % seiten, a2 = n + i, b2 = n + (i + 1) % seiten; if (e) this.i.push(a, b, b2, a, b2, a2, a2, b2, c); else this.i.push(b, a, a2, b, a2, b2, b2, a2, c); } }
     }
     tropfen(x, y, z, g) {
       const pr = [[.001, -1.5], [.7, -1], [1, -.2], [.75, .7], [.3, 2], [.001, 3.6]], n = 8, basis = this.p.length / 3;
