@@ -61,8 +61,8 @@ void main(){float x=p.x;float s=schuh*max(fuss(x,-.02,.085),fuss(x,.23,.085)),re
   const lauf = (e, x, z, tempo, dann) => { e.geist = 1; e.blick = null; e.tempo = tempo; e.ziel = [x, z]; e.da = dann; };
   const dreh = (e, ry, tempo = 1.5) => { v.dreh = { e, ry, tempo }; };
   const kaltesLicht = int => { const l = v.kalt ||= O().lampe(TUER.x + .55, 2.05, TUER.z + .35, 0x9dbbe6, 0, 6); l.wichtig = 8; l.x = TUER.x + .55; l.y = 2.05; l.z = TUER.z + .35; l.int = int; l.aus = int <= .01; A.lichtNeu(); };
-  // Beide Hände am Riegel
-  const amRiegel = f => { const z = (q, dy = 0) => () => { const p = an(q - WEG * glatt(v.r || 0), RIEGEL_Y + dy, .165); const w = (v.zitter || 0) * .004; return [p[0] + Math.sin(t * 47 + q * 9) * w, p[1] + .05 + Math.sin(t * 61 + q) * w, p[2]]; }; f.hin = { R: { o: z(1.22), fi: [.86, -.42, -.10], ha: [-.42, -.86, 0], el: [-.4, -.8, .5] }, L: { o: z(.98), fi: [.86, -.42, .10], ha: [-.42, -.86, 0], el: [-.4, -.8, -.5] } }; haende(f, { detail: .9 }); f.haende({ griffR: .95, griffL: .95 }); };
+  // Beide Hände am Riegel. v.d.aus: nach draußen, wenn die Tür nicht nach Osten geht
+  const amRiegel = f => { const [ox, oz] = v.d.aus || [1, 0], w3 = (a, y, l) => [ox * a - oz * l, y, oz * a + ox * l], z = (q, dy = 0) => () => { const p = an(q - WEG * glatt(v.r || 0), RIEGEL_Y + dy, .165); const w = (v.zitter || 0) * .004; return [p[0] + Math.sin(t * 47 + q * 9) * w, p[1] + .05 + Math.sin(t * 61 + q) * w, p[2]]; }; f.hin = { R: { o: z(1.22), fi: w3(.86, -.42, -.10), ha: w3(-.42, -.86, 0), el: w3(-.4, -.8, .5) }, L: { o: z(.98), fi: w3(.86, -.42, .10), ha: w3(-.42, -.86, 0), el: w3(-.4, -.8, -.5) } }; haende(f, { detail: .9 }); f.haende({ griffR: .95, griffL: .95 }); };
   // Die Kerze in Miras rechter Hand, vor der Brust
   const traegt = e => { const f = e.fig; haende(f, { detail: .9 }); f.haende({ griffR: .55 }); const o = (s, vorn, y) => () => { const c = Math.cos(e.ry), q = Math.sin(e.ry); return [e.x + q * vorn - c * s, y, e.z + c * vorn + q * s]; }; f.hin = { R: { o: o(.10, .34, 1.08), get fi() { return [Math.sin(e.ry), .05, Math.cos(e.ry)]; }, ha: [0, 1, 0], el: [0, -1, 0] } }; v.ke.wo = () => { const p = o(.08, .44, 1.115)(); return p; }; };
 
@@ -230,13 +230,22 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
       [1.6, () => A.tat('Ihr nach!', () => { P.fig.los(); P.py = 0; P.x = TX - 1.2; P.z = TZ - 1.2; P.ry = Math.PI / 2; cv.yaw = -Math.PI / 2 + .2; kamera(); G.fest = false; /* Die Tür bleibt offen und ist das Hellste im Raum: Dort geht es hinaus */ { const l = O().lampe(TUER.x - .5, 1.75, TUER.z, 0x9dbbe6, 11, 7); l.wichtig = 9; } buehne({ karte: .95, lampe: .7, mond: 1, umgeb: 1.6 }, 1.4); K.clank(); A.lichtNeu(); v.band.visible = false; denkt('Der Hals pocht. Es regnet auf den Boden.', 2.6); A.speichern(); A.sag(touch() ? 'Links ziehen, um zu gehen. Weit ziehen, um zu rennen.' : 'WASD gehen, E handeln, Leertaste schlagen, Umschalt ausweichen.', 5); })]);
   }
 
+  // ---------- Die letzte Tür (wahrheit.js) ----------
+  // Dieselbe Tür noch einmal: Bretter, Riegel, Nebel dahinter. x: Mitte, z: Wand, sie geht nach Norden hinaus
+  function letzteTuer(x, z) {
+    const o = O(), q = { x, z: z + .10, dx: 0, dz: -1 }, dm = new THREE.Group(); dm.position.set(x - .69, 0, z + .20); o.gr.add(dm);
+    dm.add(o.mesh(b => { b.k(3); for (let i = 0; i < 7; i++) b.box([0x3a2618, 0x33210f, 0x3f2a1a, 0x372316][i % 4], .10 + i * .195, 1.12, 0, .188, 2.2, .06); for (const y of [.42, 1.86]) b.box(0x2a1a10, .69, y, .045, 1.3, .14, .04); b.k(8); for (const y of [.42, 1.86]) b.box(0x3c3935, .36, y, .072, .70, .055, .014); }, 0, 0, 0)); o.mesh(b => { b.k(3); for (const s of [-1, 1]) b.box(0x2b1b10, s * .79, 1.2, 0, .20, 2.4, .26); b.box(0x2b1b10, 0, 2.38, 0, 1.78, .24, .26); }, x, 0, z + .14); { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 2.28), new THREE.MeshBasicMaterial({ color: 0x020203, fog: false })); m.position.set(x, 1.14, z + .06); o.gr.add(m); }
+    v = { gr: o.gr, r: 0, d: { m: dm, auf: 0, aus: [0, -1] }, tick: 0 }; v.stange = riegelAn(v.d, q); stelleRiegel(); const w = v.wand = wand(q, { aussen: .02, b: 1.4, h: 2.24, zu: .95 });
+    return { hand: amRiegel, von: (h = .62, f = 32, o = {}) => { const a = an(1.14, RIEGEL_Y + h, .62), b = an(1.10, RIEGEL_Y + .03, .12); kamera({ p: () => a, z: () => b, f, b: 1.1, atem: .001, ...o }); }, riegel(k) { v.rZ = k; K.riegel(q); }, zittern(k) { v.zitter = k; }, auf() { v.aufZ = 1; K.door(q); K.creak(q); }, fall() { w.bitte(); K.hauch(q); K.thud(q); K.knarren(q); A.ruettel(.35); }, get q() { return q; } };
+  }
+
   // ---------- Jeder Augenblick ----------
   function schritt(dt, zeit) {
     t = zeit; if (!v.gr) return; if (v.gr !== O().gr) { v = {}; return; } const m = M(), nah = (a, z, k) => a + (z - a) * Math.min(1, dt * k);
     // Seine Hand am Holz
     if (v.h) { const h = v.h; h.t += dt; if (h.los) h.y += (h.zy - h.y) * Math.min(1, dt * (h.lang ? 1.1 : 3.2)); if (h.offen) h.offen = Math.min(1, h.offen + dt * 1.8); }
     if (v.neb) { v.wl = Math.max(0, (v.wl || 0) - dt * 2.6); if (v.fall) v.fall = Math.min(1, v.fall + dt * .55); for (const k in v.neb) { const u = v.neb[k].u; u.t.value += dt; u.blitz.value = v.wl * (.55 + .45 * Math.sin(v.wl * 31)) * (k === 'hinten' ? 1.2 : .45); u.fall.value = k === 'hinten' ? (v.fall || 0) * .35 : v.fall || 0; } if (v.druckt && m.fremd?.fig.hin?.R) { const o = m.fremd.fig.hin.R.o(), h = v.neb.tuer.u.hand.value; h.x = o[2] - TUER.z; h.y = o[1] + .085; } }
-    v.schw?.schritt(dt);
+    v.schw?.schritt(dt); v.wand?.schritt(dt); if (v.aufZ) { const d = v.d; d.auf += (v.aufZ - d.auf) * Math.min(1, dt * 1.6); d.m.rotation.y = -1.45 * d.auf; }
     for (const n in v.nach || {}) { const q = v.nach[n]; q.o[q.k] = nah(q.o[q.k], q.z, q.tempo); }
     if (v.nein) neinSchritt(dt);
     if (v.beb > 0 && v.d?.m) { v.beb = Math.max(0, v.beb - dt * 4); const d = v.d.m; d.userData.x0 ??= d.position.x; d.position.x = d.userData.x0 - .016 * v.beb * Math.abs(Math.sin(v.beb * 21)); }
@@ -251,5 +260,5 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
     if (v.mi) for (const [f, q] of v.mi) { if (!f.modell) { v.mi.delete(f); continue; } for (const k in q.z) q.ist[k] += (q.z[k] - q.ist[k]) * Math.min(1, dt * q.tempo * 2.5); W.sk.miene(f, q.ist); }
     if (v.ke) kerzeLauf(v.ke, dt);
   }
-  return { spaltAn, riegelAn, kerzeBauen, kerzeLauf, WEG, RIEGEL_Y, wand, klopfen, tisch, leer, schritt, get v() { return v; } };
+  return { spaltAn, riegelAn, kerzeBauen, kerzeLauf, WEG, RIEGEL_Y, wand, letzteTuer, klopfen, tisch, leer, schritt, get v() { return v; } };
 };
