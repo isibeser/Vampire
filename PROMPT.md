@@ -568,7 +568,7 @@ Erst 21 bis 25 fertig machen. Danach jede Fassung einzeln online stellen.
 
 | Fassung | Inhalt | Fertig, wenn |
 | --- | --- | --- |
-| **26 Du bist das Monster** | `leute.js` für Rabenfurt, `beute.js`, sechs Regieanweisungen, fünf Ausgänge, der letzte Blick | Eine Jagd macht zehnmal hintereinander Spaß, und jede verläuft anders |
+| **26 Du bist das Monster** (gebaut, dazu die Jagd am Fenster) | `leute.js` für Rabenfurt, `beute.js`, sechs Regieanweisungen, fünf Ausgänge, der letzte Blick | Eine Jagd macht zehnmal hintereinander Spaß, und jede verläuft anders |
 | **27 Was das Dorf glaubt** | `muster.js`, `fahndung.js`, Moritat, vier Theorien, Henrike Vogt | Zwei Spieler hören nach zehn Nächten zwei völlig verschiedene Lieder |
 | **28 Nähe** | `werben.js`, sechs Muster, Einladungen, Gefährten | Man ist mindestens einmal selbst hereingefallen |
 | **29 Hinter Gittern** | `kerker.js`, Verhör als Rätsel, eigene Vampire in Gefangenschaft, Glockenturm | Man bereut ein Geheimnis, das man jemandem anvertraut hat |
@@ -593,9 +593,9 @@ Zuerst kommen diese Fassungen, danach 26 bis 30 aus „Die große Vision“. Die
 | --- | --- | --- |
 | 21 Blut und Grusel (online) | Neues Blut überall, erste Nacht und Verwandlung neu inszeniert, neue Schreckköpfe und Klänge | Kein Dreieck mehr im ganzen Spiel, und die erste Nacht hat falschen Alarm, Stille und echten Schreck |
 | 22 Hellere Verwandlung (online) | Zwei parallel gebaute Fassungen zusammengeführt | Erledigt |
-| 23 Der Film (gebaut) | Dialoge und Szenen neu geschrieben, Comicseiten durch gefilmte Einstellungen ersetzt | Jede Szene der Hauptgeschichte erfüllt die sieben Satzregeln |
-| 24 Das Blut erinnert sich (gebaut) | Blutstimmen, Phiolen, neues Ritual, Elixiere, Raumwege, Geflecht der fünf Mächte | Eine Tat im Dorf verändert spürbar Diener, Handel, Krieg und mindestens zwei Mächte |
-| 25 Feinschliff (gebaut) | Alle übrigen Szenen, Licht, Haare, Gesichter, Geschwindigkeit auf dem Handy | Jede Szene einmal angesehen und abgehakt |
+| 23 Der Film (online) | Dialoge und Szenen neu geschrieben, Comicseiten durch gefilmte Einstellungen ersetzt | Jede Szene der Hauptgeschichte erfüllt die sieben Satzregeln |
+| 24 Das Blut erinnert sich (online) | Blutstimmen, Phiolen, neues Ritual, Elixiere, Raumwege, Geflecht der fünf Mächte | Eine Tat im Dorf verändert spürbar Diener, Handel, Krieg und mindestens zwei Mächte |
+| 25 Feinschliff (online) | Alle übrigen Szenen, Licht, Haare, Gesichter, Geschwindigkeit auf dem Handy | Jede Szene einmal angesehen und abgehakt |
 
 **Prüfung vor jedem Hochladen**
 

@@ -19,6 +19,7 @@ Ergebnisse landen in `ausgabe/`.
 | `node handeltest.js [bildordner]` | Handel: Einkommen, Preise, Silberfolgen, Bauen mit Münzen, Speichern. Mit Ordner legt er elf Bilder im Handyformat ab | unter 1 Minute |
 | `node geflechttest.js [nächte]` | Die fünf Mächte über viele Nächte in vier Spielweisen, jeder eigene Zug, Überfälle, Wagen und Lügen | unter 1 Minute |
 | `node haengertest.js [sekunden]` | Bricht Kämpfe mittendrin ab, wechselt den Raum und prüft, ob der Held noch laufen kann | 1 Minute |
+| `node jagdtest.js 12 [hoch]` | Jagt zwölfmal hintereinander im nächtlichen Dorf mit vier Launen. Meldet `HÄNGT`, `ZU LANG` und Fehler |
 | `node kampfprobe.js "knecht;ghul,ghul" 3 .7` | Kampf gegen einzelne Gegner: Gruppen, Läufe, Können von 0 bis 1 | Sekunden |
 | `node szenen.js <name> szenen/<datei>.js [breite höhe]` | Spielt eine Szene und legt einen Bilderbogen nach `ausgabe/<name>_0.jpg` | unter 1 Minute |
 | `node nachschlagewerk.js` | Schreibt `wissen/nachschlagewerk.md` neu | Sekunden |

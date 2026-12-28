@@ -36,6 +36,10 @@ Was man nicht aus dem Code lesen kann.
 - **Grabkreuze, Torpfosten, Kellerluke:** `O().kamera` kennt nur Wände und Säulen. Für alles andere `O().blickFrei(ax, az, bx, bz)` fragen oder `frei_` in `geschichte.js` nehmen.
 - **Bilder von jeder Textzeile** finden in einer Stunde mehr Fehler als zehn Durchläufe ohne Bilder.
 
+- **Ein Testspieler mit Launen** (`jagdtest.js`) zeigt, ob ein System trägt: Vor der Abstimmung brauchte eine Mutige 35 Regieanweisungen bis zur Panik, jetzt fünf bis zwölf. Auf Bildern sieht man das nicht.
+- **Auswahlringe neben die Gesichter stellen** (`#ring.seite`), nicht darüber. Die Gesichter sind der Grund für die Entscheidung.
+- **Ein Fenster braucht keinen Außenraum.** Kamera in den Raum, Kreuz und Glas davor, dunkle Bretter drum herum: Es sieht aus, als stünde man draußen.
+
 ## Bekannte Schwächen
 
 - Hohenfahl ist mit kleinem Heer kaum zu gewinnen (Testspieler: 4 von 50). Seit Fassung 25 sagt der Kriegstisch vorher, wie stark das Heer sein muss, und jede Niederlage macht den nächsten Versuch leichter.

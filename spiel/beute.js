@@ -216,11 +216,11 @@ window.baueBeute = function (A, G, H) {
       atmen(e, dt);
     }
     // Wen jage ich? Den Nächsten, auf den ich schaue. Sobald die Angst anfängt, bleibt es dabei
-    if (n.e && (!n.l.includes(n.e) || weit(n.e, P) > 26)) { n.e = null; n.spur = []; n.ruf = []; n.folge = []; } if (!(n.pause > 0) && (n.wahlT = (n.wahlT || 0) - dt) < 0 && (!n.e || !n.e.j.stufe && !n.folge.length) && !feind()) { n.wahlT = .4; const w = e => weit(e, P) * (1 + .5 * Math.abs(wd(Math.atan2(e.x - P.x, e.z - P.z), cv.yaw + Math.PI))), b = n.l.filter(e => !e.j.fertig && !e.j.bei && weit(e, P) < 15 && O().freiSicht(e, P)).sort((a, b) => w(a) - w(b))[0]; if (b && b !== n.e && (!n.e || w(b) < w(n.e) * .6)) { n.e = b; neu(b); } }
+    if (n.e && (!n.l.includes(n.e) || weit(n.e, P) > 26)) { n.e = null; n.spur = []; n.ruf = []; n.folge = []; } if (!(n.pause > 0) && (n.wahlT = (n.wahlT || 0) - dt) < 0 && (!n.e || !n.e.j.stufe && !n.folge.length) && !feind()) { n.wahlT = .4; const w = e => weit(e, P) * (1 + .5 * Math.abs(wd(Math.atan2(e.x - P.x, e.z - P.z), cv.yaw + Math.PI))), b = n.l.filter(e => !e.j.fertig && !e.j.bei && (!e.j.w.nie || S().f.jagd1) && weit(e, P) < 15 && O().freiSicht(e, P)).sort((a, b) => w(a) - w(b))[0]; if (b && b !== n.e && (!n.e || w(b) < w(n.e) * .6)) { n.e = b; neu(b); } }
     ueberSchulter(dt); const e = n.e; n.herz.visible = !!e && e.j.z !== 'gepackt'; if (!e) return; const j = e.j; if ((n.st = (n.st || 0) - dt) < 0) { n.st = .25; n.spur.push({ t: n.t, x: e.x, z: e.z, px: P.x, pz: P.z }); if (n.spur.length > 160) n.spur.shift(); }
     { const s = .62 - j.furcht * .0038 - (weit(e, P) < 6 ? .04 : 0); n.puls = (n.puls || 0) + dt; if (n.puls > s * 1.35) { n.puls = 0; const d = weit(e, P); if (d < 18) K.heart(clamp(.75 - d * .032, .08, .7)); } const k = Math.max(0, 1 - n.puls * 4.5); n.herz.position.set(e.x, (j.z === 'starr' || j.z === 'versteckt' ? .72 : 1.18) * (e.fig.g.scale.y || 1), e.z); n.herz.scale.setScalar(.34 + k * (.3 + j.furcht * .003)); n.herz.material.opacity = .35 + k * .6; n.herz.material.color.setHex(j.marke ? 0xff9ab0 : 0xff2030); }
     // Belauschen: nah dran, ungesehen. Drei Dinge nacheinander
-    if (!j.marke && j.wissen < 3 && !j.stufe && weit(e, P) < 9.5 && !j.kennt && P.v < 4.6) { j.wt += dt; if (j.wt > 2.8) { j.wt = 0; j.wissen++; erz([j.w.warum, `Ein Wunsch: ${j.w.wunsch.charAt(0).toLowerCase() + j.w.wunsch.slice(1)}`, j.w.angst][j.wissen - 1], 3); if (j.wissen === 3) { K.ziel?.(1); if (!S().f.jagd2) { S().f.jagd2 = 1; spaeter(2.6, () => kasimir('Jetzt mach ihm Angst. Der rote Knopf. Lange drücken zeigt dir alles.')); } } } }
+    if (!j.marke && j.wissen < 3 && !j.stufe && weit(e, P) < 9.5 && !j.kennt && P.v < 4.6) { j.wt += dt; if (j.wt > 2.8) { j.wt = 0; j.wissen++; erz([j.w.warum, `Ein Wunsch: ${j.w.wunsch.charAt(0).toLowerCase() + j.w.wunsch.slice(1)}`, j.w.angst][j.wissen - 1], 3); if (j.wissen === 3) { K.ziel?.(1); if (!S().f.jagd2) { S().f.jagd2 = 1; spaeter(2.6, () => kasimir(`Jetzt mach ${L.frau(j.k) ? 'ihr' : 'ihm'} Angst. Der rote Knopf. Lange drücken zeigt alles.`)); } } } }
     if (n.druck && (n.dt += dt) > .34 && jagd()) auswahl();
   }
   // Über die Schulter: Die Kamera rückt zur Seite, damit die Figur die Beute nicht verdeckt. Steht dort eine Wand, nimmt sie die andere
@@ -229,7 +229,7 @@ window.baueBeute = function (A, G, H) {
     G.schulter = (G.schulter || 0) + ((n.sch || 0) * w - (G.schulter || 0)) * Math.min(1, dt * 2.2); if (Math.abs(G.schulter) < .01) G.schulter = 0;
   }
   function neu(e) {
-    const s = S(); n.spur = []; n.ruf = []; n.folge = []; if (e.j.marke) return void sag(`${e.n} trägt dein Zeichen. Ein Wort genügt.`, 3); if (s.f.jagd1) return; s.f.jagd1 = 1; const w = frei_((P.x + e.x) / 2, (P.z + e.z) / 2, 0, 1.2, 3, 1.5); void w;
+    const s = S(); n.spur = []; n.ruf = []; n.folge = []; if (e.j.marke) return void sag(`${e.n} trägt dein Zeichen. Ein Wort genügt.`, 3); if (s.f.jagd1) return; s.f.jagd1 = 1; 
     szene([KAS('Siehst du die Fackel? Sie geht allein.'), du('Ich will nur trinken.'), KAS('Das wollte der am ersten Abend auch.'), KAS('Geh hinterher. Langsam. Und hör erst einmal zu.')], null);
   }
   // Kalter Atem, Zittern, Stolpern: Furcht ist kein Balken

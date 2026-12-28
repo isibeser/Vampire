@@ -32,6 +32,7 @@
 | `rueckblick.js` | Miras Geheimnis als Film (`G.rueckblick`): `kueche`, `daheim`, `wein`, `handspiegel(x, y, z, ry)`. `gemaelde(ganz, fertig)` malt aus vier Figuren ein Ölbild, mit zerkratztem Gesicht oder heil |
 | `rabenfurt.js` | Kapitel 5, Nachtbericht, Dorfbrett, Hunde und Fieber |
 | `wahrheit.js` | Miras Geheimnis: Hinweise, Enthüllung, Wiedersehen, letzte Tür |
+| `leute.js`, `beute.js`, `fenster.js` | Nächtliche Jagd, siehe eigener Abschnitt unten |
 | `letzte.js` | Gefilmte Enden der ersten zwei Bosse (`LW.kuester`, `LW.spinne`), gerufen aus `G.bossTot(art, wer)` |
 | `knochen.js` | Die Grubenmutter: Schädelkopf, Gelenkbeine, Panzer zum Aufklappen, Haltung `leer` |
 | `burg.js` | Gebäude, Diener, Aufgaben, Eroberungen, Schlachten |
@@ -110,6 +111,16 @@ szene([                                          // Gespräch, Satz für Satz
 ## Das Blut erinnert sich
 
 Vier Dateien, die alles verbinden: Eine Tat ändert das Blut, das Blut ändert die Vampire, und die fünf Mächte merken es.
+
+**Die Jagd: `leute.js`, `beute.js`, `fenster.js`**
+
+- `G.leben`: `WER` (Wesen je Name), `heute()` wählt die Leute der Nacht, `pfad(x0, z0, x1, z1)` sucht den Weg über Straßen, `merk(k)` ist das Gedächtnis `{ furcht, weiss, marke, narbe, mal, mittel, nacht, flucht, schreck, tot, gefunden }`.
+- `G.beute.n` gibt es nur nachts im Dorf ab Aufgabe 10. `n.l` sind die Leute, `n.e` die Beute, `e.j` ihr Zustand: `z` (geht, horcht, sucht, weicht, eilt, dreht, heim, flieht, faellt, versteckt, betet, zuendet, schluessel, starr, gepackt, tot), `furcht` 0 bis 100, `stufe` 0 bis 3, `licht`, `wissen` 0 bis 3, `kennt`.
+- Neues Mittel: Eintrag in `MITTEL` und eine Zeile in `regie()`. `f` ist die Grundangst, `w.furcht` verdoppelt fast, dreimal hintereinander geht nicht.
+- Der letzte Blick (`blick`) tauscht die Figur des Spielers aus und setzt `S.nichtSpeichern`. Wer dort etwas ändert, muss `zurueck()` und `blickAb()` mitziehen, sonst speichert das Spiel nie wieder.
+- `fenster.js` lädt den echten Raum des Hauses und stellt Fensterkreuz und Glas (`G.ersteNacht.glas`) vor die Kamera. Haus und Fensterspalte stehen in `HAUS`.
+- Figur mit Fackel: Typ mit `!` davor, zum Beispiel `person('!hanne', …)`.
+- Text sofort statt der Reihe nach: `A.sofort(text, sekunden)`.
 
 **`stimmen.js`, Stand `S.bs`**
 

@@ -85,16 +85,29 @@ Auf der Titelseite gibt es Knöpfe für Kostproben (`probe` bis `probe9`), die d
 | stimmen.js, wege.js | Blutstimmen, Gläser, Labor, Ritual, zwei Wege je Haus | `S.bs`, `S.hof[…].weg` |
 | geflecht.js, wagen.js | die fünf Mächte, Handel zwischen ihnen | `S.gf` |
 | finale.js | Särge, Endkampf in drei Formen, sechs Enden | `S.fn` |
+| leute.js, beute.js, fenster.js | „Du bist das Monster“: nächtliche Jagd in Rabenfurt | `S.lt`, `S.mu.taten` |
 | letzte.js, knochen.js | gefilmte Enden von Küster und Grubenmutter, der Bau der Grubenmutter | |
 
 Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false` setzen, sonst hängt das Spiel. Abläufe immer mit `spaeter(sekunden, f)` oder `folge(...)`, nie mit `setTimeout`.
 
 ## Stand der Arbeit
 
-- **Online ist Fassung 22** (27.12.2026, 17:30 Uhr). Reihenfolge und Einzelheiten stehen in `PROMPT.md`.
-- **Fassung 23 „Dialoge und Film“, 24 „Das Blut erinnert sich“ und 25 „Feinschliff“ sind fertig gebaut und liegen auf `quelle`.** `FASSUNG` steht auf 25. Vor dem Hochladen auf `main` wird Isi gefragt. 25 enthält 23 und 24.
+- **Online ist Fassung 25** (28.12.2026, 2:20 Uhr, 23 und 24 gingen mit). Reihenfolge und Einzelheiten stehen in `PROMPT.md`.
+- **Fassung 26 „Du bist das Monster“ liegt auf `quelle`.** `FASSUNG` steht auf 26. Vor dem Hochladen auf `main` wird Isi gefragt.
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
+
+### Neu in Fassung 26
+
+Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand, und keine Aufgabe hängt daran.
+
+- `spiel/leute.js` (`G.leben`, `S.lt`): Neun Bewohner und alle Zugezogenen haben Ziel, Wunsch, Furcht, zwei Freunde, ein Geheimnis und ein Gedächtnis. Jede Nacht gehen drei mit der Fackel vor die Tür, wer Angst hat, nimmt jemanden mit. Wer dein Gesicht sieht, erzählt es morgens zwei Freunden. Walburga geht jede vierte Nacht und fürchtet nichts.
+- `spiel/beute.js` (`G.beute`): Die Jagd auf der Straße. Folgen, drei Dinge erlauschen, sechs Regieanweisungen über den großen Knopf (antippen nimmt die passende, halten zeigt alle), zupacken, entscheiden. Fünf Ausgänge: loslassen, vergessen lassen, zeichnen, trinken, töten. Jede Tat steht in `S.mu.taten`, das braucht Fassung 27.
+- **Der letzte Blick:** Wer jemanden ganz leert, läuft dessen letzte halbe Minute noch einmal aus dessen Augen und sieht sich selbst kommen. Man kann unterwegs etwas finden.
+- `spiel/fenster.js` (`G.scheibe`): Wer nach Hause entkommt, ist noch wach. An der Haustür steht dann „Ans Fenster“. Man steht draußen hinter dem Glas und bringt jemanden dazu, selbst zu öffnen.
+- Die Kamera rückt während der Jagd über die Schulter (`G.schulter`). Wer getötet wird, liegt schon während der Szene am Boden (`O().lege`).
+- Neuer Test: `node tests/jagdtest.js 12 [hoch]` jagt zwölfmal hintereinander mit vier Launen.
+- Bewusst später: Kirchenfenster, Dächer, die übrigen fünf Ausgänge und das fremde Gesicht. Die anderen Dörfer kommen in 30.
 
 ### Neu in Fassung 25
 
@@ -148,8 +161,8 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 
 ### Hier genau weitermachen
 
-Letzter Stand: 28.12.2026, nachts. `FASSUNG` steht auf 25.
+Letzter Stand: 28.12.2026, nachts. `FASSUNG` steht auf 26.
 
-1. **Fassung 25 veröffentlichen** (enthält auch 23 und 24), sobald Isi zugestimmt hat (Anleitung oben unter „Eine neue Fassung veröffentlichen“).
+1. **Fassung 26 veröffentlichen**, sobald Isi zugestimmt hat (Anleitung oben unter „Eine neue Fassung veröffentlichen“).
 2. Einmal `node tests/spieltest.js 15 16` laufen lassen (dauert lange) und Kapitel 15 und 16 im Hochformat ansehen.
-3. Danach **26 bis 30 aus „Die große Vision“** in `PROMPT.md`, beginnend mit 26. Reihenfolge steht dort unter „12. Reihenfolge“.
+3. Danach **27 bis 30 aus „Die große Vision“** in `PROMPT.md`, beginnend mit 27 „Was das Dorf glaubt“. Die Taten dafür stehen schon in `S.mu.taten` (Art, Ort, Person, Mittel, Zeugen). Reihenfolge steht dort unter „12. Reihenfolge“.

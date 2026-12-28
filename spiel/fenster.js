@@ -27,7 +27,7 @@ window.baueFenster = function (A, G, H) {
     n.glas = G.ersteNacht.glas(x0, 1.62, z0 + .82, Math.PI, 1.06, 1.36); n.glas.hell.value = .7; n.glas.nass.value = S().wetter === 'klar' ? .25 : 1; n.glas.warm.value = .8;
     n.kerze = o.lampe(x0 + (r === 'amt' ? 1.0 : 0), 1.25, o.Zz(3), 0xffa04a, 22, 11); n.kerze.wichtig = 9; o.lampe(x0 - .9, 2.3, z0 + .1, 0x8fb0d8, 2.2, 2.6); n.mond = o.lampe(x0 + .5, 2.0, z0 + .95, 0x9fc4ff, 0, 3.2); n.mond.wichtig = 9; A.lichtNeu(); A.buehne({ karte: .62, lampe: .7, mond: .6, umgeb: .6 }, 9, true);
     const hoch = innerHeight > innerWidth; n.bx = x0; n.bz = z0 + 3.4; kamera({ p: () => [x0 + Math.sin(n.t * .4) * .025, 1.63 + Math.sin(n.t * .9) * .012, z0 + .06], z: () => { const e = n?.e; if (e) { n.bx += (e.x - n.bx) * .05; n.bz += (e.z - n.bz) * .05; } return [x0 + (n.bx - x0) * .45, n.pos === 3 ? 1.50 : 1.42, n.bz]; }, f: hoch ? 60 : 50, ich: 1, atem: .01 });
-    tafel(true); A.lid(0, 2.4); spaeter(1.4, () => { K.stille(1); erz(`${n.name}. Hinter dünnem Glas.`, 2.6); if (!S().f.fenster1) { S().f.fenster1 = 1; spaeter(3, () => erz('Niemand soll hinaus. Jemand soll öffnen.', 3)); } });
+    tafel(true); A.lid(0, 2.4); spaeter(1.4, () => { K.stille(1); erz(`${n.name}. Hinter dünnem Glas.`, 2.6); if (!S().f.fenster1) { S().f.fenster1 = 1; spaeter(3, () => { erz('Kasimir: „Du willst hinein. Also muss jemand öffnen.“', 3.2); K.murmel('Kasimir', 6); }); spaeter(6.6, () => { if (n && !n.zahl) { erz('Kasimir: „Und jetzt warte. Warten ist das Beste daran.“', 3.4); K.murmel('Kasimir', 7); } }); } });
   }
 
   // ---------- Die Knöpfe ----------
