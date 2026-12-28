@@ -59,56 +59,6 @@ window.baueWahrheit = function (A, G, H) {
       () => { leg(); G.rueckblick.wein(() => { nimm(); szene([sie('Hundert Jahre habe ich gedacht, es war nur sie.', () => K.stille(1)), KA('Ich auch. Tagsüber. Nachts wusste ich es besser.'), er('War alles gelogen? Jeder Tag?'), sie('Seit neun Jahren legt mir nachts jemand Blumen auf den Brunnenrand.'), ged('Sonntags. Die Blumen waren nie für das Wegkreuz.', ich), er('Wo ist sie?'), sie('Oben. Sie wartet schon länger auf dich als du auf sie.'), sie('Nimm meinen Spiegel mit. Er zeigt jedem, wie alt er ist.')], () => { leg(); G.fest = false; s.f.wahr = 1; mk(5); fertig(); }); }); }); }
   };
 
-  // ---------- Kapitel 10: Der Nebel vor Moorbach ----------
-  // Erst reden, dann der Spiegel, dann fragt der Held selbst. Jede Frage nur einmal, und er darf jederzeit aufhören
-  G.miraTreffen = e => {
-    const s = S(), o = O(), M = (t, f) => ({ w: 'Mira', an: e, t, f }), J = (t, f) => ({ w: 'Die Jägerin', an: e, t, f }), hoch = innerHeight > innerWidth; K.stille(0); e.blick = P; G.fest = true; A.stickAus?.();
-    // Beide stehen sich auf dem Steg gegenüber, er immer südlich von ihr: links und rechts ist Wasser. d zeigt vom Helden zu ihr, r nach seiner rechten Seite
-    const dx = 0, dz = -1, rx = 1, rz = 0, st = [e.x, e.z + 1.9]; let halt = 1; const gr = o.gr; e.ry = 0; G.ohneKasimir = true;
-    const steh = () => { if (!halt || S() !== s || O().gr !== gr) return; P.x = st[0]; P.z = st[1]; P.ry = Math.atan2(dx, dz); spaeter(.01, steh); }; steh();
-    const licht = (x, z, y, f, i, w) => { const q = o.lampe(x, y, z, f, i, w); q.wichtig = 9; return q; }; licht(e.x + rx * 1.1 - dx * 1.2, e.z + rz * 1.1 - dz * 1.2, 2.2, 0xd8e4c0, 9, 6); licht(st[0] - rx * .9 + dx * 1.1, st[1] - rz * .9 + dz * 1.1, 2.3, 0xd8e4c0, 7, 5); A.lichtNeu();
-    const an = (a, b, y) => [st[0] + dx * a + rx * b, y, st[1] + dz * a + rz * b], w = hoch ? 1.35 : 1;
-    const weit = () => kamera({ p: () => an(.95, 3.1 * w, 1.55), z: () => an(.95, 0, 1.22), f: 42, atem: .02 }), sie = () => kamera({ p: () => an(.62, .42 * w, 1.60), z: () => an(1.9, .02, 1.53), f: hoch ? 42 : 34, atem: .012 }), ich = () => kamera({ p: () => an(1.35, -.46 * w, 1.62), z: () => an(0, 0, 1.62), f: hoch ? 42 : 34, atem: .012 });
-    weit();
-    szene([J('Keinen Schritt weiter.'), ged('Sie steht barfuß im Moor. Die Armbrust zittert nicht.', sie), J('Ein Bolzen. Ich schieße zu weit links. Ich habe geübt.')], () => { ich(); wahl('Die Jägerin', '', [['„Du hast mir die Decke weggenommen.“'], ['„Sidonie lässt dich grüßen.“'], ['Schweigen', '', 'quiet']], k => { s.f.moorwort = 'abc'[k];
-      szene([...[[du('Vierhundert Zahnräder. Und dann hast du mir die Decke weggenommen.', ich), M('…', sie), M('Du hättest nicht in den Brunnen steigen sollen.')], [du('Sidonie lässt dich grüßen.', ich), M('Sidonie grüßt niemanden.', sie)], [ged('Ich sage nichts. Der Bolzen sinkt eine Handbreit.', weit), M('So hast du früher auch geschwiegen. Beim Zählen.', sie)]][k], du('Wie alt bist du, Mira?', ich), M('…', sie)], () => A.tat('Den Spiegel zeigen', () => { A.tat(); spiegeln(); })); }); });
-
-    // Der Spiegel liegt in seiner rechten Hand und zeigt ihr, wer 1612 die Tür geöffnet hat
-    function spiegeln() {
-      const ry = Math.atan2(dx, dz), sp = an(.58, .13, 1.30), h = G.rueckblick.handspiegel(...sp, ry), g = [sp[0] - dx * .105 + rx * .03, 1.045, sp[2] - dz * .105 + rz * .03], waffen = [P.fig.waffe, P.fig.klinge].filter(q => q?.visible); h.z = 0; for (const q of waffen) q.visible = false; W.sk.haende?.(P.fig, { naegel: 1.1 }); P.fig.hin = { R: { o: g, fi: [dx, .10, dz], ha: [-rx, 0, -rz], el: [rx * .6, -.8, rz * .6], elle: .5 } }; P.fig.haende?.({ griffR: .85 });
-      const ueber = () => kamera({ p: () => an(2.02, .46, 1.60), z: () => an(.40, .10, 1.36), f: hoch ? 46 : 34, atem: .012 }), glas = () => kamera({ p: () => an(1.28, .20, 1.36), z: () => an(.58, .13, 1.27), f: hoch ? 36 : 30, atem: .008 });
-      ueber(); K.metall(null, .6); denkt('Ich halte ihr den Spiegel hin.', 2);
-      folge([1.5, () => { h.z = 1; K.leier(null, 5, .6, 1); }], [1.2, glas], [2.6, () => { sie(); denkt('Sie sieht nicht weg.', 2); }], [2.2, () => szene([M('Er war ganz nass. Ich dachte: der arme Mann.'), M('Mehr habe ich nicht gedacht.', glas), M('Alle paar Jahre kam ein Brief. Darin stand eine Adresse.', () => { sie(); K.blatt?.(P); }), M('Dann habe ich mich in eine Haustür verliebt.')], () => { ueber(); h.z = 0; spaeter(.9, () => { h.weg(); P.fig.hin = null; P.fig.haende?.({ griffR: 0 }); for (const q of waffen) q.visible = true; fragen(); }); })]);
-    }
-
-    // Fragen, bis er genug hat
-    function fragen() {
-      const offen = [
-        ['„Und ich?“', () => [du('Und ich?', ich), M('Du warst eine Adresse.', () => { sie(); A.stich(.6); K.thud(P); }), ged('Da ist es. Es passt genau zwischen zwei Rippen.', ich), M('Der Eimer lag nicht zufällig im Brunnen. Die Leiter auch nicht.', sie)]],
-        ['„Hast du die Tür geöffnet?“', () => [du('In der Nacht. Hast du ihm geöffnet?', ich), M('Ich habe den Riegel zugehalten. Mit beiden Händen.', sie), M('Er hat Bitte gesagt.'), M('Meine Hände gehören ihm. Seit 1612.', weit), M(s.f.band && s.f.arm !== 0 ? 'Du hast mich am Ärmel gehalten. Das hat vor dir keiner.' : 'Du wolltest Nein sagen. Ich habe es gesehen.', sie)]],
-        ['„Was war mit dem Brief?“', () => [du('Der Brief mit meinem Namen.', ich), M('Im ersten Winter habe ich auf ihn gewartet.', sie), M('Im zweiten habe ich gehofft, dass er verloren geht.'), M('Im neunten kam er. Ich habe ihn verbrannt.', () => K.phon(277, 4, .05))]],
-        ['„Was ist in Moorbach passiert?“', () => [du('Moorbach.', ich), M('Elf Menschen. Er hat mir ihre Schuhe geschickt.', () => { sie(); K.metall(null, .8); A.weh(.4); }), M('Alle geputzt.')]]];
-      if (s.f.band === 1) offen.splice(2, 0, ['Ihr das rote Band geben', () => { s.f.band = 2; return [du('Das lag auf deinem Teller.', ich), M('Er hat es mir zurückgebracht. In jener Nacht.', sie), M('Ich war draußen, {n}. Jede Nacht. Ich habe es nicht gewusst.'), ged('Sie bindet es nicht um. Sie hält es fest wie ein Geländer.', weit)]; }]);
-      // Höchstens drei Fragen auf einmal, die nächste rückt nach
-      const runde = () => { ich(); const da = offen.slice(0, 3); wahl('Mira', '', [...da.map(q => [q[0]]), ['„Genug.“', '', 'quiet']], k => { if (k >= da.length) return urteil(); const q = offen.splice(k, 1)[0]; szene(q[1](), offen.length ? runde : urteil); }); }; runde();
-    }
-
-    function urteil() {
-      szene([M('Ich wollte es dir sagen. Jeden Abend.', sie), M('Aber du hast neben mir geschlafen.'), M('Wie jemand, dem nichts passieren kann.')], () => { weit(); K.metall(null, .7); wahl('Mira', 'Die Armbrust liegt im Moor. Sie wartet.', [['„Komm nach Hause.“'], ['„Sag mir ihre Namen.“'], ['„Du bist frei. Von mir auch.“'], ['Schweigen und gehen', '', 'red']], k => { s.f.verz = 'abcd'[k]; const l = [];
-        if (k === 0) { mk(8); s.f.mira = 1; l.push(M('Das kannst du nicht wollen.', sie), du('Die Decke bekommst du auch.', ich), M('…', sie), ged('Sie lacht. Es klingt wie eine Tür, die lange klemmte.')); }
-        if (k === 1) { mk(3); s.f.mira = 1; l.push(M('Veit. Er hat beim Rasieren gesungen. Immer falsch.', sie), M('Lorenz. Er hatte Angst vor Gänsen. Das wusste nur ich.'), M('Bernd. Er ließ mir jeden Abend eine Kerze brennen.', () => K.leier(null, 3, .6)), du('Bernd räumt meinen Burghof auf.', ich), M('… Ist er dir böse?', sie), du('Er klappert dein Lied.', ich)); }
-        if (k === 2) { mk(4); s.f.mira = 1; l.push(M('Frei.', sie), M('Wo fängt man da an?')); }
-        if (k === 3) { mk(-6); s.f.mira = 0; l.push(ged('Ich drehe mich um. Hinter mir atmet jemand aus.', ich), M('Ja. Das verstehe ich.', sie)); }
-        szene(l, () => { K.leier(null, 11, .5, 1); sie(); szene([M('Hör zu. Er ruft mich. Meine Hände wissen es schon.'), M('Wenn du zu ihm kommst, stehe ich dort.'), M('Er wird mich bitten, die Tür zu öffnen.'), M('Und ich werde es tun.')], () => k < 3 ? A.tat('„Ich habe Nein gesagt.“', () => { A.tat(); szene([du('Ich habe Nein gesagt.', ich), M('Was?', sie), du('In der Gruft. Mit dem Glas am Mund.', ich), KAS('… Oh. Darum hört er nicht auf ihn. Er war nie eingeladen.'), M('Wie sagt man das?', sie), du('Man holt Luft. Dann ist es ganz kurz.', ich)], fort); }) : fort()); }); }); });
-      // Ihre Füße gehen, bevor sie es will
-      function fort() {
-        weit(); K.stille(0); halt = 0; const nach = () => { K.stille(1); G.ohneKasimir = false; kamera(); weg(e); szene([ged('Ihre Füße sind losgegangen. Sie hat ihnen dabei zugesehen.'), KAS(k_() ? 'Ich habe hundert Jahre geschwiegen. Ich kann es nicht empfehlen.' : 'Ich habe viele Ehen gesehen. Diese hat wenigstens Zeit.'), KAS('Aurel sitzt in Hohenfahl. Davor liegt die Moorwacht.'), KAS('Zwei Burgen. Dann stehen wir vor seiner Tür. Diesmal klopfen wir.')], () => { G.fest = false; auf(17); }); };
-        e.geist = 1; e.blick = null; e.tempo = 1.6; e.ziel = [O().X(9), O().Zz(-1)]; e.da = null; let i = 0; const zieh = () => { if (i++ > 60) return; i % 20 === 1 && K.leier?.(null, 4, .4, 1); spaeter(.05, zieh); }; zieh(); spaeter(3.2, () => { A.finster(1); spaeter(.5, () => { A.finster(0); nach(); }); });
-      }
-      const k_ = () => s.f.verz === 'd';
-    }
-  };
-
   // ---------- Die letzte Tür ----------
   // Dasselbe Bild wie in der ersten Nacht: zwei Hände am Riegel, dahinter steht der Nebel. Nur fehlt diesmal das letzte Wort
   G.letzteTuer = (m, weiter) => { const s = S(), ok = !!(s.f.lied || s.mk >= 50 && s.f.mira), F = (t, f) => ({ w: 'Aurel', an: m.fremd, t, f }), M = (t, f) => ({ w: 'Mira', t, f }), /* ohne an: Wer spricht, dreht sich sonst zum Helden */ o = O(), hoch = innerHeight > innerWidth, f = m.fremd, e = m.mira, TX = o.X(2.3), TZ = o.Zz(.5), kopf = (g, dy = 0) => { const v = new THREE.Vector3().setFromMatrixPosition(g.fig.kn[4].matrixWorld); return [v.x, v.y + dy, v.z]; };
