@@ -108,7 +108,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
 
-### Neu in Fassung 33 (Schritt D, jedes Wort; gebaut, wartet auf Isis Ja für `main`)
+### Neu in Fassung 33 (Schritt D, jedes Wort; online seit 28.12.2026, 19:45, `main` 0a747f9)
 
 - Dornhag: drei ruhige Begegnungen in der Nacht (`TREFF` in `dornhag.js`, gemerkt in `S.dh.treff`). Test: `tests/szenen/dornhag_treff.js` mit `dornhag_kopf.js` davor.
 - Alle Spieldateien mit Texten gelesen, rund 140 Zeilen neu. Vor allem Kasimirs Witze, die eine düstere Szene brachen, und Gedanken und Gerede im Dorf. Bewusst heiter blieben Stirnkarte im Krug, Wandertheater und Tauschkette (Luft zwischen den Schrecken).
@@ -116,7 +116,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - Einzelszenen `reich_saal`, `rudel_runa`, `turm_elf`, `finale_*`: Die Testskripte selbst sind veraltet (gleiche Meldung schon bei Fassung 32).
 - Witze an ernsten Stellen gestrichen in `mahl`, `krieg`, `geschichte` (Überfall). Liste: `wissen/dialogpruefung.md`, Hilfe: `node tests/satzliste.js`.
 
-### Neu in Fassung 32 (gebaut, wartet auf Isis Ja für `main`, Stand 01b6266)
+### Neu in Fassung 32 (online zusammen mit 33)
 
 - **An der Haustür klopfen** `spiel/einlass.js` (`G.einlass`, Stand `S.tb`): der erste Besuch, umgekehrt. Sechs Menschen, fünf Haustüren in Rabenfurt. Dreimal klopfen im eigenen Takt, zwei Runden schmeicheln, „Bitte.“ genau in dem Augenblick, in dem der Atem angehalten wird, dann bittet der Mensch selbst herein. Danach trinken, zuhören oder gehen. Je Tür einmal in der Nacht. Die Tür, der Riegel und die Kerze kommen aus `klopfen.js` und gelten für jede Tür.
 - **Zwei Wendungen** an der Tür (`wendung()`, frühestens beim dritten Besuch, höchstens einmal in sechs Tagen): `leer` und `falle`.
@@ -126,7 +126,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - **Behoben:** Der Morgen brach laufende Szenen ab. Er wartet jetzt, solange `G.fest` gilt oder ein Besuch an der Tür läuft.
 - Tests: `node tests/tuertest.js` (alle Türen, je vier Ausgänge), Bilder: `angst_einlass`, `angst_wendung`, `angst_hieb` in der Werkbank.
 
-### Neu in Fassung 31 (online seit 28.12.2026, abends)
+### Neu in Fassung 31 (28.12.2026, abends)
 
 „Die Angst kommt zurück“, erster Teil: der erste Besuch des Fremden, ganz neu gebaut in `spiel/klopfen.js` (`window.baueKlopfen`, benutzt von `erstenacht.js`, erreichbar über `G.ersteNacht.tuer`).
 

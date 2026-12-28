@@ -99,7 +99,7 @@ window.baueStimmen = function (A, G, H) {
   G.blutRache = (n, von) => { if (el('mass') && von?.hp > 0 && !von.tot && von !== O().boss) O().trifft(von, n * 1.5, false, true, { stoss: 6 }); };
   G.kopfFrei = () => { const b = BS(); if (!(b.zunge > 0)) return false; b.zunge--; S().geheim++; b.wissen++; return true; };
   const HAT_GETOETET = ['wache', 'jaeger', 'soldat', 'ritter', 'kutte', 'lichtpriester', 'silberner', 'gloeckner', 'vorarbeiter', 'raban'];
-  G.klingeStimme = (e, n, o) => { if (G.raumWeg?.('schmiede') === 'a') n *= 1.15; const k = da() ? BS().kl : ''; if (!k || o.rueck) return n;
+  G.klingeStimme = (e, n, o) => { if (A.S.f.herzholz) n *= 1.12; if (G.raumWeg?.('schmiede') === 'a') n *= 1.15; const k = da() ? BS().kl : ''; if (!k || o.rueck) return n;
     if (k === 'zorn' && e !== O().boss) e.feuer = Math.max(e.feuer || 0, 2.4); else if (k === 'liebe') A.heil(2.2); else if (k === 'schuld' && (HAT_GETOETET.includes(e.art) || e === O().boss)) n *= 1.7; else if (k === 'angst' && e !== O().boss) { e.bange = (e.bange || 0) + 1; if (e.bange % 4 === 0) { e.schlaf = 1.4; K.stoehnen?.(e); FX()?.funken(e.x, 1.3, e.z, 8, 'eis'); } } return n; };
   G.klingeDurch = () => da() && BS().kl === 'trauer';
   const farbe = new THREE.Color(); G.klingeFarbe = () => { const k = da() ? BS().kl : ''; return k ? farbe.set(ST[k].f) : null; };

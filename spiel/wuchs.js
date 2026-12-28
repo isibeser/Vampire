@@ -123,6 +123,15 @@ window.baueWuchs = function (THREE, W) {
     return { harz: hm, nischen };
   }
 
+  // Einzelne Gewächse (hohl.js). f zeichnet in ein Netz, kul ist der Werkstoff der fertigen Kulisse, sonst gilt der eigene.
+  // Die Rinde klebt am Gewächs und nicht am Raum, sonst liefe sie über eine Hand hinweg, die sich bewegt
+  function bau(f, art = 'rinde', kul = null) {
+    const n = new Netz(); f(n); if (!kul) return n.mesh(stoffe()[art]);
+    const q = n.mesh(kul), p = n.p, m = p.length / 3, uv = new Float32Array(m * 2), c = new Float32Array(m * 3);
+    for (let i = 0; i < m; i++) { uv[i * 2] = (p[i * 3] - p[i * 3 + 2]) / 1.5; uv[i * 2 + 1] = p[i * 3 + 1] / 2; for (let k = 0; k < 3; k++) c[i * 3 + k] = Math.min(1, n.f[i * 4 + k]); }
+    q.geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); q.geometry.setAttribute('color', new THREE.BufferAttribute(c, 3)); return q;
+  }
+
   // Dornen vor einer Tür, quer zur x-Achse
   function dornen(saat = 3) {
     const n = new Netz(), R = zufall(saat), zw = (a, b) => a + (b - a) * R();
@@ -133,5 +142,5 @@ window.baueWuchs = function (THREE, W) {
   // Doppelschlag eines Herzens, 0 bis etwa 1
   const schlag = (t, proMinute) => { const p = t * proMinute / 60 % 1; return Math.exp(-(((p - .10) / .045) ** 2)) * .7 + Math.exp(-(((p - .27) / .07) ** 2)); };
   stoffe(); // Bilder schon im Titel laden, sonst ist der erste Raum einen Moment lang kahl
-  return { raum, dornen, schlag, puls: v => { U.uPuls.value = v; }, TH };
+  return { raum, dornen, bau, tex, schlag, puls: v => { U.uPuls.value = v; }, TH };
 };
