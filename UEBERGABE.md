@@ -282,10 +282,10 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 28.12.2026, 22:35 Uhr. Online ist Fassung 33. **Fassung 34 „Die Szene, die bleibt“** ist gebaut, Bauauftrag `PROMPT-SZENEN.md` (Isi, 28.12.2026: Schlüsselszenen kürzer, klarer, beeindruckender; Qualität vor Länge). Er geht `PROMPT-ANGST.md` vor.
+Letzter Stand: 28.12.2026, 23:00 Uhr. Online ist **Fassung 34 „Die Szene, die bleibt“**, die nächste ist 35. Bauauftrag `PROMPT-SZENEN.md` (Isi, 28.12.2026: Schlüsselszenen kürzer, klarer, beeindruckender; Qualität vor Länge). Er geht `PROMPT-ANGST.md` vor.
 
 1. Rückmeldungen von Isi gehen immer vor.
 2. **Fertig in Fassung 34:** neuer Gang (`gangMass`, `fuss`, `grund` in `koerper.js`), Vorspann um die Hausecke, „Die Schwelle“ (`klopfen.js`, 125 s, 27 Sätze), das eigene Haus (`geschichte.js` `schwelle`, `omaRede`), die Gruft (`inGruft`), die Enthüllung (122 s) mit der Rückblende `wein`, die letzte Tür (`wahrheit.js` `G.letzteTuer`). Überall dieselbe Nebelwand: `G.ersteNacht.tuer.wand(tür)`, im Finale `letzteTuer(x, z)`.
-3. **Alle Tests liefen auf Fassung 34 fehlerfrei durch** (28.12.2026: Geschichte 0 bis 18, alte Stände, Türen, Anfang mit echten Fingern, Nacht, Kerker, Jagd, Angst). Fertig gebaut, wartet auf Isis Ja zum Hochladen auf `main`. Szene filmen: `python3 tests/werkbank/film.py tuer|haus|gruft|letztetuer|enthuellung [--quer]` (dauert 1 bis 5 Minuten).
+3. **Alle Tests liefen auf Fassung 34 fehlerfrei durch** (28.12.2026: Geschichte 0 bis 18, alte Stände, Türen, Anfang mit echten Fingern, Nacht, Kerker, Jagd, Angst). Szenenbilder immer mit mindestens 480x860 ansehen: In kleinen Bildern fallen Fehler wie der fleckige Umriss nicht auf. Vor jedem Hochladen Isi neu fragen. Szene filmen: `python3 tests/werkbank/film.py tuer|haus|gruft|letztetuer|enthuellung [--quer]` (dauert 1 bis 5 Minuten).
    Wer Zeit hat: „Das erste Blut“ (6) nach Kapitel 7 ansehen. Das Wiedersehen (8) hat jetzt höchstens drei Fragen auf einmal, ist aber noch nicht neu gefilmt.
 4. Danach `PROMPT-ANGST.md`, Schritt C Rest und E bis I.
