@@ -102,7 +102,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand, und keine Aufgabe hängt daran.
 
 - `spiel/leute.js` (`G.leben`, `S.lt`): Neun Bewohner und alle Zugezogenen haben Ziel, Wunsch, Furcht, zwei Freunde, ein Geheimnis und ein Gedächtnis. Jede Nacht gehen drei mit der Fackel vor die Tür, wer Angst hat, nimmt jemanden mit. Wer dein Gesicht sieht, erzählt es morgens zwei Freunden. Walburga geht jede vierte Nacht und fürchtet nichts.
-- `spiel/beute.js` (`G.beute`): Die Jagd auf der Straße. Folgen, drei Dinge erlauschen, sechs Regieanweisungen über den großen Knopf (antippen nimmt die passende, halten zeigt alle), zupacken, entscheiden. Fünf Ausgänge: loslassen, vergessen lassen, zeichnen, trinken, töten. Jede Tat steht in `S.mu.taten`, das braucht Fassung 27.
+- `spiel/beute.js` (`G.pirsch`): Die Jagd auf der Straße. Folgen, drei Dinge erlauschen, sechs Regieanweisungen über den großen Knopf (antippen nimmt die passende, halten zeigt alle), zupacken, entscheiden. Fünf Ausgänge: loslassen, vergessen lassen, zeichnen, trinken, töten. Jede Tat steht in `S.mu.taten`, das braucht Fassung 27.
 - **Der letzte Blick:** Wer jemanden ganz leert, läuft dessen letzte halbe Minute noch einmal aus dessen Augen und sieht sich selbst kommen. Man kann unterwegs etwas finden.
 - `spiel/fenster.js` (`G.scheibe`): Wer nach Hause entkommt, ist noch wach. An der Haustür steht dann „Ans Fenster“. Man steht draußen hinter dem Glas und bringt jemanden dazu, selbst zu öffnen.
 - Die Kamera rückt während der Jagd über die Schulter (`G.schulter`). Wer getötet wird, liegt schon während der Szene am Boden (`O().lege`).

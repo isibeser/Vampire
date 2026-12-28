@@ -35,7 +35,7 @@ window.baueFenster = function (A, G, H) {
   const MITTEL = {
     hauch: { n: 'Hauchen', f: 8, i: svg('<path d="M4 10h14c4 0 4-6 0-6M4 16h20c5 0 5 7 0 7M4 22h9"/>') }, klopf: { n: 'Klopfen', f: 10, i: svg('<path d="M10 24V13a3 3 0 016 0v-3a3 3 0 016 0v9c0 4-3 6-6 6zM4 6l3 2M10 3l1 3M18 3l-1 3"/>') }, laden: { n: 'Laden', f: 17, i: '' }, licht: { n: 'Kerze', f: 14, i: '' }, name: { n: 'Name', f: 9, i: '' }, stille: { n: 'Stille', f: 4, i: '' }
   };
-  for (const k of ['laden', 'licht', 'name', 'stille']) MITTEL[k].i = G.beute.MITTEL[k].i;
+  for (const k of ['laden', 'licht', 'name', 'stille']) MITTEL[k].i = G.pirsch.MITTEL[k].i;
   function tafel(an) {
     let d = el('scheibe'); document.body.classList.toggle('amfenster', an); if (!an) { d?.remove(); return; } d?.remove(); d = document.createElement('div'); d.id = 'scheibe'; d.innerHTML = Object.keys(MITTEL).map(k => `<button data-k="${k}">${MITTEL[k].i}<span>${MITTEL[k].n}</span></button>`).join('') + '<button data-k="weg" class="weg">In den Schatten</button><button data-k="zeig" class="zeig" hidden>Zeig dich</button>'; document.body.append(d);
     d.querySelectorAll('button').forEach(b => b.onclick = e => { e.stopPropagation(); K.click?.(); if (!n || n.cd > 0 || n.aus) return; b.dataset.k === 'weg' ? ende('weg') : b.dataset.k === 'zeig' ? zeig() : tu(b.dataset.k); });
@@ -76,7 +76,7 @@ window.baueFenster = function (A, G, H) {
   function ende(wie) {
     const q = n, s = S(), m = L.merk(q.k); q.aus = 1; tafel(false); A.lid(1, 3); m.furcht = clamp(m.furcht + q.f * .3, 0, 100); m.mittel = { hauch: 'stille', klopf: 'schritte' }[q.folge.at(-1)] || q.folge.at(-1) || m.mittel; m.nacht = s.tag;
     spaeter(.7, () => { A.buehne(); G.kam = null; G.ich = false; G.fov = 0; G.ohneKasimir = false; if (q.ns) s.nichtSpeichern = q.ns; else delete s.nichtSpeichern; n = null; document.querySelectorAll('#raum,#karte').forEach(q => q.style.opacity = ''); O().starte('welt', 'dorf', [12, 8, 0]); P.x = q.tuer[0]; P.z = q.tuer[1]; P.ry = q.ry; A.cv.yaw = q.ry + Math.PI; kamera(); K.stille(1); G.fest = false; A.lid(0, 2.4);
-      if (wie === 'offen') return G.beute.oeffnet(q.k, q.f, q.arten); A.speichern(); if (wie === 'schrei') spaeter(1, () => sag('In drei Häusern geht Licht an.', 3)); if (wie === 'gruss') spaeter(1, () => szene([KAS('Du hast dir ein Lächeln erjagt. Wie nahrhaft.')], null)); });
+      if (wie === 'offen') return G.pirsch.oeffnet(q.k, q.f, q.arten); A.speichern(); if (wie === 'schrei') spaeter(1, () => sag('In drei Häusern geht Licht an.', 3)); if (wie === 'gruss') spaeter(1, () => szene([KAS('Du hast dir ein Lächeln erjagt. Wie nahrhaft.')], null)); });
   }
 
   // ---------- Jeder Augenblick ----------

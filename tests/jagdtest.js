@@ -5,7 +5,7 @@ const t1 = require('./umgebung.js'); (async () => {
   const r = await p.evaluate(async ([zahl, stand]) => {
     const n = nachtsiegel, A = n.A, G = n.G, P = n.P, F = [], L = []; addEventListener('error', e => F.push(e.message)); n.stop(); n.W.ren.render = () => { }; const warte = ms => new Promise(r => setTimeout(r, ms));
     const mitte = []; let S = JSON.parse(stand); n.S = S; n.beginne(); Object.assign(S.f, { jagd1: 1, jagd2: 1, jagd3: 1, mutig: 1, trinken: 1, stimmen: 1, fenster1: 1 }); S.mensch = 0; A.gestalt();
-    const O = n.ort, s = q => { for (let t = 0; t < q; t += .05) n.schritt(.05); }, B = () => G.beute.n, d = e => Math.hypot(e.x - P.x, e.z - P.z), knopf = f => { const b = [...document.querySelectorAll(f)].filter(b => !b.disabled && !b.hidden); if (b.length) b[Math.random() * b.length | 0].click(); return b.length; };
+    const O = n.ort, s = q => { for (let t = 0; t < q; t += .05) n.schritt(.05); }, B = () => G.pirsch.n, d = e => Math.hypot(e.x - P.x, e.z - P.z), knopf = f => { const b = [...document.querySelectorAll(f)].filter(b => !b.disabled && !b.hidden); if (b.length) b[Math.random() * b.length | 0].click(); return b.length; };
     const weg = () => { let k = 0; while ((n.sz || n.modus === 'panel') && k++ < 60) { if (n.sz) { n.sz.n = 999; n.weiter(); } else knopf('#sheet button'); s(.1); } };
     for (let z = 0; z < zahl; z++) {
       S = n.S; S.phase = 'nacht'; S.tag++; S.wetter = 'klar'; S.blut = S.maxBlut = Math.max(90, S.maxBlut); S.verdacht = 0; S.hp = 120; for (const k in S.leute) { S.leute[k].lebt = 1; S.leute[k].schwach = 0; } for (const k in S.lt?.p || {}) { S.lt.p[k].furcht = Math.min(20, S.lt.p[k].furcht); delete S.lt.p[k].tot; }
@@ -20,7 +20,7 @@ const t1 = require('./umgebung.js'); (async () => {
         if (b && !b.l.includes(e) && !G.fest && !n.sz && n.modus === 'spiel') { ab.push('ungestört daheim'); break; } if (!b || !b.l.includes(e) || G.fest) continue; if (e.j.z !== art) ab.push(art = e.j.z);
         // hinterher, in Reichweite, ungesehen
         const ziel = e.j.wissen < 3 && laune === 'geduldig' && !e.j.stufe ? 6 : e.j.stufe > 1 || laune === 'gierig' ? 1 : 3.4, w = d(e), a = Math.atan2(e.x - P.x, e.z - P.z); if (w > ziel) { const q = Math.min(1.2, w - ziel); P.x += Math.sin(a) * q; P.z += Math.cos(a) * q; P.ry = a; n.cv.yaw = a + Math.PI; }
-        if (zeit - letzt > 1.6 && b.e === e && (e.j.wissen >= (laune === 'geduldig' ? 3 : 1) || e.j.stufe || e.j.kennt) && laune !== 'sanft') { const m = Math.random() < .5 ? G.beute.vorschlag() : Object.keys(G.beute.MITTEL)[Math.random() * 6 | 0]; if (G.beute.regie(m)) { ab.push('R:' + m); letzt = zeit; } }
+        if (zeit - letzt > 1.6 && b.e === e && (e.j.wissen >= (laune === 'geduldig' ? 3 : 1) || e.j.stufe || e.j.kennt) && laune !== 'sanft') { const m = Math.random() < .5 ? G.pirsch.vorschlag() : Object.keys(G.pirsch.MITTEL)[Math.random() * 6 | 0]; if (G.pirsch.regie(m)) { ab.push('R:' + m); letzt = zeit; } }
         const v = G.vorrang(); if (v && v[0] === 'Zupacken' && (laune === 'sanft' || laune === 'gierig' && e.j.stufe || e.j.stufe > 1 || zeit > 60)) { ab.push('packt f' + e.j.furcht.toFixed(0)); v[1](); }
       }
       s(3); weg(); s(2); weg(); L.push(`${z + 1}. ${ab.join(' > ')} = ${(n.S.mu?.taten || []).at(-1)?.art} (${zeit.toFixed(0)} s)${G.fest || G.kam || n.modus !== 'spiel' || n.S.nichtSpeichern ? ' HÄNGT fest ' + G.fest + ' kam ' + !!G.kam + ' ' + n.modus + ' ' + n.S.nichtSpeichern : ''}${zeit >= 150 ? ' ZU LANG' : ''}`); mitte.push(ab.join('>'));
