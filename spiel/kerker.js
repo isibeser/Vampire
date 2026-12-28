@@ -31,7 +31,7 @@ window.baueKerker = function (A, G, H) {
 
   // ---------- Im Bild: Gesicht, Puls, Licht ----------
   function gesicht(e, o = {}) {
-    const a = o.a ?? Math.atan2(P.x - e.x, P.z - e.z), d = o.d || 1.25, w = a + (o.w ?? .3); let p; kamera({ p: () => { p = teil(e.fig, 4, 0, 0, 0); return [p[0] + Math.sin(w) * d, p[1] + (o.h ?? .05), p[2] + Math.cos(w) * d]; }, z: () => { p = teil(e.fig, 4, 0, 0, 0); return [p[0], p[1] - (hoch() ? .22 : .07), p[2]]; }, f: o.f || (hoch() ? 46 : 34), atem: .006, weich: o.weich ?? 5, ich: 1 }); takt();
+    const a = o.a ?? Math.atan2(P.x - e.x, P.z - e.z), d = o.d || 1.25, w = a + (o.w ?? .3); let p; kamera({ p: () => { p = teil(e.fig, 4, 0, 0, 0); return [p[0] + Math.sin(w) * d, p[1] + (o.h ?? .05), p[2] + Math.cos(w) * d]; }, z: () => { p = teil(e.fig, 4, 0, 0, 0); return [p[0], p[1] - (hoch() ? .22 : .07), p[2]]; }, f: o.f || (hoch() ? 46 : 34), atem: .006, weich: o.weich ?? 5, ich: 1 }); takt(); if (G.kam) G.kam.an = e;
   }
   function takt() { const k = G.kam; if (!k || k.puls) return; const f = (c, dt) => { k(c, dt); PU.schritt(dt); }; f.puls = 1; G.kam = f; }
   const herz = z => PU.an(z.art === 'hof' ? 'kalt' : z.angst > 55 ? 'angst' : z.ver > 50 ? 'freude' : 'ruhe');
@@ -107,7 +107,7 @@ window.baueKerker = function (A, G, H) {
     const p = n.pat; if (!p || p.da) return; A.tat(''); p.w = null; const w = e.wer; O().fe.splice(O().fe.indexOf(e), 1); e.fig.weg(); p.l = p.l.filter(q => q !== e); K.kette?.(P); K.gasp(); A.rot(.25); const q = O().person(w.typ, 0, e.x, e.z, { n: w.n, fest: 1, stumm: 1, ry: Math.atan2(P.x - e.x, P.z - e.z) }); waffenlos(q); q.fig.spiel('knien', { neu: 1 }); p.da = { w, e: q }; sag(p.l.some(q => q.hp > 0 && !q.tot) ? 'Der läuft nicht weg. Jetzt die anderen.' : 'Der läuft nicht weg.', 2.6);
   }
   function patEnde(p) {
-    const s = S(), k = KE(); G.magieLeer?.(); if (!p.da) { n.pat = null; return szene([ged('Drei Tote am Feuer. Von Toten erfährt man wenig.'), KAS('Du hast doch gewusst, dass du nur EINEN essen musst?')], () => heim()); }
+    const s = S(), k = KE(); G.magieLeer?.(); if (p.haus) return zurueckgebracht(p); if (!p.da) { n.pat = null; return szene([ged('Drei Tote am Feuer. Von Toten erfährt man wenig.'), KAS('Du hast doch gewusst, dass du nur EINEN essen musst?')], () => heim()); }
     const { w, e } = p.da, z = neu(w); G.fest = true; Object.defineProperty(z, 'e', { value: e, enumerable: false, configurable: true, writable: true }); if (weit(P, e) > 3) { P.x = e.x + 1.5; P.z = e.z + .6; } P.ry = Math.atan2(e.x - P.x, e.z - P.z); e.ry = P.ry + Math.PI; gesicht(e, { d: 1.5, w: .5 }); p.aus = 1; n.pat = null; szene([J(z)(pick(['Nehmen Sie die Stiefel. Alle wollen immer die Stiefel.', 'Ich weiß nichts. Schreiben Sie das zuerst auf.', 'Wo sind die anderen? Warum ist es so still?']))], () => tragen(z));
   }
   const neu = w => { const k = KE(); return { id: ++k.nr, n: w.n, typ: w.typ, art: w.art || (w === X.HOF ? 'hof' : 'orden'), geuebt: w.geuebt || 0, fam: w.fam, ort: w.ort, wille: w.geuebt ? 90 : 65, angst: w.geuebt ? 35 : 58, ver: clamp(22 + k.wort * 8, 5, 45), not: 0, tief: 0, gehoert: 0, tag: S().tag, weiss: [], c: 0, i: 0 }; };
@@ -187,7 +187,7 @@ window.baueKerker = function (A, G, H) {
   function drohen(z) { brennt(); geaendert(z, -15, 24, -10); z.geuebt || (KE().hauptW = 1); A.finster?.(.5, .3); K.dumpf?.(.5, .2); spaeter(1.2, () => { A.finster?.(0, 2); K.dumpf?.(0, .5); }); PU.an('angst'); const l = [ged(fuer(z, pick(X.MITTEL.drohen.ich)))]; if (z.angst > 72 && z.wille > 0) { const t = pick(X.UNSCHARF)[0], k = KE(); if (k.fall) k.karten.push({ id: z.id, n: z.n, m: 'g', unscharf: 1, t: `„${t}“`, roh: t, was: '', luege: 1, wert: 0 }); return szene([...l, J(z)(t)], () => fertig(1)); } const r = sage(z); szene([...l, J(z)(pick(X.MITTEL.drohen.er)), antwort(z, r)], () => fertig(r.q)); }
   // Tür zu, Kerze flackert, Schnitt. Er nennt sofort einen Ort. Jedes zweite Mal den, den man hören will
   function schmerz(z) {
-    brennt(); const k = KE(), f = k.fall; z.weh = (z.weh ?? z.id % 2) + 1; const wahr = z.weh % 2 === 0; geaendert(z, -24, 34, -40); mk(-7); k.z.forEach(q => { if (q !== z) geaendert(q, 0, 12, -8); }); PU.aus(); G.kam = null; G.fest = true; A.schwarz(2.2); K.gitter(P); spaeter(.5, () => { K.stille(0); K.dumpf?.(.8, .2); K.heart(1); }); spaeter(1.7, () => { K.stoehnen?.(P); K.dumpf?.(0, .5); });
+    brennt(); const k = KE(), f = k.fall; k.weh = (k.weh || 0) + 1; const wahr = k.weh > 1 && Math.random() < .5; /* beim ersten Mal immer das, was man hören will */ geaendert(z, -24, 34, -40); mk(-7); k.z.forEach(q => { if (q !== z) geaendert(q, 0, 12, -8); }); PU.aus(); G.kam = null; G.fest = true; A.schwarz(2.2); K.gitter(P); spaeter(.5, () => { K.stille(0); K.dumpf?.(.8, .2); K.heart(1); }); spaeter(1.7, () => { K.stoehnen?.(P); K.dumpf?.(0, .5); });
     spaeter(2.6, () => { gesicht(z.e, { weich: 0, w: -.25 }); PU.an('angst'); if (!f) return szene([g_(z, X.MITTEL.schmerz.danach[1])], () => fertig()); const o = wahr ? f.ort : hoerenWill(), t = pick(X.MITTEL.schmerz.er).replaceAll('{im}', X.ORT[o].im).replaceAll('{Im}', X.ORT[o].im[0].toUpperCase() + X.ORT[o].im.slice(1)); karte(z, 'ort', o); szene([J(z)(t), g_(z, pick(X.MITTEL.schmerz.danach))], () => fertig(1)); });
   }
   // Der falsche Ort, der am besten zu allem passt, was der Spieler schon notiert hat
@@ -279,6 +279,10 @@ window.baueKerker = function (A, G, H) {
   }
 
   // ---------- Jemand ist nicht mehr in seiner Zelle ----------
+  function zurueckgebracht(p) {
+    const k = KE(), ein = p.da; n.pat = null; if (!ein) return szene([ged('Von ihm bleibt ein Anzug. Er ist noch gebügelt.'), KAS('Aurel wird die Rechnung schicken.')], () => { ruhig(); A.speichern(); });
+    const z = neu(X.HOF); z.art = 'hof'; z.c = 3; z.not = 35; k.z.push(z); szene([ged('Ich trage ihn zurück. Er zählt dabei die Stufen mit.')], () => { ruhig(); A.speichern(); A.schwarz(.8); A.neuLaden(); });
+  }
   function spiegelOffen(z) {
     z.los = 1; G.fest = true; A.stickAus(); K.stille(0); for (const l of n.l) l.int = 0; n.licht.int = 5; A.lichtNeu(); if (z.e) O().persoenlich(z.e); KE().z = KE().z.filter(q => q !== z); A.speichern(); kamera({ p: () => { const [x, y] = pos(10, 5.6); return [x, 1.6, y]; }, z: () => { const [x, y] = pos(10.4, 1.6); return [x, 1.3, y]; }, f: 44, weich: 2, atem: .012 });
     spaeter(1, () => szene([ged('Die Spiegelzelle ist offen. Von innen.')], () => { A.schreck('bleich', 'Er stand die ganze Zeit neben der Leiter.', 1); spaeter(1.6, () => { kamera(); G.fest = false; K.stille(1); const e = O().gegner('kutte', ...pos(6, 6.9), null); e.wach = 1; e.wer = X.HOF; n.pat = { l: [e], da: null, t: 0, haus: 1 }; }); }));
