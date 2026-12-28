@@ -92,8 +92,8 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 
 ## Stand der Arbeit
 
-- **Online ist Fassung 26** (28.12.2026, 4:00 Uhr). Reihenfolge und Einzelheiten stehen in `PROMPT.md`.
-- **Fassung 26 „Du bist das Monster“** ist online. Vor jedem Hochladen auf `main` wird Isi gefragt, ein Ja gilt nur für diese eine Fassung. `FASSUNG` steht schon auf 27.
+- **Online ist Fassung 27** (28.12.2026, 10:01 Uhr). Reihenfolge und Einzelheiten stehen in `PROMPT.md`.
+- **Fassung 27 „Was das Dorf glaubt“** ist online. Vor jedem Hochladen auf `main` wird Isi gefragt, ein Ja gilt nur für diese eine Fassung. Vor der nächsten Fassung `FASSUNG` auf 28 stellen.
 - **In 26 steckt auch die Reparatur des Spielanfangs** (Isi, 28.12.2026: kam nicht aus dem Haus, zu dunkel, Start blieb scheinbar stehen):
   - `handlungen()` in `spiel.js`: Eine Stelle aus `G.stelle` verschwindet nie mehr hinter Schrank, Uhr oder Person. Sie bekommt den zweiten Knopf, mit `erst: 1` den einzigen.
   - Erste Nacht: Ziel und Pfeil zeigen zum Fenster, Mira ruft von der Tür zurück (`ruf` in `erstenacht.js`), Stube und offene Haustür sind heller.
@@ -180,8 +180,7 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 28.12.2026, morgens. `FASSUNG` steht auf 27, online ist 26.
+Letzter Stand: 28.12.2026, morgens. `FASSUNG` steht auf 27, online ist 27.
 
 1. Rückmeldungen von Isi gehen immer vor.
-2. Fassung 27 ist gebaut und geprüft. Sie wartet auf Isis Ja zum Hochladen.
-3. Danach **28 bis 30 aus „Die große Vision“** in `PROMPT.md`, beginnend mit 28 „Nähe“ (`werben.js`: sechs Muster, Einladungen, Gefährten). Reihenfolge steht dort unter „12. Reihenfolge“.
+2. **28 bis 30 aus „Die große Vision“** in `PROMPT.md`, beginnend mit 28 „Nähe“ (`werben.js`: sechs Muster, Einladungen, Gefährten). Reihenfolge steht dort unter „12. Reihenfolge“.
