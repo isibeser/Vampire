@@ -168,6 +168,8 @@ window.baueKoerper = function (THREE, Z) {
   // Kopfüber an der Hauswand, die Arme wie Spinnenbeine
   // Tief gebückt, das Gesicht aber geradeaus: so schaut er unter dem Türsturz hindurch und einem Sitzenden ins Gesicht
   def('hereinschauen', 9, { ein: 1.6, aus: 1.2, halt: 1 }, [0, 0, { W: [0, -.10, -.10], X: [.20, 0, 0], C: [.44, 0, 0], B: [.28, 0, 0], K: [-1.02, 0, .10], R: [-.05, -.50, .10], L: [.05, -.50, .10], Rd: [0, 0, 0] }]);
+  // Er steht ganz gerade. Dann beugt er sich vor, langsam, und nur das Gesicht kommt ins Licht
+  def('insLicht', 3.0, { ein: .3, aus: 1.4, halt: 1 }, [0, 0, { W: [0, 0, 0], X: [0, 0, 0], C: [0, 0, 0], B: [0, 0, 0], K: [0, 0, 0] }], [.3, 0, { K: [.04, 0, 0] }], [2.8, 1, { W: [0, -.03, -.05], X: [.15, 0, 0], C: [.38, 0, 0], B: [.22, 0, 0], K: [-.60, 0, .10] }], [3.0, 0, { K: [-.60, 0, .10] }]);
   def('kopfunter', 9, { ein: .01, halt: 1 }, [0, 0, { C: [.10, 0, 0], K: [-.34, 0, .10], R: [-.34, .26, .20], L: [.34, .26, .20], Rp: [-1, .1, -.5], Lp: [1, .1, -.5], Rd: [0, 0, 0] }]);
   def('beugen', 9, { ein: .5, halt: 1, atem: 1 }, [0, 0, { W: [0, -.04, -.1], X: [.18, 0, 0], C: [.42, 0, 0], B: [.22, 0, 0], K: [-.22, 0, .1], R: [-.1, -.4, -.2], L: [.1, -.4, -.2], Rd: [0, 0, 0], f: [-.12, 0, .06, 0], l: [.13, 0, -.14, .2] }]);
   // Tief über jemanden geneigt, der vor ihm auf einem Stein liegt
