@@ -330,6 +330,10 @@ window.baueGeschichte = function (A) {
   G.werben = window.baueWerben(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, teil, frei_, geladen, fundBlatt });
   G.kerker = window.baueKerker(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, teil, frei_, geladen, fundBlatt, pos });
   G.glocke = window.baueGlocke(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, teil, geladen, fundBlatt, pos });
+  G.musse = window.baueMusse(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, teil, geladen, pos });
+  G.theater = window.baueTheater(A, G, { szene, ged, du, kamera, spaeter, folge, wahl, mk, teil, pos });
+  G.turmuhr = window.baueUhr(A, G, { szene, ged, du, kamera, spaeter, folge, wahl, mk, pos });
+  G.chemie = window.baueChemie(A, G, { spaeter });
   G.scheibe = window.baueFenster(A, G, { szene, ged, KAS, kamera, spaeter, folge });
   Object.defineProperty(G, 'm', { get: () => m }); Object.assign(G, { auf, erwachen, hunger, ueberfall, finale, abkuerzung });
   // Zugang für Tests: einzelne Szenen direkt starten

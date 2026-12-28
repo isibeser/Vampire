@@ -168,7 +168,7 @@ window.baueMuster = function (A, G, H) {
   function daheim(e, art) { const r = O().rid; if (!offen() || e.j || O().id !== 'welt' || !HAUS.includes(r) && r !== 'dorf' || !(e.p || e.l)) return; const k = e.p || 'neu' + e.l.id; if (k === 'ott' || !L.wesen(k)) return; const [i, j] = r === 'dorf' ? [O().I(e.x), O().J(e.z)] : TUER[r]; MU().taten.push({ n: S().tag, ort: 'dorf', wer: k, frau: L.frau(k) ? 1 : 0, art, i, j, x: 0, z: 0, uhr: uhrzeit(), bett: r === 'dorf' ? 0 : 1, mittel: [], zeugen: [] }); if (MU().taten.length > 60) MU().taten.shift(); }
   { const a = G.gebissen; G.gebissen = (e, gold) => { if (!e.j) daheim(e, 'schluck'); return a?.(e, gold); }; } { const a = G.gestorben; G.gestorben = e => { if (!e.j) daheim(e, 'getoetet'); return a?.(e); }; }
   // Die Nacht geht von acht Uhr abends bis fünf Uhr früh
-  const uhrzeit = () => { const m = Math.round(clamp(S().t / NACHT, 0, 1) * 540 / 5) * 5 + 1200; return [(m % 1440) / 60 | 0, m % 60]; };
+  const uhrzeit = () => { const m = Math.round((G.turmuhr ? G.turmuhr.zeigt() : clamp(S().t / NACHT, 0, 1) * 540) / 5) * 5 + 1200; return [(m % 1440) / 60 | 0, m % 60]; };
 
   // ---------- Haken ----------
   { const a = G.bevoelkern; G.bevoelkern = r => { a(r); n.fallen = []; n.rauch = []; n.saengerin = n.tafel = n.brett = n.thekla = null; n.sing = null; if (n.chor > 0) { n.chor = 0; K.stille(1); } if (!offen() || O().id !== 'welt') return; if (r === 'dorf') { zeichen(); buehne_(); } if (r === 'krug') haengen(); }; }

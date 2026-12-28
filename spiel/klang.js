@@ -221,6 +221,9 @@ window.Klang = (() => {
     // Wie unter Wasser, 0 bis 1
     dumpf(v = 0, t = .35) { dumpfV = v; if (an && dumpfF) dumpfF.frequency.setTargetAtTime(19000 * (260 / 19000) ** v, now(), t); },
     blatt() { noise('bandpass', 2600, 900, 1.2, .3, .5, 0, .06); noise('highpass', 3200, 5200, 1, .18, .2, .1, .03); }, strich() { noise('bandpass', 1700, 700, 2.2, .16, .28, 0, .04); tone('sine', 170, 90, .1, .18); }, schlag() { noise('lowpass', 900, 80, 1, .3, .9, 0, .003); tone('sine', 120, 40, .4, .7, 0, .004); for (const f of [233, 247, 370]) rau(f, f * .96, .4, .05, 48); },
+    // Hände: viele kurze, trockene Schläge, erst wenige, dann alle. Vorhang: Stoff auf einer Stange. Leierlied: acht Töne für das Wandertheater
+    klatsch(n = 30) { for (let i = 0; i < n; i++) noise('bandpass', 900 + R() * 1100, 800, 1.7, .045, .1 + R() * .16, .1 + R() * (1 + n / 34) * (.4 + R() * .6), .002); }, vorhang() { noise('bandpass', 700, 1900, 1.3, .8, .2, 0, .25); for (let i = 0; i < 7; i++) noise('bandpass', 3200 + R() * 1500, 2600, 9, .03, .16, .06 + i * .1 + R() * .04, .002); },
+    leierlied(p) { [0, 3, 7, 5, 3, 2, -2, 0].forEach((h, i) => setTimeout(() => an && this.drehleier(196 * 2 ** (h / 12), i % 4 === 3 ? .62 : .34, p, .8), i * 330)); }, muenzen() { for (let i = 0; i < 6; i++) tone('triangle', 2100 + R() * 1500, 1900, .09, .07, i * .055 + R() * .03, .002); },
     knarren(p) { const z = O(p), a = 90 + R() * 70; for (let i = 0; i < 9; i++) tone('sawtooth', a * (1 + i * .06 + R() * .05), a * (1.05 + i * .07), .06, .09, i * .07 + R() * .03, .01, z); noise('bandpass', 500, 900, 7, .7, .14, 0, .2, z); },
     // Kiefer und Gelenke
     gelenk(p, n = 5) { const z = O(p); for (let i = 0; i < n; i++) noise('bandpass', 1300 + R() * 1500, 600, 9, .035, .8, i * .075 + R() * .03, .002, z); },
