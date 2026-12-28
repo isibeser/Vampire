@@ -77,7 +77,7 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
  float d=smoothstep(.26,.72,w+.20*smoothstep(1.6,.0,p.y));d=mix(d,.60+.40*d,wand);
  vec2 e=(p-glut.xy)*vec2(1.05,.70);float g=exp(-dot(e,e)*1.7)*glut.z;vec3 c=farbe*(.30+1.15*w)+vec3(.44,.56,.70)*(g*(.50+.70*w)+blitz*(.35+.9*w));
  float al=d*dicht*(1.+.4*blitz);
- if(hand.z>0.){vec2 h=(p-hand.xy)/vec2(.095,.130);float r=length(h)+(rn(p*30.)-.5)*.26,ri=exp(-(r-1.18)*(r-1.18)*26.)*hand.z;al=mix(al,al*.10,smoothstep(1.08,.72,r)*hand.z);al=max(al,ri*.62);c+=vec3(.26,.33,.42)*ri*(.35+.6*w);}
+ if(hand.z>0.){vec2 h=(p-hand.xy)/vec2(.095,.130);float r=length(h)+(rn(p*30.)-.5)*.26,ri=exp(-(r-1.18)*(r-1.18)*26.)*hand.z;al=mix(al,al*.10,smoothstep(1.08,.72,r)*hand.z);al=max(al,ri*.42);c+=vec3(.16,.21,.27)*ri*(.35+.6*w);}
  al*=1.-smoothstep(.10,1.,fall);gl_FragColor=vec4(c,clamp(al,0.,.975));}`;
   function schicht(x, b, o) {
     const u = { t: { value: Math.random() * 40 }, dicht: { value: 0 }, fall: { value: 0 }, wand: { value: 0 }, blitz: { value: 0 }, skala: { value: 1.6 }, farbe: { value: new THREE.Vector3(.075, .100, .130) }, glut: { value: new THREE.Vector3(0, 1.72, 0) }, hand: { value: new THREE.Vector3(0, 1.3, 0) } }; for (const k in o) u[k].value = o[k];
@@ -137,7 +137,7 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
     kamera({ p: () => [2.35, 1.44, TUER.z + .80], z: () => [5.4, 1.24, TUER.z + .02], f: 35, b: 1.1, atem: .002 }); buehne({ karte: .05, lampe: 0, mond: .3, umgeb: .09 }, 1);
     folge([.3, () => { if (d) { d.tempo = .36; d.zwang = 1; } K.door(TUER); K.stille(1); }], [1.4, () => K.knarren(TUER)], [1.6, () => { v.zieht = 0; f.hin = null; f.haende({ griffR: 0 }); v.kalt0 = 1; kaltesLicht(6); e.x = 4.70; e.z = TUER.z + .30; e.ry = Math.PI / 2 + .12; vor(0, 0, 0, 0); traegt(e); v.ke.int = 30; v.ke.dy = .22; ueberSchulter(); }], [1.5, () => szene([Mo('Da ist niemand.', () => miene(f, { laecheln: .1, lider: 0 }, 2))], erDa)]);
   }
-  const ueberSchulter = (o = {}) => { v.zug = 0; kamera({ p: () => [3.72 + (v.zug = Math.min(.42, v.zug + .0022)), 1.46, TUER.z - .10 - v.zug * .2], z: () => [6.1, 1.50, TUER.z - .02], f: 32, b: 1.12, atem: .002, ...o }); };
+  const ueberSchulter = (o = {}) => { v.zug = 0; kamera({ p: () => [2.95 + (v.zug = Math.min(.42, v.zug + .0022)), 1.42, TUER.z - .16], z: () => [6.1, 1.34, TUER.z - .02], f: 37, b: 1.12, atem: .002, ...o }); };
 
   // ---------- 7 und 8: Leer. Dann steht er da. Dann beugt er sich ins Licht ----------
   function erDa() {
@@ -148,7 +148,7 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
   }
 
   // ---------- 9: Er schmeichelt ihr ----------
-  const sein = (q = 24) => () => { const g = M().fremd.fig; vor(4.95, 1.42, TUER.z + .50, 1.6, 2.4); kamera({ p: () => [4.98, 1.50, TUER.z + .34], z: () => teil(g, 4, 0, -.01, 0), f: q, atem: .002 }); }, ihr = (q = 25) => () => { const e = M().mira; vor(5.30, 1.50, TUER.z + .75, .9, 2.2); kamera({ p: () => [5.38, 1.52, TUER.z + .62], z: () => teil(e.fig, 4, 0, -.01, 0), f: q, atem: .002 }); }, ich_ = (q = 22) => { const h = P.fig; heldLicht(13); kamera({ p: () => [TX + .20, 1.34, TZ - .30], z: () => teil(h, 4, 0, -.05, 0), f: q, atem: .003 }); };
+  const sein = (q = 24) => () => { const g = M().fremd.fig; vor(4.95, 1.42, TUER.z + .50, 1.6, 2.4); if (v.druckt) dicht({ tuer: .20, davor: .16 }, 9); kamera({ p: () => [4.98, 1.50, TUER.z + .34], z: () => teil(g, 4, 0, -.01, 0), f: q, atem: .002 }); }, ihr = (q = 25) => () => { const e = M().mira; vor(5.30, 1.50, TUER.z + .75, .9, 2.2); kamera({ p: () => [5.38, 1.52, TUER.z + .62], z: () => teil(e.fig, 4, 0, -.01, 0), f: q, atem: .002 }); }, ich_ = (q = 22) => { const h = P.fig; heldLicht(13); kamera({ p: () => [TX + .20, 1.34, TZ - .30], z: () => teil(h, 4, 0, -.05, 0), f: q, atem: .003 }); };
   function schmeicheln() {
     const m = M(), e = m.mira, g = m.fremd.fig; e.x = 4.74; e.z = TUER.z + .20; e.ry = Math.PI / 2 - .05; miene(e.fig, { laecheln: .3, lider: .1 }, 1); dicht({ tuer: .13, davor: .22, um: .5 }, 1); schein(.75, 1); kaltesLicht(5); delete v.nach?.ke; v.ke.int = 11;
     szene([Mo('Sie sind ja gar nicht nass.', ihr(27)), Fo('Der Regen ist höflich zu mir.', sein(27)), Fo('Sie haben heute am Brunnen gesungen. Ich bin stehen geblieben.', () => { miene(e.fig, { laecheln: .7, lider: .22 }, .8); sein(23)(); }), Mo('Das hat niemand gehört.', ihr(23))], () => szene([Fo('Ihr Mann nicht. Ich schon.', () => { miene(g, { laecheln: 1.2 }, 1.5); sein(20)(); })], rufen));
@@ -166,7 +166,7 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
   function hand() {
     const m = M(), g = m.fremd.fig; g.blick = 0; v.hv = 0; v.hvZ = 1; g.haende({ griffR: .05 }); g.hin = { R: { o: () => [lerp(5.86, 5.575, glatt(v.hv)) + .003 * Math.sin(t * 5), lerp(1.12, 1.30, glatt(v.hv)), TUER.z - .24], fi: [-.10, 1, .06], ha: [-1, -.1, 0], el: [.35, -.9, -.4] } };
     vor(5.0, 1.45, TUER.z + .75, 1.2, 2.2); dicht({ tuer: .55 }, 2); nach('hand', v.neb.tuer.u.hand.value, 'z', 1, 2.2); v.druckt = 1; kamera({ p: () => [4.94, 1.46, TUER.z + .66], z: () => [5.62, 1.42, TUER.z - .14], f: 33, b: 1.1, atem: .001 });
-    folge([.8, () => { K.stille(0); K.scheibe(0, TUER); K.phon(311, 2.6, .07); }], [1.4, () => { v.hvZ = .82; }], [.5, () => { v.hvZ = 1; K.phon(277, 2.4, .06); }], [.9, () => szene([Fo('Weiter komme ich nicht. Erst, wenn Sie mich bitten.', () => kamera({ p: () => [4.70, 1.40, TUER.z + .02], z: () => [5.80, 1.52, TUER.z - .11], f: 35, b: 1.1, atem: .001 })), Fo('Darf ich eintreten?', () => { miene(g, { laecheln: .3 }, 1); g.blick = .32; sein(19)(); })], nein)]);
+    folge([.8, () => { K.stille(0); K.scheibe(0, TUER); K.phon(311, 2.6, .07); }], [1.4, () => { v.hvZ = .82; }], [.5, () => { v.hvZ = 1; K.phon(277, 2.4, .06); }], [.9, () => szene([Fo('Weiter komme ich nicht. Erst, wenn Sie mich bitten.', () => { dicht({ tuer: .42 }, 9); kamera({ p: () => [4.70, 1.40, TUER.z + .02], z: () => [5.80, 1.52, TUER.z - .11], f: 35, b: 1.1, atem: .001 }); }), Fo('Darf ich eintreten?', () => { miene(g, { laecheln: .3 }, 1); g.blick = .32; sein(19)(); })], nein)]);
   }
   // Gedrückt halten. Es hilft nichts, und genau das soll man spüren
   function nein() { const h = P.fig; ich_(21); miene(h, { schreck: .6, zorn: .4 }, 5); K.heart(1.2); v.nein = { t: 0, an: 0 }; A.halten('„NEIN!“', () => { if (v.nein) v.nein.an = 1; }, () => { if (v.nein) v.nein.an = 0; }); }
@@ -184,7 +184,7 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
   function augenblick() {
     const m = M(), f = m.fremd, g = f.fig; v.tick = 0; K.stille(0); sein(17)(); miene(g, { laecheln: .1 }, 6);
     folge([.9, () => { miene(g, { lider: 1 }, 2.2); K.atem(1); }], [1.0, () => { miene(g, { laecheln: 1.45 }, .9); K.heart(1); }],
-      [1.5, () => { vor(0, 0, 0, 0); miene(g, { lider: 0 }, 5); kamera({ p: () => [2.55 - Math.min(.30, (v.zug = (v.zug || 0) + .0016)), .62, TUER.z + .98], z: () => [5.35, 1.12, TUER.z + .02], f: 44, b: 1.12, atem: .001 }); v.zug = 0; schein(1.5, 1.5); kaltesLicht(15); m.mira.x = 4.45; m.mira.z = TUER.z - .62; m.mira.ry = 1.9; g.los('insLicht'); g.g.scale.setScalar(1); f.x = 5.98; f.z = TUER.z; }],
+      [1.5, () => { vor(0, 0, 0, 0); miene(g, { lider: 0 }, 5); kamera({ p: () => [2.55 - Math.min(.30, (v.zug = (v.zug || 0) + .0016)), .62, TUER.z + .98], z: () => [5.35, 1.12, TUER.z + .02], f: 44, b: 1.12, atem: .001 }); v.zug = 0; schein(1.5, 1.5); dicht({ tuer: .60, davor: .4 }, 9); kaltesLicht(15); m.mira.x = 4.45; m.mira.z = TUER.z - .62; m.mira.ry = 1.9; g.los('insLicht'); g.g.scale.setScalar(1); f.x = 5.98; f.z = TUER.z; }],
       [.55, () => { K.sog(.9); }], [.75, () => { v.fall = .001; v.schw = schwaden(); nach('hand', v.neb.tuer.u.hand.value, 'z', 0, 6); v.druckt = 0; v.hvZ = 0; K.thud(TUER); K.hauch(TUER); K.knarren(TUER); A.ruettel(.35); v.ke.zug = 1.6; nach('ke', v.ke, 'int', 7, 5); kerze(.55, { nx: -.9, nz: .3 }); for (let i = 0; i < 4; i++) O().spritz(TUER.x - .2, 2.3, TUER.z + A.rnd(-.6, .6), 3, 6, .22); }],
       [1.2, () => { K.knarren(P); g.hin = null; g.haende({ griffR: 0 }); }], [1.3, () => { nach('ke', v.ke, 'int', 20, 1.5); v.ke.zug = .3; kerze(1); szene([Fo('Danke.', () => { miene(g, { laecheln: 1.5 }, 2); vor(4.6, 1.4, TUER.z + .5, 3, 2.6); kamera({ p: () => [4.55, 1.50, TUER.z + .42], z: () => teil(g, 4, 0, 0, 0), f: 24, atem: .001 }); })], herein); }]);
   }
@@ -192,13 +192,13 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
   // ---------- 15: Über die Schwelle ----------
   // Er geht. Jeder Schritt ist gleich lang, und man hört keinen
   function herein() {
-    const m = M(), e = m.mira, f = m.fremd, g = f.fig, d = v.d; vor(0, 0, 0, 0); f.x = 6.10; f.z = TUER.z + .02; f.ry = -Math.PI / 2; e.x = 4.30; e.z = TUER.z - .62; e.ry = .9; v.ke.wo = () => [4.42, .02, TUER.z - .30]; v.ke.int = 16; v.ke.dy = .4; kaltesLicht(18);
-    kamera({ p: () => [4.55, .17, TUER.z + .66], z: () => [5.42, .13, TUER.z + .02], f: 38, atem: 0 }); lauf(f, 3.4, TUER.z + .12, .82);
-    folge([2.1, () => { f.ziel = null; f.x = 4.35; f.z = TUER.z + .10; vor(0, 0, 0, 0); vonHinten({ f: 33, b: 1.3 }); P.fig.blick = .35; lauf(f, 2.35, -.30, 1.0, () => lauf(f, 1.55, .55, 1.0)); if (d) { d.tempoZu = .8; d.zwang = 0; } K.door(TUER); }], [1.25, () => { nebelZeigen(0); if (N.n.nachtM) for (const q of N.n.nachtM) q.visible = false; kaltesLicht(0); K.thud(TUER); A.ruettel(.15); v.rZ = 0; K.riegel(TUER); denkt('Meine Uhren sind stehen geblieben.', 2.2); }], [2.2, () => { A.lid(1, 7); }], [.45, tisch]);
+    const m = M(), e = m.mira, f = m.fremd, g = f.fig, d = v.d; vor(0, 0, 0, 0); f.x = 6.30; f.z = TUER.z + .02; f.ry = -Math.PI / 2; e.x = 4.30; e.z = TUER.z - .62; e.ry = .9; v.ke.wo = () => [4.42, .02, TUER.z - .30]; v.ke.int = 16; v.ke.dy = .4; kaltesLicht(18);
+    kamera({ p: () => [4.22, .20, TUER.z + 1.02], z: () => [5.36, .26, TUER.z + .04], f: 36, b: 1.1, atem: 0 }); lauf(f, 3.4, TUER.z - .02, .64);
+    folge([2.2, () => { f.ziel = null; f.x = 4.35; f.z = TUER.z + .10; vor(0, 0, 0, 0); vonHinten({ f: 33, b: 1.3 }); P.fig.blick = .35; lauf(f, 2.35, -.30, 1.0, () => lauf(f, 1.55, .55, 1.0)); if (d) { d.tempoZu = .8; d.zwang = 0; } K.door(TUER); }], [1.25, () => { nebelZeigen(0); if (N.n.nachtM) for (const q of N.n.nachtM) q.visible = false; kaltesLicht(0); K.thud(TUER); A.ruettel(.15); v.rZ = 0; K.riegel(TUER); denkt('Meine Uhren sind stehen geblieben.', 2.2); }], [2.2, () => { A.lid(1, 7); }], [.45, tisch]);
   }
 
   // ---------- 16: Am Tisch ----------
-  const gegenueber = (o = {}) => () => kamera({ p: auge, z: () => [TX + 1.14, 1.20, TZ + .10], f: 36, ich: 1, atem: .004, ...o });
+  const gegenueber = (o = {}) => () => kamera({ p: auge, z: () => [TX + 1.14, hoch() ? 1.20 : 1.05, TZ + .10], f: 36, ich: 1, atem: .004, ...o });
   function tisch() {
     const m = M(), f = m.fremd, g = f.fig, e = m.mira; if (!v.ke) handkerze(); v.ke.wo = () => [0, -5, 0]; v.ke.int = 0; v.nach = null; vor(0, 0, 0, 0); heldLicht(0); f.ziel = null; f.da = null; g.los(); g.hin = null; g.neig = 0; g.blick = 0; g.g.scale.setScalar(1); f.x = TX + 1.14; f.z = TZ; f.ry = -Math.PI / 2; f.hoehe = -.02; g.spiel('sitzen', { neu: 1 }); miene(g, { laecheln: .5, lider: .1 }, 9); e.ziel = null; e.da = null; e.fig.hin = null; e.fig.haende({ griffR: 0, griffL: 0 }); e.fig.neig = 0; e.x = -2.75; e.z = 2.15; e.ry = Math.PI / 2; miene(e.fig, { laecheln: .25 }, 4); v.dreh = null; kerze(1); buehne({ karte: .05, lampe: 0, mond: .2, umgeb: .12 }, 9, 1);
     const q = N.n.spiegel = spiegel(2.75, 1.32, TZ + .30, -Math.PI / 2, 1.34, 1.62), z = N.n.magd = W.neu('magd'); q.weg = [g, e.fig]; q.da = [z]; z.g.position.set(e.x, 0, e.z); z.g.rotation.y = Math.PI / 2; z.spiel('hypnose', { neu: 1 }); z.g.visible = false; haube(z); N.n.muell.push(() => z.weg()); P.fig.blick = 0; miene(P.fig, { schreck: .35, kiefer: 0, zorn: 0 }, 4); A.lid(0, 5); gegenueber({ f: 30 })();
@@ -206,12 +206,12 @@ void main(){vec2 q=p*skala;q.y+=fall*fall*3.2;q+=vec2(t*.055,-t*.03);float w=wol
   }
   // ---------- 17: Der Spiegel ----------
   function imSpiegel() {
-    K.stille(0); vor(-1.9, 1.75, 1.55, 1.1, 2.4); aufIhn({ p: () => [TX + .55, 1.40, TZ - .42], z: () => [P.x, 1.17, TZ - .02], f: 24 }); P.fig.blick = -.35;
-    folge([1.0, () => { kamera({ p: auge, z: () => [2.75, 1.30, TZ + .42], f: 24, ich: 1, atem: .004 }); }], [1.6, () => szene([ged('Im Spiegel ist sein Stuhl leer.', () => { G.hinweis('spiegel', 1); K.heart(1); }), ged('Und hinter mir steht eine Magd in Schwarz.', () => { kamera({ p: auge, z: () => [2.75, 1.36, TZ + .42], f: 17, ich: 1, atem: .003, weich: 1.6 }); K.phon(233, 3, .07); })], ende)]);
+    K.stille(0); vor(-1.9, 1.75, 1.55, 2, 2.6); aufIhn({ p: () => [TX + .55, 1.40, TZ - .42], z: () => [P.x, 1.17, TZ - .02], f: 24 }); P.fig.blick = -.35;
+    folge([1.0, () => { heldLicht(16); buehne({ karte: .08, lampe: 0, mond: .3, umgeb: .28 }, 9, 1); /* Er und der Spiegel in einem Bild: vorn sitzt er, dahinter ist der Stuhl leer */ kamera({ p: auge, z: () => [2.75, 1.34, TZ + (hoch() ? .26 : .16)], f: 29, b: 1.1, ich: 1, atem: .004 }); }], [1.6, () => szene([ged('Im Spiegel ist sein Stuhl leer.', () => { G.hinweis('spiegel', 1); K.heart(1); }), ged('Und hinter mir steht eine Magd in Schwarz.', () => { kamera({ p: auge, z: () => [2.75, 1.41, TZ + .52], f: 15, ich: 1, atem: .003, weich: 1.6 }); K.phon(233, 3, .07); })], ende)]);
   }
   // ---------- 18: Sein Stuhl ist leer. Er steht hinter mir ----------
   function ende() {
-    const m = M(), f = m.fremd; f.fig.g.visible = false; f.x = -9; f.hoehe = -20; P.fig.blick = 0; gegenueber({ f: 32 })(); K.knarren(P);
+    const m = M(), f = m.fremd; f.fig.g.visible = false; f.x = -9; f.hoehe = -20; P.fig.blick = 0; heldLicht(0); vor(0, 0, 0, 0); buehne({ karte: .05, lampe: 0, mond: .2, umgeb: .12 }, 9, 1); gegenueber({ f: 32 })(); K.knarren(P);
     folge([1.5, () => { K.ohr(-1, 1); }], [1.0, () => szene([Fo('Schlafen Sie. Morgen ist alles wie immer.', () => { K.whisper(P); N.n.kopf = -.55; }), Fo('Nur ohne sie.')], () => {
       N.n.kopf = -1.5; K.ohr(-1, 1); puls(.9); kamera({ p: () => [KX + .10, 1.40, KZ + 1.30], z: () => [KX - (hoch() ? 0 : .08), 1.17, KZ], f: 17, atem: 0 });
       folge([.5, () => { N.n.neig = 1; K.hauch(P); }], [1.1, () => { K.schluck(); A.weh(.35); }], [1.2, () => { N.n.aus = 1; K.bite(); }], [.45, () => { A.lid(1, 9); A.finsterJetzt(1); puls(0); K.bell(1); }], [1.7, leer]); })]);
