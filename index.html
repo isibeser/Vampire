@@ -116,7 +116,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 .zaehne{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 12px}.zaehne button{background:#22303a;padding:10px 0;min-height:64px}.zaehne svg{width:34px;height:34px;display:block;margin:0 auto}
 .weise{display:grid;grid-template-columns:1fr auto;align-items:center;border-top:1px solid var(--edge);padding:4px 0}.weise small{display:block;color:var(--dim);font-size:14px;font-weight:400}
 .grad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#title .grad label{display:block;position:relative;font-size:16px}.grad input{position:absolute;opacity:0;inset:0}.grad span{display:block;text-align:center;padding:9px 0;border-radius:4px;background:#0b1116e0;box-shadow:0 0 0 1px var(--edge)}.grad input:checked+span{background:var(--bone);color:#161412;font-weight:700}.grad input:focus-visible+span{outline:2px solid var(--ring)}
-@media(max-height:520px){#rede{min-height:78px;font-size:17px;padding:9px 16px 12px}#raum{top:15%}#sheet{max-height:94%}}
+@media(max-aspect-ratio:1/1){#raum{top:28%}}@media(max-height:520px){#rede{min-height:78px;font-size:17px;padding:9px 16px 12px}#raum{top:15%}#sheet{max-height:94%}}
 #hud.boss #quest{display:none}
 @media(max-height:520px){#erz{bottom:22px;width:min(calc(100vw - 380px),560px);font-size:18px}#msg{top:27%;width:clamp(250px,calc(100vw - 510px),520px)}#hud #quest{max-width:29vw}}
 @media(max-height:520px){#acts{grid-template-columns:auto auto;gap:8px;bottom:14px}#acts .feld{grid-column:1/-1;justify-self:end;grid-template-columns:repeat(2,64px);gap:8px}#acts .round{width:62px;height:62px;padding:5px;font-size:12px}#acts #wz span{font-size:11px}#acts #hit{width:76px;height:76px}#acts .klein{min-height:36px;padding:0 9px;font-size:13px}#acts .ctx{min-height:44px;padding:0 14px}#acts #sicht{position:fixed;right:14px;top:62px}#a1:not([hidden])~#sicht{display:none}}
@@ -137,7 +137,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 #biss{position:fixed;inset:0;display:grid;align-content:end;justify-items:center;gap:12px;padding:20px 20px max(30px,env(safe-area-inset-bottom));background:linear-gradient(#0000 40%,#1a0206e0);pointer-events:none}#biss p{margin:0;font-style:italic;font-size:18px;text-align:center;max-width:460px;text-shadow:0 1px 4px #000}.bissBild{display:flex;gap:26px;align-items:center;align-self:end}#bissHerz{width:96px;height:88px;filter:drop-shadow(0 4px 20px #000)}
 .rohr{position:relative;width:34px;height:190px;border-radius:17px;background:#0b1116e0;overflow:hidden;box-shadow:0 0 0 2px #ece4d280}#bissGold{position:absolute;left:0;right:0;background:#e6b33a;opacity:.85}#bissFuell{position:absolute;left:7px;right:7px;bottom:0;height:0;background:#e0203a;border-radius:10px;box-shadow:0 0 12px #ff3048}#biss.gold .rohr{box-shadow:0 0 0 3px #ffd66a,0 0 26px #ffd66a}#biss.tief .rohr{box-shadow:0 0 0 3px #ff3048,0 0 26px #ff3048}
 #bissKnopf{pointer-events:auto;touch-action:none;width:min(88vw,340px);min-height:76px;border-radius:40px;background:#a01428;font-weight:700;font-size:20px;box-shadow:0 6px 24px #000}#bissKnopf:active{background:#d8233c}#bissWeg{pointer-events:auto;background:none;color:#c9c5b4;min-height:40px}
-#balz{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;gap:18px;padding:20px;background:linear-gradient(#0a010420 25%,#0a0104d0 75%);align-content:end;padding-bottom:max(48px,env(safe-area-inset-bottom))}#balz p{margin:0;font-size:20px;text-align:center;text-shadow:0 1px 4px #000}#balz .klein_{font-size:15px;color:#c9c5b4}#balzBand{position:relative;display:flex;width:min(92vw,560px);height:74px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px #ece4d2}#balzBand b{display:grid;place-content:center;font-size:15px;overflow:hidden;color:#fff}#balzBand .krieger{background:#7d1324}#balzBand .magier{background:#4a2a6a}#balzBand .fuerst{background:#d6a12c;color:#161412;font-size:24px}#balzBand .tot{background:#14181b;font-size:22px}#balzZ{position:absolute;top:-4px;bottom:-4px;width:5px;margin-left:-2px;background:#fff;box-shadow:0 0 12px #fff}
+#balz{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;gap:18px;padding:20px;background:linear-gradient(#0a010420 25%,#0a0104d0 75%);align-content:end;padding-bottom:max(48px,env(safe-area-inset-bottom))}#balz p{margin:0;font-size:20px;text-align:center;text-shadow:0 1px 4px #000}.takt{position:relative;width:150px;height:150px;display:grid;place-items:center}#balzHerz{width:84px;height:77px;filter:drop-shadow(0 0 22px #000)}#balzRing{position:absolute;inset:14px;border-radius:50%;border:3px solid var(--st,#fff);box-shadow:0 0 18px var(--st,#fff),inset 0 0 14px var(--st,#fff)}#balzPunkte{display:flex;gap:12px}#balzPunkte i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #ece4d280}#balzPunkte .gut{background:#ffd66a;box-shadow:0 0 12px #ffd66a}#balzPunkte .halb{background:#b98a3a}#balzPunkte .weg{background:#5a0c18}
+#bissTon{pointer-events:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(92vw,400px)}#bissTon b{grid-column:1/-1;font:600 30px/1 "Grenze Gotisch",serif;text-align:center;text-shadow:0 0 14px currentColor,0 1px 4px #000}#bissTon button{min-height:50px;padding:4px 2px;border-radius:14px;background:#0b0a0de0;border:1px solid #ece4d240;font-size:14px;line-height:1.15;color:#ece4d2}#bissTon button small{display:block;font-size:12px;color:#c9c5b4}#bissTon button:disabled{opacity:.38}#bissTon .an{border-color:#ffd66a;box-shadow:0 0 14px #ffd66a60}
+.stimme{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--st);box-shadow:0 0 8px var(--st);margin:0 5px 0 2px}.glaeser{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}.glaeser button{display:grid;justify-items:center;gap:4px;padding:10px 2px 8px;border-radius:14px;background:#0b0a0d90;border:1px solid #ece4d22e;font-size:14px;color:#ece4d2}.glaeser button:disabled{opacity:.45}.glaeser i{position:relative;width:20px;height:44px;border-radius:5px 5px 9px 9px;border:1.5px solid #ece4d290;overflow:hidden}.glaeser i:after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--v)*100%);background:var(--st);box-shadow:0 0 14px var(--st)}.glaeser .an{border-color:var(--st);box-shadow:0 0 16px var(--st)}.glaeser small{font-size:13px;color:#c9c5b4}
 .runen{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:12px 0}.rune{background:#22303a;display:grid;justify-items:center;align-content:center;gap:4px;min-height:82px;font-size:13px;padding:6px 0}.rune.an{background:var(--red);box-shadow:0 0 18px #d01f38}.rune:disabled{opacity:.35;font-size:26px}.paare div{display:flex;gap:6px;align-items:center;padding:5px 0;border-top:1px solid var(--edge);font-size:15px}.paare svg{flex:none}.mittig{text-align:center;color:#ffe2b0}@media(max-width:420px){.runen{grid-template-columns:repeat(3,1fr)}}
 .auf{border-top:1px solid var(--edge);padding:7px 0}.auf small{display:block;color:#b9b7a8;font-size:15px}.auf.fertig{opacity:.6}.nav{grid-template-columns:repeat(4,1fr)}
 #schlacht{position:absolute;left:12px;right:12px;top:0;bottom:0}.tore{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;gap:14px;width:min(50vw,360px);font-size:14px;text-shadow:0 1px 3px #000}.tore>div{flex:1}.tore i{display:block;height:9px;background:#000a;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px #ffffff30}.tore b{display:block;height:100%;background:#e6a13a}#gWir b{background:var(--red)}
@@ -145,7 +147,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 #kraft{position:absolute;left:0;bottom:104px;width:236px;height:15px;border-radius:8px;background:#000a;box-shadow:0 0 0 1px #ffffff40;overflow:hidden}#kraft b{display:block;height:100%;background:#7dff9a}#kraft span{position:absolute;left:8px;top:-1px;font-size:13px;font-weight:700;text-shadow:0 1px 2px #000}
 #hud.krieg #acts .feld #zielen{display:none}@media(max-width:520px){#hud.krieg #karten{bottom:190px;flex-direction:column;gap:6px}#hud.krieg #karten button{width:86px;height:56px}#hud.krieg #kraft{bottom:auto;top:128px;width:150px}#hud.krieg #quest{margin-top:8px}.tore{left:auto;right:0;top:66px;transform:none;flex-direction:column;gap:5px;width:120px}}
 @media(orientation:landscape){#biss{justify-items:end;padding-right:max(24px,env(safe-area-inset-right));background:linear-gradient(90deg,#0000 50%,#1a0206c0)}#biss p{max-width:270px;text-align:right}#bissKnopf{width:270px}#bissWeg{width:270px}.bissBild{margin-right:50px}}
-@media(max-height:520px){.bissBild{gap:18px}.rohr{height:110px}#bissHerz{width:60px;height:55px}#biss{gap:6px;padding-bottom:10px}#bissKnopf{min-height:54px}#ring button{width:88px;height:88px;font-size:14px}#rat{top:62px}#hud #quest{max-width:38vw}#vorrat{max-width:40vw}}
+.geflecht{position:relative;height:clamp(250px,72vw,310px);margin:6px 0 4px}.geflecht>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.geflecht>svg path{vector-effect:none}.geflecht .du{position:absolute;left:50%;top:51%;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#f0485c,#8a0a18 62%,#4a040c);box-shadow:0 0 18px #c5202f90}.geflecht button{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:1px;min-width:84px;min-height:64px;padding:6px 8px;border-radius:14px;border:1px solid color-mix(in srgb,var(--mf) 45%,#0000);background:#0b0a0dee;color:#ece4d2;font-size:14px;line-height:1.15}.geflecht button svg{width:28px;height:26px}.geflecht button path{fill:var(--mf);fill-rule:evenodd}.geflecht button b{font-weight:600;font-size:14px}.geflecht button small{font-size:12px}.wert{display:grid;grid-template-columns:66px 1fr 104px;gap:10px;align-items:center;font-size:14px;margin:5px 0}.wert i{position:relative;height:7px;border-radius:4px;background:#ece4d21c;overflow:hidden}.wert u{position:absolute;top:0;bottom:0;border-radius:4px}.wert small{color:#c2b8a4;font-size:13px}.zwei.immer{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:340px){.zwei.immer{grid-template-columns:1fr}}@media(max-height:520px){#sheet:has(.werte){width:min(100%,780px);padding:12px 18px}#sheet:has(.werte) h2{font-size:26px;margin:0}#sheet:has(.werte) .opt{padding:7px 12px;margin-top:0}#sheet:has(.werte) p{margin:3px 0 6px}#sheet:has(.strassen){width:min(100%,780px);padding:12px 18px}#sheet:has(.strassen) h2{font-size:26px;margin:0}#sheet:has(.strassen) .opt{padding:8px 12px;margin-top:0}#sheet:has(.strassen) p{margin:3px 0 5px}#sheet:has(.strassen) .nav{margin:4px 0}.zwei.strassen{grid-template-columns:repeat(4,1fr)}.geflecht{height:196px;margin:0}.werte{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.wert{grid-template-columns:auto 1fr;gap:2px 8px;margin:2px 0}.wert small{grid-column:1/-1}.zwei.immer{grid-template-columns:repeat(3,1fr)}.geflecht button{grid-template-columns:auto auto;min-height:44px;column-gap:7px;text-align:left;justify-items:start}.geflecht button svg{grid-row:1/3;align-self:center}.zwei{display:grid;grid-template-columns:1fr 1fr;gap:8px}.glaeser button{padding:6px 2px 5px}.bissBild{gap:18px}.rohr{height:110px}#bissHerz{width:60px;height:55px}#biss{gap:6px;padding-bottom:10px}#bissKnopf{min-height:54px}#ring button{width:88px;height:88px;font-size:14px}#rat{top:62px}#hud #quest{max-width:38vw}#vorrat{max-width:40vw}}
 @media(max-width:520px){#boss{top:auto;bottom:auto;top:122px;left:12px}}
 
 /* Version 5: Künste und Spielstände */
@@ -186,7 +188,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 #lage{display:flex;gap:7px;margin-top:8px;align-items:center;font-size:17px}#lage[hidden]{display:none}#lage span{display:flex;gap:5px;align-items:center;background:#0b0a0dcc;border:2px solid #e9dfc660;border-radius:8px 11px 7px 12px/11px 7px 12px 8px;padding:1px 9px 2px 7px}#lage svg{width:23px;height:19px;flex:none}#lage .auge{--auf:.25;color:#cfc6ae}#lage .auge.wach{color:#ffb84d;border-color:#ffb84d}#lage .auge.jagd{color:#ff4a5e;border-color:#ff4a5e;animation:tick .7s steps(2) infinite}#lage .auge.an{background:#4a2c06}@keyframes tick{50%{background:#4a0812}}#lage .warn{color:#ff8896}
 #hud.szene #lage,#hud.verlies #lage,#hud.krieg #lage,#hud.pro #lage{display:none}#hud>#bSusp{display:none!important}
 @media(max-height:520px){#rede{min-height:70px;font-size:19px;padding:13px 20px 12px}#rede.stimme{font-size:24px}#erz{font-size:18px;width:auto;max-width:min(calc(100vw - 380px),540px)}#quest{font-size:16px}#title h1{font-size:46px}#title button{font-size:18px;min-height:44px}#title #go{font-size:22px}#tat{font-size:21px;min-height:52px}#tat.rot{font-size:26px}#msg{width:auto;max-width:clamp(250px,calc(100vw - 510px),520px)}}
-@media(max-width:520px) and (min-height:521px){#erz{top:200px}}
+@media(max-width:520px) and (min-height:521px){#erz{top:200px}#hud.szene #erz{top:auto;bottom:max(19%,132px)}}
 
 /* Version 7: ruhige Anzeige. Dunkles Glas, dünne Goldlinie, eine Schrift. Das Bild gehört der Welt */
 :root{--gold:#d8b56a;--glas:#0a0c12c4;--rund:14px}
@@ -211,15 +213,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 .bote{border:0;transform:none;background:radial-gradient(#e2d5b0,#c2ae80);border-radius:6px;box-shadow:0 6px 24px #000a}
 #mini{position:absolute;right:12px;top:62px;width:100px;height:100px;border-radius:50%;overflow:hidden;background:radial-gradient(#cbb98c,#9d875a 70%,#5a4a30);box-shadow:0 0 0 2px #2a2016,0 0 0 3px #d8b56a88,0 4px 18px #000a;opacity:.86}#mini canvas{position:static;width:100%;height:100%}#mini[hidden]{display:none}
 #hud.szene #mini,#hud.krieg #mini,#hud.boss #mini{display:none}#sicher{top:170px}
-#comic{position:fixed;inset:0;background:radial-gradient(#1a120e,#050407 75%);z-index:6;touch-action:none;cursor:pointer;overflow:hidden;animation:auf_ .7s}@keyframes auf_{from{opacity:0}}
-#comic .stange_{position:absolute;left:-2%;right:-2%;top:3.2%;height:12px;border-radius:6px;background:linear-gradient(#6a4a2c,#2a1a10);box-shadow:0 6px 14px #000}
-#comic .bahn_{position:absolute;left:0;top:calc(3.2% + 9px);height:80%;display:flex;transition:transform 1.5s cubic-bezier(.5,.05,.25,1);filter:drop-shadow(0 14px 20px #000)}#comic canvas{position:static;inset:auto;height:100%;flex:none;display:block}
-#comic .wort_{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));height:13%;display:grid;align-content:center;justify-items:center;padding:0 48px;text-align:center}#comic .wort_ p{margin:0;max-width:760px;font:500 clamp(18px,2.6vmin + 9px,25px)/1.3 "Nacht Sans",sans-serif;color:#efe4c8;opacity:0;animation:auf2_ 1s forwards;text-shadow:0 1px 3px #000}@keyframes auf2_{to{opacity:1}}#comic .wort_ b{position:fixed;inset:0;display:grid;place-content:center;font:600 clamp(60px,16vw,150px)/1 "Grenze Gotisch",serif;color:#f3ead6;text-shadow:0 0 60px #a00018,0 4px 20px #000}
-@media(orientation:portrait){#comic .bahn_{height:58%;top:calc(9% + 9px)}#comic .stange_{top:9%}#comic .wort_{height:28%;padding:0 26px}}
-#comic .weiter_{position:absolute;right:18px;bottom:max(16px,env(safe-area-inset-bottom));border:9px solid transparent;border-top-color:var(--gold);border-bottom:0;opacity:0}#comic.fertig .weiter_{opacity:1;animation:wippt 1.2s ease-in-out infinite}@keyframes wippt{50%{transform:translateY(5px)}}
-#comic.ruck{animation:ruck .3s}@keyframes ruck{0%{transform:translate(6px,-4px)}40%{transform:translate(-5px,3px)}100%{transform:none}}
 @media(max-height:520px){#rede{font-size:19px;padding:17px 26px 13px}#mini{width:84px;height:84px;top:58px}#rat{right:104px;top:58px}#erz{font-size:18px}}
 @media(max-width:520px){#mini{width:88px;height:88px}#rat{top:156px;right:12px}#sicher{top:204px}}
+#rede.antwort{width:max-content;min-width:min(76vw,240px);max-width:min(92vw,600px);min-height:0;padding:15px 30px 16px;text-align:center;background:var(--glas);color:#fff6e2;border:1px solid var(--gold);border-radius:32px;box-shadow:0 0 30px #d8b56a33,0 6px 30px #000b;font-weight:700;animation:tat 2.2s ease-in-out infinite}#rede.antwort:after{display:none}@media(prefers-reduced-motion:reduce){#rede.antwort{animation:none}}
 #vor{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));min-height:44px;padding:8px 18px;background:#07080dcc;color:#e6e4dc;border:1px solid #d8b56a55;border-radius:22px;font-size:17px;font-family:inherit;pointer-events:auto;z-index:30}#rede[hidden]~#vor{display:none}
 /* Handel */
 .beutel{display:flex;align-items:baseline;gap:7px;margin:4px 0 6px;font-size:17px}.beutel b{font-size:30px;line-height:1;color:#ffe2b0}.beutel span{color:var(--dim)}.beutel span:first-of-type{margin-left:auto}
@@ -297,11 +293,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 <div id="biss" hidden>
   <p id="bissText"></p>
   <div class="bissBild"><svg id="bissHerz" viewBox="0 0 24 22"><path d="M12 21C4 14 1 10 1 6.500 1 3 3.500 1 6.500 1 9 1 11 2.500 12 5c1-2.500 3-4 5.500-4C20.500 1 23 3 23 6.500c0 3.500-3 7.500-11 14.500z" fill="#d8233c" stroke="#0b1116" stroke-width="1"/></svg><div class="rohr"><b id="bissGold"></b><b id="bissFuell"></b></div></div>
+  <div id="bissTon" hidden></div>
   <button id="bissKnopf">Halten zum Trinken</button><button id="bissWeg">Lassen</button>
 </div>
-<div id="balz" hidden><p id="balzText"></p><div id="balzBand"></div><p class="klein_">Tippe irgendwo.</p></div>
+<div id="balz" hidden><p id="balzText"></p><div class="takt"><i id="balzRing"></i><svg id="balzHerz" viewBox="0 0 24 22"></svg></div><div id="balzPunkte"></div></div>
 <div id="karte"></div>
-<div id="comic" hidden></div>
 <div id="panel" hidden><div id="sheet"></div></div>
 <div id="title">
   <h1>Nachtsiegel</h1>
@@ -329,56 +325,61 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
     <p style="font-size:14px;color:#c9c5b4">Am besten im Dunkeln mit Kopfhörern. Enthält Jumpscares, Blut und kurze Lichtblitze.</p>
   </div>
 </div>
-<script>window.FIGURFASSUNG='?v=22'</script>
-<script src="./texte.js?v=22"></script>
-<script src="./klang.js?v=22"></script>
-<script src="./effekt.js?v=22"></script>
-<script src="./oberflaeche.js?v=22"></script>
-<script src="./material.js?v=22"></script>
-<script src="./gesicht.js?v=22"></script>
-<script src="./modell.js?v=22"></script>
-<script src="./koerper.js?v=22"></script>
-<script src="./zeug.js?v=22"></script>
-<script src="./blut.js?v=22"></script>
-<script src="./schreck.js?v=22"></script>
-<script src="./karten.js?v=22"></script>
-<script src="./bauten.js?v=22"></script>
-<script src="./natur.js?v=22"></script>
-<script src="./rindenbild.js?v=22"></script>
-<script src="./wuchs.js?v=22"></script>
-<script src="./kampf.js?v=22"></script>
-<script src="./bilder.js?v=22"></script>
-<script src="./comic.js?v=22"></script>
-<script src="./ort.js?v=22"></script>
-<script src="./speichern.js?v=22"></script>
-<script src="./schreine.js?v=22"></script>
-<script src="./dornhag.js?v=22"></script>
-<script src="./erinnerung.js?v=22"></script>
-<script src="./stimmung.js?v=22"></script>
-<script src="./erstenacht.js?v=22"></script>
-<script src="./verwandlung.js?v=22"></script>
-<script src="./erwachen.js?v=22"></script>
-<script src="./vorspann.js?v=22"></script>
-<script src="./flug.js?v=22"></script>
-<script src="./geschichte.js?v=22"></script>
-<script src="./rabenfurt.js?v=22"></script>
-<script src="./wahrheit.js?v=22"></script>
-<script src="./handel.js?v=22"></script>
-<script src="./brut.js?v=22"></script>
-<script src="./magie.js?v=22"></script>
-<script src="./krieg.js?v=22"></script>
-<script src="./reich.js?v=22"></script>
-<script src="./rudel.js?v=22"></script>
-<script src="./turm.js?v=22"></script>
-<script src="./besuch.js?v=22"></script>
-<script src="./jaegerin.js?v=22"></script>
-<script src="./mahl.js?v=22"></script>
-<script src="./finale.js?v=22"></script>
-<script src="./burg.js?v=22"></script>
-<script src="./kulissenliste.js?v=22"></script>
-<script src="./kulisse.js?v=22"></script>
-<script src="./dinge.js?v=22"></script>
-<script src="./einstellungen.js?v=22"></script>
-<script src="./spiel.js?v=22"></script>
+<script>window.FIGURFASSUNG='?v=25'</script>
+<script src="./texte.js?v=25"></script>
+<script src="./klang.js?v=25"></script>
+<script src="./effekt.js?v=25"></script>
+<script src="./oberflaeche.js?v=25"></script>
+<script src="./material.js?v=25"></script>
+<script src="./gesicht.js?v=25"></script>
+<script src="./modell.js?v=25"></script>
+<script src="./koerper.js?v=25"></script>
+<script src="./zeug.js?v=25"></script>
+<script src="./blut.js?v=25"></script>
+<script src="./schreck.js?v=25"></script>
+<script src="./karten.js?v=25"></script>
+<script src="./bauten.js?v=25"></script>
+<script src="./natur.js?v=25"></script>
+<script src="./rindenbild.js?v=25"></script>
+<script src="./wuchs.js?v=25"></script>
+<script src="./knochen.js?v=25"></script>
+<script src="./kampf.js?v=25"></script>
+<script src="./ort.js?v=25"></script>
+<script src="./speichern.js?v=25"></script>
+<script src="./schreine.js?v=25"></script>
+<script src="./dornhag.js?v=25"></script>
+<script src="./erinnerung.js?v=25"></script>
+<script src="./stimmung.js?v=25"></script>
+<script src="./erstenacht.js?v=25"></script>
+<script src="./verwandlung.js?v=25"></script>
+<script src="./erwachen.js?v=25"></script>
+<script src="./vorspann.js?v=25"></script>
+<script src="./flug.js?v=25"></script>
+<script src="./rueckblick.js?v=25"></script>
+<script src="./geschichte.js?v=25"></script>
+<script src="./rabenfurt.js?v=25"></script>
+<script src="./wahrheit.js?v=25"></script>
+<script src="./handel.js?v=25"></script>
+<script src="./brut.js?v=25"></script>
+<script src="./wege.js?v=25"></script>
+<script src="./stimmen.js?v=25"></script>
+<script src="./magie.js?v=25"></script>
+<script src="./krieg.js?v=25"></script>
+<script src="./reich.js?v=25"></script>
+<script src="./rudel.js?v=25"></script>
+<script src="./geflecht.js?v=25"></script>
+<script src="./wagen.js?v=25"></script>
+<script src="./turm.js?v=25"></script>
+<script src="./besuch.js?v=25"></script>
+<script src="./jaegerin.js?v=25"></script>
+<script src="./mahl.js?v=25"></script>
+<script src="./finale.js?v=25"></script>
+<script src="./letzte.js?v=25"></script>
+<script src="./burg.js?v=25"></script>
+<script src="./kulissenliste.js?v=25"></script>
+<script src="./kulisse.js?v=25"></script>
+<script src="./dinge.js?v=25"></script>
+<script src="./einstellungen.js?v=25"></script>
+<script src="./spiel.js?v=25"></script>
 </body>
 </html>

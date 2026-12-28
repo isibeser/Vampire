@@ -35,9 +35,9 @@ window.baueErwachen = function (A, G, H) {
   // ---------- Durch die Erde ----------
   // Ein frisches Grab im Mond. Eine Hand kommt heraus, dann die zweite. start: stellt den Friedhof auf
   const falsch = s => { const l = [...s], i = l.findIndex((c, k) => k > 1 && /[aeiou]/i.test(c)); if (i < 0) return s + 'e'; l[i] = { a: 'e', e: 'a', i: 'y', o: 'u', u: 'o' }[l[i].toLowerCase()]; return l.join(''); };
-  function inschrift(name) {
+  function inschrift(name, beruf = 'Uhrmacher', jahre = '1684 – 1712') {
     const c = document.createElement('canvas'); c.width = 512; c.height = 384; const x = c.getContext('2d'); x.clearRect(0, 0, 512, 384); x.textAlign = 'center'; x.textBaseline = 'middle'; const male = (s, y, g) => { x.font = `600 ${g}px "Grenze Gotisch", serif`; let q = g; while (x.measureText(s).width > 440 && q > 30) x.font = `600 ${q -= 4}px "Grenze Gotisch", serif`; x.fillStyle = '#d5dde230'; x.fillText(s, 258, y + 3); x.fillStyle = '#05070acc'; x.fillText(s, 256, y); };
-    male(name, 130, 110); male('Uhrmacher', 235, 54); male('1684 – 1712', 310, 48); const m = new THREE.CanvasTexture(c); m.colorSpace = THREE.SRGBColorSpace; m.anisotropy = 4; return m;
+    male(name, 130, 110); male(beruf, 235, 54); male(jahre, 310, 48); const m = new THREE.CanvasTexture(c); m.colorSpace = THREE.SRGBColorSpace; m.anisotropy = 4; return m;
   }
   function heraus(start, danach) {
     A.finsterJetzt(1); start(); A.schwarz(0); G.fest = true; n = { hoehe: -1.86 }; const f = P.fig, gx = P.x, gz = P.z, gr = n.gr = O().gr, dinge = n.dinge = []; if (!f.haende) W.sk.haende(f, { detail: .9 }); f.los(); f.tuchAn = false; n.waffen = [f.waffe, f.klinge].filter(q => q?.visible); for (const q of n.waffen) q.visible = false; P.ry = 0; P.py = n.hoehe; f.spiel('hypnose', { neu: 1, ein: .01 }); f.haende({ griffR: .1, griffL: .1 });
@@ -104,5 +104,5 @@ void main(){vec3 d=normalize(r),A_=vec3(-1.7,0.,0.),B_=vec3(1.7,2.3,3.5),iv=1./d
     if (n.beb > 0 && n.erde) { n.beb = Math.max(0, n.beb - dt * 1.3); const v = n.beb * .008; n.erde.position.y = Math.abs(Math.sin(t * 47)) * v; n.erde.rotation.z = Math.sin(t * 61) * v * .8; }
     n.zu?.(dt);
   }
-  return { sarg, sargAuf, heraus, biss, stube, schritt, falsch, get n() { return n; }, set n(v) { n = v; } };
+  return { sarg, sargAuf, heraus, biss, stube, schritt, falsch, inschrift, get n() { return n; }, set n(v) { n = v; } };
 };

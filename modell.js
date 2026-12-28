@@ -185,10 +185,10 @@ const MANN = { haut: 'haut_m', satt: .92, ton: [1, .95, .90], ring: .25, auge: 1
     f.g.userData.gesicht = gesicht; return haut;
   }
   // Vor dem Start nur, was der Anfang braucht. Der Rest kommt nach und nach, während schon gespielt wird
-  let start = null, rest = null; const holen = async (n, f, z) => { if (!z[n]) z[n] = await f(); };
+  let start = null, rest = null, alle = false; const holen = async (n, f, z) => { if (!z[n]) z[n] = await f(); };
   function liste(spaeter) { const l = Object.values(LOOK).filter(x => !!x.spaeter === spaeter), b = new Set(l.flatMap(x => [x.haut, x.haarbild, x.bartbild]).filter(Boolean)); return [...[...b].map(n => () => holen(n, () => bild(n + '.webp', n.startsWith('haut')), tex)), ...[...new Set(l.map(x => x.netz))].map(n => () => netze[n] || netz(n))]; }
   function lade(schritt) { return start ||= (async () => { const l = [() => holen('klein', () => bild('kleinteile.webp', 1), tex), () => holen('blut', () => bild('blut.webp'), tex), () => holen('stoff', () => stapel('stoffe.webp'), tex), () => holen('relief', () => stapel('relief.webp'), tex), ...liste(false)]; let n = 0;
     try { await Promise.all(l.map(async f => { await f(); schritt?.(++n / l.length); })); bereit = true; } catch (e) { console.warn('Figuren nicht geladen', e); } return bereit; })(); }
-  function nachladen() { return rest ||= (async () => { if (!await lade()) return false; for (const f of liste(true)) { try { await f(); } catch (e) { console.warn('Figur fehlt', e); } } return true; })(); }
-  return { lade, nachladen, fuer, masse, anziehen, umhang, LOOK, netze, tex, get bereit() { return bereit; } };
+  function nachladen() { return rest ||= (async () => { if (!await lade()) return false; for (const f of liste(true)) { try { await f(); } catch (e) { console.warn('Figur fehlt', e); } } alle = true; return true; })(); }
+  return { lade, nachladen, fuer, masse, anziehen, umhang, LOOK, netze, tex, get bereit() { return bereit; }, get alle() { return alle; } };
 };

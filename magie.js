@@ -48,7 +48,7 @@ window.baueMagie = function (A, G, H) {
   G.wirf = wirf; G.zeichen = zeichen;
   function los(q) {
     const e = q.von, T = A.schwer().tempo; q.ph = 'an'; q.t = 0; if (!q.frei) { e.fig.los('beschwoeren'); e.fig.los('laden'); if (q.art !== 'fessel') { e.z_ = 'offen'; e.t = .7; } e.cd = SP[q.art].cd * rnd(.8, 1.25) / T; }
-    if (q.art === 'glocke') { q.z.los(); q.z = null; q.x = e.x; q.z0 = e.z; q.r = .6; q.w = wand([2.6, 1.9, .7], e.x, e.z, .6, 1.5); K.bell(2); A.ruettel(.25); A.wort?.('DONG', { x: e.x, y: 2.6, z: e.z }, { g: 1.1 }); }
+    if (q.art === 'glocke') { q.z.los(); q.z = null; q.x = e.x; q.z0 = e.z; q.r = .6; q.w = wand([2.6, 1.9, .7], e.x, e.z, .6, 1.5); K.bell(2); A.ruettel(.25); }
     if (q.art === 'lanze') { q.z.los(); q.z = null; const dx = Math.sin(q.ry), dz = Math.cos(q.ry); let l = 15; for (let k = 1; k < 15; k += .5) if (!O().F(O().I(e.x + dx * k), O().J(e.z + dz * k))) { l = k; break; } balken([6, 4.4, 1.6], e.x, e.z, q.ry, l); K.zisch(); K.schnitt?.(); A.blitz(.25); const v = (P.x - e.x) * dx + (P.z - e.z) * dz, s = Math.abs((P.x - e.x) * dz - (P.z - e.z) * dx); if (v > 0 && v < l && s < .8) A.schmerz(e.dmg * 1.25, { x: e.x, z: e.z, von: e, mag: 'lanze' }); weg(q); }
     if (q.art === 'bann') { const d = Math.hypot(P.x - q.x, P.z - q.z0); if (d > q.r - .3) { q.z.los(); q.z = null; K.klirr({ x: q.x, z: q.z0 }); FX()?.funken(q.x, .4, q.z0, 10, 'gold'); return weg(q); } q.z.u.k.value = 0; q.w = wand([1.9, 1.35, .45], q.x, q.z0, q.r, 2.1); q.dauer = 7; K.seal(); K.gitter?.(e); if (!S().f.bannwort) { S().f.bannwort = 1; H.kasimir('Wie die Tür zu Hause! Nur rund! Triff den, der ihn hält, oder spreng ihn mit Frost.'); } }
     if (q.art === 'rauch') { q.z.los(); q.z = null; q.dauer = 9; q.s = Array.from({ length: 13 }, (_, i) => { const p = new THREE.Sprite(new THREE.SpriteMaterial({ map: wolkeT, color: i % 3 ? 0xb9b09a : 0xd8c9a0, transparent: true, opacity: 0, depthWrite: false })), a = i * 2.4, r = Math.sqrt(i / 13) * q.r * .85; p.position.set(q.x + Math.cos(a) * r, .5 + (i % 4) * .4, q.z0 + Math.sin(a) * r); p.a = a; p.scale.setScalar(rnd(1.8, 2.8)); W.tinte(p); W.scene.add(p); return p; }); K.hauch({ x: q.x, z: q.z0 }); }
@@ -91,7 +91,7 @@ window.baueMagie = function (A, G, H) {
   const tief = n => S().tief?.[n] || 0;
   G.zauberNeu = n => {
     if (n === 'speer') { if (G.speerT > 0) return; G.speerT = .001; P.fig.spiel('laden', { neu: 1 }); halt = speerBau(); K.laden?.(); return; }
-    if (n === 'halt') { G.still = 3 + .5 * tief('halt') + (S().tu?.sek || 0); K.stille(0); K.tick(); A.wort?.('TICK', { x: P.x, y: 2.2, z: P.z }, { g: 1 }); P.fig.spiel('beschwoeren', { neu: 1, tempo: 1.8 }); A.blitz(.15); return; }
+    if (n === 'halt') { G.still = 3 + .5 * tief('halt') + (S().tu?.sek || 0); K.stille(0); K.tick(); P.fig.spiel('beschwoeren', { neu: 1, tempo: 1.8 }); A.blitz(.15); return; }
     if (n === 'wappen') { wappen = 2.6 + .5 * tief('wappen'); schild.visible = true; K.zieh?.(); K.seal(); P.fig.spiel('hand', { neu: 1 }); } };
   // Blutspeer: flüssig, dunkel, mit glühender Spitze
   const speerG = (() => { const p = []; for (let i = 0; i <= 14; i++) { const t = i / 14; p.push(new THREE.Vector2(.005 + .034 * Math.sin(Math.min(1, t * 1.15) * Math.PI) ** .7 * (1 - t * .55), t * 1.7)); } p.push(new THREE.Vector2(0, 1.72)); const g = new THREE.LatheGeometry(p, 9); g.rotateX(Math.PI / 2); g.translate(0, 0, -.85); return g; })();

@@ -1,7 +1,7 @@
 // Dein eigenes Blut: Vampire, die du erschaffst. Treue, Durst und ein eigenes Wesen, das erste Erwachen, die erste Jagd,
 // der Hof in der Halle, drei Warnzeichen und was geschieht, wenn man sie übersieht. Werte stehen an den Dienern selbst, der Rest in S.hf.
 window.baueBrut = function (A, G, H) {
-  const { szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, wahl, bild, weg, mk, pos } = H, { K, P, cv, W, clamp, rnd, pick, wd, sag, denkt } = A, T = window.TEXTE;
+  const { szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, wahl, weg, mk, pos } = H, { K, P, cv, W, clamp, rnd, pick, wd, sag, denkt } = A, T = window.TEXTE;
   const S = () => A.S, O = () => A.ort, FX = () => A.fx, HF = () => S().hf ||= { tag: -1, n: 0, post: [] };
   let n = {}; // gilt nur, solange der Raum steht
 
@@ -38,8 +38,8 @@ window.baueBrut = function (A, G, H) {
   const gestalt = (d, schwert) => (schwert ? '+' : '~') + (d.eigen === 'jorinde' ? 'jorinde' : d.p ? T.leute[d.p].typ || d.p : d.sex), nr = d => d.p || d.eigen ? 0 : d.i;
   const treueWort = d => d.tr >= 85 ? 'würde für dich brennen' : d.tr >= 65 ? 'treu' : d.tr >= 45 ? 'zufrieden' : d.tr >= 28 ? 'still geworden' : 'sieht an dir vorbei', durstWort = d => d.wund ? 'verwundet' : d.du >= 75 ? 'sehr durstig' : d.du >= 45 ? 'durstig' : 'satt';
   // Zwei Zuwendungen je Nacht, mehr nicht. Darum zählt, wem man sie gibt
-  const uebrig = () => { const h = HF(); if (h.tag !== S().tag) { h.tag = S().tag; h.n = 2; } return h.n; };
-  const zuwenden = d => { if (uebrig() < 1) { K.falsch(); sag('Mehr als zwei von ihnen schaffe ich in einer Nacht nicht. Morgen wieder.', 3.5); return false; } HF().n--; d.ge = S().tag; return true; };
+  const uebrig = () => { const h = HF(); if (h.tag !== S().tag) { h.tag = S().tag; h.n = jeNacht(); } return h.n; }, jeNacht = () => G.raumWeg?.('gruft') === 'a' ? 3 : 2;
+  const zuwenden = d => { if (uebrig() < 1) { K.falsch(); sag(`Mehr als ${jeNacht() > 2 ? 'drei' : 'zwei'} von ihnen schaffe ich in einer Nacht nicht.`, 3.5); return false; } HF().n--; d.ge = S().tag; return true; };
   // Erst sprechen, wenn der Raum wirklich da ist, sonst redet jemand im Dunkeln
   const bereit = (f, t = 0) => spaeter(.15, () => { const k = O().kul; t > 9 || k && !k.wart ? f() : bereit(f, t + .15); });
   const rede = (d, e) => (t, f) => ({ w: d.name, an: e, t, f });
@@ -52,11 +52,12 @@ window.baueBrut = function (A, G, H) {
     kamera({ p: () => [x + 1.5, 2.3, z + 2.1], z: () => [x, .35, z - .3], f: 42, atem: .01 });
     const auf = () => { K.gasp(); K.stille(1); A.rot(.6); e.fig.los('liegen'); e.fig.spiel('aufsetzen', { neu: 1 }); kamera({ p: () => [x + .7, 1.0, z + 1.75], z: () => [x, .62, z], f: 42, weich: 3, atem: .012 }); };
     sag('', .01); bereit(() => spaeter(1.1, () => szene([
-      ged('Ich zähle bis elf. Bei zwölf atmet jemand ein, der nicht mehr atmen muss.', () => K.heart(1)),
-      X(c ? 'Ich habe mich hingelegt, damit der Lärm aufhört. Er hört nicht auf.' : WESEN[d.w].auf, auf),
-      X('Du hast eben etwas zu mir gesagt. Dein Mund war zu.'),
-      X(c ? 'Hör auf, in meinem Kopf zu wohnen. … Vater? Warum sage ich das?' : '… Vater?', () => { K.dumpf?.(.5, .3); spaeter(1.6, () => K.dumpf?.(0, .6)); })],
-      () => wahl(d.name, 'Genau so klang es in dir, als der Mann mit dem Hut zum ersten Mal deinen Namen dachte.', [['Die Wahrheit sagen', '„Mein Blut bindet dich. Ich kann dir befehlen. Ich will es nicht.“'], ['Das Band verschweigen', '„Das vergeht. Schlaf ein wenig.“'], ['„Nenn mich Meister.“', '']], k => {
+      ged('Bei zwölf atmet jemand ein, der nicht mehr atmen muss.', () => K.heart(1)),
+      X(c ? 'Ich habe mich hingelegt, damit der Lärm aufhört.' : WESEN[d.w].auf, auf),
+      X('Du hast etwas gesagt. Dein Mund war zu.'),
+      du('Was habe ich gesagt?'),
+      X('… Vater?', () => { K.dumpf?.(.5, .3); spaeter(1.6, () => K.dumpf?.(0, .6)); })],
+      () => wahl(d.name, 'Genau so klang es in dir. Als der Mann mit dem Hut deinen Namen dachte.', [['Die Wahrheit sagen', '„Mein Blut bindet dich. Ich kann dir befehlen. Ich will es nicht.“'], ['Das Band verschweigen', '„Das vergeht. Schlaf ein wenig.“'], ['„Nenn mich Meister.“', '']], k => {
         const f = [() => { d.wahr = 1; treu(d, d.w === 'klug' ? 18 : 10); mk(3); return [X('Dann weiß ich wenigstens, warum ich nicht wegrenne.'), ged('Vor mir hat das niemand jemandem gesagt. Mir auch nicht.')]; }, () => { d.luege = s.tag; treu(d, 15); return [X('Ja. Vater.'), ged(`${Er(d)} glaubt mir sofort. Das ist das Schlimme daran.`)]; }, () => { d.wahr = 1; treu(d, d.w === 'stolz' ? -8 : 4); s.hal = s.hal || [0, 0, 0]; s.hal[2]++; return [X('… Meister.'), KAS('Oh, das kenne ich. So hat es bei uns auch angefangen.')]; }][k]();
         szene(f, () => hunger(d, e)); }))));
   }
@@ -64,13 +65,13 @@ window.baueBrut = function (A, G, H) {
     szene([X('Ich habe Hunger. So etwas habe ich noch nie gehabt.')], () => wahl('Der erste Durst', `${d.name} ${WESEN[d.w].wort === 'gierig' ? 'schluckt trocken' : 'zittert'}. Irgendjemand muss jetzt bluten.`, [['Mit ' + ihm(d) + ' jagen gehen', 'Im Wald lagern Männer mit Silberbolzen.', 'red'], ['Mein eigenes Blut geben', '25 Blut', '', s.blut < 30], ['„Du findest schon etwas.“', 'So habe ich es auch gelernt.', 'quiet']], k => {
       if (k === 0) return jagd(d, e); if (k === 1) return kelch(d, e, () => { A.blut(-25); durst(d, -100); treu(d, 14); d.ge = s.tag; szene([X('Du schmeckst nach Uhrenöl. Und nach jemandem, der weint, wenn keiner hinsieht.'), X(d.luege ? 'Danke, Vater.' : 'Das vergesse ich dir nicht.')], () => rufLernen(d, e, fertig)); });
       durst(d, 25); treu(d, -12); d.gr.fern++; s.hal = s.hal || [0, 0, 0]; s.hal[1]++; A.verdacht(9); K.creak(); weg(e); const o = s.neu.find(l => l.lebt); if (o) { o.lebt = 0; o.weg = 1; s.stat.tote++; }
-      szene([ged(`${Er(d)} geht hinaus. Ich höre die Tür, dann den Wind.`), ged(`Gegen Morgen kommt ${er(d)} zurück. Das Hemd ist frisch gewaschen. ${o ? 'Im Dorf läutet jemand die Totenglocke für ' + o.name + '.' : 'Es tropft noch.'}`, () => K.bell(1)), KAS('Raban wäre stolz auf dich. Ich meine das nicht als Lob.')], fertig); })); }
+      szene([ged(`${Er(d)} geht hinaus. Ich höre die Tür, dann den Wind.`), ged(`Gegen Morgen kommt ${er(d)} zurück. ${o ? 'Im Dorf läutet jemand die Totenglocke für ' + o.name + '.' : 'Es tropft noch.'}`, () => K.bell(1)), KAS('Raban wäre stolz auf dich. Leider.')], fertig); })); }
   // Aus dem eigenen Handgelenk trinken lassen
   function kelch(d, e, f) { G.fest = true; if (e.hof) { if (e.sitzt) e.x = e.x1 + e.q * .7; e.sitzt = 0; } const a = Math.atan2(P.x - e.x, P.z - e.z); P.x = e.x + Math.sin(a) * .56; P.z = e.z + Math.cos(a) * .56; P.ry = a + Math.PI; e.ry = a; e.hoehe = 0; e.blick = null; e.fig.los(); { const mx = (e.x + P.x) / 2, mz = (e.z + P.z) / 2; let v = 1.35; for (const q of [1.35, -1.35, .8, -.8]) if (O().begehbar(O().I(mx + Math.sin(a + q) * 2.1), O().J(mz + Math.cos(a + q) * 2.1))) { v = q; break; } kamera({ p: () => [mx + Math.sin(a + v) * 2, 1.5, mz + Math.cos(a + v) * 2], z: () => [mx, 1.12, mz], f: 42, weich: 3, atem: .01 }); } if (P.fig.waffe) P.fig.waffe.visible = false; P.fig.spiel('ritzt', { neu: 1 }); K.schnitt?.();
     spaeter(.7, () => { K.bite(e); P.fig.spiel('traenkt', { neu: 1 }); e.fig.spiel('trinkt', { neu: 1 }); A.rot(.5); K.heart(.9); O().spritz((e.x + P.x) / 2, 1.2, (e.z + P.z) / 2, 0, 8, .4); }); spaeter(1.7, () => K.heart(.8)); spaeter(2.5, () => { if (P.fig.waffe) P.fig.waffe.visible = true; P.fig.los(); e.fig.los(); e.fig.modell?.blut(1.2); f(); }); }
   function rufLernen(d, e, f) { const s = S(); if (s.werk.gefolge) return f(); szene([rede(d, e)('Wenn du mich brauchst, sag nichts. Denk nur. Ich höre es.')], () => G.lerne('gefolge', f)); }
   function fertig() { const s = S(); if (n.neu) weg(n.neu); n.neu = null; O().begleiterWeg?.(); kamera(); P.fig.los(); K.stille(1); A.schwarz(1.2); G.fest = false; O().starte('welt', 'halle', [6, 8, Math.PI]); s.wo = ['welt', 'halle', [6, 8, Math.PI]]; A.speichern(); A.hud(); if (s.schnell === 2) return spaeter(2.6, schnell);
-    spaeter(1.6, () => szene([KAS('Merk dir drei Dinge. Sie haben Durst, sie haben Stolz, und sie zählen, wie oft du sie ansiehst.'), KAS('Zwei Zuwendungen je Nacht schaffst du. Such dir gut aus, wer sie bekommt.')])); }
+    spaeter(1.6, () => szene([KAS('Merk dir drei Dinge. Sie haben Durst und Stolz. Sie zählen, wie oft du sie ansiehst.'), KAS('Zwei Zuwendungen je Nacht schaffst du. Such dir gut aus, wer sie bekommt.')])); }
 
   // ---------- Die erste Jagd ----------
   function jagd(d, e) {
@@ -82,7 +83,7 @@ window.baueBrut = function (A, G, H) {
     G.flug.landen({ x: P.x, z: P.z, sek: 6, zweiter: 1, weg: h, blick: [fx, .8, fz], saetze: [[1.2, () => denkt(`${d.name} fliegt schlecht.`, 1.8)], [1.3, () => K.cry?.(P)], [.7, () => denkt('Und schreit dabei vor Glück.', 2.2)]], dann: () => {
       kamera(); n.jagd = { d, l, m, t: 0 }; begleiter(d, 9999); G.fest = false; A.hud(); sag('Drei am Feuer. Geh voran, ' + d.name + ' folgt dir.', 4); } });
   }
-  const begleiter = (d, sek) => { const tief = S().tief?.gefolge || 0; return O().begleite({ typ: gestalt(d, 1), i: nr(d), name: d.name, dmg: ({ magier: 17, fuerst: 22 }[d.art] || 14) * (1 + .25 * tief) * (.8 + d.tr / 250), rest: sek + 5 * tief }); };
+  const begleiter = (d, sek) => { const tief = S().tief?.gefolge || 0; return O().begleite({ typ: gestalt(d, 1), i: nr(d), name: d.name, dmg: ({ magier: 17, fuerst: 22 }[d.art] || 14) * (1 + .25 * tief) * (.8 + d.tr / 250) * G.kraftVon(d), rest: sek + 5 * tief }); };
   function jagdSchritt(dt) { const j = n.jagd; if (O().rid !== 'wald') { n.jagd = null; return; } j.t += dt; if (j.ende || j.l.some(q => q.hp > 0 && !q.tot)) { if (!j.ende && j.t > 6 && !j.wort) { j.wort = 1; sag(j.d.name + ': „Meiner! Nein, deiner! Nein, meiner!“', 2.6); } return; } j.ende = 1; G.fest = true; spaeter(1.2, () => jagdEnde(j)); }
   function jagdEnde({ d, m }) {
     const s = S(); O().begleiterWeg(); const e = n.neu = O().person(gestalt(d), nr(d), m.x + .95, m.z + .5, { n: d.name, stumm: 1, fest: 1 }), X = rede(d, e); e.ry = Math.atan2(m.x - e.x, m.z - e.z); m.ry = e.ry + Math.PI; P.x = m.x + 2.6; P.z = m.z + 1.6; P.ry = Math.atan2(m.x - P.x, m.z - P.z); m.fig.los(); m.fig.spiel('gebissen', { neu: 1 }); e.fig.spiel('beissen', { neu: 1 }); K.bite(e); K.stille(0);
@@ -108,8 +109,8 @@ window.baueBrut = function (A, G, H) {
   G.hofLebt = (e, dt) => { const d = e.diener, nah = Math.hypot(P.x - e.x, P.z - e.z); if (d.wund) return; if (e.sitzt) { e.v = 0; e.ry = e.ry1; if (nah < 4.3 && d.z < 1 && !G.fest) { e.sitzt = 0; e.hoehe = 0; e.fig.los('sitzen'); e.x = e.x1 + e.q * .62; e.blick = P; spaeter(.35, () => { if (!e.sitzt) e.fig.spiel('verbeugen', { neu: 1 }); }); } } else if (nah > 7.5 && !A.sz) { e.sitzt = 1; e.x = e.x1; e.hoehe = .06; e.blick = null; e.ry = e.ry1; e.fig.spiel('sitzen', { neu: 1 }); } };
   G.hofWahl = e => [e.n, () => hofRing(e.diener, e)];
   function hofRing(d, e) {
-    if (d.z < 1) e.blick = P; const o = [['reden', 'Reden', ''], ['trinken', 'Dein Blut geben', '20 Blut', 'trinken'], ['geschenk', 'Beschenken', '15 Münzen'], ['amt', 'Ein Amt', B().ROLLEN[d.rolle][0]]]; if (d.z) o.push(['stellen', 'Zur Rede stellen', '']);
-    A.ringAuf(o, `${d.name}<small>${WESEN[d.w].wort}, ${treueWort(d)}<br>${durstWort(d)}. Noch ${uebrig()} von 2</small>`, k => { ({ reden: () => reden(d, e), trinken: () => geben(d, e), geschenk: () => schenken(d, e), amt: () => amt(d, e), stellen: () => stellen(d, e) })[k]?.(); });
+    if (d.z < 1) e.blick = P; const o = [['reden', 'Reden', ''], ['trinken', 'Dein Blut geben', '20 Blut', 'trinken'], ['geschenk', 'Beschenken', '15 Münzen'], ['amt', 'Ein Amt', B().ROLLEN[d.rolle][0]]]; if (G.glasDa()) o.push(['glas', 'Ein Glas geben', '', 'trinken']); if (d.z) o.push(['stellen', 'Zur Rede stellen', '']);
+    A.ringAuf(o, `${d.name}<small>${WESEN[d.w].wort}, ${treueWort(d)}<br>${durstWort(d)}. Noch ${uebrig()} von ${jeNacht()}${G.gabenText(d) ? '<br>' + G.gabenText(d) : ''}</small>`, k => { ({ reden: () => reden(d, e), trinken: () => geben(d, e), geschenk: () => schenken(d, e), amt: () => amt(d, e), glas: () => G.glasGeben(d, (k, f) => { if (!zuwenden(d)) return; f(); K.schluck?.(); e.fig.spiel('trinkt', { neu: 1 }); spaeter(1.6, () => e.fig.los('trinkt')); szene([rede(d, e)({ zorn: 'Wen soll ich dafür schlagen?', angst: 'Wer steht da hinter dir?', trauer: 'Bleib noch. Nur bis die Kerze unten ist.', liebe: 'Danach habe ich gesucht. Es war die ganze Zeit hier.', schuld: 'Gib mir etwas zu tun. Irgendetwas.' }[k])], () => { if (d.z) A.neuLaden(); }); }), stellen: () => stellen(d, e) })[k]?.(); });
   }
   const B = () => A.B;
   function reden(d, e) { const X = rede(d, e), L = d.eigen === 'jorinde' ? JORINDE : WESEN[d.w].rede, q = L[d.rn]; if (d.z) return szene([X(['', 'Ist etwas?', 'Du bist ja da. Das ist neu.', 'Ich habe nichts zu sagen. Wirklich gar nichts.'][d.z])]); if (!q || d.rt === S().tag || uebrig() < 1) return szene([X(pick(WESEN[d.w].klein))]);
@@ -122,7 +123,7 @@ window.baueBrut = function (A, G, H) {
       if (k === 1) { d.furcht = 4; d.gr.droh++; treu(d, -8); s.hal = s.hal || [0, 0, 0]; s.hal[2]++; K.dumpf?.(.6, .2); spaeter(.8, () => K.dumpf?.(0, .5)); return szene([ged('Ich denke den Satz nur. Trotzdem gehen die Kerzen kleiner.'), X('Ja. Herr.')], () => A.speichern()); }
       sarg(d); szene([X('Nur bis morgen, ja? Sag, dass es nur bis morgen ist.'), ged('Ich sage es.')], () => { A.schwarz(1); A.neuLaden(); }); })); }
   function sarg(d) { d.rolle = 'sarg'; d.z = d.zs = 0; vam().forEach(q => treu(q, q.w === 'sanft' ? -8 : -4)); A.speichern(); }
-  const GRUND = { durst: 'Ich habe an den Kerzen geleckt. Am Wachs. Weil es warm war.', fern: 'Ich kenne jede Stufe auf dieser Treppe. Ich habe Nacht für Nacht gehört, wie deine Schritte nicht zu mir kommen.', luege: 'Du hast mich gefragt, ob ich dir vertraue. Du. Mich.', droh: 'Angst hält lange. Aber nicht so lange wie ich.' };
+  const GRUND = { durst: 'Ich habe an den Kerzen geleckt. Am Wachs. Weil es warm war.', fern: 'Ich kenne jede Stufe auf dieser Treppe. Nacht für Nacht höre ich deine Schritte. Sie kommen nie zu mir.', luege: 'Du hast mich gefragt, ob ich dir vertraue. Du. Mich.', droh: 'Angst hält lange. Aber nicht so lange wie ich.' };
   const grund = d => GRUND[Object.keys(GRUND).sort((a, b) => d.gr[b] - d.gr[a])[0]];
 
   // ---------- Jede Nacht ----------
@@ -180,7 +181,7 @@ window.baueBrut = function (A, G, H) {
   G.opfer = () => { const s = S(); if (B().schlacht || s.mensch) return false; const d = vam().filter(q => q.tr >= 85 && !q.opfer && !q.wund).sort((a, b) => b.tr - a.tr)[0]; if (!d) return false; d.opfer = 1; d.wund = 3; d.du = 100; s.hp = Math.min(s.herzen, 4) * 20 * .8; P.schutz = 3.2; K.husch?.(P); K.bruch?.(P); A.rot(1); A.halt?.(.18); const e = O().person(gestalt(d), nr(d), P.x + Math.sin(P.ry) * .8, P.z + Math.cos(P.ry) * .8, { n: d.name, stumm: 1, fest: 1, ry: P.ry }); e.fig.spiel('treffer', { neu: 1 }); O().spritz(e.x, 1.2, e.z, 0, 26, 1.3); O().fe.forEach(q => { if (q.hp > 0 && Math.hypot(q.x - P.x, q.z - P.z) < 4 && q !== O().boss) O().taumel(q); }); sag(`${d.name} steht plötzlich vor mir. Der Schlag trifft nicht mich.`, 4.5); spaeter(1.1, () => e.fig.spiel('sinken', { neu: 1 })); spaeter(2.8, () => { K.bats(); O().spritz(e.x, .8, e.z, 3, 22, 1); weg(e); denkt(`${d.name} lebt. Noch. Zu Hause braucht ${er(d)} mein Blut.`, 4); A.speichern(); }); A.hud(); return true; };
 
   // ---------- Der Ruf ----------
-  G.gefolge = () => { const s = S(), d = vam().filter(q => q.tr >= 60 && !q.wund && !q.z).sort((a, b) => b.tr - a.tr)[0]; if (!d) { K.falsch(); sag(vam().length ? 'Ich rufe. Niemand antwortet. Sie hören mich, da bin ich sicher.' : 'Es gibt noch niemanden, der mein Blut trägt.', 3.5); return false; } if (O().fe.every(q => q.hp <= 0) && O().rid === 'halle') { sag(d.name + ' sitzt doch gleich dort drüben.', 2.5); return false; } begleiter(d, 20); P.fig.spiel('beschwoeren', { neu: 1, tempo: 1.4 }); A.wort?.(d.name.split(' ').pop().toUpperCase() + '!', { x: P.x, y: 2.1, z: P.z }, { g: .8 }); if (d.kt !== s.tag) { d.kt = s.tag; d.ge = s.tag; treu(d, d.w === 'wild' ? 7 : 4); } return true; };
+  G.gefolge = () => { const s = S(), d = vam().filter(q => q.tr >= 60 && !q.wund && !q.z).sort((a, b) => b.tr - a.tr)[0]; if (!d) { K.falsch(); sag(vam().length ? 'Ich rufe. Niemand antwortet. Sie hören mich, da bin ich sicher.' : 'Es gibt noch niemanden, der mein Blut trägt.', 3.5); return false; } if (O().fe.every(q => q.hp <= 0) && O().rid === 'halle') { sag(d.name + ' sitzt doch gleich dort drüben.', 2.5); return false; } begleiter(d, 20); P.fig.spiel('beschwoeren', { neu: 1, tempo: 1.4 }); if (d.kt !== s.tag) { d.kt = s.tag; d.ge = s.tag; treu(d, d.w === 'wild' ? 7 : 4); } return true; };
 
   // ---------- Die Lüge kommt heraus ----------
   function luege(d) { const e = n.hof?.find(q => q.diener === d); if (!e) return; const X = rede(d, e), s = S(); d.luege = 0; G.fest = true; kamera({ p: () => [P.x + .9, 1.8, P.z + 1.3], z: () => [e.x, 1.35, e.z], f: 42, weich: 3 }); szene([X(s.f.raban && s.q < 17 ? 'Raban sagt, dein Blut kann mir befehlen. Er hat dabei gelacht. Stimmt das?' : 'Kasimir hat sich verplappert. Dein Blut kann mir befehlen. Stimmt das?')], () => wahl(d.name, '', [['„Ja. Ich hätte es dir sagen müssen.“', ''], ['„Unsinn. Hör nicht auf ihn.“', '', 'quiet']], k => { d.ge = s.tag; if (!k) { d.wahr = 1; treu(d, -6); return szene([X('Ja. Das hättest du. Gut, dass du es jetzt tust.')], frei); } treu(d, d.w === 'klug' ? -34 : -24); d.gr.luege += 3; szene([X('Seltsam. Ich will dir glauben. Ich kann gar nicht anders. Das ist ja gerade die Antwort.')], frei); })); }
@@ -188,7 +189,7 @@ window.baueBrut = function (A, G, H) {
 
   // ---------- Menü ----------
   const balken = (t, v, f) => `<span style="display:flex;align-items:center;gap:8px;font-size:13px;color:#b9b7a8"><span style="width:44px">${t}</span><i style="flex:1;height:7px;border-radius:4px;background:#ffffff1c;overflow:hidden"><b style="display:block;height:100%;width:${v}%;background:${f}"></b></i></span>`;
-  G.hofText = () => { const l = alle(); if (!l.length) return ''; return `<h3>Dein Hof</h3><p class="sub">Noch ${uebrig()} von 2 Zuwendungen heute. Geh in die Halle und sprich mit ihnen.</p>` + l.map(d => d.rolle === 'sarg' ? `<div class="role"><div>${d.name}<small>Schläft im Sarg.</small></div><button data-k="weck_${S().diener.indexOf(d)}">Wecken</button></div>` : `<div class="role"><div>${d.name}<small>${WESEN[d.w].wort}, ${treueWort(d)}, ${durstWort(d)}. ${B().ROLLEN[d.rolle][0]}</small>${balken('Treue', d.tr, '#c8a24a')}${balken('Durst', d.du, '#b3122a')}</div></div>`).join('') + '<h3>Deine Diener</h3>'; };
+  G.hofText = () => { const l = alle(); if (!l.length) return ''; return `<h3>Dein Hof</h3><p class="sub">Noch ${uebrig()} von 2 Zuwendungen heute. Geh in die Halle und sprich mit ihnen.</p>` + l.map(d => d.rolle === 'sarg' ? `<div class="role"><div>${d.name}<small>Schläft im Sarg.</small></div><button data-k="weck_${S().diener.indexOf(d)}">Wecken</button></div>` : `<div class="role"><div>${d.name}<small>${WESEN[d.w].wort}, ${treueWort(d)}, ${durstWort(d)}. ${B().ROLLEN[d.rolle][0]}${G.gabenText(d) ? '. ' + G.gabenText(d) : ''}</small>${balken('Treue', d.tr, '#c8a24a')}${balken('Durst', d.du, '#b3122a')}</div></div>`).join('') + '<h3>Deine Diener</h3>'; };
   G.hofTipp = k => { if (!k.startsWith('weck_')) return false; const d = S().diener[+k.slice(5)]; if (!d) return true; d.rolle = 'heer'; d.tr = 42; d.du = 80; d.ge = S().tag; d.z = d.zs = 0; A.zu(); if (O().rid === 'halle') A.neuLaden(); A.speichern(); szene([{ w: d.name, t: 'War es nur bis morgen?' }, ged('Ich zähle die Nächte lieber nicht laut.')]); return true; };
 
   // ---------- Haken ----------

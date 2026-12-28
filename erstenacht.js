@@ -139,7 +139,11 @@ void main(){float re=regen(p,34.,3.4)*.5+regen(p+7.,19.,2.6)*.9;if(vor>.5){float
       [1.0, () => szene([Fo('Sie bauen Uhren. Dann verstehen Sie etwas vom Warten.', gegenueber()), Fo('Elf Töne, und dann bleibt sie stehen. Das kenne ich.', () => { K.spieluhr(null, 4); }), du('Was wollen Sie?', aufIhnGast), Fo('Gesellschaft.', gegenueber({ f: 30 }))], () => { K.stille(0); kamera({ p: auge, z: () => [2.75, 1.30, TZ + .42], f: 26, ich: 1, atem: .004, weich: 1.1 }); spaeter(2.0, () => szene([ged('Der Spiegel. Sie hängt ihn immer zu. Wegen der Motten.', () => G.hinweis('spiegel', 1)), ged('Ich sitze darin allein am Tisch.', () => K.heart(1)), ged('Und hinter mir steht eine Magd in Schwarz.')], leererStuhl)); })]);
   }
   const auge = () => [TX - .98, 1.40, TZ + .46], gegenueber = (o = {}) => () => kamera({ p: auge, z: () => [TX + 1.14, 1.20, TZ + .10], f: 36, ich: 1, atem: .004, ...o }), aufIhnGast = () => kamera({ p: () => [TX + .55, 1.40, TZ - .42], z: () => [P.x, 1.17, TZ - .02], f: 26, atem: .004 });
-  function haube(z) { const k = new THREE.Mesh(new THREE.SphereGeometry(1, 22, 14, 0, 6.2832, 0, 1.75), W.kulisse.licht(new THREE.MeshStandardMaterial({ name: 'haube', color: 0xb9b2a2, roughness: .95, side: THREE.DoubleSide }), { beide: 1 })); k.scale.set(.112, .118, .125); k.position.set(0, .092, -.028); k.rotation.x = -.42; z.kn[4].add(k); }
+  // Eine Leinenhaube: vorn ein glatter Streifen, hinten in Falten gelegt
+  function haube(z) {
+    const g = new THREE.SphereGeometry(1, 64, 26, 0, 6.2832, 0, 1.78), a = g.attributes.position; for (let i = 0; i < a.count; i++) { const x = a.getX(i), y = a.getY(i), q = a.getZ(i), w = Math.atan2(x, q), h = Math.max(0, Math.min(1, (.35 - q) * 1.3)), f = 1 + h * (.035 * Math.sin(w * 17 + y * 2) + .022 * Math.sin(w * 31)) + .05 * h * Math.max(0, .5 - y) + (y < -.12 ? .05 : 0); a.setXYZ(i, x * f, y * (1 - .06 * h), q * f - .10 * h * Math.max(0, y)); }
+    g.computeVertexNormals(); const k = new THREE.Mesh(g, W.kulisse.licht(new THREE.MeshStandardMaterial({ name: 'haube', color: 0x8d8674, roughness: .95, side: THREE.DoubleSide }), { beide: 1 })); k.scale.set(.110, .114, .124); k.position.set(0, .090, -.028); k.rotation.x = -.42; z.kn[4].add(k);
+  }
 
   // ---------- 11. Der leere Stuhl ----------
   function leererStuhl() {
@@ -170,5 +174,5 @@ void main(){float re=regen(p,34.,3.4)*.5+regen(p+7.,19.,2.6)*.9;if(vor>.5){float
   }
   // Falscher Alarm: der Laden schlägt gegen das Glas. Sie lacht. Es ist der einzige Witz der Nacht
   function falsch() { n.schreck1 = 1; A.ruettel(.7); A.kick(.8); P.fig.spiel('treffer', { neu: 1 }); K.gasp(); spaeter(.9, () => { P.fig.los('treffer'); szene([Mo('Sieben Jahre. Und er kriegt dich jedes Mal.')], null, { mono: 1 }); }); }
-  return { abend, nachtwache: dunkel, schritt, fenster, amGlas, umdrehen, klopfen, gast, tisch, leererStuhl, leer, get n() { return n; } };
+  return { abend, nachtwache: dunkel, schritt, fenster, amGlas, umdrehen, klopfen, gast, tisch, leererStuhl, leer, get n() { return n; }, haube };
 };

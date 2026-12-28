@@ -24,7 +24,7 @@ void main(){vec2 p=vec2(q.x-x,q.y+.10-y);float k=el(p-vec2(0.,.20),vec2(.235,.30
 
   function start(weiter) {
     const s = A.S; s.phase = 'nacht'; s.wetter = 'sturm'; s.nichtSpeichern = 1; O().starte('welt', 'dorf', Object.entries(window.KARTEN.welt.tueren).find(([, d]) => d.includes('heim'))[0]); A.schwarz(0); A.finsterJetzt(1); G.fest = true;
-    n = { c: [X + 13, 1.86, Z - 5.2], z: [X, 2.0, Z - 1], f: 36, x: -1.7, d: 1, hinter: .42 }; P.x = n.c[0]; P.z = n.c[2]; P.py = 0; er(); schatten(); K.stille(1);
+    n = { gr: O().gr, c: [X + 13, 1.86, Z - 5.2], z: [X, 2.0, Z - 1], f: 36, x: -1.7, d: 1, hinter: .42 }; P.x = n.c[0]; P.z = n.c[2]; P.py = 0; er(); schatten(); K.stille(1);
     kamera({ p: () => n.c, z: () => n.z, ich: 1, f: hoch() ? 52 : 36, atem: 0 });
     spaeter(.8, () => denkt('Regen. Rauch. Frisches Brot.', 2.6));
     spaeter(3.2, () => geladen(() => { A.finster(0); fahre([X + 12.2, 1.86, Z - 4.8], [X, 2.0, Z - 1], 5); folge([2.2, () => A.tat('Näher', naeher)]); }));
@@ -44,7 +44,7 @@ void main(){vec2 p=vec2(q.x-x,q.y+.10-y);float k=el(p-vec2(0.,.20),vec2(.235,.30
   }
 
   function schritt(dt, zeit) {
-    if (!n) return; t = zeit;
+    if (!n) return; t = zeit; if (n.gr !== O().gr) { n = null; return; } // anderer Spielstand geladen: nicht weiter am Helden ziehen
     if (n.zu) { n.ft += dt; const k = glatt(n.ft / n.fs); for (let i = 0; i < 3; i++) { n.c[i] = n.von[0][i] + (n.zu[0][i] - n.von[0][i]) * k; n.z[i] = n.von[1][i] + (n.zu[1][i] - n.von[1][i]) * k; } if (k >= 1) n.zu = null; }
     P.x = n.c[0]; P.z = n.c[2]; if (n.er) { n.er.x = n.c[0] + n.hinter; n.er.z = n.c[2]; n.er.ry = Math.atan2(n.z[0] - n.c[0], n.z[2] - n.c[2]); }
     if (n.h) for (let i = 0; i < 3; i++) n.h.o[i] += (n.h.zi[i] - n.h.o[i]) * Math.min(1, dt * 2.2);
