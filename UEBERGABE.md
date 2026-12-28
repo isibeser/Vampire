@@ -201,7 +201,9 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 28.12.2026, mittags. `FASSUNG` steht auf 28, online ist 27. Fassung 28 ist fertig und getestet und wartet auf Isis Ja zum Hochladen.
+Letzter Stand: 28.12.2026, mittags. `FASSUNG` steht auf 28, online ist 27. Fassung 28 ist fertig und getestet und wartet auf Isis Ja zum Hochladen. Der fertige Stand 28 ist der Commit `b716c67`. Alles danach gehört schon zu 29.
+
+Zwischenstand 29: Der Kerker (`kerker.js`, `kerkertexte.js`, Räume `kerker`, `glockefuss`, `glockestube`) ist spielbar: fangen, heimbringen, verhören, Tafel, zuschlagen. Es fehlt `glocke.js`: Geheimnisse anvertrauen, eigene Vampire in Gefangenschaft, der Glockenturm.
 
 1. Rückmeldungen von Isi gehen immer vor.
 2. **29 und 30 aus „Die große Vision“** in `PROMPT.md`, beginnend mit 29 „Hinter Gittern“ (`kerker.js`: Verhör als Rätsel, eigene Vampire in Gefangenschaft, Glockenturm). Reihenfolge steht dort unter „12. Reihenfolge“.

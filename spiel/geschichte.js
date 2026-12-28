@@ -328,6 +328,7 @@ window.baueGeschichte = function (A) {
   G.fahndung = window.baueFahndung(A, G, { szene, ged, du, KAS, kamera, spaeter, wahl, teil });
   G.vogt = window.baueErmittlerin(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, teil });
   G.werben = window.baueWerben(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, teil, frei_, geladen, fundBlatt });
+  G.kerker = window.baueKerker(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, teil, frei_, geladen, fundBlatt, pos });
   G.scheibe = window.baueFenster(A, G, { szene, ged, KAS, kamera, spaeter, folge });
   Object.defineProperty(G, 'm', { get: () => m }); Object.assign(G, { auf, erwachen, hunger, ueberfall, finale, abkuerzung });
   // Zugang für Tests: einzelne Szenen direkt starten
