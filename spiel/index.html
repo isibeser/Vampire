@@ -198,6 +198,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 #hud>.bar i{border-radius:6px;height:7px;box-shadow:0 0 0 1px #000a,0 0 0 2px #f1eadb30;background:#0008}#hud>.bar b{border-radius:6px;background:linear-gradient(#ff5a68,#a01024)}#lage span{background:#0a0c1299;border:1px solid #f1eadb33;border-radius:16px}
 #ring button{background:#0c0e15e8;border:1px solid #d8b56a88;box-shadow:0 6px 24px #000b}#ring button.rot{background:#7a0f20}#ring .mitte{color:var(--gold)}
 #ring.seite{background:linear-gradient(90deg,#04080b00 40%,#04080b99 75%)}#ring.seite .mitte,#ring.seite button{left:74%}@media(orientation:portrait){#ring.seite{background:linear-gradient(#04080b00 40%,#04080b99 65%)}#ring.seite .mitte,#ring.seite button{left:50%;top:69%}}
+#lied{position:fixed;left:50%;bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));transform:translateX(-50%);z-index:9;width:min(94vw,600px);min-height:150px;padding:14px 20px 16px;text-align:center;font-family:"Nacht Sans",Candara,sans-serif;font-style:italic;font-size:22px;line-height:1.22;color:#f3ead6;text-shadow:0 0 6px #000,0 1px 3px #000,0 0 22px #000;background:radial-gradient(closest-side,#06070bd9,#06070b99 70%,#0000);touch-action:manipulation;cursor:pointer;display:grid;align-content:center}#lied[hidden]{display:none}#lied p{margin:0;opacity:0;transform:translateY(5px);transition:opacity .6s,transform .6s}#lied p.an{opacity:1;transform:none}#lied b{font-style:normal;font:600 32px/1.1 "Grenze Gotisch",serif}
+#liedAus{display:none;position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));z-index:9;min-height:44px;padding:8px 18px;border-radius:22px;background:#07080dcc;color:#efe6d2;border:1px solid #d8b56a66;font:inherit}#lied:not([hidden])~#liedAus{display:block}#lied:not([hidden])~#hud{opacity:0;pointer-events:none}
+#fahndung{display:flex;gap:3px;margin-top:6px;align-items:center;color:#efe6d255}#fahndung[hidden]{display:none}#fahndung svg{width:15px;height:23px}#fahndung svg.an{color:#ffb84d;filter:drop-shadow(0 0 5px #ff9a30)}#fahndung.jagd svg.an{color:#ff5a48;filter:drop-shadow(0 0 6px #ff2a20);animation:flack .5s steps(2) infinite}#fahndung.neu{animation:neulat .9s}#fahndung i{font-size:14px;color:#cfc6ae;margin-left:6px}@keyframes flack{50%{opacity:.55}}@keyframes neulat{0%{transform:scale(1.6);transform-origin:0 50%}}#hud.szene #fahndung,#hud.verlies #fahndung,#hud.krieg #fahndung,#hud.pro #fahndung{display:none}
+#tk{display:grid;justify-items:center;margin:2px 0 8px}#tk canvas{position:static;height:auto;width:min(100%,560px);border-radius:4px;box-shadow:0 3px 16px #000c}#tk.hoch canvas{width:min(56%,210px)}@media(max-height:520px){#lied{font-size:19px;min-height:104px;bottom:8px;padding:8px 18px}#tk canvas{width:min(62%,340px)}#tk.hoch canvas{width:130px}}
 #scheibe{position:fixed;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));z-index:9;display:grid;grid-template-columns:repeat(6,72px);gap:10px;justify-content:center;transition:opacity .4s}#scheibe.warten{opacity:.45}#scheibe button{height:72px;border-radius:50%;background:#0c0e15d8;border:1px solid #d8b56a66;color:#efe6d2;font-size:13px;line-height:1.05;display:grid;place-content:center;justify-items:center;gap:3px;padding:4px;box-shadow:0 6px 20px #000a}#scheibe svg{width:26px;height:23px}#scheibe .matt{opacity:.35}#scheibe .weg,#scheibe .zeig{position:absolute;bottom:calc(100% + 12px);height:44px;border-radius:22px;padding:0 18px;font-size:15px}#scheibe .weg{left:max(14px,env(safe-area-inset-left))}#scheibe .zeig{right:max(14px,env(safe-area-inset-right));background:#7a0f20;font-weight:600}#scheibe [hidden]{display:none}body.amfenster #hud #erz{top:auto!important;bottom:104px!important}@media(orientation:landscape){#scheibe .weg,#scheibe .zeig{bottom:14px}}@media(orientation:portrait){body.amfenster #hud #erz{bottom:238px!important}#scheibe{grid-template-columns:repeat(3,92px);gap:10px 14px}#scheibe button{height:68px;border-radius:34px}#scheibe .weg,#scheibe .zeig{height:46px}}
 #bissKnopf{border:1px solid #ff7a88;box-shadow:0 0 40px #c0183055,0 6px 24px #000;font:600 28px/1 "Grenze Gotisch",serif}#biss p{background:none;font-style:italic;text-shadow:0 0 6px #000,0 1px 3px #000,0 0 20px #000}
 #title{background:linear-gradient(#04060a66,#0000 35%,#04060ae6 78%)}#title h1{text-shadow:0 0 60px #000,0 3px 14px #000;color:#f3ead6}#title button{border:1px solid #ff7a8866;border-radius:28px;box-shadow:0 4px 20px #0008;background:#8a1226}#title button.second{background:#ffffff14;border-color:#f1eadb33}#title #go{font:600 28px/1 "Grenze Gotisch",serif}.grad span{border-radius:22px}#title input[type=text]{border-radius:14px}
@@ -246,11 +250,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 <canvas id="c"></canvas>
 <div id="shade"></div><div id="laute" aria-hidden="true"></div><div id="lidO"></div><div id="lidU"></div><div id="hurt"></div><div id="black"></div><div id="laedt" role="status">Lädt …</div>
 <button id="tat" hidden></button>
+<div id="lied" hidden></div><button id="liedAus" class="klein">Genug</button>
 <div id="hud" hidden>
   <div id="herzen" aria-hidden="true"></div>
   <div class="bar" id="bBlood"><i><b></b></i></div>
   <div class="bar" id="bSusp" hidden><span>Verdacht</span><i><b></b></i></div>
   <div id="lage" hidden></div>
+  <div id="fahndung" hidden></div>
   <div id="quest"></div>
   <div id="vorrat"></div>
   <div id="top"><div id="when"></div><button id="zahn" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button><button id="menu">Menü</button></div>
@@ -366,7 +372,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-o
 <script src="finale.js"></script>
 <script src="letzte.js"></script>
 <script src="leute.js"></script>
+<script src="moritat.js"></script>
+<script src="muster.js"></script>
 <script src="beute.js"></script>
+<script src="fahndung.js"></script>
+<script src="ermittlerin.js"></script>
 <script src="fenster.js"></script>
 <script src="burg.js"></script>
 <script src="kulissenliste.js"></script>

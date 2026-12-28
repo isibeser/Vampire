@@ -113,6 +113,9 @@ window.Klang = (() => {
     crow(p) { const z = O(p); for (let i = 0; i < 3; i++) { noise('bandpass', 1500, 950, 5, .22, .5, i * .36, .02, z); tone('sawtooth', 520, 380, .2, .08, i * .36, .02, z); } },
     whisper(p) { const z = O(p); for (let i = 0; i < 7; i++) noise('bandpass', pick([1500, 2300, 3100, 4200]), pick([1300, 2000, 3600]), 4, .1 + R() * .13, .42, i * .17 + R() * .04, .04, z); },
     hum(p) { const z = O(p); LIED.slice(0, 5).forEach(([f, t]) => stimme(f / 2, f / 2 * .99, .6, .16, OH, t * 1.2, z)); },
+    // Die Bänkelsängerin: ein Ton je Silbe, mal offen, mal geschlossen. Dazu brummt ihre Drehleier
+    gesang(f, dur, d = 0, p, v = 1) { const z = O(p); stimme(f * .995, f, dur, .2 * v, R() < .5 ? AH : OH, d, z); tone('triangle', f * 2, f * 2, dur, .02 * v, d, .04, z); },
+    drehleier(f, dur, p, v = 1) { const z = O(p); for (const [m, w] of [[1, .05], [1.5, .034], [2.005, .03]]) tone('sawtooth', f * m, f * m * 1.002, dur, w * v, 0, .3, z); for (let t = 0; t < dur; t += .62) noise('bandpass', 1900, 1500, 7, .16, .05 * v, t, .05, z); },
     dig(p) { const z = O(p); noise('bandpass', 1600, 450, 1, .22, .6, 0, .01, z); noise('lowpass', 500, 120, 1, .16, .5, .05, .01, z); },
     kratzen(p) { const z = O(p); for (let i = 0; i < 4; i++) noise('bandpass', 2600 + R() * 900, 1500, 9, .16, .5, i * .12, .02, z); },
     holz() { noise('lowpass', 1400, 160, 1, .22, 1); tone('square', 160, 70, .12, .3); noise('highpass', 2500, 3500, 1, .3, .12, .1); },

@@ -144,6 +144,11 @@ window.baueZeug = function (THREE, canvas) {
     adelgund: () => ({ frau: 1, i: 4, kleid: 0xb9b3a2, k2: 0x8f8874, rock: 1, mantel: 1, haar: 0x9a968c, lang: 1, alt: 1, schal: 0x7a1c22, stiefel: 0x231a14, handschuh: 0x3a2a1c, waffe: 'armbrust', haut: 0xc79f84, gr: 1.05 }),
     abel: () => ({ i: 6, kleid: 0x3c3a3e, mantel: 1, weste: 0x7a6638, aermel: 0xb9b2a0, haar: 0x9a958a, alt: 1, hager: 1, hut: 0x2a282c, zyl: 1, band: 0x8a7440, hose: 0x2a282c, schal: 0xb9b2a0, uhr: 1, bucklig: .35, gr: .98, haut: 0xcfc4b4 }),
     hexe: () => ({ frau: 1, i: 3, kleid: 0x1f2a22, k2: 0x263026, rock: 2, mantel: 1, haar: 0x55584a, lang: 2, alt: 1, bucklig: .5, waffe: 'wurzelstab', haut: 0x9aa08a, gr: 1 }) });
+  Object.assign(TYP, { // Drei Frauen, die Fragen stellen: Bänkelsängerin, Kartenzeichnerin, Ermittlerin
+    saengerin: () => ({ frau: 1, i: 1, kleid: 0x7c2a1c, k2: 0x2c4a48, rock: 3, mantel: 0, haar: 0xc27a2c, lang: 1, schal: 0xe0b84a, haut: 0xd2a488, gr: 1.03 }),
+    fremdmantel: () => ({ ...TYP.held(), farbig: 1, kleid: 0x5a4632, innen: 0x3a2c1c, hemd: 0x6b5a40, uf: 0x4a3824, futter: 0x3a2c1c, schal: 0x7a6a4c, hut: 0x2e2620, straehne: 0x14101a, glut: 0 }),
+    thekla: () => ({ frau: 1, i: 2, kleid: 0x2f3f52, k2: 0x4a4438, rock: 1, kap: 0x26303c, schuerze: 1, haar: 0x4a3626, lang: 0, schal: 0xb9b2a0, haut: 0xc79a78, gr: .94 }),
+    vogt: () => ({ frau: 1, i: 3, kleid: 0x23272e, k2: 0x23272e, rock: 1, mantel: 1, haar: 0x6d675f, lang: 0, schal: 0xe2ddcf, uhr: 1, handschuh: 0x15171b, stiefel: 0x101114, haut: 0xc9a48c, gr: 1.06, bucklig: 0 }) });
   TYP.buergermeister = () => ({ i: 1, kleid: 0x4c2430, mantel: 1, dick: .42, haar: 0x9a958a, bart: 1, alt: 1, hut: 0x1c1618, zyl: 1, band: 0x9a8850, haut: 0xcf9f82, gr: 1.04, schal: 0xd8cfae, bucklig: .1 });
   Object.assign(TYP, {
     beterin: () => ({ frau: 1, bleich: 1, art: 'schrei', kleid: 0x8b8d86, k2: 0x7c7f79, rock: 4, haar: 0x6d706b, lang: 1, haut: 0x9a9c95, greif: 1, gr: 1.18, bucklig: .3, wesen: { hautart: [.35, 0, 1, 0], kleidart: [.8, 0] } }), beterinb: () => ({ ...TYP.beterin(), art: 'schlaf', greif: 0 }),
