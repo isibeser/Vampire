@@ -282,9 +282,10 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 28.12.2026, 21:40 Uhr. Online ist Fassung 33. In Arbeit ist **Fassung 34: „Die Szene, die bleibt“**, Bauauftrag `PROMPT-SZENEN.md` (Isi, 28.12.2026: Schlüsselszenen kürzer, klarer, beeindruckender; Qualität vor Länge). Er geht `PROMPT-ANGST.md` vor.
+Letzter Stand: 28.12.2026, 22:10 Uhr. Online ist Fassung 33. In Arbeit ist **Fassung 34: „Die Szene, die bleibt“**, Bauauftrag `PROMPT-SZENEN.md` (Isi, 28.12.2026: Schlüsselszenen kürzer, klarer, beeindruckender; Qualität vor Länge). Er geht `PROMPT-ANGST.md` vor.
 
 1. Rückmeldungen von Isi gehen immer vor.
 2. **Fertig:** Gang neu (`gangMass`, `fuss`, `grund` in `koerper.js`): Füße rutschen nicht mehr, der Trittton kommt beim Aufsetzen (`fig.tritt`).
-3. **Als Nächstes:** Kapitel 6 in `PROMPT-SZENEN.md` (`klopfen.js` neu: Hand draußen, Nebel wie hinter Glas, Umriss, Vorbeugen, stummer Held, „Bitte. Treten Sie ein.“, Schwelle, Tisch). Dann der Vorspann (Kamera fährt durch die Hausecke), dann Kapitel 7 der Reihe nach.
+3. **Fertig:** Vorspann (Kamera geht um die Hausecke), Schlüsselszene 1 „Die Schwelle“ (`klopfen.js`, 125 s, 27 Sätze) und Szene 5 „Das eigene Haus“ (`geschichte.js` `schwelle`, `omaRede`). Beide benutzen dieselbe Nebelwand: `G.ersteNacht.tuer.wand(tür)`. Filmen: `tests/werkbank/nacht_klopfen.js` und `tests/werkbank/haus.js` (AB und BIS wählen Sekunden, so laufen drei Teile gleichzeitig).
+   **Als Nächstes:** die übrigen Szenen aus Kapitel 7: Gruft (3), Sarg (4), Enthüllung (7), Wiedersehen (8), Thronsaal (9). Danach alle Tests aus `tests/LIESMICH.md`, `FASSUNG` auf 34, bauen, Isi vor dem Hochladen fragen.
 4. Danach `PROMPT-ANGST.md`, Schritt C Rest und E bis I.

@@ -7,6 +7,6 @@ for (let i = 0; i < 2400 && x < BIS; i++) {
   if (n.sz && n.sz.q !== zeile) { zeile = n.sz.q; S(1); x += 1; if (!n.sz) continue; n.sz.n = n.sz.text.length - 1; S(.05); await F(TXT()); LL(x.toFixed(1), TXT()); n.weiter(); n.weiter(); continue; } if (!n.sz) zeile = '';
   if (n.modus === 'panel') { const t = document.querySelector('#sheet h2')?.textContent; await F('BLATT ' + t); LL(x.toFixed(1), 'BLATT', t); if (/Eingeladen/.test(t)) break; K(0); continue; }
   const b = document.getElementById('tat'); if (!b.hidden && !tat) { tat = 1; S(.5); x += .5; LL(x.toFixed(1), '[' + b.textContent + ']'); await F('[' + b.textContent + ']'); b.click(); } if (b.hidden) tat = 0;
-  if (!G.fest && !n.sz && !G.kam && S0.sub === 1 && !oma && n.V.npcs.find(e => e.oma)) { oma = 1; S(.5); if (n.sz) continue; const e = n.V.npcs.find(e => e.oma); LL('frei', x.toFixed(1)); P.x = e.x - .9; P.z = e.z; S(.2); G.person(e)[1](); S(.3); }
+  if (!G.fest && !n.sz && !G.kam && S0.sub === 1 && !oma && n.V.npcs.find(e => e.oma)) { S(.5); if (n.sz) continue; oma = 1; const e = n.V.npcs.find(e => e.oma); LL('frei', x.toFixed(1)); P.x = e.x - .9; P.z = e.z; S(.2); G.person(e)[1](); S(.3); }
 }
 LL('Ende', x.toFixed(1), 'fest', G.fest, 'sub', S0.sub, JSON.stringify(S0.ein), n.modus);
