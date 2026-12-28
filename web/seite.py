@@ -21,7 +21,7 @@ import re
 import shutil
 from pathlib import Path
 
-FASSUNG = 29
+FASSUNG = 30
 FASSUNG_SCHRIFT = 7  # ebenso, wenn sich schrift.css aendert
 ANZAHL = 74          # so viele Skripte stehen in index.html, bei einer neuen Datei erhoehen
 

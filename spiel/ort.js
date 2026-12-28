@@ -394,7 +394,7 @@ window.baueOrt = function (THREE, A) {
     if (f === GITTER && P.nebel <= 0) { const q = quer(i, j), s = q ? Math.sign(P.z - Zz(j) || 1) : Math.sign(P.x - X(i) || 1); if (q) P.z = Zz(j) + s * (Q / 2 + .4); else P.x = X(i) + s * (Q / 2 + .4); }
     if (f === BODEN && !ob.some(o => o.art === 'lore' && o.j === j) && (sichT -= dt) < 0) { sichT = .4; if (['n', 's', 'o', 'w'].every(k => { const g = F(i + RI[k][0], j + RI[k][1]); return g !== LOCH && g !== WASSER; })) sichern(); }
     tuerZ = Math.max(0, tuerZ - dt); for (const d of tu) if (d.art === 'weg' && !tuerZ && nah(d, 1.5) && A.wegZu(d)) { tuerZ = 6; A.sag(A.wegZu(d), 4); }
-    for (const d of tu) if (offen(d) && !sperre) { const q = d.dx ? P.z - d.z : P.x - d.x, tief = d.dx ? (P.x - d.x) * d.dx : (P.z - d.z) * d.dz; if (Math.abs(q) < Q / 2 && tief > .12) { wechsel(d); return; } }
+    for (const d of tu) if (offen(d) && !sperre) { const q = d.dx ? P.z - d.z : P.x - d.x, tief = d.dx ? (P.x - d.x) * d.dx : (P.z - d.z) * d.dz; /* Wer hinter dem Haus vorbeigeht, will nicht hinein */ if (Math.abs(q) < Q / 2 && tief > .12 && (d.art !== 'haus' || tief < Q)) { wechsel(d); return; } }
   }
   let sichT = 0; const sichern = () => { sicher = { x: P.x, z: P.z }; P.gutX = P.x; P.gutZ = P.z; P.gutR = r; };
   function wechsel(d) { if (d.art === 'trug') K.whisper(); if (!d.zu) { verlassen(); return; } if (A.uebergang?.(d)) return; A.dunkel(.8); d.art === 'haus' ? K.door() : K.step(1.2, 'stein'); betrete(d.zu, d.c); }

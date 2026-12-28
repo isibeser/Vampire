@@ -84,7 +84,7 @@ window.baueTheater = function (A, G, H) {
     if (i === 3) return ende(); buehne();
   }); }
   function buehne() {
-    A.schwarz(1.2); K.step?.('holz'); spaeter(.35, () => { leer(); n.vs = 0; P.x = n.x; P.z = n.z + .25; P.ry = 0; P.py = HO; n.ich = 1; n.b = auf('buergermeister', 0, -1.05, -.3, 'Prinzipal Sperling', { ry: .9 }); saal(0); K.klatsch?.(14);
+    A.schwarz(1.2); K.step(1, 'holz'); spaeter(.35, () => { leer(); n.vs = 0; P.x = n.x; P.z = n.z + .25; P.ry = 0; P.py = HO; n.ich = 1; n.b = auf('buergermeister', 0, -1.05, -.3, 'Prinzipal Sperling', { ry: .9 }); saal(0); K.klatsch?.(14);
       spaeter(1.1, () => wahl('Im Rampenlicht', 'Sechs Gesichter. Sechs Herzen. Alle warten.', [['Den Text sprechen', '„Stirb, Ungeheuer“ und so weiter.'], ['Die Wahrheit sagen', 'Sie werden es für Kunst halten.'], ['Die Zähne zeigen', 'Echte.', 'red']], i => [text, wahr, zaehne][i]())); });
   }
   const ich = (weich = 5) => { kamera({ p: () => { const p = teil(P.fig, 4); return [p[0] + .42, p[1] - .22, p[2] + 1.25]; }, z: () => { const p = teil(P.fig, 4); return [p[0], p[1] - (hoch() ? .06 : 0), p[2]]; }, f: hoch() ? 40 : 28, atem: .006, weich }); };

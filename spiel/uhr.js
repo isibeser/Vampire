@@ -32,7 +32,7 @@ window.baueUhr = function (A, G, H) {
 
   // ---------- Oben ----------
   function hinauf() {
-    G.fest = true; A.stickAus(); G.ohneKasimir = true; sag('', .01); K.flatter?.(); A.schwarz(1.2); K.stille(0); n.alt = [P.x, P.z, cv.yaw]; spaeter(.4, () => {
+    G.fest = true; A.stickAus(); G.ohneKasimir = true; sag('', .01); K.bats(); A.schwarz(1.2); K.stille(0); n.alt = [P.x, P.z, cv.yaw]; spaeter(.4, () => {
       P.x = n.x - 1.52; P.z = n.z + .42; P.py = n.y - 1.27; P.ry = 2.35; P.fig.spiel('hand', { neu: 1 }); n.l = O().lampe(n.x + .3, n.y + .3, n.z + 1.9, 0xffc078, 11, 6); n.l.wichtig = 9; A.lichtNeu(); n.oben = 1; n.min = n.von = zeigt(); n.tick = Math.floor(n.min / 5); n.ging = 0; K.creak?.(P);
       kamera({ p: () => [n.x - .1 + (hoch() ? 0 : .8), n.y + .5, n.z + (hoch() ? 4.3 : 3.5)], z: () => [n.x - (hoch() ? .3 : .55), n.y - (hoch() ? .18 : .05), n.z], f: hoch() ? 60 : 46, atem: .012 }); G.kam.an = { x: n.x, z: n.z }; spaeter(.7, zeiger);
     });

@@ -68,7 +68,7 @@ window.baueChemie = function (A, G, H) {
   }
   function eis(dt) {
     for (const q of [...n.eis]) { q.t -= dt; q.m.material.opacity = .5 * clamp(q.t * .5, 0, 1); if (q.t <= 0) { eisWeg(q); continue; }
-      for (const e of O().fe) if (e.hp > 0 && !e.tot && !e.boss && !(e.schlaf > 0) && fern(e, q.x, q.z) < q.r && !(e.glatt > A.zeit) && e.art !== 'fleder') { e.glatt = A.zeit + 5; if (q.blutig) { O().trifft(e, 12, false, true); O().spritz(e.x, .4, e.z, 0, 8, .8); } O().taumel(e); K.schritt?.(e); } if (FA && O().rid === 'dorf') for (const e of FA.n.l) if (e.v > .3 && fern(e, q.x, q.z) < q.r) { umfallen(e, q.blutig ? 9 : 5); sag('Er rutscht aus. Die Laterne rutscht weiter.', 2.2); }
+      for (const e of O().fe) if (e.hp > 0 && !e.tot && !e.boss && !(e.schlaf > 0) && fern(e, q.x, q.z) < q.r && !(e.glatt > A.zeit) && e.art !== 'fleder') { e.glatt = A.zeit + 5; if (q.blutig) { O().trifft(e, 12, false, true); O().spritz(e.x, .4, e.z, 0, 8, .8); } O().taumel(e); } if (FA && O().rid === 'dorf') for (const e of FA.n.l) if (e.v > .3 && fern(e, q.x, q.z) < q.r) { umfallen(e, q.blutig ? 9 : 5); sag('Er rutscht aus. Die Laterne rutscht weiter.', 2.2); }
       // Auf Eis trägt das Weichen doppelt so weit
       if (P.roll > 0 && fern(P, q.x, q.z) < q.r + .4) { const v = 7 * dt, a = Math.atan2(P.vx || Math.sin(P.ry), P.vz || Math.cos(P.ry)), x = P.x + Math.sin(a) * v, z = P.z + Math.cos(a) * v; if (O().begehbar(O().I(x), O().J(z))) { P.x = x; P.z = z; } } }
     for (const q of [...n.da]) { q.t -= dt; if ((q.p -= dt) < 0) { q.p = .3; puff(q.x + rnd(-q.r, q.r) * .55, rnd(.3, 1.5), q.z + rnd(-q.r, q.r) * .55, .6, 3); } if (q.t <= 0) n.da = n.da.filter(w => w !== q); }

@@ -80,7 +80,7 @@ window.baueMusse = function (A, G, H) {
     A.hud(); szene(z, () => { n.einsatz = Math.min(24, Math.round(n.einsatz * 1.5)); wahl('Stirnkarte', `Runde ${n.nr} ist vorbei. Du hast ${s.muenzen} Münzen.`, [['Noch eine Runde', `Einsatz ${n.einsatz}`, '', s.muenzen < n.einsatz || n.nr > 7], ['Aufstehen', '', 'quiet']], i => i ? schluss() : geben()); });
   }
   function ertappt(q) {
-    const k = MS().karte; k.starr += 2; PU.an('angst'); K.stuhl?.(); q.e.fig.los('sitzen'); nah(q.e, { d: 1.6, w: .3 }); szene([J(q.e)('Der sieht einem in den Kopf.'), ged('Niemand lacht. Die Karte fällt ihm von der Stirn.'), J(n.sp.find(o => o !== q).e)('Geh heim, Uhrmacher. Sofort.')], () => { A.verdacht(6); L.merk(q.k).furcht = clamp(L.merk(q.k).furcht + 25, 0, 100); G.fahndung?.steige?.(q.e); schluss(1); });
+    const k = MS().karte; k.starr += 2; PU.an('angst'); K.knarren?.(q.e); q.e.fig.los('sitzen'); nah(q.e, { d: 1.6, w: .3 }); szene([J(q.e)('Der sieht einem in den Kopf.'), ged('Niemand lacht. Die Karte fällt ihm von der Stirn.'), J(n.sp.find(o => o !== q).e)('Geh heim, Uhrmacher. Sofort.')], () => { A.verdacht(6); L.merk(q.k).furcht = clamp(L.merk(q.k).furcht + 25, 0, 100); G.fahndung?.steige?.(q.e); schluss(1); });
   }
   function schluss(still) { PU.aus(); kartenWeg(); if (n.gast) { n.gast.m?.parent?.remove(n.gast.m); n.gast = null; } A.schwarz(1); n.sieht = null; n.karten = 0; n.siege = n.starr = 0; spaeter(.3, () => { P.fig.los('sitzen'); ruhig(); A.neuLaden(); if (!still && MS().karte.abende === 1) spaeter(1.6, () => kasimir('Du hörst ihre Herzen und spielst trotzdem um Kleingeld? Ich bin gerührt.')); }); }
 

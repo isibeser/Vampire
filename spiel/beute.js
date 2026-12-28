@@ -11,7 +11,7 @@ window.baueBeute = function (A, G, H) {
   const heim_ = () => O().rid === 'dorf', verdacht = v => A.verdacht(heim_() ? v : v * .4);
   function aufstellen() {
     n = { gr: O().gr, l: [], e: null, lat: LATERNEN(), spur: [], ruf: [], folge: [], still: 0, cd: 0, t: 0, hauch: [], fort: 0 };
-    for (const q of heim_() ? L.heute() : G.fremde.heute()) if (!q.fort) { const e = einer(q, q.k, q.ab); if (q.mit && L.lebt(q.mit)) { const b = einer(q, q.mit, q.ab); b.j.bei = e; e.j.mit = b; b.x += .7; } }
+    for (const q of heim_() ? L.heute() : G.fremde.heute()) if (!q.fort) { const e = einer(q, q.k, q.ab); if (q.mit && L.lebt(q.mit)) { const b = einer(q, q.mit, q.ab); b.j.bei = e; e.j.mit = b; if (weit(b, e) > 3) { b.x = e.x; b.z = e.z; for (const k of ['heim', 'hin', 'pfad', 'i']) b.j[k] = e.j[k]; } b.x += .7; } }
     n.herz = W.schein(0xff2030, .5, .9); n.herz.material.depthTest = false; n.herz.visible = false; n.gr.add(n.herz);
   }
   function einer(q, k, ab) {
