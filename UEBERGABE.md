@@ -89,6 +89,7 @@ Auf der Titelseite gibt es Knöpfe für Kostproben (`probe` bis `probe9`), die d
 | muster.js, moritat.js, fahndung.js, ermittlerin.js | „Was das Dorf glaubt“: Erklärung, Lied, Häscher, Henrike Vogt | `S.mu`, `S.fa` |
 | puls.js, werbetexte.js, werben.js | „Nähe“: Umwerben, Puls, Tanz, Verrat, Gefährten | `S.wb` |
 | kerker.js, kerkertexte.js, glocke.js | „Hinter Gittern“: Verhör, Tafel, Geheimnisse, Glockenturm, Rückkehr | `S.ke`, `d.weiss`, `d.zur` |
+| musse.js, theater.js, uhr.js, chemie.js, pfade.js, fremde.js | „Die offene Nacht“: Karten, Gräber, Beichte, Theater, Turmuhr, Nachtchemie, vier Wege, Jagd in drei weiteren Dörfern | `S.ms`, `S.ch`, `S.pf`, `S.fd` |
 | letzte.js, knochen.js | gefilmte Enden von Küster und Grubenmutter, der Bau der Grubenmutter | |
 
 Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false` setzen, sonst hängt das Spiel. Abläufe immer mit `spaeter(sekunden, f)` oder `folge(...)`, nie mit `setTimeout`.
@@ -106,6 +107,19 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
   - Hochkant stehen Gedanke und Hinweis untereinander (`msgPlatz`).
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
+
+### Neu in Fassung 30
+
+„Die offene Nacht“: Dinge, die man einfach so tun kann. Nichts davon gehört zur Hauptgeschichte, und nur zwei Zeilen stehen im Aufgabenbuch.
+
+- `spiel/musse.js` (`G.musse`, `S.ms`): **Stirnkarte im Krug** (jeder sieht die Karte des anderen, nur die eigene nicht; an manchen Abenden sitzt ein Vierter am Tisch), **acht Gräber** (eins je Nacht, jedes anders), **die Beichte** (Benedikt hört, was man wirklich getan hat), **der eigene Steckbrief**: mit dem Finger bemalen, danach hängt genau dieses Bild am Brett.
+- `spiel/theater.js` (`G.theater`): **Wandertheater Sperling**, jede sechste Nacht am Markt. Es spielt die letzte echte Tat des Spielers nach. Der Darsteller trägt den Steckbrief als Maske, auch den selbst bemalten. Auf der Bühne gibt es drei Schlüsse, und sie verändern das nächste Stück.
+- `spiel/uhr.js` (`G.turmuhr`): **Turmuhr**. Man dreht den Zeiger mit dem Finger. Vor: Alle gehen heim, die Wache löst ab. Zurück: Alle bleiben draußen. Anhalten: Niemand löst ab. Dreizehn: Ausprobieren.
+- `spiel/chemie.js` (`G.chemie`, `S.ch`): **Nachtchemie**, zwölf Regeln für Feuer, Wind, Regen, Frost, Blut, Nebel und Blitz. Sie gelten draußen überall. Man entdeckt sie, danach stehen sie im Aufgabenbuch.
+- `spiel/pfade.js` (`G.pfade`, `S.pf`): **Vier Arten zu leben**: Bestie, Schatten, Hirte, König. Kein Punktestand, sondern ein Bild in der Halle (Südwand, links neben dem Tor), das sich nach den eigenen Nächten selbst weitermalt. Wird es eindeutig, lernt man daraus eine Kunst: `nachtruf`, `faden`, `segen`, `nieder`. Das Dorf redet je nach Weg anders.
+- `spiel/fremde.js` (`G.fremde`, `S.fd`): **Jagd in den anderen drei Dörfern.** Dornhag geht zu zweit am Seil und fragt mit Rucken nach (das Zeichen erlauscht man). In Salzbrunn zieht nachts ein Zug aus sechs Sängern, und der Kantor zählt an jeder Ecke. In Moorbach laufen Lichter, denen die Menschen folgen. `beute.js` arbeitet jetzt auch außerhalb von Rabenfurt.
+- **Alte Fehler, die dabei auffielen:** Wer hinter einem Haus vorbeiging, stand plötzlich darin (`ort.js`, die Tür reichte nach hinten unendlich weit). Beschriftungen von `G.stelle` dürfen jetzt auch eine Funktion sein.
+- Neuer Test: `node tests/nachttest.js [musse|uhr|chemie|pfade|orte]`.
 
 ### Neu in Fassung 29
 
@@ -221,7 +235,8 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 28.12.2026, 13 Uhr. `FASSUNG` steht auf 29, online ist 27. Fassung 28 (Commit `b716c67`) und Fassung 29 (neuester Stand auf `quelle`) sind fertig und getestet und warten auf Isis Ja zum Hochladen. 29 enthält 28.
+Letzter Stand: 28.12.2026, 17 Uhr. `FASSUNG` steht auf 30, online ist 27. Fassung 28 (Commit `b716c67`), Fassung 29 (Commit `91be109`) und Fassung 30 (neuester Stand auf `quelle`) sind fertig und warten auf Isis Ja zum Hochladen. Jede enthält die vorigen.
 
 1. Rückmeldungen von Isi gehen immer vor.
-2. **Fassung 30 aus „Die große Vision“** in `PROMPT.md`. Reihenfolge steht dort unter „12. Reihenfolge“.
+2. Mit Fassung 30 ist „Die große Vision“ in `PROMPT.md` einmal ganz gebaut. Bewusst offen geblieben sind: der Nachahmer, die Hexe, der falsche Schuldige, die Menschenhändler, Dächer und Fluss als Fluchtweg (alle aus dem Plan für 27) und zwei Bauwege für den Kerker (Plan 24).
+3. Danach lohnt sich am meisten: Rückmeldungen vom echten Handy (Geschwindigkeit, Helligkeit, Bedienung) und die Liste „Bekannte Schwächen“ in `wissen/verlauf.md`.

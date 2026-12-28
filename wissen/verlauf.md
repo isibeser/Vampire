@@ -50,6 +50,10 @@ Was man nicht aus dem Code lesen kann.
 - **Eine Folter, die immer dasselbe Ergebnis hat, ist eine Belohnung.** Der erste Schmerz sagte wegen einer geraden Nummer immer die Wahrheit. Erst der Test mit zwölf neuen Spielen zeigte es. Seit Fassung 29 ist die erste Antwort immer falsch und danach jede zweite, ohne dass man es merkt.
 - **Wer schleichen soll, braucht einen Platz zum Zusehen.** Am Einstieg in den Glockenturm lief nach 17 Sekunden eine Laterne vorbei. Wer stehen blieb, um die Wege zu lernen, wurde bestraft. Jetzt ist das Schallloch sicher.
 - **Sitzt jemand in der Halle, sitzt er vor einer hohen Lehne.** Kam der Spieler von hinten, zeigte das Großbild nur Holz. `auf(e)` in `glocke.js` lässt aufstehen und stellt den Spieler nach vorn.
+- **Ein falscher Ton kann eine Szene einfrieren.** `K.step('holz')` statt `K.step(1, 'holz')` wirft einen Fehler, und alles danach fällt aus. Das Theater blieb so auf der Bühne stehen, aber nur mit eingeschaltetem Ton. Der Test mit Ton hat es gefunden.
+- **Zwei, die zusammengehören, brauchen denselben Start.** Die Paare am Seil begannen vor zwei verschiedenen Haustüren. In zwei von fünf Nächten war das Seil gerissen, bevor man dort war.
+- **Eine Tür braucht eine Tiefe.** Türen von Häusern galten nach hinten unbegrenzt. Seit in Moorbach Lichter hinter den Häusern schweben, geriet man beim Greifen ins Haus.
+- **Ein Knopf, den man nie sieht, fehlt nicht im Protokoll.** Das Bildnis hing zuerst neben dem Labor, und dessen Knopf lag immer darüber. `nachttest.js` prüft darum die Beschriftung, nicht nur die Funktion.
 
 ## Bekannte Schwächen
 

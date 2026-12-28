@@ -36,6 +36,7 @@
 | `muster.js`, `moritat.js`, `fahndung.js`, `ermittlerin.js` | Was das Dorf glaubt, siehe eigener Abschnitt unten |
 | `puls.js`, `werbetexte.js`, `werben.js` | Nähe, siehe eigener Abschnitt unten |
 | `kerkertexte.js`, `kerker.js`, `glocke.js` | Hinter Gittern, siehe eigener Abschnitt unten |
+| `musse.js`, `theater.js`, `uhr.js`, `chemie.js`, `pfade.js`, `fremde.js` | Die offene Nacht, siehe eigener Abschnitt unten |
 | `letzte.js` | Gefilmte Enden der ersten zwei Bosse (`LW.kuester`, `LW.spinne`), gerufen aus `G.bossTot(art, wer)` |
 | `knochen.js` | Die Grubenmutter: Schädelkopf, Gelenkbeine, Panzer zum Aufklappen, Haltung `leer` |
 | `burg.js` | Gebäude, Diener, Aufgaben, Eroberungen, Schlachten |
@@ -154,6 +155,16 @@ Vier Dateien, die alles verbinden: Eine Tat ändert das Blut, das Blut ändert d
 - `G.gast = 1` hält andere Ereignisse aus der Halle fern, solange dort jemand sitzt (gesetzt in `mahl.js`).
 - `H.teil` und Freunde kommen nur an, wenn `geschichte.js` sie beim Aufruf mitgibt. Fehlt eines, stürzt erst die Kamera ab, nicht der Aufbau.
 - Eine Leinwand in einem Blatt braucht `position: static; height: auto`, sonst füllt sie den ganzen Schirm.
+
+**Die offene Nacht (`musse.js`, `theater.js`, `uhr.js`, `chemie.js`, `pfade.js`, `fremde.js`)**
+
+- Alle vier Stände (`S.ms`, `S.ch`, `S.pf`, `S.fd`) entstehen erst beim ersten Zugriff. Alte Spielstände brauchen nichts.
+- Neues Grab: Eintrag in `GRAB` (`musse.js`). Neue Tat im Theater: Eintrag in `ZWEI` (`theater.js`), Schlüssel ist `art` aus `S.mu.taten`.
+- `G.chemie.zuend(x, z, ding, stufe)` legt Feuer, `frost()` wirkt vor dem Helden, `lache(x, z)` macht eine Blutlache, `strahl(ding)` den Blitz. Neue Regel: Eintrag in `REGEL` und ein `lerne('…')` an der Stelle, an der sie passiert. Regen gibt es nur bei `S.wetter === 'sturm'`.
+- `G.pfade.tust(weg, wert)` zählt eine kleine Tat für `bestie`, `schatten`, `hirte` oder `koenig`. Große Taten zählt `zaehle()` am Morgen aus `S.mu.taten`. Eine Kunst wirkt über `G.pfadKunst[name]()`, Kosten stehen in `KOSTEN` in `ort.js`.
+- Menschen in anderen Dörfern heißen `fd_<ort>_<nummer>`. Wer nur Rabenfurter meint, prüft auf `/^(neu|fd_)/`. `G.fremde.dorf(ort)` ist der Stand des Dorfs, `tat(art, e)` ändert Leute, Angst und Gunst auf der Reichskarte.
+- `G.fahndung.n.dunkel` (Sekunden) dämpft alle Laternen der Wachen und kürzt ihre Sicht. `e.kniet` lässt einen schlafenden Gegner knien statt liegen.
+- Lampen haben das Feld `range`, nicht `reich`. Ein falscher Name fällt nicht auf, die Lampe leuchtet nur zu weit.
 
 **`stimmen.js`, Stand `S.bs`**
 
