@@ -120,6 +120,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - `spiel/fremde.js` (`G.fremde`, `S.fd`): **Jagd in den anderen drei Dörfern.** Dornhag geht zu zweit am Seil und fragt mit Rucken nach (das Zeichen erlauscht man). In Salzbrunn zieht nachts ein Zug aus sechs Sängern, und der Kantor zählt an jeder Ecke. In Moorbach laufen Lichter, denen die Menschen folgen. `beute.js` arbeitet jetzt auch außerhalb von Rabenfurt.
 - **Alte Fehler, die dabei auffielen:** Wer hinter einem Haus vorbeiging, stand plötzlich darin (`ort.js`, die Tür reichte nach hinten unendlich weit). Beschriftungen von `G.stelle` dürfen jetzt auch eine Funktion sein.
 - Neuer Test: `node tests/nachttest.js [musse|uhr|chemie|pfade|orte]`.
+- Geprüft am 28.12.2026: Testspieler von Aufgabe 0 bis 18, 79 Räume, 59 Türen hoch und quer, Speichern, 16 alte Spielstände, Einstellungen, Handel, Geflecht, Muster, Nähe, Jagd, Kerker, Hänger, Geschwindigkeit, der Spielanfang im gebauten Ordner. Alle neuen Szenen hoch und quer angesehen. **Nicht geprüft: ein echtes Handy.**
 
 ### Neu in Fassung 29
 

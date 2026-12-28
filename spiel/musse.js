@@ -11,7 +11,7 @@ window.baueMusse = function (A, G, H) {
   const sperre = () => { G.fest = true; A.stickAus(); G.ohneKasimir = true; sag('', .01); };
   const ruhig = () => { PU.aus(); el('ring').classList.remove('seite'); kamera(); G.fest = false; G.ohneKasimir = false; K.stille(1); A.speichern(); A.hud(); };
   const takt = () => { const k = G.kam; if (!k || k.puls) return; const f = (c, dt) => { k(c, dt); PU.schritt(dt); }; f.puls = 1; f.an = k.an; G.kam = f; };
-  function nah(e, o = {}) { const a = o.a ?? Math.atan2(P.x - e.x, P.z - e.z), d = o.d || 1.2, w = a + (o.w ?? .22); kamera({ p: () => { const p = teil(e.fig, 4); return [p[0] + Math.sin(w) * d, p[1] + .02, p[2] + Math.cos(w) * d]; }, z: () => { const p = teil(e.fig, 4); return [p[0], p[1] - (hoch() ? .14 : 0), p[2]]; }, f: hoch() ? 44 : 32, atem: .005, weich: o.weich ?? 7, ich: 1 }); G.kam.an = e; takt(); }
+  function nah(e, o = {}) { const a = o.a ?? Math.atan2(P.x - e.x, P.z - e.z), d = o.d || 1.2, w = a + (o.w ?? .22); kamera({ p: () => { const p = teil(e.fig, 4); return [p[0] + Math.sin(w) * d, p[1] + .02, p[2] + Math.cos(w) * d]; }, z: () => { const p = teil(e.fig, 4); return [p[0], p[1] - (hoch() ? .14 : 0) + (hoch() ? 0 : o.h || 0), p[2]]; }, f: hoch() ? 44 : o.h ? 32 + o.h * 60 : 32, atem: .005, weich: o.weich ?? 7, ich: 1 }); G.kam.an = e; takt(); }
 
   // ================= Stirnkarte =================
   // Jeder klebt sich eine Karte auf die Stirn und sieht alle Karten, nur die eigene nicht. Eins bis zwölf, die höchste gewinnt.
@@ -62,7 +62,7 @@ window.baueMusse = function (A, G, H) {
     A.ringAuf(o, `${n.topf} Münzen<small>${n.sieht ? n.sieht.e.n : 'Auf deiner Stirn klebt eine Karte.'}</small>`, k => { el('ring').classList.remove('seite'); if (!k) return frage(e); if (k === 'mit') return zeigen(1); if (k === 'aus') return zeigen(0); if (k === 'gast') return ansehenGast(); if (k === 'les') return lesen(n.sieht); ansehen(n.sp[+k[1]]); });
   }
   function ansehen(q) {
-    n.sieht = q; nah(q.e, { w: q.e.ry ? q.e.ry * .1 : .2 }); const luegt = q.luegt ??= Math.random() < q.W.luegt, hoch_ = n.c >= 7, sagt = luegt ? !hoch_ : hoch_; PU.an(luegt && !q.gesagt ? 'luege' : q.fuehl); if (q.gesagt) return spaeter(.5, () => frage(q.e)); q.gesagt = 1;
+    n.sieht = q; nah(q.e, { w: q.e.ry ? q.e.ry * .1 : .2, h: .07 }); const luegt = q.luegt ??= Math.random() < q.W.luegt, hoch_ = n.c >= 7, sagt = luegt ? !hoch_ : hoch_; PU.an(luegt && !q.gesagt ? 'luege' : q.fuehl); if (q.gesagt) return spaeter(.5, () => frage(q.e)); q.gesagt = 1;
     szene([J(q.e)(pick(sagt ? q.W.hoch : q.W.tief))], () => { PU.an(q.fuehl); frage(q.e); });
   }
   function lesen(q) {
@@ -88,10 +88,10 @@ window.baueMusse = function (A, G, H) {
   function gast() {
     const k = MS().karte, o = O(); k.gast = 1; A.finster(.85, 3); K.hauch(P); K.stille(0); spaeter(1.4, () => {
       const x = n.x + 1.24, z = n.z - .08, e = o.person('aurel', 0, x, z, { n: 'Herr Aurel', stumm: 1, fest: 1, ry: -1.45 }); o.mesh(b => b.k(3).add(new THREE.CylinderGeometry(.24, .22, .05, 14), 0x4a3320, 0, .46, 0), x, 0, z); e.fig.spiel('sitzen', { neu: 1 }); n.gast = { e, c: 13, m: karte(13) }; A.finster(0, 1.6);
-      spaeter(.6, () => { nah(e, { weich: 0, d: 1.35 }); PU.an('kalt'); szene([J(e)('Spielen Sie nur weiter. Ich bin schon den ganzen Abend hier.'), J(n.sp[0].e)('Stimmt. Oder? Doch. Stimmt.'), J(e)('Ich setze einen Namen. Sie setzen, was Sie wollen.')], () => frage(e)); });
+      spaeter(.6, () => { nah(e, { weich: 0, d: 1.35, h: .15 }); PU.an('kalt'); szene([J(e)('Spielen Sie nur weiter. Ich bin schon den ganzen Abend hier.'), J(n.sp[0].e)('Stimmt. Oder? Doch. Stimmt.'), J(e)('Ich setze einen Namen. Sie setzen, was Sie wollen.')], () => frage(e)); });
     });
   }
-  function ansehenGast() { const e = n.gast.e; n.sieht = null; nah(e, { d: 1.2 }); PU.an('kalt'); szene([ged('Kein Herz. Nicht einmal Atem.'), du('Die Karten gehen bis zwölf.')], () => wahl('Die Dreizehn', 'Die anderen sehen in ihr Bier.', [['„Das ist keine Karte.“', 'Vor allen anderen.', 'red'], ['Weiterspielen', '', 'quiet']], i => { if (i) return frage(e); const s = S(); szene([J(e)('Endlich sagt es einer.'), J(e)('Seit hundert Jahren zahlen alle. Aus Höflichkeit.')], () => { s.muenzen += 60; K.muenzen?.(); A.hud(); aurelGeht([ged('Sein Stuhl ist leer. Auf dem Tisch liegen sechzig Münzen. Sie sind kalt.')]); }); })); }
+  function ansehenGast() { const e = n.gast.e; n.sieht = null; nah(e, { d: 1.2, h: .15 }); PU.an('kalt'); szene([ged('Kein Herz. Nicht einmal Atem.'), du('Die Karten gehen bis zwölf.')], () => wahl('Die Dreizehn', 'Die anderen sehen in ihr Bier.', [['„Das ist keine Karte.“', 'Vor allen anderen.', 'red'], ['Weiterspielen', '', 'quiet']], i => { if (i) return frage(e); const s = S(); szene([J(e)('Endlich sagt es einer.'), J(e)('Seit hundert Jahren zahlen alle. Aus Höflichkeit.')], () => { s.muenzen += 60; K.muenzen?.(); A.hud(); aurelGeht([ged('Sein Stuhl ist leer. Auf dem Tisch liegen sechzig Münzen. Sie sind kalt.')]); }); })); }
   function gastEnde(mit, z) { const e = n.gast.e, s = S(); if (!mit) return szene([...z, J(e)('Aussteigen. Das haben schon viele versucht.')], () => aurelGeht([ged('Als ich wieder hinsehe, ist der Stuhl leer.')])); const l = runde_().concat(['hanne', 'adelheid']).filter(k => L.lebt(k) && !n.sp.some(q => q.k === k)), w = pick(l.length ? l : [n.sp[0].k]); szene([...z, J(e)(`Dreizehn. Dann nehme ich mir einen Namen. ${L.name(w)}, sagen wir.`)], () => { L.merk(w).furcht = 60; aurelGeht([ged(`Der Stuhl ist leer. Draußen ruft jemand nach ${L.name(w)}. Ganz freundlich.`)]); }); }
   function aurelGeht(z) { A.finster(.9, 5); K.hauch(P); spaeter(.8, () => { const g = n.gast; O().persoenlich(g.e); g.m.parent?.remove(g.m); n.gast = null; A.finster(0, 2); tisch(1); szene([...z, J(n.sp[0].e)('Wer war das?'), J(n.sp[1].e)('Wer war wer?')], () => schluss()); }); }
 

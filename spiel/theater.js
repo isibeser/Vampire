@@ -51,8 +51,8 @@ window.baueTheater = function (A, G, H) {
   const letzte = () => (S().mu?.taten || []).filter(t => L.name(t.wer) && t.art !== 'vergessen').slice(-1)[0];
   function vorstellung() {
     const t = TH(); t.tag = S().tag; t.n++; G.fest = true; A.stickAus(); G.ohneKasimir = true; sag('', .01); A.schwarz(1); K.leierlied?.(n); spaeter(.4, () => {
-      A.buehne({ lampe: 1.7, mond: .75 }, 3); P.x = n.x + 1.9; P.z = n.z + 4.9; P.ry = Math.PI; total(0); const pr = auf('buergermeister', 0, 0, 1.0, 'Prinzipal Sperling'); n.pr = pr; vorhang(0); K.drum?.();
-      szene([J(pr)(t.n > 1 ? 'Der Uhrmacher! Auf Wunsch. Und mit neuem Schluss!' : 'Der Uhrmacher! Ein Trauerspiel in drei Bildern.', () => nah(pr, { d: 1.7, w: .2 })), J(pr)('Alles daran ist wahr. Wir haben im Krug gefragt.')], bild1);
+      A.buehne({ lampe: 1.7, mond: .75 }, 3); P.x = n.x + 1.9; P.z = n.z + 4.9; P.ry = Math.PI; total(0); const pr = auf('buergermeister', 0, 0, 1.0, 'Prinzipal Sperling'); n.pr = pr; const li = O().lampe(n.x + .8, HO + 1.7, n.z + 2.7, 0xffc890, 15, 4.5); li.wichtig = 8; A.lichtNeu(); vorhang(0); K.drum?.();
+      szene([J(pr)(t.n > 1 ? 'Der Uhrmacher! Auf Wunsch. Und mit neuem Schluss!' : 'Der Uhrmacher! Ein Trauerspiel in drei Bildern.', () => nah(pr, { d: 1.7, w: .2 })), J(pr)('Alles daran ist wahr. Wir haben im Krug gefragt.')], () => { li.int = 0; li.aus = 1; A.lichtNeu(); bild1(); });
     });
   }
   function bild1() {

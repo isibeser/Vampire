@@ -34,7 +34,8 @@ Ergebnisse landen in `ausgabe/`.
 
 - `tuerbilder.js` meldet hochkant `DUNKEL heimweg λ`. Das ist kein Fehler: Durch diese Tür kommt im Spiel niemand herein, sie führt nur hinaus.
 - Nach `p.reload()` immer `await p.geladen()` aufrufen. Es hält das Titelbild an, bis alle Figuren da sind. Ohne das dauert jedes Laden etwa 45 Sekunden länger.
-- Alle Abschnitte der Geschichte liefen am 28. Dezember 2026 (Fassung 28 und 29) mit `klar 1` durch.
+- Alle Abschnitte der Geschichte liefen am 28. Dezember 2026 (Fassung 28 bis 30) mit `klar 1` durch.
+- Höchstens drei Browser gleichzeitig. Bei fünf auf vier Kernen lädt ein Abschnitt länger als drei Minuten und bricht mit `Timeout 180000ms` ab. Das ist kein Fehler im Spiel.
 - `spieltest.js 9 11` und `12 13` nicht gleichzeitig laufen lassen. Der erste schreibt `ausgabe/st6_12.json` mitten im Verlies, der zweite endet dann sofort mit `klar 0`.
 - Der Testspieler der Geschichte (`bot6.js`, `plan6.js`) **kann nicht sterben** und bekommt für die Burgkämpfe genug Diener. Er beweist, dass alles schaffbar ist, nicht dass es richtig schwer ist.
 - Die ganze Geschichte läuft am besten in Abschnitten: `0 2`, `3 8`, `9 11`, `12 13`, `14 14`, `15 16`, `17 18`. Am 26. Dezember 2026 kam der Testspieler in allen durch. Steht am Ende `klar 1`, hat alles geklappt. `klar 0` heißt, er kam nicht weiter, der Grund steht darüber.
