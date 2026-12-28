@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
+if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
 // Der Vorspann: Regen, Nacht, ein Haus mit Licht. Wir sehen es durch die Augen dessen, der davor steht.
 // Wer hier „Näher“ drückt, weiß noch nicht, für wen er geht.
 window.baueVorspann = function (A, G, H) {
@@ -18,9 +18,10 @@ void main(){vec2 p=vec2(q.x-x,q.y+.10-y);float k=el(p-vec2(0.,.20),vec2(.235,.30
   // Er selbst steht hinter der Kamera. Man sieht nur seine Hand und, wenn es blitzt, seinen Schatten auf der Wand
   function er() {
     const e = n.er = O().person('fremder', 0, n.c[0], n.c[2], { stumm: 1, fest: 1, ry: -Math.PI / 2 }); if (!e.fig.modell) { e.fig.g.visible = false; n.er = null; O().npcs.splice(O().npcs.indexOf(e), 1); e.fig.weg?.(); return; }
-    W.sk.haende(e.fig, { naegel: 1, detail: .9 });
+    W.sk.haende(e.fig, { naegel: 1, detail: .9 }); e.fig.tuchAn = false; if (e.fig.tuch) e.fig.tuch.m.visible = false; // Der Umhang wehte sonst vor die Linse
   }
-  const fahre = (c, z, sek) => { n.von = [n.c.slice(), n.z.slice()]; n.zu = [c, z]; n.ft = 0; n.fs = sek; };
+  // Er geht. ueber: ein Punkt, um den der Weg sich biegt, damit die Kamera um die Hausecke des Nachbarn geht und nicht durch sie hindurch
+  const fahre = (c, z, sek, ueber) => { n.von = [n.c.slice(), n.z.slice()]; n.zu = [c, z]; n.ueber = ueber; n.ft = 0; n.fs = sek; n.weg = Math.hypot(c[0] - n.c[0], c[2] - n.c[2]) + (ueber ? 1.6 : 0); n.tritt = 0; };
   function blitz() { A.blitz(.8); n.bl = 1; spaeter(.9, () => K.donner(1)); }
 
   function start(weiter) {
@@ -30,11 +31,11 @@ void main(){vec2 p=vec2(q.x-x,q.y+.10-y);float k=el(p-vec2(0.,.20),vec2(.235,.30
     spaeter(.8, () => denkt('Regen. Rauch. Frisches Brot.', 2.6));
     spaeter(3.2, () => geladen(() => { A.finster(0); fahre([X + 12.2, 1.86, Z - 4.8], [X, 2.0, Z - 1], 5); folge([2.2, () => A.tat('Näher', naeher)]); }));
     const naeher = () => {
-      fahre([X + 6.4, 1.86, Z - .5], [X, 1.95, Z - .5], 3.4); folge([1.9, blitz], [1.9, () => denkt('Man muss nur höflich fragen.', 2.4)], [1.4, () => A.tat('Näher', fenster)]);
+      fahre([X + 6.4, 1.86, Z - .5], [X, 1.95, Z - .5], 4.6, [X + 6.7, 1.86, Z - 4.8]); folge([4.7, blitz], [1.0, () => denkt('Man muss nur höflich fragen.', 2.4)], [1.4, () => A.tat('Näher', fenster)]);
     };
     const fenster = () => {
-      fahre([X + 1.02, 1.90, FZ + .10], [X, 1.93, FZ + .02], 3.0); n.geht = 1;
-      folge([2.8, () => { K.hauch?.({ x: X + 1, z: FZ }); hand(); }], [.4, () => { n.puls = .01; }], [1.3, () => denkt('Zwei Teller. Zwei Schatten. Ein Herzschlag.', 3)], [2.2, () => A.tat('Anklopfen', schluss)]);
+      fahre([X + 1.02, 1.90, FZ + .10], [X, 1.93, FZ + .02], 3.6); n.geht = 1;
+      folge([3.4, () => { K.hauch?.({ x: X + 1, z: FZ }); hand(); }], [.4, () => { n.puls = .01; }], [1.3, () => denkt('Zwei Teller. Zwei Schatten. Ein Herzschlag.', 3)], [2.2, () => A.tat('Anklopfen', schluss)]);
     };
     const hand = () => { if (!n.er) return; const f = n.er.fig; /* So nah an der Scheibe wäre sein eigener Kopf im Bild */ f.kn[4].scale.setScalar(.001); n.hinter = -.30; n.h = { o: [X + .60, 1.30, FZ - .26], zi: [X + .200, 1.775, FZ - .20] }; f.hin = { R: { o: n.h.o, fi: [-.30, .82, .48], ha: [-1, -.30, .05], el: [.25, -.9, -.35], elle: .6 } }; n.griff = .12; n.gz = .12; };
     // Der Finger hält vor dem Glas an. Sie hat etwas gehört
@@ -46,8 +47,10 @@ void main(){vec2 p=vec2(q.x-x,q.y+.10-y);float k=el(p-vec2(0.,.20),vec2(.235,.30
 
   function schritt(dt, zeit) {
     if (!n) return; t = zeit; if (n.gr !== O().gr) { n = null; return; } // anderer Spielstand geladen: nicht weiter am Helden ziehen
-    if (n.zu) { n.ft += dt; const k = glatt(n.ft / n.fs); for (let i = 0; i < 3; i++) { n.c[i] = n.von[0][i] + (n.zu[0][i] - n.von[0][i]) * k; n.z[i] = n.von[1][i] + (n.zu[1][i] - n.von[1][i]) * k; } if (k >= 1) n.zu = null; }
-    P.x = n.c[0]; P.z = n.c[2]; if (n.er) { n.er.x = n.c[0] + n.hinter; n.er.z = n.c[2]; n.er.ry = Math.atan2(n.z[0] - n.c[0], n.z[2] - n.c[2]); }
+    if (n.zu) { n.ft += dt; const k = glatt(n.ft / n.fs); for (let i = 0; i < 3; i++) { const a = n.von[0][i], b = n.zu[0][i], q = n.ueber?.[i] ?? (a + b) / 2; n.c[i] = (1 - k) * (1 - k) * a + 2 * k * (1 - k) * q + k * k * b; n.z[i] = n.von[1][i] + (n.zu[1][i] - n.von[1][i]) * k; } 
+      // Man geht, man schwebt nicht: Bei jedem Schritt senkt sich der Blick ein wenig, und der Kies knirscht
+      const w = n.weg * k / .74; n.c[1] += .020 * (Math.abs(Math.sin(w * Math.PI)) - .5) * Math.min(1, Math.sin(k * Math.PI) * 3); if (Math.floor(w) > n.tritt) { n.tritt = Math.floor(w); K.step(.55, 'erde', { x: n.c[0], z: n.c[2] }); } if (k >= 1) n.zu = null; }
+    P.x = n.c[0]; P.z = n.c[2]; if (n.er) { /* Im Gehen wäre er selbst vor der Linse. Zu sehen ist er nur im Stehen: als Schatten im Blitz und als Hand */ n.er.fig.g.visible = !n.zu || !!n.h; n.er.x = n.c[0] + n.hinter; n.er.z = n.c[2]; n.er.ry = Math.atan2(n.z[0] - n.c[0], n.z[2] - n.c[2]); }
     if (n.h) for (let i = 0; i < 3; i++) n.h.o[i] += (n.h.zi[i] - n.h.o[i]) * Math.min(1, dt * 2.2);
     if (n.er && n.gz != null) { n.griff += (n.gz - n.griff) * Math.min(1, dt * 5); n.er.fig.haende({ griffR: n.griff }); }
     // Der Blitz kommt von hinten: ein kaltes Licht, das zweimal zuckt

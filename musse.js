@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
+if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
 // Müßiggang: Dinge, die man in einer Nacht einfach so tun kann. Nichts davon ist eine Aufgabe, und nichts davon steht im Buch.
 // Hier: Stirnkarte im Krug, Gräber auf dem Friedhof, der eigene Steckbrief, die Beichte. Das Theater steht in theater.js.
 // Stand in S.ms: karte { abende, gewinn, tag, starr, gast }, grab { n, tag }, beichte { tag, busse, bis }, bild (eigene Zeichnung).

@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
+if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
 // Die erste Nacht: Abendessen, das Fenster, drei Funken. Ab dem Klopfen geht es in klopfen.js weiter.
 // Regel: Jeder Schreck hat eine Aufgabe, einen falschen Alarm und eine Stille vor sich, und das Schlimmste sieht man nicht kommen.
 window.baueErsteNacht = function (A, G, H) {
@@ -117,7 +117,7 @@ void main(){float re=regen(p,34.,3.4)*.5+regen(p+7.,19.,2.6)*.9;if(vor>.5){float
     g.computeVertexNormals(); const k = new THREE.Mesh(g, W.kulisse.licht(new THREE.MeshStandardMaterial({ name: 'haube', color: 0x8d8674, roughness: .95, side: THREE.DoubleSide }), { beide: 1 })); k.scale.set(.110, .114, .124); k.position.set(0, .090, -.028); k.rotation.x = -.42; z.kn[4].add(k);
   }
 
-  // ---------- 8. bis 14.: Er klopft (klopfen.js) ----------
+  // ---------- Ab hier: Die Schwelle (klopfen.js) ----------
   const KL = window.baueKlopfen(A, G, H, { vor, TX, TZ, KX, KZ, KY, TUER, kerze, buehne, nachtTuer, spiegel, haube, raum, hocker, sitzP, get n() { return n; } }), klopfen = () => KL.klopfen();
 
   // ---------- Jeder Augenblick ----------
@@ -136,5 +136,5 @@ void main(){float re=regen(p,34.,3.4)*.5+regen(p+7.,19.,2.6)*.9;if(vor>.5){float
   function falsch() { n.schreck1 = 1; A.ruettel(.7); A.kick(.8); P.fig.spiel('treffer', { neu: 1 }); K.gasp(); spaeter(.9, () => { P.fig.los('treffer'); szene([Mo('Sieben Jahre. Und er kriegt dich jedes Mal.')], null, { mono: 1 }); }); }
   // Wer zur Tür läuft oder sich verirrt, den ruft Mira ans Fenster
   function ruf(t) { n.tuerT = 14; n.ruf = 28; szene([Mo(t)], null, { mono: 1 }); }
-  return { abend, nachtwache: dunkel, schritt, fenster, amGlas, umdrehen, klopfen, tuer: KL, tisch: KL.tisch, leererStuhl: KL.leererStuhl, leer: KL.leer, get n() { return n; }, haube, glas };
+  return { abend, nachtwache: dunkel, schritt, fenster, amGlas, umdrehen, klopfen, tuer: KL, tisch: KL.tisch, leer: KL.leer, get n() { return n; }, haube, glas };
 };

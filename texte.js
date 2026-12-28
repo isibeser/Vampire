@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
+if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
 // Alle Menschen, ihre Gespräche, Gedanken und ihr Blut, dazu Runen, Gerüchte und Nachtereignisse.
 // ort: wo jemand steht [Raum, Spalte, Zeile]; bett: wo jemand nachts liegt. Texte dürfen {n} für den Namen der Spielfigur enthalten.
 window.TEXTE = {

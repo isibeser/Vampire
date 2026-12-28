@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
+if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
 // Die Verwandlung in der Gruft: der Griff, neun Einstellungen am Boden, drei Schlucke, was in seinem Blut mitschwimmt, Mira läuft, der letzte Blick.
 // Regel: Der Spieler darf sich immer wehren. Es nützt nichts, aber den Moment des Schluckens bestimmt er selbst.
 window.baueVerwandlung = function (A, G, H) {
@@ -69,7 +69,7 @@ void main(){vec3 c=sz<.5?auge(p):sz<1.5?tisch(p):tueren(p);c+=vec3(.06,.003,.004
       [P.x, P.z] = pos(3.8, 4.2); P.ry = Math.PI; P.py = -.1; f.blick = null; f.ziel = null; f.x = P.x; f.z = P.z - .6; f.ry = 0; P.fig.los(); P.fig.spiel('haengen', { neu: 1 }); f.fig.spiel('wuergen', { neu: 1 }); [e.x, e.z] = pos(5.6, 2.6); e.ry = -.7; K.gasp(); K.thud(); K.stich(1); A.ruettel(.7); puls(.8); A.weh(.5); A.lid(0, 5); buehne({ karte: .4, lampe: .4, umgeb: .4 }, 3); W.sk.miene(P.fig, { schreck: .9, kiefer: .5 });
       seite(1.9, 1.35, 44, .5, 1.68);
       spaeter(1.1, () => { kamera({ p: () => [P.x + .75, .20, P.z + .55], z: () => [P.x, .34, P.z - .05], f: 46, atem: .004 }); K.gelenk(P, 6); denkt('Meine Füße finden keinen Boden.', 1.7); });
-      spaeter(2.9, () => szene([Fo('Da läuft mir einer barfuß hinterher. Ich glaube, ich behalte ihn.', () => { aug({ f: 38 }); W.sk.miene(f.fig, { laecheln: 1.1 }); K.traube(233, 6, .3); })], () => { K.husch(); A.finsterJetzt(1); A.lid(1, 9, 1); puls(0); K.stille(0); spaeter(.25, () => { K.thud(P); A.ruettel(.5); liegt(); }); }));
+      spaeter(2.9, () => szene([Fo('Da läuft mir einer barfuß hinterher. Ich glaube, ich behalte ihn.', () => { warm(f.x + .55, 1.45, f.z + .75, 7); aug({ f: 40, z: () => teil(f.fig, 4, 0, .02, 0) }); W.sk.miene(f.fig, { laecheln: 1.1 }); K.traube(233, 6, .3); })], () => { K.husch(); A.finsterJetzt(1); A.lid(1, 9, 1); puls(0); K.stille(0); spaeter(.25, () => { K.thud(P); A.ruettel(.5); liegt(); }); }));
     });
   }
 
@@ -82,7 +82,7 @@ void main(){vec3 c=sz<.5?auge(p):sz<1.5?tisch(p):tueren(p);c+=vec3(.06,.003,.004
   // Zwischen zwei Schritten liegt zu viel Zeit
   function kreis() {
     const f = M().fremd; f.fig.g.visible = true; f.gleitet = 0; f.tempo = .9; let i = 0; const [cx, cz] = KE(), wo = k => { const q = -1.75 + k * .5, b = .62 + .10 * Math.abs(q); return [cx + .52 * b + .855 * q, cz - .855 * b + .52 * q]; }; [f.x, f.z] = wo(0);
-    const schritt = () => { if (n.teil !== 'kreis') return; const [x, z] = wo(++i); f.ziel = [x, z]; f.v = .9; K.step(1.25, 'stein', { x, z }); if (i < 7) spaeter(1.05 + i * .10, schritt); else spaeter(1.3, () => { f.ziel = null; hand(); }); }; n.teil = 'kreis'; schritt();
+    const schritt = () => { if (n.teil !== 'kreis') return; const [x, z] = wo(++i); f.ziel = [x, z]; f.v = .9; K.step(1.25, 'stein', { x, z }); if (i < 7) spaeter(1.05 + i * .10, schritt); else spaeter(1.3, () => { f.ziel = null; hand(); }); }; n.teil = 'kreis'; { const l = O().lampe(cx - .35, .80, cz + .10, 0xffa352, 34, 3.4); l.wichtig = 9; A.lichtNeu(); spaeter(9, () => { l.int = 0; l.aus = 1; }); } schritt();
     spaeter(3.4, () => { const [kx, kz] = KE(); kamera({ p: () => [P.x + .10, .24, P.z - .52], z: () => [kx + .30, .62, kz - .8], ich: 1, r: .18, f: 64, atem: .006, weich: 1.4 }); }); spaeter(4.8, () => denkt('Zwischen zwei Schritten könnte ich beten. Einmal ganz.', 2.6));
   }
 

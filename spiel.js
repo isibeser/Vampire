@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
+if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
 // Spielkern: Steuerung, Kamera, Kampf, Tag und Nacht, Menschen, Biss, Runen, Oberfläche.
 // Stellschrauben stehen in REGEL. Geschichte: geschichte.js. Burg und Schlachten: burg.js. Räume, Rätsel und Bosse: ort.js.
 const REGEL = {
@@ -49,7 +49,7 @@ const ZAUBER = { kette: ['Blutkette', 0], nebel: ['Nebelgestalt', 4], feuer: ['F
   let erzQ = [], erzT = 0, msgT = 0, banT = 0, platzT = 0;
   const erz = (t, d = 4, g) => erzQ.push([t, d, g]), denkt = (t, d = 4) => erzQ.push([t, d, 1]), sag = (t, d = 4) => { $('msg').textContent = OPT.links ? t.replace('Links ziehen', 'Rechts ziehen') : t; $('msg').style.opacity = 1; msgT = d; platzT = 0; };
   // Hochkant stehen Gedanke und Hinweis untereinander, nie aufeinander
-  function msgPlatz() { const m = $('msg'), e = $('erz'); if (innerWidth > 520 || innerHeight < 521) { m.style.top = ''; return; } const u = erzT > 0 && e.offsetTop < innerHeight * .5 ? e.offsetTop + e.offsetHeight + 12 : 0; m.style.top = u > 248 ? u + 'px' : ''; }
+  function msgPlatz() { const m = $('msg'), e = $('erz'); if (innerWidth > 520 || innerHeight < 521) { m.style.top = ''; return; } const u = erzT > 0 && e.offsetTop < innerHeight * .5 ? e.offsetTop + e.offsetHeight + 28 : 0; m.style.top = u > 248 ? u + 'px' : ''; }
   // Sofort statt der Reihe nach: für Stellen, an denen der Spieler schneller ist als der Text. `leise`: Gerede am Rand, das keinen anderen Text verdrängt
   const sofort = (t, d, leise) => { if (leise && (G?.ernst || erzT > .4 || erzQ.length)) return; erzQ.length = 0; erzT = Math.min(erzT, .01); erz(t, d); };
   let kasSpaeter = null; // Im Ernstfall schweigt Kasimir. Nur sein letzter Satz kommt nach, wenn es vorbei ist
@@ -287,7 +287,7 @@ const ZAUBER = { kette: ['Blutkette', 0], nebel: ['Nebelgestalt', 4], feuer: ['F
       const fx = -Math.sin(cv.yaw), fz = -Math.cos(cv.yaw), dx = fx * -y - fz * x, dz = fz * -y + fx * x, v = (S.mensch ? ort.aussen ? 4.6 : 3.4 : ort.aussen ? 6.4 : 5.3) * (wirkt('lauf') ? 1.25 : 1) * G.blutTempo() * (P.nebel > 0 ? 1.7 : 1) * haelt * (z ? .76 : 1) * (rennt ? S.mensch ? 1.25 : 1.42 : 1) * (ort.spiegelAn ? .62 : 1); const zr = Math.atan2(dx, dz), q_ = Math.min(1, dt * 11); P.gx = lerp(P.gx, dx * v, q_); P.gz = lerp(P.gz, dz * v, q_); mx = P.gx * dt; mz = P.gz * dt; if (l > .25 || !z) dreh(P, z && P.nebel <= 0 ? Math.atan2(z.x - P.x, z.z - P.z) : zr, dt * (z ? 11 : haelt < 1 ? 2 : rennt ? 7 : 9.5)); P.v = Math.hypot(P.gx, P.gz);
       // Die Kamera schwingt von selbst hinter die Figur, außer sie läuft auf uns zu
       if (B.schlacht) { if (zeit - look.t > 1.6 && look.id < 0) { cv.yaw += wd(0, cv.yaw) * Math.min(1, dt * 3); cv.pitch = lerp(cv.pitch, .6, Math.min(1, dt)); } } else if (OPT.folgt && !z && zeit - look.t > 1.1 && look.id < 0) { const d = wd(zr + Math.PI, cv.yaw), a = Math.abs(d); if (a < 2.5) cv.yaw += Math.sign(d) * Math.min(a, dt * l * (a < 1.2 ? a * 1.5 : 1.8)); cv.pitch = lerp(cv.pitch, W.kulisse.an ? .10 : ort.aussen ? .21 : .42, Math.min(1, dt * .8)); }
-      P.stepT -= dt * P.v; if (P.stepT < 0 && P.nebel <= 0) { P.stepT = rennt ? 2.7 : 2.2; if (rennt && ort.aussen) A.fx.staub(P.x, P.z, 1, .7); if (!wirkt('leise')) K.step(l, ort.stil?.holz ? 'holz' : ort.aussen && ort.rid !== 'hof' ? 'erde' : 'stein'); }
+      /* Der Tritt klingt genau dann, wenn der Fuß aufsetzt (koerper.js zählt mit) */ if (P.fig.tritt !== P.stepT) { P.stepT = P.fig.tritt; if (P.nebel <= 0) { if (rennt && ort.aussen) A.fx.staub(P.x, P.z, 1, .7); if (!wirkt('leise')) K.step(l, ort.stil?.holz ? 'holz' : ort.aussen && ort.rid !== 'hof' ? 'erde' : 'stein'); } }
     } else { const q_ = Math.max(0, 1 - dt * 13); P.gx *= q_; P.gz *= q_; mx = P.gx * dt; mz = P.gz * dt; P.v = Math.hypot(P.gx, P.gz); if (P.v < .15) P.v = P.gx = P.gz = 0; if (z) dreh(P, Math.atan2(z.x - P.x, z.z - P.z), dt * 11); }
     { const f = P.fig, k = Math.min(1, dt * 10), a = P.v > .3 ? wd(Math.atan2(P.gx, P.gz), P.ry) : 0; if ('mx' in f) { f.mx = lerp(f.mx, Math.sin(a), k); f.mz = lerp(f.mz, Math.cos(a), k); } } if (P.lx || P.lz) { mx += P.lx * dt; mz += P.lz * dt; }
     if (P.vx || P.vz) { mx += P.vx * dt; mz += P.vz * dt; const q = Math.max(0, 1 - dt * 8); P.vx *= q; P.vz *= q; if (Math.abs(P.vx) + Math.abs(P.vz) < .2) P.vx = P.vz = 0; }

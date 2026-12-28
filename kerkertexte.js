@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
+if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
 // Alles, was im Kerker gesagt wird: Gefangene, Aussagen, Mittel im Verhör, Fälle, Kasimir.
 // Regeln: höchstens vier Sätze, dann handelt der Spieler. Niemand sagt, was er fühlt. Witze macht nur Kasimir.
 window.KERKERTEXTE = (() => {

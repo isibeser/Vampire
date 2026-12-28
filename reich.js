@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
+if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
 // Dein Reich: eine Karte des Tals mit vier Dörfern, vier Minen und vier Burgen. Vier Arten zu herrschen, Burgherren aus deinem eigenen Blut,
 // Krähenfels als zweiter Sitz. Stand in S.rk: o = Dörfer, b = Ausbau der Burgen, ev = wartende Ereignisse.
 window.baueReich = function (A, G, H) {

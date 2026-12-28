@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
+if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
 // Nähe: Man kann jeden Erwachsenen in Rabenfurt umwerben. Sieben Stufen, eine je Tag: Blick, Wort, Geschenk, Spaziergang, Geheimnis, Einladung, Vertrauen.
 // Jeder will selbst etwas. Die Absichten sind bei jedem Spiel anders verteilt, und nur der Puls (puls.js) und kleine Lügen verraten sie.
 // Stand in S.wb: abs (Absicht je Name), p je Person { st, ver, tag, ton, spur, glaubt, hat (Ausreden), geheim, treff: { tag, was }, aus }, gef (Gefährte), tanz, gerissen, eifer.

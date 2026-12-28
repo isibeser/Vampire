@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
+if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
 // Alle Orte als Karten. Ein Zeichen ist ein Feld von 2,2 Metern.
 // Feste Zeichen innen: # Wand, . Boden, o Abgrund, G Gitter (nur Nebel kommt durch), i unsichtbarer Weg.
 // Feste Zeichen draußen: # Wald oder Fels, . Wiese, , Weg, : Pflaster, ~ Wasser (mit Frost begehbar), H Gebäude, F Fels, M Mauer, Z Zaun, T Tanne, t toter Baum, " Gestrüpp, * Dornen (brennen), g Grab, L Laterne, f Fass, b Bank, K Wegkreuz.

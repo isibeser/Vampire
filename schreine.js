@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
+if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
 // Die Künste des Blutes: wer sie lehrt, wo man sie findet und was sie kosten. Dazu die Fechtmeisterin in der Halle.
 window.KUENSTE = {
   kette: { n: 'Blutkette', p: ['blut', 'eisen'], t: 'Zieht dich an Eisenringe und reißt Schilde fort. Löscht Kerzen aus der Ferne.', wo: 'Jemand in der Siegelgruft hütet sie.', ab: 5, plus: '' },

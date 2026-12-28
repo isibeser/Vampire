@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
+if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
 // Notenblätter für K.musik: [Sekunden je Schlag, Spuren]
 const STUECK = (() => { const H = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, H: 11 }, t = n => { if (n === '-') return 0; if (/^[\d.]+$/.test(n)) return +n; const [, a, v, o] = n.match(/^([A-H])([#b]?)(\d)$/); return 440 * 2 ** ((H[a] + (v === '#') - (v === 'b') + (+o - 4) * 12 - 9) / 12); }, S = (a, l) => [a, l.trim().split(/\s+/).map(t)];
   return {

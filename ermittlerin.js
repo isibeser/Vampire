@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
+if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
 // Henrike Vogt: Sie glaubt nicht an Vampire, sie glaubt an Uhrzeiten. Wird das Muster zu deutlich, kommt sie aus der Stadt und sitzt eines Abends an deinem Tisch.
 // Drei Fragen aus den echten Taten. Stand in S.mu: vogt 0 nicht da, 1 angekommen, 2 war bei dir; vg { st: 'freund' | 'offen' | 'feind', n, tag }.
 window.baueErmittlerin = function (A, G, H) {

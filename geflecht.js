@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=33'&&location.search!=='?neu=33')location.replace(location.pathname+'?neu=33');
+if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
 // Das Geflecht: fünf Mächte im Tal. Jede steht zu dir (h), ist stark (k) und weiß etwas über dich (w), und jede steht zu den anderen (bz).
 // Jeden Abend macht jede einen Zug, du hast einen je Nacht. Am zwölften Schlag entscheidet sich daraus, wer neben dir steht. Stand in S.gf.
 window.baueGeflecht = function (A, G, H) {
