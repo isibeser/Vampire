@@ -326,6 +326,7 @@ window.baueGeschichte = function (A) {
   G.leben = window.baueLeute(A, G, { szene, ged, du, KAS });
   G.muster = window.baueMuster(A, G, { szene, ged, du, KAS, kamera, spaeter, wahl, mk, teil });
   G.pirsch = window.baueBeute(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, frei_, teil });
+  G.grauen = window.baueGrauen(A, G, { kamera, spaeter, folge, teil, frei_ });
   G.fahndung = window.baueFahndung(A, G, { szene, ged, du, KAS, kamera, spaeter, wahl, teil });
   G.vogt = window.baueErmittlerin(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, teil });
   G.werben = window.baueWerben(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, teil, frei_, geladen, fundBlatt });

@@ -108,7 +108,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
 
-### Neu in Fassung 31 (im Quellcode, noch nicht online)
+### Neu in Fassung 31 (online seit 28.12.2026, abends)
 
 „Die Angst kommt zurück“, erster Teil: der erste Besuch des Fremden, ganz neu gebaut in `spiel/klopfen.js` (`window.baueKlopfen`, benutzt von `erstenacht.js`, erreichbar über `G.ersteNacht.tuer`).
 
@@ -116,6 +116,25 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - Neuer Knopf zum Halten: `A.halten(label, an, aus)`. Ein kurzer Tipp zählt als 1,2 Sekunden.
 - Gemerkt wird: `S.f.antwort` (a fragt, b weist ab, c schweigt) und `S.f.band` (1 gefunden, 2 zurückgegeben). Darauf antworten die Gruft (`geschichte.js`), der erste Traum (`erinnerung.js`) und Miras Treffen im Moor (`wahrheit.js`). Alte Stände ohne diese Felder überspringen die Zeilen.
 - Ansehen: `tests/werkbank/lauf.sh nacht_klopfen`, in der Datei mit `VON` und `BIS` einen Teil wählen.
+
+Zweiter Teil: **der Angstregisseur** `spiel/angst.js` (`G.angst`, Stand `S.an`). Ein unsichtbarer Druck von 0 bis 100 steigt im Dunkeln und fällt bei Licht, Menschen und nach Kämpfen.
+
+- Vierzehn kleine Vorzeichen ohne Text (`ZEICHEN`): Schritte, die einen zu viel haben, eine Gestalt, eine Tür, die aufgeht, nasse Spuren und mehr. Kein Zeichen zweimal hintereinander.
+- Vier große Schrecken, jeder genau einmal: Miras Lied im Wald, alle Türen im Dorf, das Schlüsselloch der Schmiede, der Sarg. Danach mindestens neun Minuten Ruhe.
+- `G.ernst` ist die Humorsperre: Solange es ernst ist, schweigt Kasimir und sein Licht wird schwächer.
+- Dosierung prüfen: `node tests/angsttest.js 10` (eine Stunde im Zeitraffer, zuletzt 11 Vorzeichen und 1 großer Schreck je Stunde, **große sind noch selten**).
+
+Dritter Teil: **die eigene Jagd** `spiel/grauen.js` (`G.grauen`, hängt an `beute.js`).
+
+- Eigene Sätze für neun Menschen und die Zugezogenen, in sechs Lagen (`SATZ`, `JEDER`). `satz()` wiederholt erst, wenn alles gesagt ist (`merk(k).gesagt`).
+- `ausAugen(e)`: Bis zu dreimal je Jagd sieht man sich selbst durch die Augen der Beute, nach einem Lidschlag steht man näher.
+- Wer in Panik rennt, hämmert an fremde Türen. Drinnen macht jemand das Licht aus.
+- **Laufen lassen** und **Vor ihm da sein** (Handlungstaste): falsche Hoffnung. Wer zu lange wartet, verliert die Beute, und sie kennt sein Gesicht. **Freundesstimme** ist das siebte Regiemittel, erst nach dem Belauschen.
+- Beim Trinken sieht man die Hände, der letzte Satz bricht ab, nach einem Tod sind sieben Sekunden nichts. Unter 15 Blut lässt der Held eine halbe Sekunde zu spät los (`gier`), beim ersten Mal nie tödlich.
+- Kasimirs Witze auf der Jagd sind weg.
+- Ansehen: `TEIL=augen tests/werkbank/lauf.sh angst_jagd 390 700` (auch `tuer`, `hoffnung`, `freund`, `biss`, `ende`), Vorzeichen mit `angst`.
+
+**Nicht geprüft:** echtes Handy, echter Ton. Nasse Fußspuren im Wald sind schwach zu sehen.
 
 ### Neu in Fassung 30
 
@@ -245,7 +264,7 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 28.12.2026, abends. Online ist Fassung 30. `FASSUNG` steht auf 31, die ist im Quellcode in Arbeit und **noch nicht online**. Laufender Auftrag von Isi: alles kritisch prüfen, den Prompt schärfen und das Spiel danach „unfassbar“ verbessern, vor allem den Horror. Der Bauauftrag dazu ist `PROMPT-ANGST.md`.
+Letzter Stand: 28.12.2026, abends. Online ist Fassung 31 (Isi hat am 28.12. gewählt: erst zusammen mit dem Horrorsystem). Laufender Auftrag von Isi: alles kritisch prüfen, den Prompt schärfen und das Spiel danach „unfassbar“ verbessern, vor allem den Horror. Der Bauauftrag dazu ist `PROMPT-ANGST.md`.
 
 1. Rückmeldungen von Isi gehen immer vor.
-2. Weiter nach der Reihenfolge in `PROMPT-ANGST.md`. Schritt A (erster Besuch) ist fertig.
+2. Weiter nach der Reihenfolge in `PROMPT-ANGST.md`. Schritt A (erster Besuch) und B (Angst) sind fertig, von C (Jagd) fehlen 4.2 (an der Haustür klopfen), 4.7 (der Tag danach) und 4.8 (früher jagen). Was dort Fassung 32 und 33 hieß, steckt schon in 31.

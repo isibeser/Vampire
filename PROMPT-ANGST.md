@@ -837,8 +837,8 @@ Für alle: ein Auftritt mit eigener Angst (nicht nur ein Name im Bild), eine Pha
 | Schritt | Fassung | Inhalt | Fertig, wenn |
 | --- | --- | --- | --- |
 | **A Er klopft** | 31, gebaut | Kapitel 2 ganz | Isi hat die Szene gespielt und Ja gesagt |
-| **B Die Angst** | 32 | `angst.js`, Humorsperre, zwölf Vorzeichen, vier große Schrecken, Klang | `angsttest` hält die Dosierung an sechs Orten |
-| **C Das Grauen bist du** | 33 | Kapitel 4.2 bis 4.7, Blick aus den Augen der Beute, eigene Sätze je Mensch, erste Jagd nach der Ott-Szene | Isi sagt nach einer Jagd nicht „lustig“, sondern „böse“ |
+| **B Die Angst** | 31, gebaut | `angst.js`, Humorsperre, zwölf Vorzeichen, vier große Schrecken, Klang | `angsttest` hält die Dosierung an sechs Orten |
+| **C Das Grauen bist du** | 31 zur Hälfte, Rest 32 | Kapitel 4.2 bis 4.7, Blick aus den Augen der Beute, eigene Sätze je Mensch, erste Jagd nach der Ott-Szene | Isi sagt nach einer Jagd nicht „lustig“, sondern „böse“ |
 | **D Jedes Wort** | 34 | Kapitel 5, Ränge 2 bis 7. Die übrigen laufen in jedem weiteren Schritt mit | Prüfliste vollständig |
 | **E Die hohle Alte** | 35 | Kapitel 7.2 | von Anfang bis Ende spielbar |
 | **F Der Wald wird groß** | 36 | Probe, Klettern, Krähenwald, Köhlerweg, Dornhag zu Fuß | unter der Dreiecksgrenze, flüssig auf dem Handy |

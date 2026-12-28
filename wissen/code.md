@@ -32,7 +32,8 @@
 | `rueckblick.js` | Miras Geheimnis als Film (`G.rueckblick`): `kueche`, `daheim`, `wein`, `handspiegel(x, y, z, ry)`. `gemaelde(ganz, fertig)` malt aus vier Figuren ein Ölbild, mit zerkratztem Gesicht oder heil |
 | `rabenfurt.js` | Kapitel 5, Nachtbericht, Dorfbrett, Hunde und Fieber |
 | `wahrheit.js` | Miras Geheimnis: Hinweise, Enthüllung, Wiedersehen, letzte Tür |
-| `leute.js`, `beute.js`, `fenster.js` | Nächtliche Jagd, siehe eigener Abschnitt unten |
+| `leute.js`, `beute.js`, `grauen.js`, `fenster.js` | Nächtliche Jagd, siehe eigener Abschnitt unten |
+| `angst.js` | Angstregisseur: Druck, kleine Vorzeichen, große Schrecken, Humorsperre |
 | `muster.js`, `moritat.js`, `fahndung.js`, `ermittlerin.js` | Was das Dorf glaubt, siehe eigener Abschnitt unten |
 | `puls.js`, `werbetexte.js`, `werben.js` | Nähe, siehe eigener Abschnitt unten |
 | `kerkertexte.js`, `kerker.js`, `glocke.js` | Hinter Gittern, siehe eigener Abschnitt unten |
