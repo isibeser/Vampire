@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
+if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
 // Einstellungen: Bild, Ton, Steuerung, Spiel. Sie gehören zum Gerät, nicht zum Spielstand, und liegen unter einem eigenen Schlüssel.
 // Dazu das Vollbild: Android und Computer können es auf Knopfdruck, das iPhone nur als App auf dem Home-Bildschirm. Das erklärt hier ein eigenes Blatt.
 // Neue Einstellung: Vorgabe in VOR eintragen, eine Zeile in SEITEN, und bei Bedarf eine Wirkung in wirke().

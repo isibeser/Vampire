@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
+if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
 // Gewachsene Räume: aus einem Grundriss werden Rindenwände, Wurzeln, Laubboden und leuchtendes Harz.
 // Alles hängt an einer einzigen Verzerrung über den Raum, deshalb reißt nirgends eine Naht auf.
 window.baueWuchs = function (THREE, W) {

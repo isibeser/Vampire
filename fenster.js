@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
+if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
 // Am Fenster: Wer nach Hause entkommt, ist noch nicht entkommen. Was der Gast in der ersten Nacht mit Mira gemacht hat, macht jetzt der Spieler.
 // Man steht draußen und sieht hinein. Ziel ist, dass jemand von selbst ans Glas kommt und öffnet. Straße und Ausgänge stehen in beute.js.
 window.baueFenster = function (A, G, H) {
@@ -72,8 +72,8 @@ window.baueFenster = function (A, G, H) {
     if (f > 84) return spaeter(.7, schrei); if (f < 30) return spaeter(.8, () => { K.murmel(n.name, 5, e); erz(`„Ach, du bist das. Hast du mich erschreckt.“`, 3); spaeter(2.8, () => ende('gruss')); });
     e.fig.spiel('hypnose', { neu: 1 }); folge([1.4, () => { erz(pick(['Die Hand geht zum Riegel. Niemand hat es ihr gesagt.', 'Der Riegel geht auf. Von innen.']), 3); K.riegel?.(e); }], [2.2, () => { K.creak(e); A.lid(1, 3); }], [.9, () => ende('offen')]);
   }
-  function schrei() { if (!n) return; n.aus = 1; tafel(false); K.cry(n.e); A.ruettel(.3); n.e.fig.spiel('schreck', { neu: 1 }); erz(`„${n.w.art === 'fromm' ? 'Herr, hilf!' : 'Hilfe! Gregor!'}“`, 2.4); A.verdacht(9); const m = L.merk(n.k); m.furcht = 100; spaeter(2.2, () => ende('schrei')); }
-  function ertappt() { n.aus = 1; tafel(false); K.stich(.6); erz('Gregor: „He! Weg vom Fenster!“', 2.4); A.verdacht(14); spaeter(2.2, () => ende('gregor')); }
+  function schrei() { if (!n) return; n.aus = 1; tafel(false); K.cry(n.e); A.ruettel(.3); n.e.fig.spiel('schreck', { neu: 1 }); erz(`„${n.w.art === 'fromm' ? 'Herr, hilf!' : 'Hilfe! Gregor!'}“`, 2.4); A.verdacht(9); const m = L.merk(n.k); m.furcht = 100; G.fahndung?.steige(); spaeter(2.2, () => ende('schrei')); }
+  function ertappt() { n.aus = 1; tafel(false); K.stich(.6); erz('Gregor: „He! Weg vom Fenster!“', 2.4); A.verdacht(14); G.fahndung?.steige(null, .08); spaeter(2.2, () => ende('gregor')); }
   function ende(wie) {
     const q = n, s = S(), m = L.merk(q.k); q.aus = 1; tafel(false); A.lid(1, 3); m.furcht = clamp(m.furcht + q.f * .3, 0, 100); m.mittel = { hauch: 'stille', klopf: 'schritte' }[q.folge.at(-1)] || q.folge.at(-1) || m.mittel; m.nacht = s.tag;
     spaeter(.7, () => { A.buehne(); G.kam = null; G.ich = false; G.fov = 0; G.ohneKasimir = false; if (q.ns) s.nichtSpeichern = q.ns; else delete s.nichtSpeichern; n = null; document.querySelectorAll('#raum,#karte').forEach(q => q.style.opacity = ''); O().starte('welt', 'dorf', [12, 8, 0]); P.x = q.tuer[0]; P.z = q.tuer[1]; P.ry = q.ry; A.cv.yaw = q.ry + Math.PI; kamera(); K.stille(1); G.fest = false; A.lid(0, 2.4);

@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
+if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
 // Spielkern: Steuerung, Kamera, Kampf, Tag und Nacht, Menschen, Biss, Runen, Oberfläche.
 // Stellschrauben stehen in REGEL. Geschichte: geschichte.js. Burg und Schlachten: burg.js. Räume, Rätsel und Bosse: ort.js.
 const REGEL = {
@@ -50,8 +50,8 @@ const ZAUBER = { kette: ['Blutkette', 0], nebel: ['Nebelgestalt', 4], feuer: ['F
   const erz = (t, d = 4, g) => erzQ.push([t, d, g]), denkt = (t, d = 4) => erzQ.push([t, d, 1]), sag = (t, d = 4) => { $('msg').textContent = OPT.links ? t.replace('Links ziehen', 'Rechts ziehen') : t; $('msg').style.opacity = 1; msgT = d; platzT = 0; };
   // Hochkant stehen Gedanke und Hinweis untereinander, nie aufeinander
   function msgPlatz() { const m = $('msg'), e = $('erz'); if (innerWidth > 520 || innerHeight < 521) { m.style.top = ''; return; } const u = erzT > 0 && e.offsetTop < innerHeight * .5 ? e.offsetTop + e.offsetHeight + 12 : 0; m.style.top = u > 248 ? u + 'px' : ''; }
-  // Sofort statt der Reihe nach: für Stellen, an denen der Spieler schneller ist als der Text
-  const sofort = (t, d) => { erzQ.length = 0; erzT = Math.min(erzT, .01); erz(t, d); };
+  // Sofort statt der Reihe nach: für Stellen, an denen der Spieler schneller ist als der Text. `leise`: Gerede am Rand, das keinen anderen Text verdrängt
+  const sofort = (t, d, leise) => { if (leise && (erzT > .4 || erzQ.length)) return; erzQ.length = 0; erzT = Math.min(erzT, .01); erz(t, d); };
   const kasimir = (t, d) => { K.murmel('Kasimir', 7); erzQ.length = 0; erzT = Math.min(erzT, .01); erz('Kasimir: „' + t + '“', d || 3 + t.length * .05); };
   function karte(n, t) { erzQ.length = 0; $('karte').innerHTML = `<small>${n ? 'Kapitel ' + n : '&nbsp;'}</small>${esc(t)}`; $('karte').style.opacity = 1; $('karte').dataset.t = 3.6; }
   const banner = (n, u = '', d = 3.2) => { $('banner').innerHTML = `${esc(n)}<small>${esc(u)}</small>`; $('banner').style.opacity = 1; banT = d; $('msg').classList.add('tief'); }, raumT = t => { $('raum').textContent = t; $('raum').style.opacity = 1; $('raum').dataset.t = 2.4; };
@@ -123,7 +123,7 @@ const ZAUBER = { kette: ['Blutkette', 0], nebel: ['Nebelgestalt', 4], feuer: ['F
   }
   const pers = e => e.l ? { d: { n: e.l.name, blut: T.neuBlut[e.l.i % 4], denkt: T.neuDenkt, rede: T.neuRede, wirk: '' }, l: e.l } : { d: T.leute[e.p], l: S.leute[e.p] };
   function zeugen(e, weit = 13) { weit *= G.blutBlick(); return ort.npcs.filter(q => q !== e && q.p && wach(q) && !q.diener && dist(q, P) < weit && ort.freiSicht(q, P, true) && Math.cos(wd(Math.atan2(P.x - q.x, P.z - q.z), q.ry)) > -.35); }
-  function untat(n, e, still) { if (!welt() || S.mensch || !['dorf', 'friedhof', 'krug', 'kirche', 'naeherin', 'konrad', 'schmiede', 'amt', 'ott', 'wald'].includes(ort.rid)) return false; const z = zeugen(e, nacht() ? 11 : 16); if (!z.length) return false; verdacht(n * Math.min(2, z.length)); const q = z[0]; q.alarm = 7; q.starr = 0; K.cry(q); if (!still) sag(`${q.n} hat dich gesehen! Verdacht steigt.`, 3.5); return true; }
+  function untat(n, e, still) { if (!welt() || S.mensch || !['dorf', 'friedhof', 'krug', 'kirche', 'naeherin', 'konrad', 'schmiede', 'amt', 'ott', 'wald'].includes(ort.rid)) return false; const z = zeugen(e, nacht() ? 11 : 16); if (!z.length) return false; verdacht(n * Math.min(2, z.length)); const q = z[0]; q.alarm = 7; q.starr = 0; K.cry(q); if (!still) sag(`${q.n} hat dich gesehen! Verdacht steigt.`, 3.5); G.fahndung?.steige(q); return true; }
   function person(e) { if (e.diener) return B.dienerWahl(e); const g = G.person(e); if (g !== undefined) return g; if (!e.p) return null; if (S.mensch) return e.liegt ? null : ['Ansprechen', () => reden(e)]; return [e.liegt ? 'Beugen über ' + e.n : e.n, () => ring(e)]; }
   function reden(e) { const { d, l } = pers(e); e.blick = P; const r = G.rede?.(e); if (r) return r === true ? 0 : szene(r, () => { e.blick = null; }); const t = e.alarm > 0 || l.angst > 0 ? pick(T.angst) : d.rede[l.rede++ % d.rede.length]; szene([{ w: d.n, an: e, t }], () => { e.blick = null; }); }
   function lebt(e, dt) { if (e.diener) return B.dienerLebt(e, dt); if (e.starr > 0) { e.starr -= dt; e.fig.neig = .35; if (e.starr <= 0) e.fig.neig = 0; return; } if (!e.p) return; if (e.alarm > 0) { e.alarm -= dt; const a = Math.atan2(e.x - P.x, e.z - P.z); if (dist(e, P) < 14 && !e.liegt) { ort.lauf(e, a, 3.6, dt); ort.dreh(e, a, dt, 8); } e.ziel = null; return; }

@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
+if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
 // Die Menschen von Rabenfurt bei Nacht: wer vor die Tür geht, wohin, was sich jemand wünscht, wovor er sich fürchtet, und was er am nächsten Tag noch weiß.
 // Stand in S.lt: p je Person { furcht, gunst, weiss: [], marke, mal, mittel, nacht }, nacht: { tag, wer: [{ k, mit, fort }] }, jagden, beste.
 // Die Jagd selbst steht in beute.js.
@@ -39,7 +39,7 @@ window.baueLeute = function (A, G, H) {
   let zaehlt = false; // solange heute() auswählt, darf G.wo nicht wieder hier landen
   function heute() {
     const l = LT(), s = S(); if (l.nacht.tag === s.tag) return l.nacht.wer; zaehlt = true; const kann = [...Object.keys(WER), ...s.neu.map(q => 'neu' + q.id)].filter(k => { const d = daten(k); return d?.lebt && !WER[k]?.nie && !(d.schwach > 0) && !(d.geh > 0) && merk(k).furcht < 72 && !(k === 'ansgar' && s.q < 14) && G.wo?.(k) === undefined; }); zaehlt = false;
-    const wer = []; while (wer.length < 3 && kann.length) { const k = kann.splice(Math.random() * kann.length | 0, 1)[0], q = { k, ab: wer.length * .3 + Math.random() * .2 }; if (merk(k).furcht > 34) { const m = freunde(k).find(f => kann.includes(f)); if (m) { q.mit = m; kann.splice(kann.indexOf(m), 1); } } wer.push(q); }
+    const wer = []; const M = G.muster, viele = M?.wieviele() ?? 3, koeder = M?.koederNacht(); while (wer.length < viele && kann.length) { const k = kann.splice(Math.random() * kann.length | 0, 1)[0], q = { k, ab: wer.length * .3 + Math.random() * .2 }; if (koeder && !wer.some(w => w.koeder) && M.betrifft(k) && !WER[k]?.silber) { q.koeder = 1; M.MU().koeder = s.tag; } else if (merk(k).furcht > 34 || M?.betrifft(k)) { const m = freunde(k).find(f => kann.includes(f)); if (m) { q.mit = m; kann.splice(kann.indexOf(m), 1); } } wer.push(q); }
     if (lebt('walburga') && s.tag % 4 === 1) wer.push({ k: 'walburga', ab: .25 }); l.nacht = { tag: s.tag, wer }; return wer;
   }
   // Wer unterwegs ist, liegt nicht zugleich im Bett

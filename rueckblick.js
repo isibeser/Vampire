@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
+if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
 // Rückblicke: was 1612 an der Küchentür geschah und an allen Türen danach.
 // Gespielt wird auf einer eigenen kleinen Bühne weit neben dem Raum. Wer „Öffnen“ drückt, ist jedes Mal sie.
 window.baueRueckblick = function (A, G, H) {
@@ -131,11 +131,11 @@ void main(){vec2 p=(u-vec2(.5,.36))*vec2(2.4,1.5);float a=exp(-dot(p,p)*3.2)*(.6
 
   // ---------- Der Spiegel in der Hand ----------
   // Ein kleiner Spiegel, der nicht zeigt, wer davor steht, sondern wer sie war. Nur einmal gemalt, das Bild atmet im Glas
-  function handspiegel(x, y, z, ry) {
+  function handspiegel(x, y, z, ry, wer_ = 'magd') {
     const rt = new THREE.WebGLRenderTarget(320, 416, { samples: 0 }), g = new THREE.Group(), m = new THREE.Mesh(new THREE.CircleGeometry(.5, 48), new THREE.ShaderMaterial({ name: 'handspiegel', uniforms: { b: { value: rt.texture }, t: { value: 0 }, k: { value: 0 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform sampler2D b;uniform float t,k;varying vec2 u;void main(){vec2 p=u+vec2(sin(u.y*19.+t*1.7),cos(u.x*17.+t*1.3))*.006*(1.4-k);vec3 c=texture2D(b,p).rgb;c=mix(vec3(.035,.045,.050),c*vec3(.92,1.,.96)*1.25,k);float r=length(u-.5)*2.;c*=smoothstep(1.02,.80,r)*.9+.1;gl_FragColor=vec4(c,gl_FragCoord.w);}' }));
     m.scale.set(.205, .27, 1); g.add(m); const rahmen = O().mesh(b => { b.k(8); b.add(new THREE.TorusGeometry(1, .09, 8, 40), 0x6a5a30, 0, 0, -.004, 0, 0, 0, .108, .141, .12); b.add(new THREE.CylinderGeometry(.011, .014, .15, 10), 0x5a4a26, 0, -.215, -.004); b.add(new THREE.CircleGeometry(1, 30), 0x2a2418, 0, 0, -.012, 0, Math.PI, 0, .105, .138, 1); }, 0, 0, 0); g.add(rahmen); g.position.set(x, y, z); g.rotation.y = ry; O().gr.add(g);
     // Sie selbst steht vierzig Meter über dem Ort. Dort sieht niemand hin, und die Lampe zählt trotzdem, denn gewählt wird nach dem Abstand zum Helden
-    const z_ = W.neu('magd'), c = new THREE.PerspectiveCamera(24, 320 / 416, .1, 8), l = O().lampe(x - .5, 41.75, z + .8, 0xffb070, 7, 4, 0), l2 = O().lampe(x + .8, 41.9, z - .5, 0x9cc0f0, 6, 4, 0); l.wichtig = l2.wichtig = 9; haube(z_); z_.g.position.set(x, 40, z); z_.spiel('hypnose', { neu: 1, ein: .01 }); A.lichtNeu(); const q = { g, u: m.material.uniforms, z: 1, i: 0 };
+    const z_ = W.neu(wer_), c = new THREE.PerspectiveCamera(24, 320 / 416, .1, 8), l = O().lampe(x - .5, 41.75, z + .8, 0xffb070, 7, 4, 0), l2 = O().lampe(x + .8, 41.9, z - .5, 0x9cc0f0, 6, 4, 0); l.wichtig = l2.wichtig = 9; if (wer_ === 'magd') haube(z_); z_.g.position.set(x, 40, z); z_.spiel('hypnose', { neu: 1, ein: .01 }); A.lichtNeu(); const q = { g, u: m.material.uniforms, z: 1, i: 0, fig: z_ };
     q.schritt = (dt, t) => { q.u.t.value = t; q.u.k.value += (q.z - q.u.k.value) * Math.min(1, dt * .9); z_.anim(dt, 0, t); if (q.i++ % 3) return; const k = teil(z_, 4, 0, .03, 0); c.position.set(k[0] - .12, k[1] + .03, k[2] + .95); c.lookAt(k[0], k[1], k[2]); c.updateMatrixWorld(); const R = W.ren, a = R.getRenderTarget(), s = R.shadowMap.autoUpdate; R.shadowMap.autoUpdate = false; R.setRenderTarget(rt); R.clear(); R.render(W.scene, c); R.setRenderTarget(a); R.shadowMap.autoUpdate = s; };
     q.weg = () => { hs = null; g.parent?.remove(g); z_.weg(); for (const v of [l, l2]) { v.int = 0; v.aus = 1; } A.lichtNeu(); rt.dispose(); }; return hs = q;
   }

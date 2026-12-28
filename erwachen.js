@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
+if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
 // Nach dem Tod: das Erwachen im Sarg, der Weg durch die Erde, der erste Biss und die eigene Stube hinter der Schwelle.
 // Alles gefilmt, keine Comicseiten. Jede Szene bekommt am Ende eine Funktion, die in geschichte.js weitermacht.
 window.baueErwachen = function (A, G, H) {

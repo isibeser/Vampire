@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
+if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
 // Kulissen: fertig gebaute Räume mit ausgerechnetem Licht (gebaut mit werkzeug/kulisse.py), genau in der Technik der Grafikprobe.
 // Das Kerzenlicht mit allen Schatten steckt in einer Lichtkarte. Hier kommen Relief, nasser Glanz, Flackern, Mondstrahl und der Schatten der Figuren dazu.
 // Dateien je Raum: kulissen/<ort>_<raum>.kul (Netz, Lampen, Flammen) und .webp (Lichtkarte). Fehlt eine Datei, baut ort.js den Raum auf die alte Art.

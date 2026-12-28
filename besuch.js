@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
+if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
 // Der Besuch am hellen Tag: Bruder Theoderich steht vor der offenen Tür und wartet, bis man ihn hereinbittet.
 // Stand in S.be: st 0 nichts, 2 vorbei. tag. art 'eid' | 'nein' | 'angriff'. eid 1 solange der Schwur hält. bruch: gebrochen. kas: Kasimir hat ihn hereingebeten.
 window.baueBesuch = function (A, G, H) {

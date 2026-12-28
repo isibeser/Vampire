@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
+if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
 // Handel: Münzen, Nachtmarkt, Mine, Bluthändler. Und der Kreislauf: Silber macht reich und bewaffnet die Menschen.
 window.baueHandel = function (A, G, H) {
   const { szene, KAS, ged, kasimir, spaeter, pos, mk } = H, { K, P, THREE, clamp, rnd, pick, dist, wd } = A, S = () => A.S, O = () => A.ort, B = () => A.B;

@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
+if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
 // Die Geschichte: Hauptaufgaben in Reihenfolge (SCHRITT), Szenen, Nebenaufgaben und Ausnahmen von den Regeln.
 window.baueGeschichte = function (A) {
   const { THREE, W, K, P, cv, szene, sag, denkt, erz, spaeter, kasimir, wahl, fundBlatt, mk, blut } = A, T = TEXTE, D = 'Du', S = () => A.S, O = () => A.ort, nacht = A.nacht;
@@ -324,7 +324,10 @@ window.baueGeschichte = function (A) {
   window.baueMahl(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueFinale(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   G.leben = window.baueLeute(A, G, { szene, ged, du, KAS });
+  G.muster = window.baueMuster(A, G, { szene, ged, du, KAS, kamera, spaeter, wahl, mk, teil });
   G.pirsch = window.baueBeute(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, frei_, teil });
+  G.fahndung = window.baueFahndung(A, G, { szene, ged, du, KAS, kamera, spaeter, wahl, teil });
+  G.vogt = window.baueErmittlerin(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, teil });
   G.scheibe = window.baueFenster(A, G, { szene, ged, KAS, kamera, spaeter, folge });
   Object.defineProperty(G, 'm', { get: () => m }); Object.assign(G, { auf, erwachen, hunger, ueberfall, finale, abkuerzung });
   // Zugang für Tests: einzelne Szenen direkt starten

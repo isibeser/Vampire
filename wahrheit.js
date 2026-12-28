@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=26'&&location.search!=='?neu=26')location.replace(location.pathname+'?neu=26');
+if(window.FIGURFASSUNG!=='?v=27'&&location.search!=='?neu=27')location.replace(location.pathname+'?neu=27');
 // Miras Geheimnis: was man früh sehen kann, was man später versteht, und was sie daraus macht.
 // 1612 hat eine Magd die Hintertür geöffnet. Seitdem öffnet sie Türen. Einmal wollte sie nicht mehr.
 window.baueWahrheit = function (A, G, H) {
@@ -44,14 +44,20 @@ window.baueWahrheit = function (A, G, H) {
   G.wahrGelesen = e => { const s = S(); if (e.p !== 'walburga' || s.q < 12 || s.hw?.walburga) return; spaeter(.4, () => szene([ged('Ich höre den Gedanken zweimal. Beim zweiten Mal ist er lauter.'), KAS('Alte Leute vergessen eben.'), du('Eine Tochter?')], () => G.hinweis('walburga'))); };
 
   // ---------- Unter dem Brunnen: Sidonie nennt den Namen ----------
-  G.enthuellung = fertig => { const s = S(), SI = (t, f) => ({ w: 'Sidonie', t, f }), kennt = Object.keys(s.hw || {}).length;
-    szene([ged('Ein Mann im Spiegel. Müde Augen, Öl an den Fingern. Ich.'), KAS('Sidonie? Du bist nass.'), SI('Und du bist kürzer geworden, Bruder.'), du('Was hat Aurel Ihnen getan?'),
-      SI('Ich habe Nein gesagt. Vor dem Altar. Da hat er gelächelt.'), du('Und in der Nacht war er wieder da.'), SI('Alle Türen waren verriegelt. Jemand hat ihm aufgemacht.'), KAS('Sidonie. Nicht.'), du('Wer?'), SI('Meine Magd. Wenn sie Angst hatte, hat sie gesummt.'), SI('Elf Töne.', () => { K.stille(0); K.leier(null, 11, .7); A.zustand('bleich', .7, .5); }), innen('Nein.'), SI('Sie hieß Mira.', () => { A.stich(1.2); A.ruettel(.25); K.metall(null, .9); })],
+  G.enthuellung = fertig => { const s = S(), SI = (t, f) => ({ w: 'Sidonie', t, f }), kennt = Object.keys(s.hw || {}).length, hoch = innerHeight > innerWidth;
+    // Ihr Spiegel liegt in seiner Hand. Sie steht darin, wo er stehen müsste. ry: er sieht zur Mitte des Saals, damit hinter der Kamera keine Wand ist
+    const ry = Math.atan2(O().X(6) - P.x, O().Zz(5) - P.z), dx = Math.sin(ry), dz = Math.cos(ry), rx = -dz, rz = dx, st = [P.x, P.z], an = (a, b, y) => [st[0] + dx * a + rx * b, y, st[1] + dz * a + rz * b], sp = an(.56, .10, 1.36); let h = null, waffen = [];
+    const nimm = () => { P.ry = ry; P.fig.los?.(); h = G.rueckblick.handspiegel(...sp, ry + Math.PI, 'bleiche'); h.z = 0; waffen = [P.fig.waffe, P.fig.klinge].filter(q => q?.visible); for (const q of waffen) q.visible = false; W.sk.haende?.(P.fig, { naegel: 1.1 }); P.fig.hin = { R: { o: an(.45, .12, 1.10), fi: [dx, .10, dz], ha: [-rx, 0, -rz], el: [rx * .6, -.8, rz * .6], elle: .5 } }; P.fig.haende?.({ griffR: .85 }); G.ohneKasimir = true; },
+      leg = () => { h?.weg(); h = null; P.fig.hin = null; P.fig.haende?.({ griffR: 0 }); for (const q of waffen) q.visible = true; G.ohneKasimir = false; kamera(); };
+    const glas = () => { if (h) h.z = 1; G.ohneKasimir = true; kamera({ p: () => an(-.02, .22, 1.56), z: () => an(.56, .10, 1.36), f: hoch ? 40 : 34, atem: .006 }); }, ich = () => { G.ohneKasimir = true; kamera({ p: () => an(1.25, -.34, 1.52), z: () => an(0, 0, 1.56), f: hoch ? 40 : 32, atem: .008 }); }, sie = (t, f) => SI(t, () => { glas(); f?.(); }), er = t => du(t, ich), KA = t => KAS(t, () => { G.ohneKasimir = false; kamera(); });
+    nimm(); ich();
+    szene([ged('Ein Mann im Spiegel. Müde Augen, Öl an den Fingern. Ich.', ich), KA('Sidonie? Du bist nass.'), sie('Und du bist kürzer geworden, Bruder.', () => K.tropf(P)), er('Was hat Aurel Ihnen getan?'),
+      sie('Ich habe Nein gesagt. Vor dem Altar. Da hat er gelächelt.'), er('Und in der Nacht war er wieder da.'), sie('Alle Türen waren verriegelt. Jemand hat ihm aufgemacht.'), KA('Sidonie. Nicht.'), er('Wer?'), sie('Meine Magd. Wenn sie Angst hatte, hat sie gesummt.'), sie('Elf Töne.', () => { K.stille(0); K.leier(null, 11, .7); A.zustand('bleich', .7, .5); }), { ...innen('Nein.'), f: ich }, sie('Sie hieß Mira.', () => { A.stich(1.2); A.ruettel(.25); K.metall(null, .9); })],
       // Sie hat aufgemacht. Wer hier drückt, macht es noch einmal
-      () => spaeter(.9, () => G.rueckblick.kueche(() => spaeter(.3, zwei))));
+      () => spaeter(.9, () => { leg(); G.rueckblick.kueche(() => spaeter(.3, zwei)); }));
     function zwei() { G.rueckblick.daheim({ teller: s.hw?.teller || kennt < 4, spiegel: s.hw?.spiegel }, () => spaeter(.4, drei)); }
-    function drei() { A.zustand('bleich', 0, 1); szene([ged(kennt > 8 ? 'Seit der Tür habe ich es gewusst. Ich habe weggesehen.' : 'Neun Winter. Ich habe neben ihr geschlafen.'), ged('Drei Männer. Und dann ein Uhrmacher.'), du('Kasimir. Du hast sie erkannt.'), KAS('Am ersten Abend. An den Füßen.'), du('Und du hast nichts gesagt.'), KAS('Du hättest gefragt, warum ich mir da so sicher bin.'), SI('Warum bist du dir da so sicher, Bruder?')],
-      () => G.rueckblick.wein(() => szene([SI('Hundert Jahre habe ich gedacht, es war nur sie.', () => K.stille(1)), KAS('Ich auch. Tagsüber. Nachts wusste ich es besser.'), du('War alles gelogen? Jeder Tag?'), SI('Seit neun Jahren legt mir nachts jemand Blumen auf den Brunnenrand.'), ged('Sonntags. Die Blumen waren nie für das Wegkreuz.'), du('Wo ist sie?'), SI('Oben. Sie wartet schon länger auf dich als du auf sie.'), SI('Nimm meinen Spiegel mit. Er zeigt jedem, wie alt er ist.')], () => { G.fest = false; s.f.wahr = 1; mk(5); fertig(); }))); }
+    function drei() { A.zustand('bleich', 0, 1); nimm(); ich(); szene([ged(kennt > 8 ? 'Seit der Tür habe ich es gewusst. Ich habe weggesehen.' : 'Neun Winter. Ich habe neben ihr geschlafen.', ich), ged('Drei Männer. Und dann ein Uhrmacher.'), er('Kasimir. Du hast sie erkannt.'), KA('Am ersten Abend. An den Füßen.'), er('Und du hast nichts gesagt.'), KA('Du hättest gefragt, warum ich mir da so sicher bin.'), sie('Warum bist du dir da so sicher, Bruder?')],
+      () => { leg(); G.rueckblick.wein(() => { nimm(); szene([sie('Hundert Jahre habe ich gedacht, es war nur sie.', () => K.stille(1)), KA('Ich auch. Tagsüber. Nachts wusste ich es besser.'), er('War alles gelogen? Jeder Tag?'), sie('Seit neun Jahren legt mir nachts jemand Blumen auf den Brunnenrand.'), ged('Sonntags. Die Blumen waren nie für das Wegkreuz.', ich), er('Wo ist sie?'), sie('Oben. Sie wartet schon länger auf dich als du auf sie.'), sie('Nimm meinen Spiegel mit. Er zeigt jedem, wie alt er ist.')], () => { leg(); G.fest = false; s.f.wahr = 1; mk(5); fertig(); }); }); }); }
   };
 
   // ---------- Kapitel 10: Der Nebel vor Moorbach ----------
