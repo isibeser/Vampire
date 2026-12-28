@@ -48,7 +48,7 @@ const ZAUBER = { kette: ['Blutkette', 0], nebel: ['Nebelgestalt', 4], feuer: ['F
   let erzQ = [], erzT = 0, msgT = 0, banT = 0, platzT = 0;
   const erz = (t, d = 4, g) => erzQ.push([t, d, g]), denkt = (t, d = 4) => erzQ.push([t, d, 1]), sag = (t, d = 4) => { $('msg').textContent = OPT.links ? t.replace('Links ziehen', 'Rechts ziehen') : t; $('msg').style.opacity = 1; msgT = d; platzT = 0; };
   // Hochkant stehen Gedanke und Hinweis untereinander, nie aufeinander
-  function msgPlatz() { const m = $('msg'), e = $('erz'); if (innerWidth > 520 || innerHeight < 521) { m.style.top = ''; return; } const u = erzT > 0 && e.offsetTop < innerHeight * .5 ? e.offsetTop + e.offsetHeight + 12 : 0; m.style.top = u > 248 ? u + 'px' : ''; }
+  function msgPlatz() { const m = $('msg'), e = $('erz'); if (innerWidth > 520 || innerHeight < 521) { m.style.top = ''; return; } const u = erzT > 0 && e.offsetTop < innerHeight * .5 ? e.offsetTop + e.offsetHeight + 28 : 0; m.style.top = u > 248 ? u + 'px' : ''; }
   // Sofort statt der Reihe nach: für Stellen, an denen der Spieler schneller ist als der Text. `leise`: Gerede am Rand, das keinen anderen Text verdrängt
   const sofort = (t, d, leise) => { if (leise && (G?.ernst || erzT > .4 || erzQ.length)) return; erzQ.length = 0; erzT = Math.min(erzT, .01); erz(t, d); };
   let kasSpaeter = null; // Im Ernstfall schweigt Kasimir. Nur sein letzter Satz kommt nach, wenn es vorbei ist
