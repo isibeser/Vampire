@@ -87,7 +87,8 @@ window.baueWahrheit = function (A, G, H) {
         ['„Und ich?“', () => [du('Und ich?', ich), M('Du warst eine Adresse.', () => { sie(); A.stich(.6); K.thud(P); }), ged('Da ist es. Es passt genau zwischen zwei Rippen.', ich), M('Der Eimer lag nicht zufällig im Brunnen. Die Leiter auch nicht.', sie)]],
         ['„Was war mit dem Brief?“', () => [du('Der Brief mit meinem Namen.', ich), M('Im ersten Winter habe ich auf ihn gewartet.', sie), M('Im zweiten habe ich gehofft, dass er verloren geht.'), M('Im neunten kam er. Ich habe ihn verbrannt.', () => K.phon(277, 4, .05))]],
         ['„Was ist in Moorbach passiert?“', () => [du('Moorbach.', ich), M('Elf Menschen. Er hat mir ihre Schuhe geschickt.', () => { sie(); K.metall(null, .8); A.weh(.4); }), M('Alle geputzt.')]],
-        ['„Hast du die Tür geöffnet?“', () => [du('In der Nacht. Hast du ihm geöffnet?', ich), M('Ich habe den Riegel zugehalten. Mit beiden Händen.', sie), M('Er hat Bitte gesagt.'), M('Meine Hände gehören ihm. Seit 1612.', weit)]]];
+        ['„Hast du die Tür geöffnet?“', () => [du('In der Nacht. Hast du ihm geöffnet?', ich), M('Ich habe den Riegel zugehalten. Mit beiden Händen.', sie), M('Er hat Bitte gesagt.'), M('Meine Hände gehören ihm. Seit 1612.', weit), ...(s.f.band ? [M('Du hast mich am Ärmel gehalten. Das hat vor dir keiner.', sie)] : [])]]];
+      if (s.f.band === 1) offen.push(['Ihr das rote Band geben', () => { s.f.band = 2; return [du('Das lag auf deinem Teller.', ich), M('Er hat es mir zurückgebracht. In jener Nacht.', sie), M('Ich war draußen, {n}. Jede Nacht. Ich habe es nicht gewusst.'), ged('Sie bindet es nicht um. Sie hält es fest wie ein Geländer.', weit)]; }]);
       const runde = () => { ich(); wahl('Mira', '', [...offen.map(q => [q[0]]), ['„Genug.“', '', 'quiet']], k => { if (k >= offen.length) return urteil(); const q = offen.splice(k, 1)[0]; szene(q[1](), offen.length ? runde : urteil); }); }; runde();
     }
 

@@ -108,6 +108,15 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
 
+### Neu in Fassung 31 (im Quellcode, noch nicht online)
+
+„Die Angst kommt zurück“, erster Teil: der erste Besuch des Fremden, ganz neu gebaut in `spiel/klopfen.js` (`window.baueKlopfen`, benutzt von `erstenacht.js`, erreichbar über `G.ersteNacht.tuer`).
+
+- 14 Bilder: Er klopft, der Held kommt nicht hoch, die Stimme vor der Tür schmeichelt Mira, sie löst sich aus dem Griff, nimmt das Licht, schiebt den Riegel auf (sieben Sekunden), öffnet, er bleibt auf der Schwelle und fragt, der Held sagt dreimal Nein und nickt trotzdem, sie bittet ihn herein. Dann drei Lidschläge, der Tisch, der leere Stuhl, der leere Platz.
+- Neuer Knopf zum Halten: `A.halten(label, an, aus)`. Ein kurzer Tipp zählt als 1,2 Sekunden.
+- Gemerkt wird: `S.f.antwort` (a fragt, b weist ab, c schweigt) und `S.f.band` (1 gefunden, 2 zurückgegeben). Darauf antworten die Gruft (`geschichte.js`), der erste Traum (`erinnerung.js`) und Miras Treffen im Moor (`wahrheit.js`). Alte Stände ohne diese Felder überspringen die Zeilen.
+- Ansehen: `tests/werkbank/lauf.sh nacht_klopfen`, in der Datei mit `VON` und `BIS` einen Teil wählen.
+
 ### Neu in Fassung 30
 
 „Die offene Nacht“: Dinge, die man einfach so tun kann. Nichts davon gehört zur Hauptgeschichte, und nur zwei Zeilen stehen im Aufgabenbuch.
@@ -225,7 +234,7 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 - `spiel/blut.js` (`W.blut`): flüssiges Blut. Runde Tropfen, Fäden (`faden`), hängende Tropfen (`reift`), Lachen, Wandspritzer. Blut auf der Haut mit `rinnsal`, `stelle`, `biss`, auf Stoff mit `kleid: 1`.
 - Bühnenlicht: `A.buehne({karte, lampe, mond, umgeb}, tempo, jetzt)` dimmt das gebackene Licht je Szene, `A.buehne()` setzt zurück. `A.finster(v)` wirkt auch in gebackenen Räumen.
 - `spiel/schreck.js` (`W.sk`): fünf Schreckgesichter aus den 3D-Figuren. Aufruf über `A.schreck(art, …)`. `W.sk.grausig(fig)` verzerrt eine Figur, `W.sk.miene(fig, {…})` steuert Kiefer, Lächeln, Lider, `W.sk.haende` gibt Finger.
-- `spiel/erstenacht.js`: die erste Nacht. Jede Szene einzeln: `G.ersteNacht.abend()`, `.fenster()`, `.amGlas()`, `.umdrehen()`, `.klopfen()`, `.gast()`, `.tisch()`, `.leererStuhl()`, `.leer()`.
+- `spiel/erstenacht.js`: die erste Nacht. Jede Szene einzeln: `G.ersteNacht.abend()`, `.fenster()`, `.amGlas()`, `.umdrehen()`, `.klopfen()`, `.tisch()`, `.leererStuhl()`, `.leer()`.
 - `spiel/verwandlung.js` (`G.verwandlung`): `liegt`, `kreis`, `hand`, `schnitt`, `trink`, `seinBlut`, `lauf`, `boden`. Der Spieler bestimmt, wann er schluckt.
 - `spiel/erwachen.js` (`G.wiederkehr`): Sarg, Weg durch die Erde, erster Biss, die eigene Stube hinter der Schwelle.
 - `spiel/vorspann.js` (`G.vorspann`): Man geht durch die Augen des Fremden auf das Haus zu.
@@ -236,8 +245,7 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 28.12.2026, 16:50 Uhr. `FASSUNG` steht auf 30, und genau die ist online. Es liegt nichts Ungesichertes herum.
+Letzter Stand: 28.12.2026, abends. Online ist Fassung 30. `FASSUNG` steht auf 31, die ist im Quellcode in Arbeit und **noch nicht online**. Laufender Auftrag von Isi: alles kritisch prüfen, den Prompt schärfen und das Spiel danach „unfassbar“ verbessern, vor allem den Horror. Der Bauauftrag dazu ist `PROMPT-ANGST.md`.
 
 1. Rückmeldungen von Isi gehen immer vor.
-2. Mit Fassung 30 ist „Die große Vision“ in `PROMPT.md` einmal ganz gebaut. Bewusst offen geblieben sind: der Nachahmer, die Hexe, der falsche Schuldige, die Menschenhändler, Dächer und Fluss als Fluchtweg (alle aus dem Plan für 27) und zwei Bauwege für den Kerker (Plan 24).
-3. Danach lohnt sich am meisten: Rückmeldungen vom echten Handy (Geschwindigkeit, Helligkeit, Bedienung) und die Liste „Bekannte Schwächen“ in `wissen/verlauf.md`.
+2. Weiter nach der Reihenfolge in `PROMPT-ANGST.md`. Schritt A (erster Besuch) ist fertig.

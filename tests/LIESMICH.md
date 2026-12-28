@@ -51,4 +51,4 @@ Ergebnisse landen in `ausgabe/`.
 
 ## Werkbank: eine Szene schnell als Bild ansehen
 
-`tests/werkbank/lauf.sh nacht_gast 480 320 3 640` startet eine einzelne Szene und legt die Bilder als Bogen nach `ausgabe/bogen_nacht_gast.jpg`. Hochformat: `lauf.sh nacht_gast 400 700 4 700`. In den Skripten heißt `S(1.5)` anderthalb Sekunden weiter, `B('titel')` Bild, `bis(f)` warten bis f wahr ist, `T()` die große Taste drücken, `K(0)` erste Antwort wählen. Dazu gibt es `haare`, `schreck_quer`, `schreck_hoch` und die ganze erste Nacht in acht Teilen (`nacht_*`). Ohne Grafikkarte dauert ein Lauf ein bis zwei Minuten.
+`tests/werkbank/lauf.sh nacht_klopfen 480 320 3 640` startet eine einzelne Szene und legt die Bilder als Bogen nach `ausgabe/bogen_nacht_klopfen.jpg`. Hochformat: `lauf.sh nacht_klopfen 400 700 4 700`. In den Skripten heißt `S(1.5)` anderthalb Sekunden weiter, `B('titel')` Bild, `bis(f)` warten bis f wahr ist, `T()` die große Taste drücken, `K(0)` erste Antwort wählen. Dazu gibt es `haare`, `schreck_quer`, `schreck_hoch` und die ganze erste Nacht in acht Teilen (`nacht_*`). Ohne Grafikkarte dauert ein Lauf ein bis zwei Minuten.
