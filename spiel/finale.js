@@ -32,7 +32,7 @@ window.baueFinale = function (A, G, H) {
 
   // ---------- Nacht 15: Es hört nicht auf zu läuten ----------
   function laeuten() {
-    const s = S(), f = FN(); if (f.krieg > 1) return ernte(); f.krieg = 1; G.fest = true; A.stickAus(); K.stille(0); let i = 0; const schlag = () => { if (i++ < 12) { K.bell(.9); if (i % 3 === 0) A.ruettel(.2 + i * .03); spaeter(.33, schlag); } }; schlag(); spaeter(1.2, () => szene([KAS('… elf. Zwölf. Dreizehn. Es hört nicht auf!'), ged('Das ist nicht unsere Uhr. Das kommt von überall.'), KAS('Alle auf ihre Plätze! Wo ist mein Platz?')], () => { G.fest = false; K.stille(1); if (s.schnell) return spaeter(.3, () => ernte()); s.kg.krieg = 1; G.krieg.krieg(); })); }
+    const s = S(), f = FN(); if (f.krieg > 1) return ernte(); f.krieg = 1; G.fest = true; A.stickAus(); K.stille(0); let i = 0; const schlag = () => { if (i++ < 12) { K.bell(.9); if (i % 3 === 0) A.ruettel(.2 + i * .03); spaeter(.33, schlag); } }; schlag(); spaeter(1.2, () => szene([KAS('… elf. Zwölf. Dreizehn. Es hört nicht auf!'), ged('Das ist nicht unsere Uhr. Das kommt von überall.'), KAS('Alle auf ihre Plätze. … Wo ist meiner?')], () => { G.fest = false; K.stille(1); if (s.schnell) return spaeter(.3, () => ernte()); s.kg.krieg = 1; G.krieg.krieg(); })); }
   G.nachFronten = held => { const f = S()?.fn; if (f?.krieg !== 1) return false; f.krieg = 2; f.held = held; S().kg.krieg = 0; A.speichern(); spaeter(.3, ernte); return true; };
 
   // ---------- Die Ernte ----------

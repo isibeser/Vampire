@@ -108,7 +108,12 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
 
-### Neu in Fassung 32 (gebaut, wartet auf Isis Ja für `main`)
+### In Arbeit: Fassung 33 (Schritt D, jedes Wort)
+
+- Dornhag: drei ruhige Begegnungen in der Nacht (`TREFF` in `dornhag.js`, gemerkt in `S.dh.treff`). Test: `tests/szenen/dornhag_treff.js` mit `dornhag_kopf.js` davor.
+- Witze an ernsten Stellen gestrichen in `mahl`, `krieg`, `geschichte` (Überfall). Liste: `wissen/dialogpruefung.md`, Hilfe: `node tests/satzliste.js`.
+
+### Neu in Fassung 32 (gebaut, wartet auf Isis Ja für `main`, Stand 01b6266)
 
 - **An der Haustür klopfen** `spiel/einlass.js` (`G.einlass`, Stand `S.tb`): der erste Besuch, umgekehrt. Sechs Menschen, fünf Haustüren in Rabenfurt. Dreimal klopfen im eigenen Takt, zwei Runden schmeicheln, „Bitte.“ genau in dem Augenblick, in dem der Atem angehalten wird, dann bittet der Mensch selbst herein. Danach trinken, zuhören oder gehen. Je Tür einmal in der Nacht. Die Tür, der Riegel und die Kerze kommen aus `klopfen.js` und gelten für jede Tür.
 - **Zwei Wendungen** an der Tür (`wendung()`, frühestens beim dritten Besuch, höchstens einmal in sechs Tagen): `leer` und `falle`.
