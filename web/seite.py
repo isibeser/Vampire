@@ -75,7 +75,9 @@ if a.higgsfield:
 </style>
 </head>""", h, count=1)
     assert n == 1
-h = h.replace('<script src=', f"<script>window.FIGURFASSUNG='?v={FASSUNG}'</script>\n<script src=", 1)
+# Haelt ein Browser noch die alte Startseite, bekommt sie die neuen Skripte und bleibt haengen. Jedes Skript prueft das und laedt die Seite einmal neu
+WACHE = f"if(window.FIGURFASSUNG!=='?v={FASSUNG}'&&location.search!=='?neu={FASSUNG}')location.replace(location.pathname+'?neu={FASSUNG}');\n"
+h = h.replace('<script src=', f"<script>window.FIGURFASSUNG='?v={FASSUNG}';if(location.search==='?neu={FASSUNG}')history.replaceState(null,'',location.pathname)</script>\n<script src=", 1)
 schreibe('index.html', h)
 shutil.copytree(SPIEL / 'figuren', a.ziel / 'figuren', dirs_exist_ok=True)
 shutil.copytree(SPIEL / 'kulissen', a.ziel / 'kulissen', dirs_exist_ok=True)
@@ -86,7 +88,9 @@ for name in re.findall(r'<script src="\.?/([a-z]+\.js)\?v=\d+">', h):
         js, n = re.subn(r"https://cdn\.jsdelivr\.net/npm/three@[^']*", W + 'three.module.min.js', js)
         assert n == 1
     assert 'https://' not in js, f'{name} laedt etwas von einem fremden Server'
-    schreibe(name, js)
+    schreibe(name, WACHE + js)
+for name in ('comic.js', 'bilder.js'):   # gab es bis Fassung 22, alte Startseiten fragen noch danach
+    schreibe(name, WACHE)
 
 for datei in VORLAGE.iterdir():
     if datei.is_file() and datei.name != 'three.iife.js':

@@ -94,6 +94,13 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 
 - **Online ist Fassung 25** (28.12.2026, 2:20 Uhr, 23 und 24 gingen mit). Reihenfolge und Einzelheiten stehen in `PROMPT.md`.
 - **Fassung 26 „Du bist das Monster“ liegt auf `quelle`.** `FASSUNG` steht auf 26. Vor dem Hochladen auf `main` wird Isi gefragt.
+- **In 26 steckt auch die Reparatur des Spielanfangs** (Isi, 28.12.2026: kam nicht aus dem Haus, zu dunkel, Start blieb scheinbar stehen):
+  - `handlungen()` in `spiel.js`: Eine Stelle aus `G.stelle` verschwindet nie mehr hinter Schrank, Uhr oder Person. Sie bekommt den zweiten Knopf, mit `erst: 1` den einzigen.
+  - Erste Nacht: Ziel und Pfeil zeigen zum Fenster, Mira ruft von der Tür zurück (`ruf` in `erstenacht.js`), Stube und offene Haustür sind heller.
+  - `kamera()` in `ort.js`: Die geschlossene Haustür zählt als Wand. Vorher steckte die Kamera hochkant hinter der Tür im Haus, und draußen war alles schwarz.
+  - `anfangen()` in `spiel.js` zeigt „Lädt …“ (`#laedt`), bevor der erste Aufbau das Bild anhält. Geht der Start schief, kommt der Titel mit einer Meldung zurück.
+  - `web/seite.py` setzt vor jedes Skript eine Wache: Passt die Startseite im Zwischenspeicher nicht zur Fassung, lädt sie sich einmal neu. `comic.js` und `bilder.js` bleiben dafür als leere Dateien online. **Eine Skriptdatei, die einmal online war, nie ersatzlos von `main` löschen.**
+  - Hochkant stehen Gedanke und Hinweis untereinander (`msgPlatz`).
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
 
@@ -164,5 +171,5 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 Letzter Stand: 28.12.2026, nachts. `FASSUNG` steht auf 26.
 
 1. **Fassung 26 veröffentlichen**, sobald Isi zugestimmt hat (Anleitung oben unter „Eine neue Fassung veröffentlichen“).
-2. Einmal `node tests/spieltest.js 15 16` laufen lassen (dauert lange) und Kapitel 15 und 16 im Hochformat ansehen.
+2. Kapitel 15 und 16 im Hochformat ansehen. Der Testspieler kommt durch (28.12.2026).
 3. Danach **27 bis 30 aus „Die große Vision“** in `PROMPT.md`, beginnend mit 27 „Was das Dorf glaubt“. Die Taten dafür stehen schon in `S.mu.taten` (Art, Ort, Person, Mittel, Zeugen). Reihenfolge steht dort unter „12. Reihenfolge“.
