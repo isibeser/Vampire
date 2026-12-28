@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
+if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
 // Das Wandertheater Sperling. Jede sechste Nacht steht ein Wagen am Markt und spielt, was in Rabenfurt geschehen ist, also das, was der Spieler getan hat.
 // Der Darsteller des Uhrmachers trägt den Steckbrief als Maske, auch den selbst bemalten. Wer auf die Bühne geht, verändert das Stück fürs nächste Mal.
 // Stand in S.ms.th: { n (gesehene Vorstellungen), tag, wie ('', 'text', 'wahr', 'zaehne') }

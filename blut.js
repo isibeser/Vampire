@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
+if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
 // Blut und alles, was fliegt: runde, gestreckte Tropfen mit nassem Glanz, Nebel, Staub, Funken, Flecken an Boden und Wand,
 // zähe Fäden, reifende Tropfen, Rinnsale und Wunden auf der Haut. Alles wird von denselben Kerzen beleuchtet wie der Raum.
 // Kein Teilchen hat Ecken: Jede Form entsteht im Bildpunkt aus einer Kugel, einem Zylinder oder einem Höhenbild.

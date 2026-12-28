@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
+if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
 // Dein eigenes Blut: Vampire, die du erschaffst. Treue, Durst und ein eigenes Wesen, das erste Erwachen, die erste Jagd,
 // der Hof in der Halle, drei Warnzeichen und was geschieht, wenn man sie übersieht. Werte stehen an den Dienern selbst, der Rest in S.hf.
 window.baueBrut = function (A, G, H) {

@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
+if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
 // Was beim Umwerben gesagt wird. P: je Mensch, ABS: je Absicht. Antworten beginnen mit der Haltung: n näher, r Raum lassen, f fragen, s schweigen.
 // satz: [Satz, Antworten, mögliche Pulse]. Derselbe Satz kann aus Freude oder aus Angst kommen. Welche Antwort passt, sagt nur der Puls.
 window.WERBETEXTE = (() => {

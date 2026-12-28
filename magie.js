@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
+if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
 // Magie im Kampf. Feindliche Zauber haben immer ein Zeichen am Boden, einen Ton und eine Antwort. Dazu drei eigene Künste:
 // Blutspeer (halten lädt auf), Stillstand (die Welt steht drei Sekunden) und Blutwappen (fängt den nächsten Zauber und wirft ihn zurück).
 window.baueMagie = function (A, G, H) {

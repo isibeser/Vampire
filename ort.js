@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
+if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
 // Orte: baut jeden Raum und jede Gegend aus karten.js, dazu Rätsel, Gegner, Bosse, Menschen und Zauber.
 window.baueOrt = function (THREE, A) {
   const { W, K, P, cv, BT } = A, T_ = BT.T, { Bau, BOX, SPH, CON, CYL, cyl, ringe, FM, LM, KOPF } = W.bauzeug, Q = 2.2, X0 = 0, HO = 4.6, BODEN = 1, LOCH = 2, GITTER = 3, UNS = 4, WASSER = 6, EIS = 7;
@@ -485,7 +485,7 @@ window.baueOrt = function (THREE, A) {
     if (!r) return; t += dt; sperre = Math.max(0, sperre - dt); teilchen(dt); herzSchlag(); if ((musT -= dt) < 0) musT = K.musik(boss && boss.z_ !== 'schlaf' && !boss.tot ? 'boss' : A.musik?.() || (aussen() && fe.some(e => e.wach && e.hp > 0) ? 'kampf' : TAKT[stl()]), takt++, A.nacht()) || .5;
     if (P.nebel > 0) P.nebel -= dt; P.nebelCd = Math.max(0, (P.nebelCd || 0) - dt); P.zCd = Math.max(0, (P.zCd || 0) - dt); lichtT = Math.max(0, lichtT - dt); ketteSchritt(dt); eigenes(dt); leute(dt); if (wahlZiel && (wahlZiel.hp <= 0 || dist(wahlZiel, P) > 18)) wahlZiel = fe.filter(e => e.hp > 0 && !e.trug && dist(e, P) < 9).sort((a, b) => dist(a, P) - dist(b, P))[0] || null;
     // Türen
-    for (const d of tu) if (d.m) { const z = d.zwang || offen(d) && nah(d, d.dreh != null ? 2.6 : 5) ? 1 : offen(d) ? (d.dreh != null ? 0 : d.auf) : 0; const vor = d.auf; d.auf += Math.sign(z - d.auf) * Math.min(Math.abs(z - d.auf), dt * (z ? d.tempo || 2.4 : 5)); if (d.dreh != null) { d.m.rotation.y = d.dreh - d.auf * 1.75 * (d.sinn || 1); if (z && vor === 0 && d.auf > 0 && t > .5) K.creak(d); continue; } d.m.visible = d.auf < .97; d.m.position.y = d.auf * 2.9; if (z && vor === 0 && d.auf > 0 && t > .5) K.gitter(d); }
+    for (const d of tu) if (d.m) { const z = d.spalt != null ? d.spalt : d.zwang || offen(d) && nah(d, d.dreh != null ? 2.6 : 5) ? 1 : offen(d) ? (d.dreh != null ? 0 : d.auf) : 0; const vor = d.auf; d.auf += Math.sign(z - d.auf) * Math.min(Math.abs(z - d.auf), dt * (z ? d.tempo || 2.4 : d.tempoZu || 5)); if (d.dreh != null) { d.m.rotation.y = d.dreh - d.auf * 1.75 * (d.sinn || 1); if (z && vor === 0 && d.auf > 0 && t > .5) K.creak(d); continue; } d.m.visible = d.auf < .97; d.m.position.y = d.auf * 2.9; if (z && vor === 0 && d.auf > 0 && t > .5) K.gitter(d); }
     const aug = strahlen(); let zP = 0, nP = 0; if (unsM) unsM.material.opacity = lerp(unsM.material.opacity, sicht() ? .6 : 0, Math.min(1, dt * 5)); trugM.forEach(m => m.visible = !sicht()); W.kulisse.trug(!sicht());
     for (const o of [...ob]) {
       if (o.art === 'kerze') { if (o.an) { const f = .9 + .1 * Math.sin(t * 13 + o.x) + .06 * Math.sin(t * 31 + o.z); o.s.scale.setScalar(1.05 * f); } else if (o.q.t && !loest && (o.t -= dt) <= 0) kerze(o, true); }

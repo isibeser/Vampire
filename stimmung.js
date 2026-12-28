@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
+if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
 // Stimmung und Wetter: Bodennebel, Tropfenringe, Laub, Augen im Dunkeln, aufsteigende Seelen, der Blutmond und die Lager.
 window.baueStimmung = function (A, G, H) {
   const { THREE, W, K, P, cv, rnd } = A, O = () => A.ort, S = () => A.S, { szene, ged, KAS, kasimir, fundBlatt, spaeter } = H, { denkt } = A;

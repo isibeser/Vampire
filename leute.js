@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
+if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
 // Die Menschen von Rabenfurt bei Nacht: wer vor die Tür geht, wohin, was sich jemand wünscht, wovor er sich fürchtet, und was er am nächsten Tag noch weiß.
 // Stand in S.lt: p je Person { furcht, gunst, weiss: [], marke, mal, mittel, nacht }, nacht: { tag, wer: [{ k, mit, fort }] }, jagden, beste.
 // Die Jagd selbst steht in beute.js.
@@ -66,7 +66,8 @@ window.baueLeute = function (A, G, H) {
   // mittel: was der Jäger benutzt hat. Danach richtet sich, was sie erzählen
   const NACHHER = {
     name: ['Heute Nacht hat jemand meinen Namen gesagt. Ganz nah.', 'Rufst du nachts nach mir? Nein? Dann war es keiner.'], licht: ['Meine Fackel ging aus. Es war kein Wind.', 'Ich gehe nur noch mit zwei Fackeln.'], laden: ['Alle Läden haben geschlagen. Aber nur dort, wo ich war.', 'Ich habe den Laden festgenagelt. Er schlägt trotzdem.'],
-    schritte: ['Da waren Schritte. Immer einer mehr als meine.', 'Wenn ich stehen blieb, ging es noch zwei Schritte weiter.'], gestalt: ['Er stand vor mir. Dabei war er hinter mir.', 'Er war groß. Mehr weiß ich nicht. Er war vor allem da.'], stille: ['Kennst du das? Wenn nicht einmal die Hunde bellen?', 'Es war so still, dass ich mein Herz gehört habe.']
+    schritte: ['Da waren Schritte. Immer einer mehr als meine.', 'Wenn ich stehen blieb, ging es noch zwei Schritte weiter.'], gestalt: ['Er stand vor mir. Dabei war er hinter mir.', 'Er war groß. Mehr weiß ich nicht. Er war vor allem da.'], freund: ['Jemand hat mich gerufen. Mit einer Stimme, die ich kenne.', 'Warst du heute Nacht draußen? Du hast mich doch gerufen.'], hoffnung: ['Mein Schlüssel lag heute Morgen auf dem Tisch. Drinnen.', 'Er hat Sie zu mir gesagt. Ganz höflich.'],
+    stille: ['Kennst du das? Wenn nicht einmal die Hunde bellen?', 'Es war so still, dass ich mein Herz gehört habe.']
   };
   const NARBE = ['Der Schal? Mir ist kalt. Frag nicht weiter.', 'Zwei Mückenstiche. Im Winter. Ja.', 'Ich habe geträumt, dass mich jemand gehen lässt.'], BLUMEN = ['Ich habe Blumen vor deine Tür gelegt. Ich weiß nicht, warum.'];
   const MARKE = ['Ich habe wieder von einer Tür geträumt. Du standest dahinter.', 'Komisch. Wenn du kommst, juckt mein Hals.', 'Du musst nur rufen. Warum habe ich das gerade gesagt?'], WEISS = ['Bleib da stehen. Genau da. Ich habe dich gesehen.', 'Ich sage nichts. Aber komm mir nachts nicht mehr nah.'], TOT = n => [`${n} war heute nicht bei der Arbeit. Der Teller steht noch da.`, `Hast du ${n} gesehen? Die Tür ist offen, das Bett ist kalt.`];

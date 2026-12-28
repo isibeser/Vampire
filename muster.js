@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
+if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
 // Was das Dorf glaubt: Aus deinen Taten wird eine Erklärung, aus der Erklärung ein Lied, und beides verändert, wie sich Rabenfurt verhält.
 // Stand in S.mu: taten (schreibt beute.js), theorie, name, seit, lenk (vom Spieler gelegte Fährte), stumm, lied, vogt (ermittlerin.js).
 window.baueMuster = function (A, G, H) {

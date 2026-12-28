@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
+if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
 // Die Geschichte: Hauptaufgaben in Reihenfolge (SCHRITT), Szenen, Nebenaufgaben und Ausnahmen von den Regeln.
 window.baueGeschichte = function (A) {
   const { THREE, W, K, P, cv, szene, sag, denkt, erz, spaeter, kasimir, wahl, fundBlatt, mk, blut } = A, T = TEXTE, D = 'Du', S = () => A.S, O = () => A.ort, nacht = A.nacht;
@@ -98,7 +98,7 @@ window.baueGeschichte = function (A) {
     const s = S(); A.schwarz(1.6); O().starte('gruft', 'treppe', [4, 5, Math.PI]); G.fest = true; K.stille(0); m.mira = fig('frauleer', 4, 2, { ry: 0 }); m.mira.fig.spiel('hypnose'); m.fremd = null;
     spaeter(.7, () => szene([du('Mira. Wir gehen nach Hause.'), ged('Sie sieht durch mich hindurch. An ihrem Hals sind zwei kleine Punkte. Sie sehen alt aus.', () => { G.hinweis('narbe', 1); })], () => {
       m.fremd = fig('fremder', 5, 6, { ry: Math.PI }); const f = m.fremd; f.blick = P; K.hauch(P); cv.yaw = Math.PI;
-      szene([F('Sie sind uns gefolgt. Barfuß, im Regen. Das tun sie sonst nie.', () => f.fig.spiel('geste1'))], () => wahl('Der Fremde', 'Er steht zwischen dir und dem Ausgang. Du hast keine Schritte gehört.', [['„Lassen Sie sie gehen. Nehmen Sie mich.“'], ['„Ich bringe Sie um.“'], ['„Mira, lauf!“']], k => { s.f.wahl = 'abc'[k]; if (k !== 1) mk(5); szene([[F('Wie rührend. Hundert Jahre, und zum ersten Mal bin ich neugierig.')], [F('Womit? Mit einem Schraubenzieher? Behalten Sie den Zorn. Sie werden viel Zeit dafür haben.')], [F('Sie hört Sie nicht. Noch nicht.')]][k], griff); }));
+      szene([F('Sie sind uns gefolgt. Barfuß, im Regen. Das tun sie sonst nie.', () => f.fig.spiel('geste1')), ...(s.f.antwort ? [F({ a: 'Sie haben mich gefragt, wer ich bin. Jetzt sehen Sie es.', b: 'Sie wollten mir nicht öffnen. Und nun kommen Sie zu mir.', c: 'So still waren Sie vorhin. Ich habe Sie trotzdem gehört.' }[s.f.antwort])] : [])], () => wahl('Der Fremde', 'Er steht zwischen dir und dem Ausgang. Du hast keine Schritte gehört.', [['„Lassen Sie sie gehen. Nehmen Sie mich.“'], ['„Ich bringe Sie um.“'], ['„Mira, lauf!“']], k => { s.f.wahl = 'abc'[k]; if (k !== 1) mk(5); szene([[F('Wie rührend. Hundert Jahre, und zum ersten Mal bin ich neugierig.')], [F('Womit? Mit einem Schraubenzieher? Behalten Sie den Zorn. Sie werden viel Zeit dafür haben.')], [F('Sie hört Sie nicht. Noch nicht.')]][k], griff); }));
     }));
   }
   // Ort eines Körperteils in der Welt: 4 Kopf, 7 rechte Hand
@@ -298,7 +298,7 @@ window.baueGeschichte = function (A) {
     if (art === 'aurel') { A.dunkel(2); spaeter(.8, finale); } };
   G.schritt = dt => { t += dt; N1.schritt(dt, t); VW.schritt(dt, t); EW.schritt(dt, t); VS.schritt(dt, t); FL.schritt(dt, t); RB.schritt(dt, t); if (m.ringe?.length) ringSchritt(dt); if (m.gang) { const q = m.gang; q.t += dt; const k = Math.min(1, q.t / q.sek); P.x = q.x0 + (q.x - q.x0) * k; P.z = q.z0 + (q.z - q.z0) * k; P.v = q.v; O().schieb?.(P, .38); if (k >= 1) { m.gang = null; P.v = 0; q.f?.(); } } if (S()?.q === 6) ottSchritt(dt); if (S()) G.rabSchritt(dt);
     if (m.trug && !G.fest) { if ((m.sumT -= dt) < 0) { m.sumT = 7; K.hum(m.trug); } if (naeher(m.trug, 2.3)) trugWeg(); }
-    G.erinSchritt(dt, t); G.stimmung(dt, t); const s = S(); if (!s) return; if (m.puls > 0 && (m.pt -= dt) <= 0) { m.pt = m.puls; K.heart(1); A.weh(.32); } if (m.lehre) lehreSchritt(dt); if (m.deckel && m.dz) { m.deckel.position.x += (O().X(4) + m.dz - m.deckel.position.x) * Math.min(1, dt * 6); if (m.flug) { m.flug += dt; const q = Math.min(1, m.flug / .7); m.deckel.position.set(O().X(4) + .34 + q * 1.35, .92 + Math.sin(q * 2.6) * .8 - q * .84, O().Zz(3) + q * .4); m.deckel.rotation.set(0, q * .6, -q * Math.PI * 2 * (q < 1 ? 1 : 0)); if (q >= 1) { m.flug = m.dz = 0; K.thud(P); A.ruettel(.3); } } }
+    G.erinSchritt(dt, t); G.stimmung(dt, t); G.angst.schritt(dt); const s = S(); if (!s) return; if (m.puls > 0 && (m.pt -= dt) <= 0) { m.pt = m.puls; K.heart(1); A.weh(.32); } if (m.lehre) lehreSchritt(dt); if (m.deckel && m.dz) { m.deckel.position.x += (O().X(4) + m.dz - m.deckel.position.x) * Math.min(1, dt * 6); if (m.flug) { m.flug += dt; const q = Math.min(1, m.flug / .7); m.deckel.position.set(O().X(4) + .34 + q * 1.35, .92 + Math.sin(q * 2.6) * .8 - q * .84, O().Zz(3) + q * .4); m.deckel.rotation.set(0, q * .6, -q * Math.PI * 2 * (q < 1 ? 1 : 0)); if (q >= 1) { m.flug = m.dz = 0; K.thud(P); A.ruettel(.3); } } }
     if (s.q === 3 && O().rid === 'friedhof' && m.fremd && !m.fs && naeher(m.fremd, 17)) { m.fs = 1; A.blitz(1.8); K.donner(1); const f = m.fremd; denkt('Da steht jemand vor der Gruft. Er hebt den Hut.', 3.5); spaeter(1.6, () => { A.finster(1); spaeter(.35, () => { weg(f); A.finster(.1); K.whisper(); }); }); } if (s.q === 0 && m.mira && !s.f.los) m.mira.blick = naeher(m.mira, 4) ? P : null; if (s.q === 16 && m.mira && !m.mt && naeher(m.mira, 5.5) && !A.sz) { m.mt = 1; miraTreffen(); } if (s.q === 2 && O().rid === 'heim' && m.mira) m.mira.blick = P; };
   G.lade = () => { const s = S(); m.t = 0; if (s.q >= 7) s.f.lesen = s.f.trinken = 1; if (s.q >= 12) s.f.ring = s.f.wandel = 1; if (s.q > 16) s.f.wahr = 1; if (s.q >= 9 && !s.hw) s.hw = { teller: 1, tuer: 1, narbe: 1, danke: 1 }; if (s.q === 3 && !s.f.leer) { s.f.nachts ? nachtwache() : abend(); return; } if (s.q === 3 && s.f.leer) A.finster(.2); if (s.q === 5 && !s.f.kasimir) erwachen(true); else if (s.q === 5 && O().id === 'gruft') { if (O().rid !== 'grab') s.f.altgruft = 1; } if (s.q > 8) s.f.bruecke = 1; if (s.q === 6) hungrig(); if (s.q === 18 && s.vl.altar?.tot) finale(); if (s.q === 5 && s.vl.gruft?.tot) hunger(); if (s.q === 11 && s.vl.mine?.tot && !s.f.ring) G.bossTot('spinne'); if (s.q === 15 && s.vl.brunnen?.tot) auf(16); };
   const LW = window.baueLetzte(A, G, { szene, ged, du, KAS, kamera, spaeter, folge });
@@ -323,9 +323,11 @@ window.baueGeschichte = function (A) {
   window.baueJagd(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueMahl(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueFinale(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
+  G.angst = window.baueAngst(A, G, { szene, ged, kamera, spaeter, folge, fig, weg, teil });
   G.leben = window.baueLeute(A, G, { szene, ged, du, KAS });
   G.muster = window.baueMuster(A, G, { szene, ged, du, KAS, kamera, spaeter, wahl, mk, teil });
   G.pirsch = window.baueBeute(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, frei_, teil });
+  G.grauen = window.baueGrauen(A, G, { kamera, spaeter, folge, teil, frei_ });
   G.fahndung = window.baueFahndung(A, G, { szene, ged, du, KAS, kamera, spaeter, wahl, teil });
   G.vogt = window.baueErmittlerin(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, teil });
   G.werben = window.baueWerben(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, teil, frei_, geladen, fundBlatt });

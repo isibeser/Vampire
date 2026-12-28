@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=30'&&location.search!=='?neu=30')location.replace(location.pathname+'?neu=30');
+if(window.FIGURFASSUNG!=='?v=31'&&location.search!=='?neu=31')location.replace(location.pathname+'?neu=31');
 // Das Blut erinnert sich: Blut trägt, was ein Mensch zuletzt gefühlt hat. Fünf Stimmen im Herzschlag, Gläser, Elixiere,
 // die getränkte Klinge und was eine Stimme aus einem neuen Vampir macht. Alles steht in S.bs, jeder Wert hat eine Vorgabe.
 window.baueStimmen = function (A, G, H) {
