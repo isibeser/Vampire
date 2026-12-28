@@ -5,7 +5,7 @@
 window.baueAngst = function (A, G, H) {
   const { THREE, W, K, P, cv, rnd, pick, clamp, denkt } = A, { ged, szene, kamera, spaeter, folge, fig, weg, teil } = H, { Bau, FM, ringe } = W.bauzeug, S = () => A.S, O = () => A.ort;
   const AN = () => S().an ||= { z: {}, g: {}, ruhe: 240, klein: 60 }, weit = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), hoch = () => innerHeight > innerWidth;
-  const GROSS_PAUSE = 540, KLEIN = [90, 190], ERST = 90; // Sekunden: zwischen großen Schrecken, zwischen Vorzeichen, Schonzeit nach dem Laden
+  const GROSS_PAUSE = 420, KLEIN = [90, 190], ERST = 90; // Sekunden: zwischen großen Schrecken, zwischen Vorzeichen, Schonzeit nach dem Laden
   let druck = 0, seit = 0, still = 0, nach = 0, laeuft = null, gross = null, raum = null, pfad = [], herzT = 0, ernstT = 0, dinge = [];
 
   // ---------- Darf gerade etwas geschehen? ----------
@@ -145,7 +145,7 @@ window.baueAngst = function (A, G, H) {
     if (gross) { const r = gross.f(dt); if (r === 'da') { vorbei(gross.k); gross = null; } else if (r === 'ab') { gross = null; a.ruhe = Math.max(a.ruhe, 150); druck = 35; } return; }
     if (laeuft) { if (laeuft(dt) || (n.zt += dt) > 70) laeuft = null; return; }
     if (beschaeftigt() || kampf() || nach > 0 || seit < ERST) return;
-    if (druck > 62 && a.ruhe <= 0) { a.ruhe = 100; if (Math.random() < .33) { druck = 40; return; } const l = Object.keys(GROSS).filter(k => !a.g[k] && GROSS[k].geht()); if (l.length && starte(pick(l))) return; a.ruhe = 45; }
+    if (druck > 62 && a.ruhe <= 0) { a.ruhe = 80; if (Math.random() < .2) { druck = 40; return; } const l = Object.keys(GROSS).filter(k => !a.g[k] && GROSS[k].geht()); if (l.length && starte(pick(l))) return; a.ruhe = 45; }
     if (druck > 18 && (a.klein -= dt) <= 0) { if (!nachtOrt()) { a.klein = 30; return; } const l = Object.keys(ZEICHEN).filter(k => k !== a.zl && (a.z[k] || 0) < 6).sort((p, q) => (a.z[p] || 0) - (a.z[q] || 0) || Math.random() - .5); a.klein = 25; for (const k of l.slice(0, 7)) if (zeichen(k)) break; }
   }
   function zeichen(k) { const r = ZEICHEN[k](); if (!r) return false; const a = AN(); a.z[k] = (a.z[k] || 0) + 1; a.zl = k; a.klein = rnd(...KLEIN); druck = Math.min(100, druck + 8); n.zt = 0; laeuft = typeof r === 'function' ? r : null; return true; }

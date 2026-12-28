@@ -339,6 +339,7 @@ window.baueGeschichte = function (A) {
   G.pfade = window.bauePfade(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, fundBlatt, teil });
   G.fremde = window.baueFremde(A, G, { szene, ged, du, KAS, kamera, spaeter, folge, wahl, mk, frei_, teil });
   G.scheibe = window.baueFenster(A, G, { szene, ged, KAS, kamera, spaeter, folge });
+  G.einlass = window.baueEinlass(A, G, { szene, ged, du, kamera, spaeter, folge, wahl, mk, teil });
   Object.defineProperty(G, 'm', { get: () => m }); Object.assign(G, { auf, erwachen, hunger, ueberfall, finale, abkuerzung });
   // Zugang für Tests: einzelne Szenen direkt starten
   G.szenen = { abend, nachtwache, inGruft, griff, begraben, erwachen, hunger, ottSzene, ottBiss, aufstieg, schwelle, stube, brief, thronsaal, finale };
