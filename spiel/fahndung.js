@@ -36,7 +36,7 @@ window.baueFahndung = function (A, G, H) {
   const verkleidet = () => !!S() && FA().mantel === S().tag;
   // Wie gut sieht mich jemand? 0 heißt gar nicht
   function sicht(e, reich) {
-    if (P.nebel > 0 || P.hoch > 1.2 || G.ich) return 0; const d = weit(e, P), h = e.h, jagt = h && ['jagt', 'sucht'].includes(h.z), r = reich || (jagt ? 15 : 11.5); if (d > r || verkleidet() && !jagt && (d > 2.6 || P.v < 4.6 && d > 1.5)) return 0; if (d > 1.6 && Math.abs(wd(Math.atan2(P.x - e.x, P.z - e.z), e.ry)) > (jagt ? 1.5 : .95)) return 0; return O().freiSicht(e, P, true) && !G.chemie?.verdeckt(e, P) ? Math.max(.12, 1 - d / r) : 0;
+    if (P.nebel > 0 || P.hoch > 1.2 || G.ich) return 0; const d = weit(e, P), h = e.h, jagt = h && ['jagt', 'sucht'].includes(h.z), r = (reich || (jagt ? 15 : 11.5)) * (n.dunkel > 0 ? .32 : 1); if (d > r || verkleidet() && !jagt && (d > 2.6 || P.v < 4.6 && d > 1.5)) return 0; if (d > 1.6 && Math.abs(wd(Math.atan2(P.x - e.x, P.z - e.z), e.ry)) > (jagt ? 1.5 : .95)) return 0; return O().freiSicht(e, P, true) && !G.chemie?.verdeckt(e, P) ? Math.max(.12, 1 - d / r) : 0;
   }
   // Alle in der Nähe hören den Ruf und laufen hin
   function ruf(wo) { for (const e of n.l) if (['runde', 'stutzt', 'sucht'].includes(e.h.z) && weit(e, wo) < 24) suche(e, wo.x, wo.z, 9); }
@@ -46,7 +46,7 @@ window.baueFahndung = function (A, G, H) {
   const RUFT = ['„Da! Da ist er!“', '„Stehen bleiben!“', '„Hierher! Alle hierher!“', '„Licht! Mehr Licht!“'], MURRT = ['„War da was?“', '„Hallo?“', '„Zeig deine Hände.“'], VERLOR = ['„Weg. Einfach weg.“', '„Er war genau hier.“', '„Schau hinter die Fässer.“'];
   function jagt(e) { const h = e.h, neu = h.z !== 'jagt'; h.z = 'jagt'; h.weg = 0; h.pt = 0; e.blick = null; if (!neu) return; if (!n.jagd) { K.warn(e); K.horn?.(); FX()?.stern(e, 1); } n.jagd = 6; h.cd = Math.max(h.cd, .5); K.murmel(e.n, 4, e); erz(`${e.n}: ${pick(RUFT)}`, 1.8); FA().bild = clamp(FA().bild + .05, 0, 1); for (const q of n.l) if (q !== e && weit(q, e) < 18 && ['runde', 'stutzt'].includes(q.h.z)) suche(q, P.x, P.z, 9); zeige(); }
   function schrittE(e, dt) {
-    const h = e.h, f = FA(); h.cd -= dt; h.lampe.x = e.x + Math.sin(e.ry) * .5; h.lampe.z = e.z + Math.cos(e.ry) * .5; if (h.z === 'schlaeft') { if ((h.t -= dt) < 0) { e.fig.los(); h.lampe.int = 9; runde(e); } return; } h.lampe.int = 9 + Math.sin(A.zeit * 11 + h.k) * .8;
+    const h = e.h, f = FA(); h.cd -= dt; h.lampe.x = e.x + Math.sin(e.ry) * .5; h.lampe.z = e.z + Math.cos(e.ry) * .5; if (h.z === 'schlaeft') { if ((h.t -= dt) < 0) { e.fig.los(); h.lampe.int = 9; runde(e); } return; } h.lampe.int = n.dunkel > 0 ? .3 : 9 + Math.sin(A.zeit * 11 + h.k) * .8;
     if (h.z === 'fort') { if (!e.ziel) { if (h.pf.length) e.ziel = h.pf.shift().slice(); else weg_(e); } return; }
     // Wer hängen bleibt, sucht sich einen neuen Weg
     if ((h.pr = (h.pr ?? 1.6) - dt) < 0) { h.pr = 1.6; if (e.ziel && h.ox != null && Math.hypot(e.x - h.ox, e.z - h.oz) < .35) { e.ziel = null; h.pf = []; } h.ox = e.x; h.oz = e.z; }

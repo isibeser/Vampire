@@ -1,6 +1,6 @@
 // node szenen.js <name> <datei.js> [breite hoehe]   spielt eine Szene (hilf.js wird davorgesetzt) und legt einen Bilderbogen nach ausgabe/. Hilfen: S(sek), B(titel) Bild, W(n) Text weiter, T() Tat, K(i) Auswahl, auto(bedingung,{foto}) spielt weiter und fotografiert
 const t1=require('./umgebung.js'),fs=require('fs');(async()=>{const w=+(process.argv[4]||640),h=+(process.argv[5]||360),p=await t1.open({width:w,height:h},+process.env.DPR||1);const sh=[],d=t1.aus('bl_'+process.argv[2]);fs.rmSync(d,{recursive:true,force:true});fs.mkdirSync(d);
-await p.exposeFunction('foto',async t=>{const b=await p.screenshot({type:'jpeg',quality:82});fs.writeFileSync(d+'/'+String(sh.length).padStart(3,'0')+'.jpg',b);sh.push(t)});
+await p.exposeFunction('foto',async t=>{const b=await p.screenshot({type:'jpeg',quality:82,timeout:120000});fs.writeFileSync(d+'/'+String(sh.length).padStart(3,'0')+'.jpg',b);sh.push(t)});
 const js=fs.readFileSync(t1.hier('hilf.js'),'utf8')+'\n'+(process.argv[3].endsWith('.js')?fs.readFileSync(process.argv[3],'utf8'):process.argv[3]);
 const r=await p.evaluate(async js=>{const n=nachtsiegel,L=[],$=q=>document.querySelector(q);window.L_=L;const S=(s,re)=>{for(let k=0;k<s*20;k++)n.schritt(.05);if(!re)return};
 const B=async(t='')=>{n.bild(.05);n.bild(.05);await foto(t)};

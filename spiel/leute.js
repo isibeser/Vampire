@@ -29,9 +29,9 @@ window.baueLeute = function (A, G, H) {
     { von: 'В', nach: 'Ж', warum: 'Nach dem Beten kommt der Durst.', wunsch: 'Einmal beim Kartenspiel gewinnen.', furcht: 'stille', angst: 'Wenn es still ist, hört man die Würfel.', mut: .9, art: 'fromm', geheim: 'Unter der zweiten Kirchenbank klebt ein As.' },
     { von: 'Ж', nach: 'Д', warum: 'Ein Brief muss noch zum Amt.', wunsch: 'Wissen, was in den Briefen steht.', furcht: 'schritte', angst: 'Der letzte Bote kam nicht wieder.', mut: .95, art: 'neugierig', geheim: 'Drei Briefe hat der Bote geöffnet. In jedem stand nur ein Name.' }
   ];
-  const zug = k => k.startsWith('neu') ? S().neu.find(l => 'neu' + l.id === k) : null, wesen = k => { if (WER[k]) return WER[k]; const l = zug(k); return l ? NEU[l.id % NEU.length] : null; };
-  const daten = k => k.startsWith('neu') ? zug(k) : S().leute[k], name = k => zug(k)?.name || T.leute[k]?.n || k, lebt = k => !!daten(k)?.lebt, frau = k => zug(k) ? zug(k).sex === 'w' : ['hanne', 'barbara', 'adelheid', 'walburga'].includes(k);
-  const freunde = k => (wesen(k)?.freunde || S().neu.filter(l => l.lebt && 'neu' + l.id !== k).slice(0, 2).map(l => 'neu' + l.id)).filter(lebt);
+  const fern = k => k.startsWith('fd_'), zug = k => fern(k) ? G.fremde?.daten(k) || null : k.startsWith('neu') ? S().neu.find(l => 'neu' + l.id === k) : null, wesen = k => { if (WER[k]) return WER[k]; if (fern(k)) return G.fremde?.wesen(k) || null; const l = zug(k); return l ? NEU[l.id % NEU.length] : null; };
+  const daten = k => k.startsWith('neu') || fern(k) ? zug(k) : S().leute[k], name = k => zug(k)?.name || T.leute[k]?.n || k, lebt = k => !!daten(k)?.lebt, frau = k => zug(k) ? zug(k).sex === 'w' : ['hanne', 'barbara', 'adelheid', 'walburga'].includes(k);
+  const freunde = k => fern(k) ? G.fremde.freunde(k).filter(lebt) : (wesen(k)?.freunde || S().neu.filter(l => l.lebt && 'neu' + l.id !== k).slice(0, 2).map(l => 'neu' + l.id)).filter(lebt);
 
   // ---------- Wer geht heute Nacht vor die Tür? ----------
   const offen = () => { const s = S(); return !!s && !s.mensch && s.q >= 10 && s.f.trinken; };
@@ -49,7 +49,7 @@ window.baueLeute = function (A, G, H) {
   // ---------- Wege durch das Dorf ----------
   // Der billigste Weg über die Karte. Wege und Pflaster kosten wenig, Wiese mehr. So gehen Leute auf der Straße und nicht durch Beete
   function pfad(x0, z0, x1, z1) {
-    const o = O(), m = window.KARTEN.welt.raeume.dorf.m, B = m[0].length, i0 = o.I(x0), j0 = o.J(z0), i1 = o.I(x1), j1 = o.J(z1), k = (i, j) => j * B + i, kosten = (i, j) => { if (!o.begehbar(i, j)) return 0; const c = m[j]?.[i]; return c === ',' || c === ':' ? 1 : c === '.' ? 2.4 : c === '"' ? 6 : 0; };
+    const o = O(), m = window.KARTEN.welt.raeume[o.rid].m, B = m[0].length, i0 = o.I(x0), j0 = o.J(z0), i1 = o.I(x1), j1 = o.J(z1), k = (i, j) => j * B + i, kosten = (i, j) => { if (!o.begehbar(i, j)) return 0; const c = m[j]?.[i]; return c === ',' || c === ':' ? 1 : c === '.' ? 2.4 : c === '"' ? 6 : 0; };
     const weit = new Map([[k(i0, j0), 0]]), von = new Map(), liste = [[0, i0, j0]]; while (liste.length) { let b = 0; for (let q = 1; q < liste.length; q++) if (liste[q][0] < liste[b][0]) b = q; const [d, i, j] = liste.splice(b, 1)[0]; if (i === i1 && j === j1) break; if (d > weit.get(k(i, j))) continue; for (const [a, c] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { const u = i + a, v = j + c, w = u === i1 && v === j1 ? 1 : kosten(u, v); if (!w || a && c && (!kosten(i + a, j) || !kosten(i, j + c))) continue; const n = d + w * (a && c ? 1.42 : 1); if (n < (weit.get(k(u, v)) ?? 1e9)) { weit.set(k(u, v), n); von.set(k(u, v), [i, j]); liste.push([n, u, v]); } } }
     const l = []; let p = [i1, j1]; if (!von.has(k(i1, j1))) return [[x1, z1]]; while (p && !(p[0] === i0 && p[1] === j0)) { l.unshift(p); p = von.get(k(...p)); }
     // Nur die Ecken behalten, sonst zuckt der Gang an jedem Feld
@@ -79,7 +79,7 @@ window.baueLeute = function (A, G, H) {
     if (laut) A.verdacht(9 * laut); return laut;
   }
   { const a = G.phaseNeu; G.phaseNeu = () => { a?.(); if (!offen()) return; if (S().phase === 'tag') morgen(); }; }
-  { const a = G.dorfTag; G.dorfTag = b => { a?.(b); if (!offen()) return; const l = LT(), k = Object.keys(l.p).find(k => l.p[k].gefunden === S().tag - 1 || l.p[k].gefunden === S().tag); if (k) { b.push(`${name(k)} wurde am Morgen gefunden. Niemand hat heute gefrühstückt`); l.p[k].gefunden = 0; } const w = Object.keys(l.p).find(k => l.p[k].weiss.some(q => q.was === 'gesicht') && lebt(k)); if (w) b.push(`${name(w)} erzählt am Brunnen von einem Gesicht`); }; }
+  { const a = G.dorfTag; G.dorfTag = b => { a?.(b); if (!offen()) return; const l = LT(), k = Object.keys(l.p).find(k => l.p[k].gefunden === S().tag - 1 || l.p[k].gefunden === S().tag); if (k) { b.push(`${name(k)} wurde ${fern(k) ? `in ${G.fremde.ortName(k)} ` : ''}am Morgen gefunden. Niemand hat heute gefrühstückt`); l.p[k].gefunden = 0; } const w = Object.keys(l.p).find(k => l.p[k].weiss.some(q => q.was === 'gesicht') && lebt(k)); if (w) b.push(`${name(w)} erzählt am Brunnen von einem Gesicht`); }; }
 
   return { WER, LT, merk, wesen, daten, name, lebt, frau, freunde, offen, heute, unterwegs, pfad, platz };
 };
