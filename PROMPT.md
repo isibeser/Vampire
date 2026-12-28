@@ -570,9 +570,9 @@ Erst 21 bis 25 fertig machen. Danach jede Fassung einzeln online stellen.
 | --- | --- | --- |
 | **26 Du bist das Monster** (gebaut, dazu die Jagd am Fenster) | `leute.js` für Rabenfurt, `beute.js`, sechs Regieanweisungen, fünf Ausgänge, der letzte Blick | Eine Jagd macht zehnmal hintereinander Spaß, und jede verläuft anders |
 | **27 Was das Dorf glaubt** (online, ohne Nachahmer) | `muster.js`, `fahndung.js`, Moritat, vier Theorien, Henrike Vogt | Zwei Spieler hören nach zehn Nächten zwei völlig verschiedene Lieder |
-| **28 Nähe** (fertig) | `werben.js`, `puls.js`, `werbetexte.js`, sechs Muster, Einladungen, Tanz, Gefährten | Man ist mindestens einmal selbst hereingefallen |
-| **29 Hinter Gittern** (fertig) | `kerker.js`, `kerkertexte.js`, `glocke.js`, Verhör als Rätsel, eigene Vampire in Gefangenschaft, Glockenturm | Man bereut ein Geheimnis, das man jemandem anvertraut hat |
-| **30 Die offene Nacht** (fertig) | `chemie.js`, `pfade.js`, `uhr.js`, `fremde.js`, `musse.js`, `theater.js`: vier Wege, Turmuhr, alle vier Dörfer, freie Beschäftigungen | Man vergisst eine Stunde lang die Hauptgeschichte |
+| **28 Nähe** (online) | `werben.js`, `puls.js`, `werbetexte.js`, sechs Muster, Einladungen, Tanz, Gefährten | Man ist mindestens einmal selbst hereingefallen |
+| **29 Hinter Gittern** (online) | `kerker.js`, `kerkertexte.js`, `glocke.js`, Verhör als Rätsel, eigene Vampire in Gefangenschaft, Glockenturm | Man bereut ein Geheimnis, das man jemandem anvertraut hat |
+| **30 Die offene Nacht** (online) | `chemie.js`, `pfade.js`, `uhr.js`, `fremde.js`, `musse.js`, `theater.js`: vier Wege, Turmuhr, alle vier Dörfer, freie Beschäftigungen | Man vergisst eine Stunde lang die Hauptgeschichte |
 
 **Prüffragen für jede neue Mechanik**
 

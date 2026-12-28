@@ -96,8 +96,8 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 
 ## Stand der Arbeit
 
-- **Online ist Fassung 27** (28.12.2026, 10:01 Uhr). Reihenfolge und Einzelheiten stehen in `PROMPT.md`.
-- **Fassung 27 „Was das Dorf glaubt“** ist online. Vor jedem Hochladen auf `main` wird Isi gefragt, ein Ja gilt nur für diese eine Fassung. Vor der nächsten Fassung `FASSUNG` erhöhen.
+- **Online ist Fassung 30** (28.12.2026, 16:46 Uhr, `main` Commit `15e561e`). Sie enthält auch 28 und 29. Reihenfolge und Einzelheiten stehen in `PROMPT.md`.
+- Vor jedem Hochladen auf `main` wird Isi gefragt, ein Ja gilt nur für die genannten Fassungen. Vor der nächsten Fassung `FASSUNG` erhöhen.
 - **In 26 steckt auch die Reparatur des Spielanfangs** (Isi, 28.12.2026: kam nicht aus dem Haus, zu dunkel, Start blieb scheinbar stehen):
   - `handlungen()` in `spiel.js`: Eine Stelle aus `G.stelle` verschwindet nie mehr hinter Schrank, Uhr oder Person. Sie bekommt den zweiten Knopf, mit `erst: 1` den einzigen.
   - Erste Nacht: Ziel und Pfeil zeigen zum Fenster, Mira ruft von der Tür zurück (`ruf` in `erstenacht.js`), Stube und offene Haustür sind heller.
@@ -236,7 +236,7 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 28.12.2026, 17 Uhr. `FASSUNG` steht auf 30, online ist 27. Fassung 28 (Commit `b716c67`), Fassung 29 (Commit `91be109`) und Fassung 30 (neuester Stand auf `quelle`) sind fertig und warten auf Isis Ja zum Hochladen. Jede enthält die vorigen.
+Letzter Stand: 28.12.2026, 16:50 Uhr. `FASSUNG` steht auf 30, und genau die ist online. Es liegt nichts Ungesichertes herum.
 
 1. Rückmeldungen von Isi gehen immer vor.
 2. Mit Fassung 30 ist „Die große Vision“ in `PROMPT.md` einmal ganz gebaut. Bewusst offen geblieben sind: der Nachahmer, die Hexe, der falsche Schuldige, die Menschenhändler, Dächer und Fluss als Fluchtweg (alle aus dem Plan für 27) und zwei Bauwege für den Kerker (Plan 24).
