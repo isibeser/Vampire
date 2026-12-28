@@ -1,0 +1,1 @@
+go(); await warte(300); weg(); const S0 = STAND; n.S = S0; n.beginne(); await warte(300); weg(); S0.phase='nacht'; S0.wetter='klar'; await warte(300); weg(); n.ort.starte('welt','halle',[6,5,Math.PI]); await warte(700); S(1); weg(); G.rueckblick.wein(()=>{LL('fertig');window.FERTIG=1});

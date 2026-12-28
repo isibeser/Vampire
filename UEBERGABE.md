@@ -282,10 +282,10 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 28.12.2026, 22:10 Uhr. Online ist Fassung 33. In Arbeit ist **Fassung 34: „Die Szene, die bleibt“**, Bauauftrag `PROMPT-SZENEN.md` (Isi, 28.12.2026: Schlüsselszenen kürzer, klarer, beeindruckender; Qualität vor Länge). Er geht `PROMPT-ANGST.md` vor.
+Letzter Stand: 28.12.2026, 22:35 Uhr. Online ist Fassung 33. **Fassung 34 „Die Szene, die bleibt“** ist gebaut, Bauauftrag `PROMPT-SZENEN.md` (Isi, 28.12.2026: Schlüsselszenen kürzer, klarer, beeindruckender; Qualität vor Länge). Er geht `PROMPT-ANGST.md` vor.
 
 1. Rückmeldungen von Isi gehen immer vor.
-2. **Fertig:** Gang neu (`gangMass`, `fuss`, `grund` in `koerper.js`): Füße rutschen nicht mehr, der Trittton kommt beim Aufsetzen (`fig.tritt`).
-3. **Fertig:** Vorspann (Kamera geht um die Hausecke), Schlüsselszene 1 „Die Schwelle“ (`klopfen.js`, 125 s, 27 Sätze) und Szene 5 „Das eigene Haus“ (`geschichte.js` `schwelle`, `omaRede`). Beide benutzen dieselbe Nebelwand: `G.ersteNacht.tuer.wand(tür)`. Filmen: `tests/werkbank/nacht_klopfen.js` und `tests/werkbank/haus.js` (AB und BIS wählen Sekunden, so laufen drei Teile gleichzeitig).
-   **Als Nächstes:** die übrigen Szenen aus Kapitel 7: Gruft (3), Sarg (4), Enthüllung (7), Wiedersehen (8), Thronsaal (9). Danach alle Tests aus `tests/LIESMICH.md`, `FASSUNG` auf 34, bauen, Isi vor dem Hochladen fragen.
+2. **Fertig in Fassung 34:** neuer Gang (`gangMass`, `fuss`, `grund` in `koerper.js`), Vorspann um die Hausecke, „Die Schwelle“ (`klopfen.js`, 125 s, 27 Sätze), das eigene Haus (`geschichte.js` `schwelle`, `omaRede`), die Gruft (`inGruft`), die Enthüllung (122 s) mit der Rückblende `wein`, die letzte Tür (`wahrheit.js` `G.letzteTuer`). Überall dieselbe Nebelwand: `G.ersteNacht.tuer.wand(tür)`, im Finale `letzteTuer(x, z)`.
+3. **Noch zu tun:** Tests aus `tests/LIESMICH.md` zu Ende laufen lassen, dann Isi mit einer Karte fragen, dann erst auf `main`. Szene filmen: `python3 tests/werkbank/film.py tuer|haus|gruft|letztetuer|enthuellung [--quer]`.
+   Wer Zeit hat: Wiedersehen (`G.miraTreffen`, höchstens drei Fragen auf einmal) und Sarg (4) nach Kapitel 7 noch einmal ansehen.
 4. Danach `PROMPT-ANGST.md`, Schritt C Rest und E bis I.

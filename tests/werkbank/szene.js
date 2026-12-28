@@ -1,4 +1,4 @@
-// Jede Szene aus G.szenen: spielt sie durch und legt zu jeder Zeile, jeder Taste und alle DICHT Sekunden ein Bild ab. ANFANG stellt den Stand her (szene.sh)
+// Jede Szene aus G.szenen: spielt sie durch und legt zu jeder Zeile, jeder Taste und alle DICHT Sekunden ein Bild ab. ANFANG stellt den Stand her (film.py)
 ANFANG;
 const AB = 0, BIS = 999, DICHT = 1.2, STOPP = () => false; let x = 0, seit = 0, lk = null, zeile = '', tat = 0, saetze = 0; const F = async t => { seit = 0; if (x >= AB) await B(x.toFixed(1) + ' ' + t); }, TXT = () => document.getElementById('wer').textContent + ': ' + document.getElementById('satz').textContent;
 for (let i = 0; i < 9000 && x < BIS; i++) {
