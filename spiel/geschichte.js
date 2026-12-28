@@ -307,7 +307,7 @@ window.baueGeschichte = function (A) {
   window.baueHandel(A, G, { szene, ged, KAS, kasimir, spaeter, pos, mk });
   window.baueErinnerungen(A, G, { szene, ged, KAS, kamera, folge, kasimir, fundBlatt, spaeter, wahl, fig, weg, mk });
   window.baueSchreine(A, G, { szene, ged, KAS, kamera, folge, hinaus, kasimir, fundBlatt, spaeter, wahl });
-  window.baueDornhag(A, G, { geladen, szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, folge, wahl, fig, weg, mk, auf, gehen, pos });
+  window.baueDornhag(A, G, { geladen, szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, folge, wahl, fig, weg, mk, auf, gehen, pos, teil });
   window.baueBrut(A, G, { geladen, szene, ged, du, KAS, kamera, kasimir, fundBlatt, spaeter, folge, wahl, fig, weg, mk, auf, gehen, pos });
   window.baueWege(A, G, { szene, KAS, kamera, kasimir, spaeter, folge, wahl, mk });
   window.baueStimmen(A, G, { szene, ged, KAS, kasimir, spaeter, folge, wahl, mk, pos, kamera });
