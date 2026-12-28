@@ -11,7 +11,7 @@ Ergebnisse landen in `ausgabe/`.
 | `node tuercheck.js` | Baut alle 76 Räume und meldet Türen, vor denen etwas steht | Sekunden |
 | `node einstellungstest.js [android iphone computer]` | Einstellungen und Vollbild auf drei nachgestellten Geräten, mit Bildern | 1 Minute |
 | `node speichertest.js` | Speichern, Laden, drei Plätze, Code für ein anderes Gerät | unter 1 Minute |
-| `node alte-staende.js` | Lädt 17 Stände aus Version 5 | unter 1 Minute |
+| `node alte-staende.js [2 3 5 …]` | Lädt 17 Stände aus Version 5. Wartet je Stand auf alle Figuren, darum am besten auf drei gleichzeitige Läufe verteilen | bis 10 Minuten |
 | `node leistung.js` | Zählt Zeichenaufrufe und Dreiecke je Ort | unter 1 Minute |
 | `node spieltest.js <von> <bis>` | Testspieler spielt die Geschichte ab Aufgabe `<von>`, bis die Nummer größer als `<bis>` ist. `0` beginnt neu | je Abschnitt 2 bis 15 Sekunden |
 | `BILDER=/tmp/x node spieltest.js <von> <bis> [hoch]` | Dasselbe, legt aber von jeder Textzeile ein Bild ab. Lädt vorher alle Räume, das dauert eine gute Minute. Danach `python3 werkbank/szenenbogen.py /tmp/x /tmp/bogen [spalten zeilen]` für Bögen mit Text | je Abschnitt 2 bis 10 Minuten |
@@ -29,6 +29,8 @@ Ergebnisse landen in `ausgabe/`.
 
 **Gut zu wissen**
 
+- `tuerbilder.js` meldet hochkant `DUNKEL heimweg λ`. Das ist kein Fehler: Durch diese Tür kommt im Spiel niemand herein, sie führt nur hinaus.
+- `spieltest.js 9 11` und `12 13` nicht gleichzeitig laufen lassen. Der erste schreibt `ausgabe/st6_12.json` mitten im Verlies, der zweite endet dann sofort mit `klar 0`.
 - Der Testspieler der Geschichte (`bot6.js`, `plan6.js`) **kann nicht sterben** und bekommt für die Burgkämpfe genug Diener. Er beweist, dass alles schaffbar ist, nicht dass es richtig schwer ist.
 - Die ganze Geschichte läuft am besten in Abschnitten: `0 2`, `3 8`, `9 11`, `12 13`, `14 14`, `15 16`, `17 18`. Am 26. Dezember 2026 kam der Testspieler in allen durch. Steht am Ende `klar 1`, hat alles geklappt. `klar 0` heißt, er kam nicht weiter, der Grund steht darüber.
 - Abschnitte `0 4`, `5 8`, `9 11`, `12 13`, `14 14`, `15 16`, `17 18` liefen am 27. Dezember 2026 (Fassung 24) alle mit `klar 1` durch, auch die vier Särge. `20 30` (freies Spiel nach dem Ende) kennt der Testspieler noch nicht. Auf Fassung 25 liefen am 28. Dezember alle außer `15 16`, der Abschnitt ist noch offen.
