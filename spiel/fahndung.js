@@ -53,7 +53,7 @@ window.baueFahndung = function (A, G, H) {
     const v = sicht(e); if (v) { h.seh = Math.min(1.4, h.seh + dt * (.45 + v * 1.7) * (.8 + f.stufe * .14) * (P.v < 2.2 ? .6 : P.v > 5 ? 1.35 : 1)); h.weg = 0; h.letzt = [P.x, P.z]; } else { h.seh = Math.max(0, h.seh - dt * (h.z === 'jagt' ? .3 : .22)); h.weg += dt; }
     if (h.z === 'runde' && h.seh > .3) { h.z = 'stutzt'; h.t = 2.6; e.ziel = null; e.blick = { x: P.x, z: P.z }; K.tick(); if (weit(e, P) < 9) erz(`${e.n}: ${pick(MURRT)}`, 1.6); } if (h.seh >= 1 && h.z !== 'jagt') jagt(e);
     if (h.z === 'stutzt') { if (v) e.blick = P; if ((h.t -= dt) < 0) h.letzt ? suche(e, ...h.letzt, 5) : runde(e); return; }
-    if (h.z === 'jagt') { n.jagd = 6; if (h.weg > 1.6) { if (weit(e, P) < 14 && Math.random() < .5) erz(`${e.n}: ${pick(VERLOR)}`, 1.8); return suche(e, ...h.letzt || [P.x, P.z], 9); } return angriff(e, dt, v); }
+    if (h.z === 'jagt') { n.jagd = 6; if (h.weg > 1.6) { if (weit(e, P) < 14 && Math.random() < .5) erz(`${e.n}: ${pick(VERLOR)}`, 1.8, 1); return suche(e, ...h.letzt || [P.x, P.z], 9); } return angriff(e, dt, v); }
     if (h.z === 'sucht') { h.t -= dt; if (h.t < -8) return runde(e); if (!e.ziel) { if (h.pf.length) e.ziel = h.pf.shift().slice(); else if (h.t < 0) return runde(e); else if ((h.um = (h.um || 0) - dt) < 0) { h.um = 1.9; e.tempo = 1.7; const a = rnd(6.28); for (const d of [4, 2.5]) { const x = e.x + Math.sin(a) * d, z = e.z + Math.cos(a) * d; if (O().begehbar(O().I(x), O().J(z))) { e.ziel = [x, z]; break; } } } } return; }
     if (!e.ziel) { if (h.pf.length) e.ziel = h.pf.shift().slice(); else if ((h.halt = (h.halt ?? 1.5) - dt) < 0) { h.halt = rnd(.8, 2.4); runde(e); } }
   }

@@ -49,8 +49,8 @@ const ZAUBER = { kette: ['Blutkette', 0], nebel: ['Nebelgestalt', 4], feuer: ['F
   const erz = (t, d = 4, g) => erzQ.push([t, d, g]), denkt = (t, d = 4) => erzQ.push([t, d, 1]), sag = (t, d = 4) => { $('msg').textContent = OPT.links ? t.replace('Links ziehen', 'Rechts ziehen') : t; $('msg').style.opacity = 1; msgT = d; platzT = 0; };
   // Hochkant stehen Gedanke und Hinweis untereinander, nie aufeinander
   function msgPlatz() { const m = $('msg'), e = $('erz'); if (innerWidth > 520 || innerHeight < 521) { m.style.top = ''; return; } const u = erzT > 0 && e.offsetTop < innerHeight * .5 ? e.offsetTop + e.offsetHeight + 12 : 0; m.style.top = u > 248 ? u + 'px' : ''; }
-  // Sofort statt der Reihe nach: für Stellen, an denen der Spieler schneller ist als der Text
-  const sofort = (t, d) => { erzQ.length = 0; erzT = Math.min(erzT, .01); erz(t, d); };
+  // Sofort statt der Reihe nach: für Stellen, an denen der Spieler schneller ist als der Text. `leise`: Gerede am Rand, das keinen anderen Text verdrängt
+  const sofort = (t, d, leise) => { if (leise && (erzT > .4 || erzQ.length)) return; erzQ.length = 0; erzT = Math.min(erzT, .01); erz(t, d); };
   const kasimir = (t, d) => { K.murmel('Kasimir', 7); erzQ.length = 0; erzT = Math.min(erzT, .01); erz('Kasimir: „' + t + '“', d || 3 + t.length * .05); };
   function karte(n, t) { erzQ.length = 0; $('karte').innerHTML = `<small>${n ? 'Kapitel ' + n : '&nbsp;'}</small>${esc(t)}`; $('karte').style.opacity = 1; $('karte').dataset.t = 3.6; }
   const banner = (n, u = '', d = 3.2) => { $('banner').innerHTML = `${esc(n)}<small>${esc(u)}</small>`; $('banner').style.opacity = 1; banT = d; $('msg').classList.add('tief'); }, raumT = t => { $('raum').textContent = t; $('raum').style.opacity = 1; $('raum').dataset.t = 2.4; };

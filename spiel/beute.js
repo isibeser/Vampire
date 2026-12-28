@@ -30,7 +30,7 @@ window.baueBeute = function (A, G, H) {
   function gesicht(e) { const m = L.merk(e.j.k); if (!m.weiss.some(w => w.was === 'gesicht' && !w.weiter)) m.weiss.push({ n: S().tag, was: 'gesicht' }); A.verdacht(6); K.cry(e); sag(`${e.n} hat dein Gesicht gesehen.`, 3.4); furcht(e, 15); }
   function entdeckt(e) {
     const j = e.j; if (j.kennt || j.marke || j.w.nie) return; j.kennt = 1;
-    if (j.stufe) return gesicht(e); j.vor = j.z; j.z = 'gruss'; j.t = 2.6; e.ziel = null; e.blick = P; K.murmel(e.n, 5, e); erz(pick([`${e.n}: „Abend. Auch noch wach?“`, `${e.n}: „Du bist das. Gott sei Dank.“`, `${e.n}: „Schleich nicht so. Ich habe ein Herz.“`]), 2.8);
+    if (j.stufe) return gesicht(e); j.vor = j.z; j.z = 'gruss'; j.t = 2.6; e.ziel = null; e.blick = P; K.murmel(e.n, 5, e); erz(pick([`${e.n}: „Abend. Auch noch wach?“`, `${e.n}: „Du bist das. Gott sei Dank.“`, `${e.n}: „Schleich nicht so. Ich habe ein Herz.“`]), 2.8, 1);
   }
 
   // ---------- Furcht ----------
