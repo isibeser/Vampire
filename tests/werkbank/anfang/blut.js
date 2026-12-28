@@ -1,0 +1,1 @@
+go(); await warte(300); weg(); const S0 = STAND; n.S = S0; n.beginne(); await warte(300); weg(); G.szenen.hunger(); await warte(900); S(.1); if (!window.LAUFEN) { const e = n.G.m.ott; P.x = e.x - 5.5; P.z = e.z - 2; }
