@@ -12,7 +12,7 @@ window.baueErmittlerin = function (A, G, H) {
   { const a = G.schlagzeile; G.schlagzeile = () => { const m = offen() ? m_() : {}; if (m.vogtNeu) { m.vogtNeu = 0; return ['Eine Dame mit zwei Uhren', 'Aus der Stadt ist Henrike Vogt gekommen. Sie fragt jeden dasselbe: Wann genau?']; } if (m.verlegt) { m.verlegt = 0; return ['Ein Blatt fehlt', 'Henrike Vogt hat eine Seite ihrer Akte verlegt. Ausgerechnet die mit der Beschreibung.']; } return a?.() || null; }; }
 
   // ---------- Sie sitzt schon da ----------
-  const bereitZu = () => { const s = S(), m = m_(); return offen() && m.vogt === 1 && m.ruhig && A.nacht() && s.tag >= (m.vogtTag || 0) && (s.q < 12 || s.q > 15 || s.f.brautda) && ![13, 17, 18].includes(s.q) && !s.blutmondAn && (s.q < 12 || s.f.raban || s.dh?.st >= 6) && !(s.dh && s.dh.st < 6) && !G.mahl?.faellig() && !G.finale2?.faellig() && !s.hf?.tor && !s.hf?.lauf && !G.gast && !s.not && !A.B?.schlacht; };
+  const bereitZu = () => { const s = S(), m = m_(); return offen() && m.vogt === 1 && m.ruhig && A.nacht() && s.tag >= (m.vogtTag || 0) && (s.q < 12 || s.q > 15 || s.f.brautda) && ![13, 17, 18].includes(s.q) && (s.q < 12 || s.f.raban || s.dh?.st >= 6) && !(s.dh && s.dh.st < 6) && !G.mahl?.faellig() && !G.finale2?.faellig() && !s.hf?.tor && !s.hf?.lauf && !G.gast && !s.not && !A.B?.schlacht; };
   // In der Halle wartet oft schon die Hauptgeschichte. Erst nach einem ruhigen Aufenthalt dort kommt der Besuch
   function lausche(dt) { if (!offen() || m_().vogt !== 1 || m_().ruhig || O().id !== 'welt' || O().rid !== 'halle') { n.still = 0; return; } if (A.sz || G.fest || G.kam || A.modus !== 'spiel') { n.still = 0; return; } if ((n.still = (n.still || 0) + dt) > 9) m_().ruhig = 1; }
   function decken() {

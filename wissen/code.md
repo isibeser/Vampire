@@ -34,6 +34,7 @@
 | `wahrheit.js` | Miras Geheimnis: Hinweise, Enthüllung, Wiedersehen, letzte Tür |
 | `leute.js`, `beute.js`, `fenster.js` | Nächtliche Jagd, siehe eigener Abschnitt unten |
 | `muster.js`, `moritat.js`, `fahndung.js`, `ermittlerin.js` | Was das Dorf glaubt, siehe eigener Abschnitt unten |
+| `puls.js`, `werbetexte.js`, `werben.js` | Nähe, siehe eigener Abschnitt unten |
 | `letzte.js` | Gefilmte Enden der ersten zwei Bosse (`LW.kuester`, `LW.spinne`), gerufen aus `G.bossTot(art, wer)` |
 | `knochen.js` | Die Grubenmutter: Schädelkopf, Gelenkbeine, Panzer zum Aufklappen, Haltung `leer` |
 | `burg.js` | Gebäude, Diener, Aufgaben, Eroberungen, Schlachten |
@@ -123,6 +124,15 @@ Vier Dateien, die alles verbinden: Eine Tat ändert das Blut, das Blut ändert d
 - `fenster.js` lädt den echten Raum des Hauses und stellt Fensterkreuz und Glas (`G.ersteNacht.glas`) vor die Kamera. Haus und Fensterspalte stehen in `HAUS`.
 - Figur mit Fackel: Typ mit `!` davor, zum Beispiel `person('!hanne', …)`.
 - Text sofort statt der Reihe nach: `A.sofort(text, sekunden)`.
+
+**Nähe: `puls.js`, `werbetexte.js`, `werben.js`**
+
+- `S.wb = { abs, p, gef, post, eifer, plan, fort, … }`. `abs` ist die Absicht je Name, `p[name]` der Stand `{ st, ver, tag, spur, hat, geheim, treff, aus }`. `aus` ist leer, solange die Geschichte läuft, sonst: liebt, feind, schont, dieb, doppel, vampir, weg, freund, verboten, bruch, tot.
+- Jede Szene beginnt mit `anfang(e, art)` und endet mit `ende(f)`, am Tisch mit `hinaus(f)`. Beide räumen Kamera, Puls, Spiegelbild, Licht und `G.fest` auf.
+- Der Puls läuft in `takt()` mit, das ist eine Hülle um `G.kam`. Wer die Kamera neu setzt, ruft danach `takt()` auf, sonst steht der Faden still. `PU.n.hand = 1` überlässt den Schlag dem Aufrufer, so macht es der Tanz.
+- Verabredungen: `treffen(k, was)` setzt den Tag, `warten()` stellt die Leute nachts ins Dorf, `G.person` macht daraus den Knopf. Solange jemand verabredet ist, geht er nicht auf die Straße (`G.werben.trifft` in `leute.js`).
+- Im Großbild ist der Held ausgeblendet (`ich: 1`), sonst steckt die Kamera im Mantel. `dimme(e)` dämpft Lampen, die dem Gesicht zu nahe sind.
+- `G.werben.probe` gibt Tests und Bildern direkten Zugang zu Tisch, Spiegel und Nadel.
 
 **Was das Dorf glaubt: `muster.js`, `moritat.js`, `fahndung.js`, `ermittlerin.js`**
 

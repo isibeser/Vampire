@@ -43,6 +43,10 @@ Was man nicht aus dem Code lesen kann.
 - **Wer eine Szene beim Betreten eines Ortes startet, wartet erst zwei ruhige Sekunden.** `spaeter` wird verworfen, sobald eine andere Szene anfängt. So verschwand der Gesang des Dorfes lautlos.
 - **Eine gekaufte Lüge muss am nächsten Morgen wirken.** Mit fester Stärke gewann trotzdem das alte Muster, und das Geld war weg.
 
+- **Eine gesperrte Antwort muss wirklich gesperrt sein.** `wahl()` nahm den vierten Wert einer Antwort an und tat nichts damit. Der Testspieler merkte es nicht, weil er immer die erste Antwort nimmt.
+- **Ein Spiegelbild braucht keinen Spiegel.** Die Kamera steht dort, wo das Wasser wäre, und sieht zurück. Der Held ist ausgeblendet, ein runder Rahmen darüber, fertig. Kostet nichts und wirkt stärker als ein echter Spiegel.
+- **Im Großbild stört der eigene Mantel.** Steht die Kamera zwischen Held und Gegenüber, muss der Held ausgeblendet sein (`ich: 1`).
+
 ## Bekannte Schwächen
 
 - Hohenfahl ist mit kleinem Heer kaum zu gewinnen (Testspieler: 4 von 50). Seit Fassung 25 sagt der Kriegstisch vorher, wie stark das Heer sein muss, und jede Niederlage macht den nächsten Versuch leichter.

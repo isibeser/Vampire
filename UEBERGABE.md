@@ -86,6 +86,8 @@ Auf der Titelseite gibt es Knöpfe für Kostproben (`probe` bis `probe9`), die d
 | geflecht.js, wagen.js | die fünf Mächte, Handel zwischen ihnen | `S.gf` |
 | finale.js | Särge, Endkampf in drei Formen, sechs Enden | `S.fn` |
 | leute.js, beute.js, fenster.js | „Du bist das Monster“: nächtliche Jagd in Rabenfurt | `S.lt`, `S.mu.taten` |
+| muster.js, moritat.js, fahndung.js, ermittlerin.js | „Was das Dorf glaubt“: Erklärung, Lied, Häscher, Henrike Vogt | `S.mu`, `S.fa` |
+| puls.js, werbetexte.js, werben.js | „Nähe“: Umwerben, Puls, Tanz, Verrat, Gefährten | `S.wb` |
 | letzte.js, knochen.js | gefilmte Enden von Küster und Grubenmutter, der Bau der Grubenmutter | |
 
 Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false` setzen, sonst hängt das Spiel. Abläufe immer mit `spaeter(sekunden, f)` oder `folge(...)`, nie mit `setTimeout`.
@@ -104,6 +106,24 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
 
+### Neu in Fassung 28
+
+„Nähe“: Ab Aufgabe 10 kann man sieben Erwachsene in Rabenfurt umwerben, dazu Zugezogene. Jeder will selbst etwas, und einer von fünf meint es immer gut. Niemand muss es tun, und keine Aufgabe hängt daran.
+
+- `spiel/werben.js` (`G.werben`, `S.wb`): Sieben Stufen, eine je Tag: Blick, Wort, Geschenk, Spaziergang, Geheimnis, Einladung, Vertrauen. Im Ring am Menschen steht „Ansehen“, „Umwerben“, „Beschenken“, danach wartet der andere nachts am Brunnen, an der Kirchenmauer oder an seiner Tür.
+- **Sechs Absichten:** liebt, verkauft dich, jagt dich, will unsterblich werden, will fliehen, ist gebunden (Hanne und Konrad). Die ersten fünf werden bei jedem neuen Spiel neu auf Barbara, Veit, Korbinian, Adelheid und Rupert verteilt. Der Spieler erfährt es nur über den Puls und über ertappte Lügen (`spur`).
+- `spiel/puls.js`: der rote Faden oben im Bild, dazu der Herzschlag. Freude schlägt schnell und rund, Angst schnell und dünn, Trauer langsam, bei einer Lüge fehlt ein Schlag. Die richtige Antwort hängt am Puls, nicht am Satz.
+- `spiel/werbetexte.js`: alle Sätze. Neue Person: Eintrag in `P`. Neue Lüge: Eintrag in `ABS`.
+- **Ausreden** muss man sich merken. Wer sich am Tisch verspricht, verliert Vertrauen.
+- **Spiegelbilder** (`imWasser`, `imSpiegel`): Die Kamera steht im Wasser oder im Spiegel und sieht zurück. Der Held fehlt darin wirklich.
+- **Tanzabend** im Krug, jede fünfte Nacht (`tanzNacht`): Man tippt zum Herzschlag des anderen, nicht zur Musik. Eigener Walzer `tanz` in `klang.js`.
+- **Folgen** (`morgen`, `abend`): verkaufte Geheimnisse stehen im Boten, eine Nadel steckt im Sarg, Eifersüchtige suchen dich nachts, wer zweimal versetzt wird, geht. Zwei Verabredungen in einer Nacht vergleichen ihre Notizen. Der Gefährte gibt jede zweite Nacht freiwillig Blut und warnt vor Ködern.
+- **Befehl statt Zuneigung** ergibt nur eine leere Puppe, und alles beginnt von vorn. Das ist eine der festen Grenzen.
+- **Behoben, war auch online:** `wahl()` in `spiel.js` zeigt gesperrte Antworten jetzt wirklich gesperrt. Vorher konnte man sie trotzdem antippen, etwa Blut geben, das man nicht hat, oder ein Ende wählen, dessen Bedingung fehlt.
+- Neuer Test: `node tests/werbetest.js [weg|ende|folgen]`.
+- Wer einen Gefährten hat, bekommt Neid unter den eigenen Vampiren (Treue −3). Mira sagt nie etwas dazu, sie fragt nur nach der Musik.
+- Bewusst später: dass andere Vampire den Gefährten angreifen. Andere Dörfer kommen in 30.
+
 ### Neu in Fassung 27
 
 „Was das Dorf glaubt“: Aus den Taten wird eine Erklärung, aus der Erklärung ein Lied, und das Dorf benimmt sich danach. Alles gilt ab Aufgabe 10 in Rabenfurt. Kein Teil davon hält die Hauptgeschichte auf.
@@ -113,7 +133,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - **Theklas Karte** hängt im Krug. Einmal je Nacht steckt man für 6 Blut eine Nadel um oder zieht eine heraus.
 - `spiel/fahndung.js` (`G.fahndung`, `S.fa`): Fünf Laternen links oben. Ab zwei laufen Häscher, ab drei hängt der Steckbrief, ab vier kommen Netz und Armbrust, bei fünf läutet die Glocke. Entkommen: Sicht brechen, Nebel, Häuser, der fremde Mantel auf der Leine. Wie hoch es steigt, hängt von der Erklärung ab (`deckel`). Ab und zu ist die Beute ein Köder.
 - `spiel/ermittlerin.js` (`G.vogt`): Henrike Vogt kommt, wenn das Muster zu deutlich wird, und sitzt nachts an deinem Tisch. Drei Fragen aus echten Taten, drei Ausgänge (`S.mu.vg.st`: freund, offen, feind). Sie kommt erst nach einem ruhigen Aufenthalt in der Halle (`S.mu.ruhig`), sonst stößt sie mit einer Szene der Hauptgeschichte zusammen.
-- Neuer Test: `node tests/mustertest.js`.
+- Test: `node tests/mustertest.js`.
 - Bewusst später: der Nachahmer, die Hexe, der falsche Schuldige, die Menschenhändler, Dächer und Fluss als Fluchtweg. Andere Dörfer kommen in 30.
 
 ### Neu in Fassung 26

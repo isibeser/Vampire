@@ -249,7 +249,7 @@ window.baueBeute = function (A, G, H) {
   { const a = G.vorrang; G.vorrang = () => { const g = a?.(); if (g || !da()) return g || null; if (n.blick) return [null, null]; if (!ruhig()) return null; const e = n.l.filter(e => !e.j.fertig && packbar(e)).sort((a, b) => weit(a, P) - weit(b, P))[0]; return e ? ['Zupacken', () => packen(e), 'rot'] : null; }; }
 
   // ---------- Haken ----------
-  { const a = G.bevoelkern; G.bevoelkern = r => { a(r); blickAb(); n = null; G.schulter = 0; if (r === 'dorf' && O().rid === r && O().id === 'welt' && L.offen() && A.nacht() && !S().blutmondAn) aufstellen(); }; }
+  { const a = G.bevoelkern; G.bevoelkern = r => { a(r); blickAb(); n = null; G.schulter = 0; if (r === 'dorf' && O().rid === r && O().id === 'welt' && L.offen() && A.nacht()) aufstellen(); }; }
   { const a = G.schritt; G.schritt = dt => { a(dt); if (!S() || !n) return; schritt(dt); knopf(); }; }
   { const a = G.blutTempo; G.blutTempo = () => n?.blick ? .52 : a(); }
   { const a = G.rede; G.rede = e => { const m = e.p && S().lt?.p?.[e.p]; if (m?.doppelt && S().phase === 'tag' && S().tag - m.doppelt <= 2) { m.doppelt = 0; return [{ w: e.n, an: e, t: 'Gestern Nacht? Da lag ich im Bett. Warum fragst du?' }]; } return a?.(e); }; }
