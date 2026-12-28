@@ -20,7 +20,7 @@ cd tests && npm install          # einmalig, holt Playwright
 node tuercheck.js                # schneller Test, baut alle Räume
 ```
 
-Danach lesen: `CLAUDE.md` (Regeln), `PROMPT-ANGST.md` (der laufende Bauauftrag), `PROMPT.md` (der große Bauauftrag davor, ganz gebaut), `wissen/code.md` (Aufbau des Codes), `tests/LIESMICH.md`.
+Danach lesen: `CLAUDE.md` (Regeln), `PROMPT-SZENEN.md` (der laufende Bauauftrag für Geschichte und Schlüsselszenen), `PROMPT-ANGST.md` (der Bauauftrag davor, geht danach weiter), `PROMPT.md` (der große Bauauftrag davor, ganz gebaut), `wissen/code.md` (Aufbau des Codes), `tests/LIESMICH.md`.
 
 Weiteres Wissen: `wissen/bauplan.md` (der ganze Bauplan, zwölf Teile, **enthält alle Auflösungen der Geschichte**), `wissen/wuensche.md` (alle Wünsche und was daraus wurde), `wissen/verlauf.md` (Entscheidungen, Lehren, Schwächen), `werkzeug/LIESMICH.md` (wie Räume und Figuren entstehen), `tests/werkbank/` (schnelle Bildproben).
 
@@ -96,7 +96,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 
 ## Stand der Arbeit
 
-- **Online ist Fassung 30** (28.12.2026, 16:46 Uhr, `main` Commit `15e561e`). Sie enthält auch 28 und 29. Reihenfolge und Einzelheiten stehen in `PROMPT.md`.
+- **Online ist Fassung 33** (28.12.2026, 18:43 Uhr, `main` Commit `0a747f9`). Reihenfolge und Einzelheiten stehen in `PROMPT.md` und `PROMPT-ANGST.md`.
 - Vor jedem Hochladen auf `main` wird Isi gefragt, ein Ja gilt nur für die genannten Fassungen. Vor der nächsten Fassung `FASSUNG` erhöhen.
 - **In 26 steckt auch die Reparatur des Spielanfangs** (Isi, 28.12.2026: kam nicht aus dem Haus, zu dunkel, Start blieb scheinbar stehen):
   - `handlungen()` in `spiel.js`: Eine Stelle aus `G.stelle` verschwindet nie mehr hinter Schrank, Uhr oder Person. Sie bekommt den zweiten Knopf, mit `erst: 1` den einzigen.
@@ -282,7 +282,9 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 28.12.2026, abends. Fassung 32 liegt fertig auf `quelle` und braucht für `main` ein eigenes Ja. Online ist Fassung 31 (Isi hat am 28.12. gewählt: erst zusammen mit dem Horrorsystem). Laufender Auftrag von Isi: alles kritisch prüfen, den Prompt schärfen und das Spiel danach „unfassbar“ verbessern, vor allem den Horror. Der Bauauftrag dazu ist `PROMPT-ANGST.md`.
+Letzter Stand: 28.12.2026, 21:40 Uhr. Online ist Fassung 33. In Arbeit ist **Fassung 34: „Die Szene, die bleibt“**, Bauauftrag `PROMPT-SZENEN.md` (Isi, 28.12.2026: Schlüsselszenen kürzer, klarer, beeindruckender; Qualität vor Länge). Er geht `PROMPT-ANGST.md` vor.
 
 1. Rückmeldungen von Isi gehen immer vor.
-2. Weiter nach der Reihenfolge in `PROMPT-ANGST.md`. Schritt A (erster Besuch) und B (Angst) sind fertig, von C (Jagd) fehlen nur noch Teile von 4.7 (der Tag danach) und 4.8 (Straßen, Wald, Krähenfels, Hohenfahl). Als Nächstes D (jedes Wort). Was dort Fassung 32 und 33 hieß, steckt schon in 31.
+2. **Fertig:** Gang neu (`gangMass`, `fuss`, `grund` in `koerper.js`): Füße rutschen nicht mehr, der Trittton kommt beim Aufsetzen (`fig.tritt`).
+3. **Als Nächstes:** Kapitel 6 in `PROMPT-SZENEN.md` (`klopfen.js` neu: Hand draußen, Nebel wie hinter Glas, Umriss, Vorbeugen, stummer Held, „Bitte. Treten Sie ein.“, Schwelle, Tisch). Dann der Vorspann (Kamera fährt durch die Hausecke), dann Kapitel 7 der Reihe nach.
+4. Danach `PROMPT-ANGST.md`, Schritt C Rest und E bis I.
