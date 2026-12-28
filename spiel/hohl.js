@@ -28,7 +28,7 @@ window.baueHohl = function (A, G, H) {
   function ankunft() {
     S().f.hohlDa = 1; let z = 0, n = 0; halt(); const x0 = P.x, z0 = P.z, h = haengeHand(), hx = .3, hz_ = .6; h.position.set(hx, 5.0, hz_); h.scale.setScalar(1.25); O().gr.add(h); W.tinte(O().gr); K.stille(.3); P.ry = Math.PI;
     G.scharf = 13; G.kam = cam => { const e = sanft((z - .9) / 1.9), q = Math.max(0, z - 3.9); cam.position.set(x0 + .85, 1.0 - .25 * e, z0 + 2.35); cam.lookAt(lerp(x0, hx, e), lerp(1.7, 6.6, e), lerp(z0 - 4, hz_, e)); if (q > 0) cam.rotateZ(Math.sin(q * 60) * .004 * Math.max(0, 1 - q * 2)); };
-    film = dt => { if (kul() && !W.kulisse.an || O().kul?.wart) return; z += dt; const q = Math.max(0, z - 3.9);
+    let wart = 0; film = dt => { if ((kul() && !W.kulisse.an || O().kul?.wart) && (wart += dt) < 12) return; z += dt; const q = Math.max(0, z - 3.9);
       h.rotation.y = .35 + .10 * Math.sin(z * .9); h.position.y = 5.0 + (q > 0 ? q * q * 46 : .05 * Math.sin(z * 1.7)); h.visible = h.position.y < 16; h.userData.finger.forEach((w, i) => { const k = sanft((z - 2.7 - (4 - i) * .20) / .35) - sanft((z - 3.15 - (4 - i) * .14) / .3) + (q > 0 ? Math.min(1, q * 7) : 0); w.rotation.x = .06 * Math.sin(z * 1.3 + i) + .62 * k; });
       if (n < 1 && z > 1.2) { n = 1; K.heart(.6); } if (n < 2 && z > 2.9) { n = 2; K.stille(0); } if (n < 3 && z > 3.9) { n = 3; K.kratzen(h.position); K.holz(); K.stille(.6); for (let k = 0; k < 6; k++) O().spritz(hx + rnd(-1.2, 1.2), rnd(5, 8.5), hz_ + rnd(-1.2, 1.2), 1, 4, .4); }
       if (n < 4 && z > 5.1) { n = 4; O().gr.remove(h); if (raum !== 'wurzel') return; frei(); K.stille(1); cv.yaw = P.ry + Math.PI; A.denkt('Das war kein Ast.', 3.5); }

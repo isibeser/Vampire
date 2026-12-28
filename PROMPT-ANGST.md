@@ -842,7 +842,7 @@ Für alle: ein Auftritt mit eigener Angst (nicht nur ein Name im Bild), eine Pha
 | **B Die Angst** | 31, gebaut | `angst.js`, Humorsperre, zwölf Vorzeichen, vier große Schrecken, Klang | `angsttest` hält die Dosierung an sechs Orten |
 | **C Das Grauen bist du** | 31 zur Hälfte, Rest 32 | Kapitel 4.2 bis 4.7, Blick aus den Augen der Beute, eigene Sätze je Mensch, erste Jagd nach der Ott-Szene | Isi sagt nach einer Jagd nicht „lustig“, sondern „böse“ |
 | **D Jedes Wort** | 34 | Kapitel 5, Ränge 2 bis 7. Die übrigen laufen in jedem weiteren Schritt mit | Prüfliste vollständig |
-| **E Die hohle Alte** | 35 | Kapitel 7.2 | von Anfang bis Ende spielbar |
+| **E Die hohle Alte** | 35, gebaut | Kapitel 7.2 | von Anfang bis Ende spielbar |
 | **F Der Wald wird groß** | 36 | Probe, Klettern, Krähenwald, Köhlerweg, Dornhag zu Fuß | unter der Dreiecksgrenze, flüssig auf dem Handy |
 | **G Rabenfurt wird groß** | 37 | fünf Viertel, Dächer, Keller | eine Jagd nutzt Dach, Gasse und Keller |
 | **H Salz** | 38 | Salzstraße, Salzbrunn mit Innenräumen, „Unter dem Salz“ | alle Dörfer zu Fuß verbunden |

@@ -90,13 +90,14 @@ Auf der Titelseite gibt es Knöpfe für Kostproben (`probe` bis `probe9`), die d
 | puls.js, werbetexte.js, werben.js | „Nähe“: Umwerben, Puls, Tanz, Verrat, Gefährten | `S.wb` |
 | kerker.js, kerkertexte.js, glocke.js | „Hinter Gittern“: Verhör, Tafel, Geheimnisse, Glockenturm, Rückkehr | `S.ke`, `d.weiss`, `d.zur` |
 | musse.js, theater.js, uhr.js, chemie.js, pfade.js, fremde.js | „Die offene Nacht“: Karten, Gräber, Beichte, Theater, Turmuhr, Nachtchemie, vier Wege, Jagd in drei weiteren Dörfern | `S.ms`, `S.ch`, `S.pf`, `S.fd` |
+| hohl.js | Verlies „Die hohle Alte“: Hand, Weinende, Krone, Wurzelmutter, alle Szenen dort | `S.f.hohlDa`, `S.f.hedwig`, `S.f.herzholz` |
 | letzte.js, knochen.js | gefilmte Enden von Küster und Grubenmutter, der Bau der Grubenmutter | |
 
 Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false` setzen, sonst hängt das Spiel. Abläufe immer mit `spaeter(sekunden, f)` oder `folge(...)`, nie mit `setTimeout`.
 
 ## Stand der Arbeit
 
-- **Online ist Fassung 33** (28.12.2026, 18:43 Uhr, `main` Commit `0a747f9`). Reihenfolge und Einzelheiten stehen in `PROMPT.md` und `PROMPT-ANGST.md`.
+- **Online ist Fassung 34** (28.12.2026, `main` Commit `5f1e7cc`). Fassung 35 liegt fertig in `quelle` und wartet auf Isis Ja. Reihenfolge und Einzelheiten stehen in `PROMPT.md` und `PROMPT-ANGST.md`.
 - Vor jedem Hochladen auf `main` wird Isi gefragt, ein Ja gilt nur für die genannten Fassungen. Vor der nächsten Fassung `FASSUNG` erhöhen.
 - **In 26 steckt auch die Reparatur des Spielanfangs** (Isi, 28.12.2026: kam nicht aus dem Haus, zu dunkel, Start blieb scheinbar stehen):
   - `handlungen()` in `spiel.js`: Eine Stelle aus `G.stelle` verschwindet nie mehr hinter Schrank, Uhr oder Person. Sie bekommt den zweiten Knopf, mit `erst: 1` den einzigen.
@@ -107,6 +108,19 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
   - Hochkant stehen Gedanke und Hinweis untereinander (`msgPlatz`).
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
+
+### Neu in Fassung 35 (Schritt E, „Die hohle Alte“; noch nicht online)
+
+Das Verlies in der Eiche ist von Anfang bis Ende spielbar. Eingang: Krähenwald, im Osten, hinter Dornen (Feuer nötig). Vier neue Räume: `decke`, `nest`, `krone`, `herz`. Alles Neue steht in `spiel/hohl.js` (`G.hohl`), die Kulissen in `werkzeug/stil_wurzel.py` und `werkzeug/stil_krone.py`.
+
+- **Gebaut nach `PROMPT-SZENEN.md`:** Jede der fünf Szenen hat ein Bild, das bleibt, und fast keinen Text. Ankunft (`ankunft`, 5 s, ein Satz), erstes Aufwecken im Nest (`schreiNah`, 2,8 s, kein Satz), Sturz (`springen`, 4 s, kein Satz), Auftritt der Endgegnerin (`auftrittKam`, 9 s, beim zweiten Versuch 3 s), Ende (`ende`, eine Frage, zwei Antworten). In allen fünf schweigt Kasimir (`halt(1)` blendet ihn aus).
+- **Gegner:** Hand von oben (drei Vorzeichen, dann schlägt sie zu), die Weinenden im Nest (glatte Haut statt Gesicht, `glattBauen`), Wurzelmutter mit drei Abschnitten.
+- **Abläufe** laufen über `film` (jeden Rechenschritt), die Kamera zeichnet nur. So hängt nichts, wenn das Bild stockt. Ausnahme: der Sturz.
+- **Belohnung:** ein Herz, zwei Phiolen, je nach Antwort das Herzholz (`S.f.herzholz`, die Klinge schneidet tiefer).
+- **Röhren in `wuchs.js`** haben jetzt runde Enden. Vorher sah man in offene Rohre.
+- **Harz** ist dunkler Bernstein statt Lava (`kulisse.js`, Stoff `harz`).
+- Tests: `node tests/hohltest.js [von] [bilder|ohne] [bis]`, zum Beispiel `BREIT=480 HOCH=860 node tests/hohltest.js nest bilder nest`. Der ganze Weg: `node tests/hohltest.js wald`.
+- **Nicht geprüft:** echtes Handy, echter Ton.
 
 ### Neu in Fassung 33 (Schritt D, jedes Wort; online seit 28.12.2026, 19:45, `main` 0a747f9)
 
@@ -282,10 +296,10 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 28.12.2026, 23:00 Uhr. Online ist **Fassung 34 „Die Szene, die bleibt“**, die nächste ist 35. Bauauftrag `PROMPT-SZENEN.md` (Isi, 28.12.2026: Schlüsselszenen kürzer, klarer, beeindruckender; Qualität vor Länge). Er geht `PROMPT-ANGST.md` vor.
+Letzter Stand: 29.12.2026, nachts. Online ist **Fassung 34 „Die Szene, die bleibt“**. **Fassung 35 „Die hohle Alte“ ist fertig in `quelle`** und wartet auf Isis Ja für die Webseite, danach ist 36 dran. Für alle Szenen gilt `PROMPT-SZENEN.md` (Isi, 28.12.2026: kürzer, klarer, beeindruckender; Qualität vor Länge), für die Reihenfolge der Bauschritte `PROMPT-ANGST.md`.
 
 1. Rückmeldungen von Isi gehen immer vor.
 2. **Fertig in Fassung 34:** neuer Gang (`gangMass`, `fuss`, `grund` in `koerper.js`), Vorspann um die Hausecke, „Die Schwelle“ (`klopfen.js`, 125 s, 27 Sätze), das eigene Haus (`geschichte.js` `schwelle`, `omaRede`), die Gruft (`inGruft`), die Enthüllung (122 s) mit der Rückblende `wein`, die letzte Tür (`wahrheit.js` `G.letzteTuer`). Überall dieselbe Nebelwand: `G.ersteNacht.tuer.wand(tür)`, im Finale `letzteTuer(x, z)`.
 3. **Alle Tests liefen auf Fassung 34 fehlerfrei durch** (28.12.2026: Geschichte 0 bis 18, alte Stände, Türen, Anfang mit echten Fingern, Nacht, Kerker, Jagd, Angst). Szenenbilder immer mit mindestens 480x860 ansehen: In kleinen Bildern fallen Fehler wie der fleckige Umriss nicht auf. Vor jedem Hochladen Isi neu fragen. Szene filmen: `python3 tests/werkbank/film.py tuer|haus|gruft|letztetuer|enthuellung [--quer]` (dauert 1 bis 5 Minuten).
    Wer Zeit hat: „Das erste Blut“ (6) nach Kapitel 7 ansehen. Das Wiedersehen (8) hat jetzt höchstens drei Fragen auf einmal, ist aber noch nicht neu gefilmt.
-4. Danach `PROMPT-ANGST.md`, Schritt C Rest und E bis I.
+4. Danach `PROMPT-ANGST.md`, Schritt C Rest und F bis I (E ist gebaut).

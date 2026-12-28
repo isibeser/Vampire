@@ -5,6 +5,7 @@ const RAEUME = ['wald', 'wurzel', 'saft', 'decke', 'nest', 'schalen', 'krone', '
 B.plan = (t, b) => /Hedwig fragt/.test(t) ? b[1] : null; B.kampfT = 0;
 if (ab <= 0) { V.starte('welt', 'wald', [21, 12, Math.PI]); B.s(60); blick(V.X(21), V.Zz(7), 0, .02); knips('wald'); B.geh(21, 9); feuer(V.X(21), V.Zz(8)); B.s(40); knips('wald_offen'); B.tu(/Spalt/); B.s(40); log('drin ' + V.id + ' ' + V.rid); }
 else V.starte('baum');
+for (let k = 0; k < 200 && (V.kul?.wart || V.kul && !n.W.kulisse.an); k++) { n.bild(.05); await new Promise(r => setTimeout(r, 100)); }
 if (ab <= 1) { B.s(14); knips('ankunft1'); B.s(50); knips('ankunft2'); B.s(16); knips('ankunft3'); B.s(60); log('Ankunft vorbei ' + !n.G.kam); if (n.G.kam) B.klar = 0; }
 n.S.f.hohlDa = 1; if (n.G.hohl) n.G.hohl.frei();
 if (ab <= 3 && bis >= 3) {
