@@ -120,6 +120,7 @@ Das Verlies in der Eiche ist von Anfang bis Ende spielbar. Eingang: Krähenwald,
 - **Röhren in `wuchs.js`** haben jetzt runde Enden. Vorher sah man in offene Rohre.
 - **Harz** ist dunkler Bernstein statt Lava (`kulisse.js`, Stoff `harz`).
 - Tests: `node tests/hohltest.js [von] [bilder|ohne] [bis]`, zum Beispiel `BREIT=480 HOCH=860 node tests/hohltest.js nest bilder nest`. Der ganze Weg: `node tests/hohltest.js wald`.
+- Der Testspieler kommt jetzt auch durch die Zeit **nach dem Finale** (`node tests/spieltest.js 20 20 hoch`): Krieg im Tal, letzter Kampf, Ende, Weiterspielen. Geprüft ist das Ende „Der Hut“, die fünf anderen noch nicht neu.
 - **Nicht geprüft:** echtes Handy, echter Ton.
 
 ### Neu in Fassung 33 (Schritt D, jedes Wort; online seit 28.12.2026, 19:45, `main` 0a747f9)
