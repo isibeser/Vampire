@@ -99,7 +99,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 
 ## Stand der Arbeit
 
-- **Online ist Fassung 37** (29.12.2026, `main` Commit `HASH37`). Die nächste ist 38 (Rabenfurt wird groß). Reihenfolge und Einzelheiten stehen in `PROMPT.md` und `PROMPT-ANGST.md`. Die zweite KI arbeitet nicht mehr mit (Isi, 29.12.2026), es gibt nur noch den Zweig `quelle`.
+- **Online ist Fassung 37** (29.12.2026, `main` Commit `59b4cd7`). Die nächste ist 38 (Rabenfurt wird groß). Reihenfolge und Einzelheiten stehen in `PROMPT.md` und `PROMPT-ANGST.md`. Die zweite KI arbeitet nicht mehr mit (Isi, 29.12.2026), es gibt nur noch den Zweig `quelle`.
 - Vor jedem Hochladen auf `main` wird Isi gefragt, ein Ja gilt nur für die genannten Fassungen. Vor der nächsten Fassung `FASSUNG` erhöhen.
 - **In 26 steckt auch die Reparatur des Spielanfangs** (Isi, 28.12.2026: kam nicht aus dem Haus, zu dunkel, Start blieb scheinbar stehen):
   - `handlungen()` in `spiel.js`: Eine Stelle aus `G.stelle` verschwindet nie mehr hinter Schrank, Uhr oder Person. Sie bekommt den zweiten Knopf, mit `erst: 1` den einzigen.
