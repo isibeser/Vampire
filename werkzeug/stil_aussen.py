@@ -418,7 +418,7 @@ def baue(R, o):
         for i in range(R.w):
             if K[j + r_, i + r_] == 'F':
                 for k in range(2): fels(R, R.X(i) + zuf.uniform(-.5, .5), R.Z(j) + zuf.uniform(-.5, .5), zuf.uniform(1.1, 1.6), zuf.uniform(.2, .9), seed=i * 7 + j + k * 31, h=zuf.uniform(1., 1.6))
-    wegleuchten(R, 17 if d['raum'] == 'tiefwald' else {'wald': 9, 'moor': 6, 'dorf': 0, 'friedhof': 2}.get(stil, 0))
+    wegleuchten(R, 24 if d['raum'] == 'tiefwald' else {'wald': 9, 'moor': 6, 'dorf': 0, 'friedhof': 2}.get(stil, 0), 8. if d['raum'] == 'tiefwald' else 9.)
     # Ränder: dicke alte Stämme und Findlinge statt nur Tannen
     vorn = [(i, j) for j in range(R.h) for i in range(R.w) if K[j + r_, i + r_] == '#' and any(K[j + b + r_, i + a + r_] not in '#' for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
     dicht = {'dorf': .10, 'friedhof': .22, 'wald': .26, 'moor': .20, 'feld': .12}.get(stil, 0); zuf.shuffle(vorn); genommen = []

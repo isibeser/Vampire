@@ -19,6 +19,10 @@ def ast(R, B_, x, z, y, i, j, gross):
     B_.baum(R, x, z, y, r=r, hoch=h * (1.25 if gross else 1.1), seed=i * 3 + j, tiefe=3)
     q = lambda s, hh, seit=0: (x + dx * s - dz * seit, hh, z + dz * s + dx * seit)
     N.rohr([q(r * .2, 3.5), q(r * .9, 4.25), q(L * .45, AST_Y - .02, .10), q(L * .75, AST_Y + .06, -.04), q(L, AST_Y + .10, 0), q(L + .9, AST_Y + .22, .12), q(L + 1.9, AST_Y + .75, .4)], lambda t: (.30 if gross else .23) * (1 - .62 * t), 'rinde', 9, kachel=.8, zacken=.07, licht=.5)
+    for s_ in (0, .92):   # Hier hängt der Held, und daneben hing schon einer: Das Holz ist an beiden Stellen blank gerieben
+        for f_ in (-.10, .10):
+            t_ = (4 + (s_ + f_) / .9) / 6 if s_ + f_ > 0 else (3 + (L * .25 + s_ + f_) / (L * .25)) / 6; yy = AST_Y + .10 + max(0, s_ + f_) / .9 * .12; qs = max(0, s_ + f_) / .9 * .12; rr = (.30 if gross else .23) * (1 - .62 * t_) * 1.075 + .004
+            N.rohr([q(L + s_ + f_ - .062, yy - .004, qs), q(L + s_ + f_ - .04, yy, qs), q(L + s_ + f_ + .04, yy + .004, qs), q(L + s_ + f_ + .062, yy + .006, qs)], lambda t: rr * (.93 if t in (0, 1) else 1), 'a_holz', 14, kachel=.5, licht=1.)
     for k in range(5 if gross else 3):
         s = L * (.35 + .22 * k); u = g.choice((-1, 1)); N.rohr([q(s, AST_Y + .1), q(s + .4, AST_Y + .7, u * .5), q(s + .7, AST_Y + 1.5, u * 1.1), q(s + 1.2, AST_Y + 2.1, u * 1.9)], lambda t: .085 * (1 - .75 * t), 'rinde', 5, kachel=.7, zacken=.06, licht=.3)
     if gross:   # drei weitere starke Äste, damit die Krone von weitem auffällt
@@ -68,8 +72,7 @@ def hochsitz(R, B_, x, z):
     for a in (-.2, .2):
         for c in (-.2, .2): B.kiste(.12 + a, H + .24, c, .045, .46, .045, licht=.6)
     B.kiste(.12, H + .48, 0, .48, .05, .48, ohne='', licht=.8); B.kiste(-.12, H + .86, 0, .05, .5, .46, ohne='', licht=.6); [B.kiste(-.10, H + .7, c, .045, .5, .045, licht=.4) for c in (-.2, .2)]
-    for k in range(11): h = zuf(k + 40, .02, .075); p = B.w((1.10 + zuf(k, -.09, .09), H + 1.05, -1. + k * .2)); R.N.dreh(p[0], p[1], p[2], [(.05, 0), (.034, .012), (.028, h), (.012, h - .006), (.001, h - .01)], 'wachs', 8, licht=1.)
-    B.stab([(1.1, H + 1.12, 1.0), (1.1, H + 1.18, 1.0)], .004, 'dunkel', 4)
+    for k in range(11): h = zuf(k + 40, .02, .075); p = B.w((1.10 + zuf(k, -.09, .09), H + 1.05, -1. + k * .2)); g_ = zuf(k + 9, .85, 1.25); R.N.dreh(p[0], p[1], p[2], [(.058 * g_, 0), (.054 * g_, .007), (.036, .013), (.029, .022), (.027, h), (.024, h + .004), (.017, h - .003), (.008, h - .008), (.001, h - .008)], 'wachs', 16, licht=1.); B.stab([(1.10 + zuf(k, -.09, .09), H + 1.04 + h, -1. + k * .2), (1.10 + zuf(k, -.09, .09) + .004, H + 1.063 + h, -1. + k * .2 + .003)], .0028, 'dunkel', 5)
     R.schein.append([float(x + .7), H + 1.5, float(z), 7., 1])
 
 def meiler(R, B_, x, z, k):
@@ -77,7 +80,11 @@ def meiler(R, B_, x, z, k):
     N = R.N; nu, nv = 22, 8; u, v = np.meshgrid(np.linspace(0, 2 * math.pi, nu + 1), np.linspace(-.10, math.pi / 2, nv + 1)); r = 2.15; g = 1 + .05 * np.sin(u * 5 + k) * np.cos(v) + .04 * np.sin(u * 9 + v * 6); P = np.stack([x + np.cos(v) ** .8 * np.sin(u) * r * g, np.sin(v) * 2.35 * g, z + np.cos(v) ** .8 * np.cos(u) * r * g], -1) if 0 else np.stack([x + np.abs(np.cos(v)) ** .8 * np.sin(u) * r * g, np.sin(v) * 2.35 * g, z + np.abs(np.cos(v)) ** .8 * np.cos(u) * r * g], -1); P[:, -1] = P[:, 0]; P[-1] = P[-1].mean(0)
     N.gitter(P, 'grund', np.stack([u * r, v * r], -1) / 8, rohr=np.broadcast_to(np.array([x, .4, z]), (nv, nu, 3)), licht=.9); B = B_.Bau(R, x, z, k * .8)
     for i in range(30): a = i / 30 * 6.283; B.stab([(math.sin(a) * (r + .16), -.05, math.cos(a) * (r + .16)), (math.sin(a) * (r - .12), .62 + zuf(i, 0, .25), math.cos(a) * (r - .12))], .075, 'rinde', 5, licht=.4)
-    for a, y_ in ((.5, .85), (3.4, .95), (5.1, .8)): s, c = math.sin(a), math.cos(a); B.kiste(s * 1.98, y_, c * 1.98, .34, .26, .12, 'fenster', dreh=a, licht=.2); p = B.w((s * 2.7, y_ + .1, c * 2.7)); N.lampen.append([*map(float, p), 34., 2])
+    for a, y_ in ((.5, .85), (3.4, .95), (5.1, .8)):
+        s, c = math.sin(a), math.cos(a); pt = lambda w, r_, t: (s * t + c * math.cos(w) * r_, y_ + math.sin(w) * r_ * .8 + (2.16 - t) * -.3, c * t - s * math.cos(w) * r_); m_ = 11
+        ro = [.15 + zuf(q_ + k * 3, -.03, .04) for q_ in range(m_)]; ro.append(ro[0]); N.gitter(np.array([[B.w(pt(q_ / m_ * 6.283, ro[q_] * f_, t_)) for q_ in range(m_ + 1)] for f_, t_ in ((.02, 2.13), (.6, 2.15), (1., 2.20))]), 'fenster', np.zeros((3, m_ + 1, 2)), zu=B.r((s, 0, c)), licht=.2)
+        for q_ in range(m_): w_ = q_ / m_ * 6.283 + zuf(q_, -.1, .1); B.stab([pt(w_, ro[q_] * .92, 2.02), pt(w_ + .1, ro[q_] * 1.12, 2.24), pt(w_ + .2, ro[q_] * 1.7, 2.20)], .038, 'rinde', 5, licht=.3)
+        p = B.w((s * 2.7, y_ + .1, c * 2.7)); N.lampen.append([*map(float, p), 34., 2])
     for i in range(4): B.stab([(2.9 + i * .05, .1 + i * .13, -1.2), (2.95 - i * .03, .1 + i * .13, 1.0)], .10, 'rinde', 6, licht=.4)
     B.stab([(-2.2, 0, 1.6), (-1.35, 2.2, .6)], .035, 'a_holz', 5, licht=.4); R.hind.append([round(float(x), 2), round(float(z), 2), 2.25])
 
