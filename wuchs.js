@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
+if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
 // Gewachsene Räume: aus einem Grundriss werden Rindenwände, Wurzeln, Laubboden und leuchtendes Harz.
 // Alles hängt an einer einzigen Verzerrung über den Raum, deshalb reißt nirgends eine Naht auf.
 window.baueWuchs = function (THREE, W) {
@@ -24,7 +24,7 @@ window.baueWuchs = function (THREE, W) {
 
   // ---------- Netz ----------
   class Netz {
-    constructor() { this.p = []; this.f = []; this.i = []; this.k = new Map(); }
+    constructor() { this.p = []; this.f = []; this.i = []; this.k = new Map(); this.b = []; }
     neu(x, y, z, f) { this.p.push(x, y, z); this.f.push(f[0], f[1], f[2], f[3] || 0); return this.p.length / 3 - 1; }
     // Rechteck ab o, aufgespannt von u und v, außen ist u x v. Gleiche Punkte werden verschweißt.
     flaeche(o, u, v, nu, nv, H, male) {
@@ -38,11 +38,17 @@ window.baueWuchs = function (THREE, W) {
     // Wurzel oder Ranke entlang einer Kurve
     rohr(weg, dicke, ringe, seiten, f, rippen = .18) {
       const basis = this.p.length / 3, k = new THREE.CatmullRomCurve3(weg.map(q => new THREE.Vector3(...q)), false, 'centripetal'), m = new THREE.Vector3(), r = new THREE.Vector3(), q = new THREE.Vector3(1, 0, 0), h = new THREE.Vector3();
+      let lang = 0, mitte = 0; const vor = new THREE.Vector3(); for (const t of [.1, .4, .7]) mitte += dicke(t) / 3;
       for (let j = 0; j <= ringe; j++) {
-        const t = j / ringe; k.getPoint(t, m); k.getTangent(t, r); q.addScaledVector(r, -q.dot(r)); if (q.length() < .05) q.crossVectors(r, h.set(0, 1, .31)); q.normalize(); h.crossVectors(r, q); const d = dicke(t);
-        for (let i = 0; i < seiten; i++) { const w = i / seiten * Math.PI * 2, rl = Math.sin(w * 3 + t * 5) * .6 + Math.sin(w * 5 - t * 3) * .4, e = d * (1 + rippen * rl), c = Math.cos(w) * e, s = Math.sin(w) * e, b = .82 + .18 * rl; this.neu(m.x + q.x * c + h.x * s, m.y + q.y * c + h.y * s, m.z + q.z * c + h.z * s, [f[0] * b, f[1] * b, f[2] * b, f[3]]); }
+        const t = j / ringe; k.getPoint(t, m); k.getTangent(t, r); q.addScaledVector(r, -q.dot(r)); if (q.length() < .05) q.crossVectors(r, h.set(0, 1, .31)); q.normalize(); h.crossVectors(r, q); const d = dicke(t); if (j) lang += vor.distanceTo(m); vor.copy(m);
+        for (let i = 0; i < seiten; i++) { const w = i / seiten * Math.PI * 2, rl = Math.sin(w * 3 + t * 5) * .6 + Math.sin(w * 5 - t * 3) * .4, e = d * (1 + rippen * rl), c = Math.cos(w) * e, s = Math.sin(w) * e, b = .82 + .18 * rl; this.neu(m.x + q.x * c + h.x * s, m.y + q.y * c + h.y * s, m.z + q.z * c + h.z * s, [f[0] * b, f[1] * b, f[2] * b, f[3]]); this.b[this.p.length / 3 - 1] = [Math.abs(2 * i / seiten - 1) * Math.max(.12, Math.PI * mitte / 1.5), lang / 1.8]; }
       }
       for (let j = 0; j < ringe; j++) for (let i = 0; i < seiten; i++) { const a = basis + j * seiten + i, b = basis + j * seiten + (i + 1) % seiten; this.i.push(a, b, b + seiten, a, b + seiten, a + seiten); }
+      // Dicke Enden schließen sich rund, sonst sieht man in ein Rohr
+      for (const e of [0, 1]) { const d = dicke(e); if (d < .035) continue; k.getPoint(e, m); k.getTangent(e, r); if (!e) r.negate(); const st = basis + e * ringe * seiten, n = this.p.length / 3, v = st * 3, uv = this.b[st] || [0, 0];
+        for (let i = 0; i < seiten; i++) { const a = v + i * 3, f3 = (st + i) * 4; this.neu(m.x + (this.p[a] - m.x) * .7 + r.x * d * .5, m.y + (this.p[a + 1] - m.y) * .7 + r.y * d * .5, m.z + (this.p[a + 2] - m.z) * .7 + r.z * d * .5, this.f.slice(f3, f3 + 4)); this.b[n + i] = [(this.b[st + i] || uv)[0], uv[1] + (e ? 1 : -1) * d * .3]; }
+        const c = this.neu(m.x + r.x * d * .74, m.y + r.y * d * .74, m.z + r.z * d * .74, this.f.slice(st * 4, st * 4 + 4)); this.b[c] = [uv[0], uv[1] + (e ? 1 : -1) * d * .45];
+        for (let i = 0; i < seiten; i++) { const a = st + i, b = st + (i + 1) % seiten, a2 = n + i, b2 = n + (i + 1) % seiten; if (e) this.i.push(a, b, b2, a, b2, a2, a2, b2, c); else this.i.push(b, a, a2, b, a2, b2, b2, a2, c); } }
     }
     tropfen(x, y, z, g) {
       const pr = [[.001, -1.5], [.7, -1], [1, -.2], [.75, .7], [.3, 2], [.001, 3.6]], n = 8, basis = this.p.length / 3;
@@ -124,6 +130,16 @@ window.baueWuchs = function (THREE, W) {
     return { harz: hm, nischen };
   }
 
+  // Einzelne Gewächse (hohl.js). f zeichnet in ein Netz, kul ist der Werkstoff der fertigen Kulisse, sonst gilt der eigene.
+  // Entlang einer Röhre läuft die Rinde der Länge nach, rundum gespiegelt, damit keine Naht entsteht.
+  // Die Rinde klebt am Gewächs und nicht am Raum, sonst liefe sie über eine Hand hinweg, die sich bewegt
+  function bau(f, art = 'rinde', kul = null) {
+    const n = new Netz(); f(n); if (!kul) return n.mesh(stoffe()[art]);
+    const q = n.mesh(kul), p = n.p, m = p.length / 3, uv = new Float32Array(m * 2), c = new Float32Array(m * 3);
+    for (let i = 0; i < m; i++) { const b = n.b[i]; uv[i * 2] = b ? b[0] : (p[i * 3] - p[i * 3 + 2]) / 1.5; uv[i * 2 + 1] = b ? b[1] : p[i * 3 + 1] / 2; for (let k = 0; k < 3; k++) c[i * 3 + k] = Math.min(1, n.f[i * 4 + k]); }
+    q.geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); q.geometry.setAttribute('color', new THREE.BufferAttribute(c, 3)); return q;
+  }
+
   // Dornen vor einer Tür, quer zur x-Achse
   function dornen(saat = 3) {
     const n = new Netz(), R = zufall(saat), zw = (a, b) => a + (b - a) * R();
@@ -134,5 +150,5 @@ window.baueWuchs = function (THREE, W) {
   // Doppelschlag eines Herzens, 0 bis etwa 1
   const schlag = (t, proMinute) => { const p = t * proMinute / 60 % 1; return Math.exp(-(((p - .10) / .045) ** 2)) * .7 + Math.exp(-(((p - .27) / .07) ** 2)); };
   stoffe(); // Bilder schon im Titel laden, sonst ist der erste Raum einen Moment lang kahl
-  return { raum, dornen, schlag, puls: v => { U.uPuls.value = v; }, TH };
+  return { raum, dornen, bau, tex, schlag, puls: v => { U.uPuls.value = v; }, TH };
 };

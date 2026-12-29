@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
+if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
 // Handel zwischen den Mächten: Gläser an Florentin Beer verkaufen (er fragt nach der Herkunft) und eigene Wagen über die Straßen schicken.
 // Jede Straße gehört einer Macht. Wie sie zu dir steht, entscheidet, ob der Wagen ankommt. Stand: S.gf.wagen, S.gf.lug (offene Lügen)
 window.baueWagen = function (A, G, H) {

@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
+if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
 // Echte 3D-Figuren: Netze aus figuren/*.fig (gebaut mit werkzeug/spielfigur.py) hängen an denselben 17 Knochen wie die alten Figuren.
 // Darum passen alle Bewegungen, Waffen und Szenen weiter. Fehlt eine Datei, bleibt die alte Figur stehen.
 window.baueModelle = function (THREE, Z) {

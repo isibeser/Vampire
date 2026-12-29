@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
+if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
 // Körper: ein Gerüst aus 17 Knochen. Arme und Beine finden ihr Ziel selbst, Bewegungen sind Folgen von Zielhaltungen.
 // Raum: +z ist vorn, +y oben, die rechte Hand liegt bei -x. Handziele zählen ab der Schulter und drehen mit der Brust.
 window.baueKoerper = function (THREE, Z) {

@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
+if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
 // Der Angstregisseur: ein unsichtbarer Druck von 0 bis 100 entscheidet, was gerade passieren darf. Siehe PROMPT-ANGST.md, Kapitel 3.
 // Vorzeichen (ZEICHEN) sind klein und ohne Text. Große Schrecken (GROSS) gibt es jeden nur ein einziges Mal, danach ist Ruhe.
 // Hiebe (HIEB) sind plötzlich, kurz und kommen immer wieder, alle vier bis acht Minuten in der Dunkelheit. Manchmal verstummt nur alles, und der Hieb kommt erst, wenn man aufatmet.

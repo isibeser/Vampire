@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
+if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
 // Notenblätter für K.musik: [Sekunden je Schlag, Spuren]
 const STUECK = (() => { const H = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, H: 11 }, t = n => { if (n === '-') return 0; if (/^[\d.]+$/.test(n)) return +n; const [, a, v, o] = n.match(/^([A-H])([#b]?)(\d)$/); return 440 * 2 ** ((H[a] + (v === '#') - (v === 'b') + (+o - 4) * 12 - 9) / 12); }, S = (a, l) => [a, l.trim().split(/\s+/).map(t)];
   return {
@@ -133,6 +133,9 @@ window.Klang = (() => {
     raise(p) { const z = O(p); stimme(98, 185, 1.9, .55, OH, 0, z); for (let i = 0; i < 12; i++) noise('bandpass', 1900 + R() * 1500, 900, 6, .05, .5, .2 + i * .12, .004, z); },
     gasp() { noise('bandpass', 700, 2300, 2.4, .42, .7, 0, .22); },
     cry(p) { const z = O(p); stimme(560, 860, .3, .6, AH, 0, z); stimme(860, 420, .9, .6, AH, .26, z); },
+    // Die Starrer: zwei Stimmen knapp nebeneinander, dazwischen Atem. Der Schrei holt erst Luft
+    weinen(p) { const z = O(p), f = 300 + R() * 24; for (let i = 0; i < 3; i++) { stimme(f * (1 - i * .06), f * (.86 - i * .05), .42, .11, OH, i * .5, z); stimme(f * 1.03 * (1 - i * .06), f * (.88 - i * .05), .42, .09, OH, i * .5 + .02, z); noise('bandpass', 1800, 900, 2, .2, .1, i * .5 + .36, .05, z); } },
+    schrei_(p) { const z = O(p); noise('bandpass', 700, 3200, 1.4, .4, .5, 0, .34, z); for (const [a, b] of [[410, 980], [437, 1040], [620, 1310], [655, 1240]]) stimme(a, b, 1.25, .3, AH, .4, z); noise('highpass', 2400, 5200, 1, .9, .22, .42, .02, z); this.dumpf(.85, .05); setTimeout(() => this.dumpf(0, .9), 1700); },
     stoehnen(p) { stimme(130 + R() * 40, 92, 1.4, .5, OH, 0, O(p)); },
     horn() { for (const [t, a] of [[0, 1], [1.7, 1.12]]) for (const m of [1, 1.5, 2.01]) tone('sawtooth', 146 * a * m, 147 * a * m, 1.7, .16 / m, t, .25); },
     drum() { tone('sine', 128, 54, .3, .9); noise('lowpass', 900, 110, 1, .16, .6); },

@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
+if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
 // Gesichter und Haare. Gemalt wie bei einer Puppe: weiche Schatten, große Augen, Lippen, Wangenrot. Jedes Gesicht hat zwei Bilder nebeneinander:
 // links Augen offen und Mund zu, rechts Augen zu und Mund auf. material.js mischt sie oben und unten getrennt, so blinzeln und sprechen alle.
 window.baueGesicht = function (THREE, { Bau, R, rr, smooth }) {

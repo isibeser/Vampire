@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
+if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
 // Baumeister: Häuser, Kirche, Burg, Bäume, Boden und Möbel. Alles entsteht aus einfachen Körpern, gezeichnet wird im Material.
 window.baueBauten = function (THREE, W) {
   const { Bau, BOX, SPH, CON, CYL, PRISM, cyl, ringe, LM, FM, KOPF, rr } = W.bauzeug, merk = {};

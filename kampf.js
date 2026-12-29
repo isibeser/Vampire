@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
+if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
 // Kampf: Blutklinge, Schlagfolgen, Ausweichen im letzten Augenblick, Blutrausch, Todesbiss. Dazu alle Kampfeffekte.
 window.baueKampf = function (THREE, A) {
   const { W, K, P, cv, rnd, clamp, lerp, dist, wd } = A, { scene, cam } = W, S = () => A.S, O = () => A.ort, FM = W.bauzeug.FM, V = () => new THREE.Vector3();
@@ -53,7 +53,7 @@ window.baueKampf = function (THREE, A) {
   function losgelassen() { knopf = false; if (ladeT > 0) { const g = ladeT > .55; ladeT = 0; P.fig.los('laden'); if (g && frei()) { los('wirbel', null); K.schwung(); A.kick(.5); fx.staub(P.x, P.z, 8, 1.4); } } halten = 0; }
   const wankend = () => { let b = null, m = 3.7; for (const e of O().fe) if (e.z_ === 'wank' && e.hp > 0 && !e.tot && !e.runa) { const d = dist(e, P) - (e.r || .5) + .5; if (d < m) { m = d; b = e; } } return b; };
 
-  function weiche() { if (!S() || P.rollCd > 0 || A.sz || A.sch || A.dig || P.nebel > 0 || P.zug || P.fall > 0 || A.G.fest || biss || rausch || A.G.fessel > 0) return; const [x, y] = A.eingabe(), st = Math.hypot(x, y) > .25, z = O().wahl || (gegnerNah(6) ? suche(6) : null); let a = P.ry, clip = 'husch', kr = 12.5; if (st) a = cv.yaw + Math.PI + Math.atan2(-x, -y); else if (z) a = Math.atan2(P.x - z.x, P.z - z.z); const mensch = S().mensch;
+  function weiche() { if (!S() || P.rollCd > 0 || A.sz || A.sch || A.dig || P.nebel > 0 || P.zug || P.fall > 0 || A.G.fest || biss || rausch || A.G.fessel > 0 || P.laehm > 0) return; const [x, y] = A.eingabe(), st = Math.hypot(x, y) > .25, z = O().wahl || (gegnerNah(6) ? suche(6) : null); let a = P.ry, clip = 'husch', kr = 12.5; if (st) a = cv.yaw + Math.PI + Math.atan2(-x, -y); else if (z) a = Math.atan2(P.x - z.x, P.z - z.z); const mensch = S().mensch;
     if (z && !mensch) { const zu = Math.atan2(z.x - P.x, z.z - P.z), q = wd(a, zu); P.ry = zu; if (Math.abs(q) > 2.2) { clip = 'salto'; kr = 9.5; } else if (Math.abs(q) > .75) clip = q > 0 ? 'seite_l' : 'seite_r'; } if (clip === 'husch') P.ry = a;
     akt = null; ladeT = 0; puffer = 0; const d = clip === 'salto' ? .42 : .3; P.roll = d; P.rollD = d; P.rollCd = clip === 'salto' ? .6 : .46; P.rollV = kr; P.rx = Math.sin(a); P.rz = Math.cos(a); P.hit = 0; P.fig.spiel(clip, { neu: 1 }); K.schwung(); if (!mensch) K.husch?.(); K.step(1, 'erde'); fx.staub(P.x, P.z, 6); nachRoll = 0; if (!mensch) { nachbild(); P.geistT = .07; }
     if (mensch) return; const g = O().bedroht?.(clip === 'salto' ? 'zurueck' : clip === 'husch' ? 'vor' : 'seite'); if (g) perfekt(g); }

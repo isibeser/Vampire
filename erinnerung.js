@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
+if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
 // Sieben Erinnerungen an ein Leben mit Mira, drei Träume im Sarg, die fünf Namen im letzten Kampf und die drei Enden.
 window.ERINNERUNGEN = [
   { k: 'eimer', n: 'Der Eimer', r: 'dorf', i: 12, j: 11.4, ab: 8, wo: 'am Dorfbrunnen', sie: ['frau', 13.2, 10.1], ich: ['mensch', 11.1, 10.3], kam: [[1.7, 1.75, 1.6], [.1, 1.15, -2.4]], nah: [[-.6, 1.6, -.4], [2.3, 1.35, -2.9]],

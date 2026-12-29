@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
+if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
 // Der Puls: Ein roter Faden am oberen Rand zeigt das Herz des anderen, dazu schlägt es hörbar. Er sagt mehr als die Worte.
 // freude: schnell, hoch und gleichmäßig. angst: schnell, flach und unruhig. trauer: langsam und schwach. luege: ein Schlag fehlt, dann kommen zwei auf einmal.
 window.bauePuls = function (A) {

@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
+if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
 // Bild nach dem Bild: Eckenschatten, Mondstrahlen, Glühen, Tiefenunschärfe, Filmkurve, Farbe je Ort. Dazu alles, was Jakob im Kopf passiert.
 // Das gezeichnete Bild trägt in Alpha 1/Entfernung (siehe material.js).
 window.baueEffekt = function (THREE, ren) {

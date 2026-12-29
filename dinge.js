@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
+if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
 // Dinge: alles Bewegliche in der Technik der Kulissen. Truhen, Türen, Gitter, Rätselsteine, Gefäße, Gräber und Waffen als echte Netze mit Fotostoffen.
 // Gebaut mit werkzeug/spieldinge.py (dinge.kul) und werkzeug/fundstuecke.py (ding_<name>.kul aus CC0-Modellen).
 // W.dinge.bau(name, ...) liefert ein Netz im Ursprung oder null. Bei null baut der Aufrufer das alte Aussehen.

@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
+if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
 // Die Moritat: Philine Zeisig singt auf dem Markt über die Taten der letzten Nächte. Text, Melodie und Bildtafel entstehen aus S.mu.taten.
 // Hier steht nur, was man hört und sieht. Was das Dorf daraus macht, steht in muster.js.
 window.baueMoritat = function (A) {

@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
+if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
 // Abels Turm steckt in der zwölften Uhr: ein Stockwerk, in dem die Zeit wartet, eines, das alles vergisst, und die Stube mit den Wetten.
 // Stand in S.tu: st 0 nichts, 1 gemeldet, 2 vorbei. tag. gem. weg = { stimme, gesicht, stunde }: verlorene Einsätze. sek: Stillstand dauert eine Sekunde länger. zurueck: Namen, deren Uhr zurückgedreht wurde.
 window.baueTurm = function (A, G, H) {

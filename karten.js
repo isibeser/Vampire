@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=34'&&location.search!=='?neu=34')location.replace(location.pathname+'?neu=34');
+if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
 // Alle Orte als Karten. Ein Zeichen ist ein Feld von 2,2 Metern.
 // Feste Zeichen innen: # Wand, . Boden, o Abgrund, G Gitter (nur Nebel kommt durch), i unsichtbarer Weg.
 // Feste Zeichen draußen: # Wald oder Fels, . Wiese, , Weg, : Pflaster, ~ Wasser (mit Frost begehbar), H Gebäude, F Fels, M Mauer, Z Zaun, T Tanne, t toter Baum, " Gestrüpp, * Dornen (brennen), g Grab, L Laterne, f Fass, b Bank, K Wegkreuz.
@@ -61,7 +61,7 @@ window.KARTEN = {
         '#oooooooooooooooooooooooooo#',
         '#oooooooooooooooooooooooooo#',
         '#T...........,............T#',
-        '#........r...,....h.....T..#',
+        '#........r...,....h..B..T..#',
         '#...T........,,,,..........#',
         '#FFF....t.......,,,,,,,,,,,γ',
         '#FΨF..........T.,.......T..#',
@@ -79,7 +79,7 @@ window.KARTEN = {
         '#~~~~~~~~~~~~~~~~~~~~~~~~~~#',
         '#TTT.....,...TTTT...TTTTTTT#',
         '#########ε##################'],
-        o: { X: ['truhe', { was: 'lager', wacht: 1, ab: 11 }], Y: ['schale', { an: 1 }], V: ['knecht', { ab: 11 }], 'Ψ': ['eingang', { ziel: 'mine', n: 'Alte Mine' }], Q: ['eingang', { ziel: 'schrein2' }], E: ['eingang', { ziel: 'schrein3' }], c: ['truhe', { was: 'herz' }], C: ['truhe', { was: 'seelen' }], r: ['ring'], h: ['hund', { nachts: 1 }], S: ['tafel', { t: 'Sechs Steine, vier Stimmen. Die Kinder von Rabenfurt singen, in welcher Reihenfolge.' }],
+        o: { X: ['truhe', { was: 'lager', wacht: 1, ab: 11 }], Y: ['schale', { an: 1 }], V: ['knecht', { ab: 11 }], 'Ψ': ['eingang', { ziel: 'mine', n: 'Alte Mine' }], B: ['eingang', { ziel: 'baum', n: 'Hohler Baum' }], Q: ['eingang', { ziel: 'schrein2' }], E: ['eingang', { ziel: 'schrein3' }], c: ['truhe', { was: 'herz' }], C: ['truhe', { was: 'seelen' }], r: ['ring'], h: ['hund', { nachts: 1 }], S: ['tafel', { t: 'Sechs Steine, vier Stimmen. Die Kinder von Rabenfurt singen, in welcher Reihenfolge.' }],
           1: ['stein', { z: 'mond' }], 2: ['stein', { z: 'krone' }], 3: ['stein', { z: 'rabe' }], 4: ['stein', { z: 'tod' }], 5: ['stein', { z: 'wolf' }], 6: ['stein', { z: 'sonne' }] } },
       moor: { n: 'Moorbach', stil: 'moor', k: [0, 2], m: [
         '#########ε################',
@@ -354,8 +354,8 @@ window.KARTEN = {
       thron: { n: 'Der Kerzenthron', k: [1, 1], boss: 1, m: ['#############', '#a.........a#', '#...........#', '#...........#', '#...........#', '#.....X.....#', '#...........#', '#...........#', '#...........#', '#...........#', '#a.........a#', '######7######'],
         o: { a: ['kerze', { boss: 1 }], X: ['boss'] }, tipp: 'Solange eine Kerze brennt, spürt er keinen Schmerz. Mach es dunkel.' } } },
 
-  baum: { name: 'Die hohle Alte', stil: 'wurzel', start: 'wurzel',
-    tueren: { 0: ['wurzel', null, 'offen'], 1: ['wurzel', 'saft', 'offen'], 2: ['wurzel', 'decke', 'bau'], 3: ['wurzel', 'schalen', 'schloss'], 5: ['wurzel', 'krone', 'siegel'], 6: ['saft', 'rinde', 'offen'] },
+  baum: { name: 'Die hohle Alte', stil: 'wurzel', start: 'wurzel', boss: 'mutter',
+    tueren: { 0: ['wurzel', null, 'offen'], 1: ['wurzel', 'saft', 'offen'], 2: ['wurzel', 'decke', 'offen'], 3: ['wurzel', 'schalen', 'schloss'], 4: ['decke', 'nest', 'gitter'], 5: ['wurzel', 'krone', 'siegel'], 6: ['saft', 'rinde', 'offen'], 9: ['herz', null, 'offen'] },
     raeume: {
       wurzel: { n: 'Die Wurzelhalle', k: [1, 2], hoch: 10, m: ['#######5#######', '#u...........u#', '#..s.......s..#', '#.............#', '#....hhhhh....3', '#....hhhhh....#', '2D...hhhhh....#', '#....hhhhh....#', '#....hhhhh....1', '#.............#', '#..s.......s..#', '#u..t........u#', '#######0#######'],
         o: { D: ['dorn'], t: ['tafel', { t: '„Ich mache nicht auf.“ Neunzehnmal untereinander. Mit jeder Zeile wird die Schrift schlechter.' }] }, tipp: 'Dornen und trockene Ranken brennen. Feuer läuft an ihnen entlang.' },
@@ -366,7 +366,15 @@ window.KARTEN = {
         o: { M: ['tafel', { t: 'Neun geschnitzte Herzen. In jedem steht links ein anderer Buchstabe und rechts immer ein M. Das neunte ist frisch.' }], c: ['truhe', { was: 'scherbe' }] } },
       schalen: { n: 'Drei Schalen', k: [2, 1], hoch: 7, m: ['###############', '#u.....c.....u#', '#.............#', '#..a...o...b..#', '#..r..ooo.....#', '#..r.ooooo....#', '3..r..ooo.....#', '#..r...o......#', '#..rrrre......#', '#.............#', '#......t......#', '#u...........u#', '###############'],
         o: { a: ['schale', { t: 4.8, zuendet: 1 }], b: ['schale', { t: 12, nass: 1 }], e: ['schale', { haube: 1, t: 6 }], r: ['gestruepp'], c: ['truhe', { was: 'siegel', zu: 1 }], t: ['tafel', { t: 'Drei Freier kamen. Der erste blieb nicht lang. Der zweite ließ sich bitten. Der dritte kam von selbst, als er vom ersten hörte.' }] },
-        wachs: 1, ziel: ['feuer'], zeig: 1, tipp: 'Die rechte Schale ist nass. Sie braucht zwei Flammen, brennt dann aber am längsten.' } } },
+        wachs: 1, ziel: ['feuer'], zeig: 1, tipp: 'Die rechte Schale ist nass. Sie braucht zwei Flammen, brennt dann aber am längsten.' },
+      decke: { n: 'Unter der Decke', k: [0, 2], hoch: 12, hand: 12, faeden: 1, m: ['######4######', '#.y.......c.#', '#...........#', '#oooo..oooo.#', '#oooo..oooo.#', '#..v........#', '#..s.....s..#', '#........V..#', '#.oooo..ooo.#', '#.oooo..ooo.#', '#...........#', '#..s.....s..2', '#...........#', '#u..t......u#', '#############'],
+        o: { y: ['hebel', { auf: '4', zieht: 2.5 }], c: ['truhe', { was: 'karte' }], v: ['schuh'], V: ['schuh', { n: 1 }], t: ['tafel', { t: 'Mit dem Fingernagel geritzt: Sieh nicht hinauf. Sieh auf deinen Schatten. Hat er zwei Ränder, geh.' }] }, tipp: 'Was von oben greift, wirft zuerst einen Schatten. Steht der Schatten still, geh weg. Dann steckt sie fest.' },
+      nest: { n: 'Das Nest', k: [0, 1], hoch: 6, starrer: 1, m: ['#############', '#u....c....u#', '#...........#', '#..qrrrrrq..#', '#..r.....r..#', '#..r.....r..#', '#..rrrqrrr..#', '#..K.....k..#', '#...........#', '#...........#', '######4######'],
+        o: { q: ['starrer', { faser: 1 }], r: ['gestruepp'], K: ['kokon', { leb: 1 }], k: ['kokon'], c: ['truhe', { was: 'schluessel' }] }, tipp: 'Sie hören schnelle Schritte. Geh langsam. Und sieh auf den Boden: Die Fasern führen an allen dreien vorbei.' },
+      krone: { n: 'Die Krone', k: [1, 1], frei: 1, krone: 1, hoch: 40, m: ['#################', '#ooooooooooooooo#', '#oo...ooooo...oo#', '#oo.R.ooooo.E.oo#', '#oo.p.ooooo.y.oo#', '#oo...ooooo...oo#', '#ooooo..R..ooooo#', '#ooooo..X..ooooo#', '#ooooo.....ooooo#', '#oooooo...oooooo#', '#ooooooo.ooooooo#', '#ooooo....tooooo#', '########5########'],
+        o: { R: ['ring'], E: ['ring', { steg: 1 }], p: ['platte'], y: ['hebel', { auf: 'klappe' }], X: ['klappe'], t: ['tafel', { t: 'Er kommt nicht herauf. Er mag keine Orte, an denen niemand eine Tür hat.' }] }, tipp: 'Links liegt eine Platte. Sie will ein Gewicht, das stehen bleibt. Danach klappt rechts ein Ring heraus.' },
+      herz: { n: 'Das Herz', k: [1, 3], hoch: 9, boss: 1, mutter: 1, m: ['###############', '####.......####', '##...........##', '#......X......#', '#u...........u#', '#..w.......w..#', '#.............#', '#.............#', '#.............#', '#.............#', '#u........w..u#', '##...........##', '####.......####', '#######9#######'],
+        o: { X: ['boss'], w: ['knoten'] }, tipp: 'Klingen helfen nicht. Brenn die drei Knoten nieder, dann reißt die Rinde auf.' } } },
 
   mine: { name: 'Die alte Mine', stil: 'mine', start: 'stollen', boss: 'spinne',
     tueren: { 0: ['stollen', null, 'offen'], 1: ['stollen', 'loren', 'gitter'], 2: ['loren', 'rudel', 'offen'], 3: ['loren', 'schmiede', 'schloss'], 4: ['loren', 'spalten', 'offen'], 5: ['spalten', 'waage', 'offen'], 6: ['spalten', 'ader', 'offen'], 8: ['waage', 'nest', 'siegel'] },
