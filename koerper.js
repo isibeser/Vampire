@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
+if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
 // Körper: ein Gerüst aus 17 Knochen. Arme und Beine finden ihr Ziel selbst, Bewegungen sind Folgen von Zielhaltungen.
 // Raum: +z ist vorn, +y oben, die rechte Hand liegt bei -x. Handziele zählen ab der Schulter und drehen mit der Brust.
 window.baueKoerper = function (THREE, Z) {
@@ -172,6 +172,13 @@ window.baueKoerper = function (THREE, Z) {
   // Er steht ganz gerade. Dann beugt er sich vor, langsam, und nur das Gesicht kommt ins Licht
   def('insLicht', 3.0, { ein: .3, aus: 1.4, halt: 1 }, [0, 0, { W: [0, 0, 0], X: [0, 0, 0], C: [0, 0, 0], B: [0, 0, 0], K: [0, 0, 0] }], [.3, 0, { K: [.04, 0, 0] }], [2.8, 1, { W: [0, -.03, -.05], X: [.15, 0, 0], C: [.38, 0, 0], B: [.22, 0, 0], K: [-.60, 0, .10] }], [3.0, 0, { K: [-.60, 0, .10] }]);
   def('kopfunter', 9, { ein: .01, halt: 1 }, [0, 0, { C: [.10, 0, 0], K: [-.34, 0, .10], R: [-.34, .26, .20], L: [.34, .26, .20], Rp: [-1, .1, -.5], Lp: [1, .1, -.5], Rd: [0, 0, 0] }]);
+  // Wartet kopfüber wie eine Fledermaus, die Arme vor der Brust gekreuzt. Danach greift er nach unten, und zuletzt hält er jemanden vor sich
+  def('fledermaus', 9, { ein: .5, halt: 1, atem: .5 }, [0, 0, { C: [.08, 0, 0], B: [.04, 0, 0], K: [-.30, 0, .08], R: [.27, -.20, .20], L: [-.27, -.24, .16], Rp: [-.7, -.8, .5], Lp: [.7, -.8, .5], Rd: [.5, .6, .2] }]);
+  def('hinabgreifen', 9, { ein: .16, halt: 1 }, [0, 0, { C: [.16, 0, 0], K: [-.55, 0, .14], R: [.02, .56, .16], L: [-.02, .56, .16], Rp: [-1, .3, -.2], Lp: [1, .3, -.2], Rd: [0, 1, 0] }]);
+  // Links am Kragen des anderen, die rechte Hand hinter dem Rücken, damit man beide Gesichter sieht
+  def('festhalten', 9, { ein: .01, halt: 1, atem: .4 }, [0, 0, { C: [.10, .25, 0], K: [-.10, -.10, .08], R: [-.10, -.34, -.22], L: [-.12, .36, .40], Rp: [-.6, 0, -1], Lp: [1, -.1, -.3], Rd: [0, 1, 0] }]);
+  def('hochfassen', 9, { ein: .5, aus: .5, halt: 1, atem: .7 }, [0, 0, { C: [-.08, -.10, 0], K: [-.42, .05, .06], R: [.06, .52, .20], Rp: [-1, .2, 0], Rd: [0, 1, 0] }]);
+  def('hilflos', 9, { ein: .01, halt: 1, atem: 2.2, zap: .4 }, [0, 0, { W: [0, 0, 0], C: [-.16, 0, 0], K: [-.30, 0, .06], R: [-.06, -.53, -.02], L: [.06, -.53, -.02], Rd: [0, 0, 0], f: [-.10, -.02, -.02, .8], l: [.10, .02, .05, .7] }]);
   def('beugen', 9, { ein: .5, halt: 1, atem: 1 }, [0, 0, { W: [0, -.04, -.1], X: [.18, 0, 0], C: [.42, 0, 0], B: [.22, 0, 0], K: [-.22, 0, .1], R: [-.1, -.4, -.2], L: [.1, -.4, -.2], Rd: [0, 0, 0], f: [-.12, 0, .06, 0], l: [.13, 0, -.14, .2] }]);
   // Tief über jemanden geneigt, der vor ihm auf einem Stein liegt
   def('neigt', 9, { ein: .6, halt: 1, atem: .6 }, [0, 0, { W: [0, -.06, -.10], X: [.34, 0, 0], C: [.44, 0, 0], B: [.34, 0, 0], K: [-.16, 0, .10], R: [-.14, -.42, .10], L: [.14, -.42, .10], Rd: [0, 0, 0], f: [-.13, 0, .06, 0], l: [.14, 0, -.16, .2] }]);

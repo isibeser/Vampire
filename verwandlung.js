@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
+if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
 // Die Verwandlung in der Gruft: der Griff, neun Einstellungen am Boden, drei Schlucke, was in seinem Blut mitschwimmt, Mira läuft, der letzte Blick.
 // Regel: Der Spieler darf sich immer wehren. Es nützt nichts, aber den Moment des Schluckens bestimmt er selbst.
 window.baueVerwandlung = function (A, G, H) {

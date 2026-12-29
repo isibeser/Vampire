@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
+if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
 // Kapitel 2, das erste Blut. Gebaut nach PROMPT-SZENEN.md, Szene 6.
 // Frage: Tut er es? Ott will ihn wärmen. Der Held will gehen. Der Hunger will trinken.
 // Das Bild, das bleibt: Ott hält ihm seinen Schal hin, und die Hand nimmt nicht den Schal.

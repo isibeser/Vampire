@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
+if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
 // Die Schwelle: der erste Besuch, von seiner Hand am Holz bis zum leeren Platz am Tisch. Drehbuch: PROMPT-SZENEN.md, Kapitel 6.
 // Eine Frage: Lässt sie ihn herein? Ein Bild, das bleibt: Der Nebel steht in der offenen Tür wie hinter Glas und fällt ins Haus, als sie ihn bittet.
 // Mira sagt in dieser Nacht nie Nein. Dass sie es nie gesagt hat, erfährt man erst viel später.

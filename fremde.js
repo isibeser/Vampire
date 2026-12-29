@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
+if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
 // Jagd in den anderen Dörfern. Jedes hat eine eigene Angst und darum eigene Regeln:
 // Dornhag geht nur noch zu zweit, mit einem Seil verbunden. Wer das Zeichen der Nacht kennt, darf daran ziehen.
 // Salzbrunn zieht jede Nacht singend um den Platz. Der Kantor zählt an jeder Ecke nach. Wer hinten mitgeht, wird mitgezählt.

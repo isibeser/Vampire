@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
+if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
 // Die Geschichte: Hauptaufgaben in Reihenfolge (SCHRITT), Szenen, Nebenaufgaben und Ausnahmen von den Regeln.
 window.baueGeschichte = function (A) {
   const { THREE, W, K, P, cv, szene, sag, denkt, erz, spaeter, kasimir, wahl, fundBlatt, mk, blut } = A, T = TEXTE, D = 'Du', S = () => A.S, O = () => A.ort, nacht = A.nacht;
@@ -327,6 +327,7 @@ window.baueGeschichte = function (A) {
   window.baueJagd(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueMahl(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueFinale(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
+  window.baueTiefwald(A, G, { szene, ged, KAS, kamera, spaeter, folge, wahl, fig, weg, mk, teil });
   G.angst = window.baueAngst(A, G, { szene, ged, kamera, spaeter, folge, fig, weg, teil });
   G.leben = window.baueLeute(A, G, { szene, ged, du, KAS });
   G.muster = window.baueMuster(A, G, { szene, ged, du, KAS, kamera, spaeter, wahl, mk, teil });

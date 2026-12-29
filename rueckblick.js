@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
+if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
 // Rückblicke: was 1612 an der Küchentür geschah und an allen Türen danach.
 // Gespielt wird auf einer eigenen kleinen Bühne weit neben dem Raum. Wer „Öffnen“ drückt, ist jedes Mal sie.
 window.baueRueckblick = function (A, G, H) {

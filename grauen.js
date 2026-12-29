@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
+if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
 // Das Grauen der eigenen Jagd. beute.js regelt, wie ein Mensch läuft und was ihm Angst macht. Hier steht, was es für ihn bedeutet:
 // eigene Sätze bis zum letzten, der Blick aus seinen Augen, falsche Hoffnung, fremde Türen, die zubleiben, und die Hände beim Trinken.
 // Regeln: keine Wunde im Bild, nichts wird erklärt, nach einem Tod bleibt es still.

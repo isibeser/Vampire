@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
+if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
 // Raban Scharlach, der Lehrer auf dem Thron, und die Nacht von Dornhag: Übungskampf, Schattenschritt, das Fest,
 // vier Wege durch die Nacht, Jorinde und der Heimweg ohne Karte. Der Stand liegt in S.dh.
 window.baueDornhag = function (A, G, H) {

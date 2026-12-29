@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
+if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
 // Die Menschen von Rabenfurt bei Nacht: wer vor die Tür geht, wohin, was sich jemand wünscht, wovor er sich fürchtet, und was er am nächsten Tag noch weiß.
 // Stand in S.lt: p je Person { furcht, gunst, weiss: [], marke, mal, mittel, nacht }, nacht: { tag, wer: [{ k, mit, fort }] }, jagden, beste.
 // Die Jagd selbst steht in beute.js.

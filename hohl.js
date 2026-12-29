@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=36'&&location.search!=='?neu=36')location.replace(location.pathname+'?neu=36');
+if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
 // Die hohle Alte: die Hand von oben, die Starrer, die Krone und die Wurzelmutter.
 window.baueHohl = function (A, G, H) {
   const { THREE, W, K, P, cv, rnd, clamp, lerp, dist, wd } = A, O = () => A.ort, S = () => A.S, { szene, ged, KAS, du, kasimir, fundBlatt, spaeter, wahl, mk, kamera } = H, WU = () => A.WU, Q = 2.2;
