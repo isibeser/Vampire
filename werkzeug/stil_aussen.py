@@ -1,7 +1,7 @@
 """Baustil für alle Orte im Freien: Dorf, Friedhof, Wald, Moor, Burghof, Schlachtfeld.
 Boden mit sanften Höhen, Wegen, Pflaster und Pfützen (dazu eine kleine Karte 'plan' für die Stoffe), Fachwerkhäuser, Kirche, Gruft, Burg, Mauern, Laternen, alte Bäume.
 Koordinaten wie im Spiel. Begehbarer Boden bleibt nahe Höhe 0, damit Figuren und Rätsel passen."""
-import math, random, numpy as np
+import math, random, sys, numpy as np, stil_wald
 from netzbau import M, rausch
 from raumbau import Q
 M.update({'a_holz': 21, 'a_putz': 22, 'a_dach': 23, 'a_fels': 24, 'fenster': 25, 'rotglas': 26, 'grund': 60})
@@ -405,19 +405,20 @@ def baue(R, o):
         elif a == 'bank': bank(R, x, z)
         elif a == 'wegkreuz': wegkreuz(R, x, z)
         elif a == 'totbaum': baum(R, x, z, Y(x, z), r=.24 + .1 * ((q['i'] * 3 + q['j']) % 3) / 2, hoch=6.4 + (q['i'] % 3), seed=n, tiefe=3)
+        elif a in stil_wald.ARTEN: stil_wald.stelle(R, sys.modules[__name__], q, Y(x, z))
         elif a == 'eingang':
             zi = q.get('ziel') or ''
             if zi == 'gruft': gruft(R, x, R.Z(q['j']) - Q)
             elif zi == 'mine': mine(R, x, R.Z(q['j']) - .3)
             elif zi == 'brunnen': brunnen(R, x, z)
         n += 1
-    R.weg |= {'laterne', 'grab', 'brunnen', 'stand', 'bank', 'wegkreuz', 'totbaum', 'eingang'}
+    R.weg |= {'laterne', 'grab', 'brunnen', 'stand', 'bank', 'wegkreuz', 'totbaum', 'eingang'} | stil_wald.ARTEN
     # Felsen: Felder F und Findlinge am Rand
     for j in range(R.h):
         for i in range(R.w):
             if K[j + r_, i + r_] == 'F':
                 for k in range(2): fels(R, R.X(i) + zuf.uniform(-.5, .5), R.Z(j) + zuf.uniform(-.5, .5), zuf.uniform(1.1, 1.6), zuf.uniform(.2, .9), seed=i * 7 + j + k * 31, h=zuf.uniform(1., 1.6))
-    wegleuchten(R, {'wald': 9, 'moor': 6, 'dorf': 0, 'friedhof': 2}.get(stil, 0))
+    wegleuchten(R, 17 if d['raum'] == 'tiefwald' else {'wald': 9, 'moor': 6, 'dorf': 0, 'friedhof': 2}.get(stil, 0))
     # Ränder: dicke alte Stämme und Findlinge statt nur Tannen
     vorn = [(i, j) for j in range(R.h) for i in range(R.w) if K[j + r_, i + r_] == '#' and any(K[j + b + r_, i + a + r_] not in '#' for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
     dicht = {'dorf': .10, 'friedhof': .22, 'wald': .26, 'moor': .20, 'feld': .12}.get(stil, 0); zuf.shuffle(vorn); genommen = []
