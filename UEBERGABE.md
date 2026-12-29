@@ -99,7 +99,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 
 ## Stand der Arbeit
 
-- **Online ist Fassung 36** (29.12.2026, `main` Commit `7542cff`), Fassung 35 steckt mit drin. Die nächste ist 37 (Zweig `fassung-37`, in Arbeit: der tiefe Wald). Reihenfolge und Einzelheiten stehen in `PROMPT.md` und `PROMPT-ANGST.md`.
+- **Online ist Fassung 37** (29.12.2026, `main` Commit `HASH37`). Die nächste ist 38 (Rabenfurt wird groß). Reihenfolge und Einzelheiten stehen in `PROMPT.md` und `PROMPT-ANGST.md`. Die zweite KI arbeitet nicht mehr mit (Isi, 29.12.2026), es gibt nur noch den Zweig `quelle`.
 - Vor jedem Hochladen auf `main` wird Isi gefragt, ein Ja gilt nur für die genannten Fassungen. Vor der nächsten Fassung `FASSUNG` erhöhen.
 - **In 26 steckt auch die Reparatur des Spielanfangs** (Isi, 28.12.2026: kam nicht aus dem Haus, zu dunkel, Start blieb scheinbar stehen):
   - `handlungen()` in `spiel.js`: Eine Stelle aus `G.stelle` verschwindet nie mehr hinter Schrank, Uhr oder Person. Sie bekommt den zweiten Knopf, mit `erst: 1` den einzigen.
@@ -111,7 +111,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
 
-### Neu in Fassung 37 (Schritt F, „Der tiefe Wald“)
+### Neu in Fassung 37 (Schritt F, „Der tiefe Wald“; online seit 29.12.2026)
 
 Ein neuer großer Außenort (`tiefwald`, 84 Räume insgesamt). Er liegt links vom Krähenwald und verbindet ihn mit Heimweg, Burghof und Dornhag. Offen ab Aufgabe 9. Alles Neue steht in `spiel/tiefwald.js`, die Kulisse in `werkzeug/stil_wald.py`.
 
@@ -121,6 +121,8 @@ Ein neuer großer Außenort (`tiefwald`, 84 Räume insgesamt). Er liegt links vo
 - **Kopfüber:** `P.kopf` ist der Drehwinkel der Figur, `P.py` die Höhe am Ast. `boden()` und `abbruch()` setzen beides zurück. Laden oder Raumwechsel mitten in einer Szene ruft `abbruch()`.
 - **Wege:** `G.wegZu` in `tiefwald.js` entscheidet, welcher Ausgang wann offen ist. Dornhag vom Heimweg aus nur während der Dornhag-Geschichte (`S.dh.st` 5 oder 6).
 - **Helligkeit:** `ORT_G` in `kulisse.js` hellt Krähenwald, tiefen Wald und Moor auf. Eine Lampe zeigt an ihrem Ort immer eine kleine Dunstscheibe, darum Hilfslichter hinter die Kamera stellen.
+- **Leistung:** Außenorte bestehen aus Kacheln, gezeichnet wird nur, was im Blick liegt. Fünf Orte (Krähenwald, tiefer Wald, Heimweg, Dornhag, Salzbrunn) zeichneten immer alles, weil `werkzeug/netzbau.py` die Kachel inzwischen als vierte Zahl in `gruppen` schreibt. `kacheln()` in `kulisse.js` liest jetzt beide Formen. Zusätzlich lässt `weite` in `kulisse.js` in den drei Wäldern nachts weg, was weiter als 52 oder 62 Meter weg ist. Gemessen an neun Stellen: tiefer Wald höchstens 539.000 Dreiecke hochkant und 752.000 quer (Rabenfurt quer: 755.000), Krähenwald an einer Stelle 609.000 hochkant. Die Grenze von 550.000 ist im Querformat also auch in Rabenfurt nicht eingehalten.
+- **Bekannt und noch nicht am Handy gemessen:** die Bildrate im tiefen Wald.
 - **Tests:** `node tests/waldtest.js alles`, `abbruch` oder eine einzelne Szene mit Bildern (`tests/LIESMICH.md`).
 - **Nicht geprüft:** echtes Handy, echter Ton.
 
@@ -323,10 +325,10 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 29.12.2026, nachts. Online ist **Fassung 36** (mit 35 „Die hohle Alte“). Als Nächstes kommt der große Wald, Fassung 37 auf dem Zweig `fassung-37`. **Vor dem Weiterbauen `quelle` in `fassung-37` holen:** In `geschichte.js` hielt ein fehlender Name (`nachtigall`) die Geschichte beim Bürgermeister an, behoben in `quelle`. Nach jedem Umbau `node tests/namencheck.js` und alle Abschnitte von `spieltest.js` laufen lassen, auch `12 13`. Für alle Szenen gilt `PROMPT-SZENEN.md` (Isi, 28.12.2026: kürzer, klarer, beeindruckender; Qualität vor Länge), für die Reihenfolge der Bauschritte `PROMPT-ANGST.md`.
+Letzter Stand: 29.12.2026, morgens. Online ist **Fassung 37** („Der tiefe Wald“). Als Nächstes kommt Schritt G aus `PROMPT-ANGST.md`: Rabenfurt wird groß, Fassung 38, auf dem Zweig `quelle`. Nach jedem Umbau `node tests/namencheck.js` und alle Abschnitte von `spieltest.js` laufen lassen, auch `12 13`. Für alle Szenen gilt `PROMPT-SZENEN.md` (Isi, 28.12.2026: kürzer, klarer, beeindruckender; Qualität vor Länge), für die Reihenfolge der Bauschritte `PROMPT-ANGST.md`.
 
 1. Rückmeldungen von Isi gehen immer vor.
 2. **Fertig in Fassung 34:** neuer Gang (`gangMass`, `fuss`, `grund` in `koerper.js`), Vorspann um die Hausecke, „Die Schwelle“ (`klopfen.js`, 125 s, 27 Sätze), das eigene Haus (`geschichte.js` `schwelle`, `omaRede`), die Gruft (`inGruft`), die Enthüllung (122 s) mit der Rückblende `wein`, die letzte Tür (`wahrheit.js` `G.letzteTuer`). Überall dieselbe Nebelwand: `G.ersteNacht.tuer.wand(tür)`, im Finale `letzteTuer(x, z)`.
 3. **Alle Tests liefen auf Fassung 34 fehlerfrei durch** (28.12.2026: Geschichte 0 bis 18, alte Stände, Türen, Anfang mit echten Fingern, Nacht, Kerker, Jagd, Angst). Szenenbilder immer mit mindestens 480x860 ansehen: In kleinen Bildern fallen Fehler wie der fleckige Umriss nicht auf. Vor jedem Hochladen Isi neu fragen. Szene filmen: `python3 tests/werkbank/film.py tuer|haus|gruft|letztetuer|enthuellung [--quer]` (dauert 1 bis 5 Minuten).
    Alle neun Schlüsselszenen aus Kapitel 7 sind seit Fassung 36 fertig.
-4. Als Nächstes `PROMPT-ANGST.md`, Schritt C Rest und F bis I (E ist gebaut).
+4. Als Nächstes `PROMPT-ANGST.md`, Schritt C Rest und G bis I (E und F sind gebaut).

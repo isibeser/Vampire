@@ -2,7 +2,7 @@
 //   node tests/waldtest.js alles                          alle Orte ohne Bilder, prüft nur, ob jede Szene endet
 //   node tests/waldtest.js abbruch                        lädt mitten in jeder Szene neu und prüft, ob die Steuerung wieder da ist
 //   node tests/waldtest.js ast|jagd|meiler|koehler|galgen|glocken|sitz [dicht] [ab] [bis]     ein Ort, alle <dicht> Sekunden ein Bild
-// BREIT, HOCH: Größe. VORSATZ: Name vor den Bildern. WAHL: Antwort beim Zugreifen (0 trinken, 1 alles, 2 absetzen). ZU=frueh: zu früh zugreifen. BAUM: welcher Ast. Q: Kapitel
+// BREIT, HOCH: Größe. VORSATZ: Name vor den Bildern. WAHL: Antwort beim Zugreifen (0 trinken, 1 alles, 2 absetzen). ZU=frueh: zu früh zugreifen. BAUM: welcher Ast. SEITE=1: hält an der ersten Frage an und legt die ganze Seite als wald_seite.png ab. Q: Kapitel
 const t = require('./umgebung.js'), fs = require('fs'), WAS = process.argv[2] || 'alles', DICHT = +(process.argv[3] || 0), AB = +(process.argv[4] || 0), BIS = +(process.argv[5] || 999), VOR = process.env.VORSATZ || '';
 (async () => {
   const p = await t.open({ width: +process.env.BREIT || 480, height: +process.env.HOCH || 860 });
@@ -22,7 +22,7 @@ const t = require('./umgebung.js'), fs = require('fs'), WAS = process.argv[2] ||
       if (was === 'jagd') n.S.tw.ast = 1; const st = G.m.st.filter(q => q.rid === 'tiefwald' && (art !== 'ast' || true)).sort((a, b) => { const [i, j] = art === 'ast' ? T.astZiel(o) : [0, 0], X = art === 'ast' ? V.X(i) : o.x, Z = art === 'ast' ? V.Zz(j) : o.z; return Math.hypot(a.x - X, a.z - Z) - Math.hypot(b.x - X, b.z - Z); })[0]; P.x = st.x + .6; P.z = st.z + .9; schritt(4); if (DICHT) { for (let i = 0; i < 12; i++) n.bild(.05); await knips('vorher'); } if (st.wenn && !st.wenn()) { log('GESPERRT ' + st.label); gut = 0; continue; } log('[' + st.label + ']'); st.f(); let zugriffe = 0;
       while (x < 90) {
         if (!G.fest && n.modus === 'spiel' && x > 1) break;
-        if (n.modus === 'panel') { log('BLATT ' + $('sheet').innerText.replace(/\s+/g, ' ').slice(0, 160)); await knips('wahl'); [...document.querySelectorAll('#sheet button')].filter(b => !b.disabled)[+E.WAHL || 0].click(); schritt(2); continue; }
+        if (n.modus === 'panel') { log('BLATT ' + $('sheet').innerText.replace(/\s+/g, ' ').slice(0, 160)); await knips('wahl'); if (E.SEITE) { n.bild(.001); return { L, gut }; } [...document.querySelectorAll('#sheet button')].filter(b => !b.disabled)[+E.WAHL || 0].click(); schritt(2); continue; }
         if (n.sz) { if (n.sz.q !== zeile) { zeile = n.sz.q; schritt(16); if (!n.sz) continue; const w = n.sz.text || zeile?.t || ''; log(($('wer').textContent || '·') + ': ' + w); await knips('satz'); schritt(Math.max(6, Math.round(w.length * .9) - 10)); } if (n.sz) { n.weiter(); n.weiter(); } schritt(1); continue; }
         zeile = null; const b = $('tat'), d = T.n.w?.e?.reise ? T.n.w.e.reise.s - T.n.w.st.mitte : -99; if (!b.hidden && !(was === 'jagd' && !zugriffe && (E.ZU === 'frueh' ? d < -3 : b.textContent !== 'Zugreifen' || d < -.5))) { if (b.textContent !== tat) { tat = b.textContent; log('[' + tat + ']'); await knips('tat'); } if (tat === 'Zugreifen') zugriffe++; b.click(); stau = 0; tat = ''; schritt(1); continue; }
         schritt(1); if ((stau += .05) > 34) { log('HAENGT fest ' + G.fest + ' kam ' + !!G.kam + ' w ' + T.n.w?.wie); gut = 0; break; } if (seit > DICHT) await knips('film');
@@ -30,6 +30,6 @@ const t = require('./umgebung.js'), fs = require('fs'), WAS = process.argv[2] ||
       schritt(30); n.G.lade_ = 0; const f = !V.fe.some(e => e.z_ === 'opfer') && !G.fest && !G.kam && !G.ohneKasimir && !P.kopf && !P.py && !P.fig.hin && !G.pWeg && n.S.tw[was === 'jagd' ? 'ast' : was]; if (!f) gut = 0; await knips('nachher'); log(`Ende ${f ? 'gut' : 'SCHLECHT'} fest ${G.fest} kam ${!!G.kam} kasimir ${!G.ohneKasimir} kopf ${P.kopf} blut ${Math.round(n.S.blut)} verdacht ${Math.round(n.S.verdacht)} Leute ${V.npcs.length} Lampen ${n.W.lampen.filter(q => !q.aus && q.raum && !q.kul).length} Bilder ${z}`);
     }
     return { L, gut };
-  }, [JSON.parse(t.stand('st6_12.json')), alle, DICHT, AB, BIS, { WAHL: process.env.WAHL, ZU: process.env.ZU, BAUM: process.env.BAUM, Q: +process.env.Q || 0 }]);
+  }, [JSON.parse(t.stand('st6_12.json')), alle, DICHT, AB, BIS, { WAHL: process.env.WAHL, ZU: process.env.ZU, BAUM: process.env.BAUM, Q: +process.env.Q || 0, SEITE: process.env.SEITE }]); if (process.env.SEITE) await p.screenshot({ path: t.aus('wald_seite.png') });   // Seite mit Knöpfen an der ersten Frage
   console.log(r.L.join('\n')); console.log('klar', r.gut); await p.fin(); process.exit(r.gut ? 0 : 1);
 })().catch(e => { console.log('FEHLER ' + (e.stack || e).slice(0, 1200)); process.exit(2); });
