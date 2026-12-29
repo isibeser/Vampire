@@ -95,7 +95,7 @@ window.baueTiefwald = function (A, G, H) {
     }
     // Von unten gesehen: Die Laterne fällt, die Füße gehen nach oben aus dem Bild. Dann kommt nur der Hut zurück
     e.x = w.x; e.z = w.z; const lx = w.x + f[0] * .75 + q[0] * .2, lz = w.z + f[1] * .75 + q[1] * .2; r.boden = 1; w.zieh = 0; w.zieh = -.55; w.fall = { y: .8, v: 0, x: lx, z: lz }; n.licht.int = 0; P.fig.spiel('hinabgreifen', { neu: 1 }); spaeter(.5, () => { e.fig.spiel('haengen', { neu: 1 }); miene(e.fig, { schreck: 1, kiefer: .7 }, 20); K.gasp(); K.husch(); A.ruettel(.25); });
-    kamera({ p: () => [w.x + f[0] * 3.1 - q[0] * .5, .32, w.z + f[1] * 3.1 - q[1] * .5], z: () => [w.x, hoch() ? 1.15 : 1.05, w.z], f: hoch() ? 42 : 44, atem: .003 });
+    kamera({ p: () => [w.x + f[0] * 3.1 - q[0] * .5, .32, w.z + f[1] * 3.1 - q[1] * .5], z: () => [w.x, hoch() ? 1.15 : .92, w.z], f: hoch() ? 42 : 46, atem: .003 });
     folge([1.75, () => { if (r.h) { r.hutLos = 1; w.hutf = { y: 3.6, v: 0 }; } else K.tropf(P); }], [1.5, () => { K.heart(1); nah(e); }]);
   }
   // Kopf an Kopf. Seiner steht richtig herum, meiner nicht

@@ -92,6 +92,7 @@ Auf der Titelseite gibt es Knöpfe für Kostproben (`probe` bis `probe9`), die d
 | musse.js, theater.js, uhr.js, chemie.js, pfade.js, fremde.js | „Die offene Nacht“: Karten, Gräber, Beichte, Theater, Turmuhr, Nachtchemie, vier Wege, Jagd in drei weiteren Dörfern | `S.ms`, `S.ch`, `S.pf`, `S.fd` |
 | erstesblut.js, wiedersehen.js | Schlüsselszenen 6 und 8 aus `PROMPT-SZENEN.md`: Ott und der Schal, die Tür im Moor (`G.wieder`) | `S.f.schal`, `S.f.moorwort`, `S.f.verz` |
 | hohl.js | Verlies „Die hohle Alte“: Hand, Weinende, Krone, Wurzelmutter, alle Szenen dort | `S.f.hohlDa`, `S.f.hedwig`, `S.f.herzholz` |
+| tiefwald.js | „Der tiefe Wald“: Jagd vom Ast, Reisende, Kohlenmeiler, Köhlerhütte, Galgen, Glockenbäume, Hochsitz (`G.tiefwald`) | `S.tw`, `S.f.da_tiefwald` |
 | letzte.js, knochen.js | gefilmte Enden von Küster und Grubenmutter, der Bau der Grubenmutter | |
 
 Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false` setzen, sonst hängt das Spiel. Abläufe immer mit `spaeter(sekunden, f)` oder `folge(...)`, nie mit `setTimeout`.
@@ -109,6 +110,19 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
   - Hochkant stehen Gedanke und Hinweis untereinander (`msgPlatz`).
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
+
+### Neu in Fassung 37 (Schritt F, „Der tiefe Wald“)
+
+Ein neuer großer Außenort (`tiefwald`, 84 Räume insgesamt). Er liegt links vom Krähenwald und verbindet ihn mit Heimweg, Burghof und Dornhag. Offen ab Aufgabe 9. Alles Neue steht in `spiel/tiefwald.js`, die Kulisse in `werkzeug/stil_wald.py`.
+
+- **Schlüsselszene am Ast** (`ersteNacht`): Der Held hängt zum ersten Mal kopfüber neben dem Fremden (ab Aufgabe 18 neben der Bleichen) und wartet auf ein Licht auf dem Weg.
+- **Jagd von oben** (`hinauf`, `wartSchritt`, `greifen`, `nah`, `ende`): Fünf Äste. Man sieht nur das Licht der Reisenden und greift im richtigen Moment zu. Danach drei Antworten: trinken, alles, absetzen. Zu früh zugreifen erhöht den Verdacht. Hüte der Opfer bleiben am Ast hängen (`trophaeen`).
+- **Fünf Plätze:** Meiler, Köhlerhütte, Galgen, Glockenbäume, Hochsitz. Jeder hat ein Bild, das bleibt, und höchstens zwei Sätze.
+- **Kopfüber:** `P.kopf` ist der Drehwinkel der Figur, `P.py` die Höhe am Ast. `boden()` und `abbruch()` setzen beides zurück. Laden oder Raumwechsel mitten in einer Szene ruft `abbruch()`.
+- **Wege:** `G.wegZu` in `tiefwald.js` entscheidet, welcher Ausgang wann offen ist. Dornhag vom Heimweg aus nur während der Dornhag-Geschichte (`S.dh.st` 5 oder 6).
+- **Helligkeit:** `ORT_G` in `kulisse.js` hellt Krähenwald, tiefen Wald und Moor auf. Eine Lampe zeigt an ihrem Ort immer eine kleine Dunstscheibe, darum Hilfslichter hinter die Kamera stellen.
+- **Tests:** `node tests/waldtest.js alles`, `abbruch` oder eine einzelne Szene mit Bildern (`tests/LIESMICH.md`).
+- **Nicht geprüft:** echtes Handy, echter Ton.
 
 ### Neu in Fassung 36 (zwei Schlüsselszenen; online seit 29.12.2026)
 

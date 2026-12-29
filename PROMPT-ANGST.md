@@ -843,10 +843,10 @@ Für alle: ein Auftritt mit eigener Angst (nicht nur ein Name im Bild), eine Pha
 | **C Das Grauen bist du** | 31 zur Hälfte, Rest 32 | Kapitel 4.2 bis 4.7, Blick aus den Augen der Beute, eigene Sätze je Mensch, erste Jagd nach der Ott-Szene | Isi sagt nach einer Jagd nicht „lustig“, sondern „böse“ |
 | **D Jedes Wort** | 34 | Kapitel 5, Ränge 2 bis 7. Die übrigen laufen in jedem weiteren Schritt mit | Prüfliste vollständig |
 | **E Die hohle Alte** | 35, gebaut | Kapitel 7.2 | von Anfang bis Ende spielbar |
-| **F Der Wald wird groß** | 36 | Probe, Klettern, Krähenwald, Köhlerweg, Dornhag zu Fuß | unter der Dreiecksgrenze, flüssig auf dem Handy |
-| **G Rabenfurt wird groß** | 37 | fünf Viertel, Dächer, Keller | eine Jagd nutzt Dach, Gasse und Keller |
-| **H Salz** | 38 | Salzstraße, Salzbrunn mit Innenräumen, „Unter dem Salz“ | alle Dörfer zu Fuß verbunden |
-| **I Zeit und Zuhause** | 39 | Hoher Pass, stehendes Uhrwerk, Haus ohne Tür | beide Verliese ohne Hilfe lösbar |
+| **F Der Wald wird groß** | 37, gebaut | Tiefer Wald als eigener Ort mit fünf Plätzen, Jagd vom Ast, Krähenwald, Heimweg und Dornhag zu Fuß verbunden | unter der Dreiecksgrenze, flüssig auf dem Handy (am Handy noch nicht gemessen) |
+| **G Rabenfurt wird groß** | 38 | fünf Viertel, Dächer, Keller | eine Jagd nutzt Dach, Gasse und Keller |
+| **H Salz** | 39 | Salzstraße, Salzbrunn mit Innenräumen, „Unter dem Salz“ | alle Dörfer zu Fuß verbunden |
+| **I Zeit und Zuhause** | 40 | Hoher Pass, stehendes Uhrwerk, Haus ohne Tür | beide Verliese ohne Hilfe lösbar |
 
 **Warum diese Folge:** Angst und Jagd wirken sofort in der ganzen vorhandenen Welt. Eine große Welt ohne Angst wäre nur leerer. Darum kommt die Größe erst, wenn der Regisseur sie füllen kann. Bricht die Arbeit irgendwo ab, ist jede Fassung für sich fertig.
 

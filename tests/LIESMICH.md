@@ -8,7 +8,7 @@ Ergebnisse landen in `ausgabe/`.
 
 | Befehl | Was er prüft | Dauer |
 | --- | --- | --- |
-| `node tuercheck.js` | Baut alle 83 Räume und meldet Türen, vor denen etwas steht | Sekunden |
+| `node tuercheck.js` | Baut alle 84 Räume und meldet Türen, vor denen etwas steht | Sekunden |
 | `node namencheck.js` | Findet Namen im Code, die es nicht gibt (Fassung 36: `nachtigall` hielt die Geschichte beim Bürgermeister an). Nach jedem Umbau laufen lassen | 10 Sekunden |
 | `node einstellungstest.js [android iphone computer]` | Einstellungen und Vollbild auf drei nachgestellten Geräten, mit Bildern | 1 Minute |
 | `node speichertest.js` | Speichern, Laden, drei Plätze, Code für ein anderes Gerät | unter 1 Minute |
@@ -31,6 +31,7 @@ Ergebnisse landen in `ausgabe/`.
 | `node tuerbilder.js /tmp/seite [390 760]` | Geht durch jede Tür der Welt und meldet schwarze Bilder. Hochkant und quer laufen lassen | 1 bis 2 Minuten |
 | `node kampfprobe.js "knecht;ghul,ghul" 3 .7` | Kampf gegen einzelne Gegner: Gruppen, Läufe, Können von 0 bis 1 | Sekunden |
 | `node szenen.js <name> szenen/<datei>.js [breite höhe]` | Spielt eine Szene und legt einen Bilderbogen nach `ausgabe/<name>_0.jpg` | unter 1 Minute |
+| `node waldtest.js alles` | Der tiefe Wald (Fassung 37): spielt alle sieben Szenen durch und meldet Hänger. `abbruch` lädt in jeder Szene mittendrin neu. Einzeln mit Bildern: `ast`, `jagd`, `meiler`, `koehler`, `galgen`, `glocken`, `sitz`, danach `[Sekunden je Bild] [ab] [bis]`. Umgebung: `BREIT`, `HOCH`, `VORSATZ` (Name der Bilder), `WAHL` (0 bis 2), `ZU=frueh`, `BAUM`, `Q` | 1 bis 2 Minuten |
 | `node schluesselszene.js blut\|wiedersehen [ab] [bis] [Ausgang] [dicht]` | Spielt eine der beiden Schlüsselszenen durch, misst Sekunden, Sätze und Wörter und meldet Hänger. Bilder nur zwischen `ab` und `bis`, danach `python3 werkbank/bogenszene.py ziel.jpg wiedersehen_` | 10 Sekunden, mit Bildern 1 Minute |
 | `node werkbank/standbild.js anfang.js bis.js blicke.js name` | Hält eine Szene an einer Stelle an und macht dort Bilder aus mehreren Blickwinkeln | 1 Minute |
 | `node nachschlagewerk.js` | Schreibt `wissen/nachschlagewerk.md` neu | Sekunden |
