@@ -90,6 +90,7 @@ Auf der Titelseite gibt es Knöpfe für Kostproben (`probe` bis `probe9`), die d
 | puls.js, werbetexte.js, werben.js | „Nähe“: Umwerben, Puls, Tanz, Verrat, Gefährten | `S.wb` |
 | kerker.js, kerkertexte.js, glocke.js | „Hinter Gittern“: Verhör, Tafel, Geheimnisse, Glockenturm, Rückkehr | `S.ke`, `d.weiss`, `d.zur` |
 | musse.js, theater.js, uhr.js, chemie.js, pfade.js, fremde.js | „Die offene Nacht“: Karten, Gräber, Beichte, Theater, Turmuhr, Nachtchemie, vier Wege, Jagd in drei weiteren Dörfern | `S.ms`, `S.ch`, `S.pf`, `S.fd` |
+| erstesblut.js, wiedersehen.js | Schlüsselszenen 6 und 8 aus `PROMPT-SZENEN.md`: Ott und der Schal, die Tür im Moor (`G.wieder`) | `S.f.schal`, `S.f.moorwort`, `S.f.verz` |
 | hohl.js | Verlies „Die hohle Alte“: Hand, Weinende, Krone, Wurzelmutter, alle Szenen dort | `S.f.hohlDa`, `S.f.hedwig`, `S.f.herzholz` |
 | letzte.js, knochen.js | gefilmte Enden von Küster und Grubenmutter, der Bau der Grubenmutter | |
 
@@ -97,7 +98,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 
 ## Stand der Arbeit
 
-- **Online ist Fassung 34** (28.12.2026, `main` Commit `5f1e7cc`). Fassung 35 liegt fertig in `quelle` und wartet auf Isis Ja. Reihenfolge und Einzelheiten stehen in `PROMPT.md` und `PROMPT-ANGST.md`.
+- **Online ist Fassung 34** (28.12.2026, `main` Commit `5f1e7cc`). Fassung 35 (Commit `4ce36df`) und Fassung 36 liegen fertig in `quelle` und warten auf Isis Ja. Reihenfolge und Einzelheiten stehen in `PROMPT.md` und `PROMPT-ANGST.md`.
 - Vor jedem Hochladen auf `main` wird Isi gefragt, ein Ja gilt nur für die genannten Fassungen. Vor der nächsten Fassung `FASSUNG` erhöhen.
 - **In 26 steckt auch die Reparatur des Spielanfangs** (Isi, 28.12.2026: kam nicht aus dem Haus, zu dunkel, Start blieb scheinbar stehen):
   - `handlungen()` in `spiel.js`: Eine Stelle aus `G.stelle` verschwindet nie mehr hinter Schrank, Uhr oder Person. Sie bekommt den zweiten Knopf, mit `erst: 1` den einzigen.
@@ -108,6 +109,17 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
   - Hochkant stehen Gedanke und Hinweis untereinander (`msgPlatz`).
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
+
+### Neu in Fassung 36 (zwei Schlüsselszenen; noch nicht online)
+
+Damit sind alle neun Schlüsselszenen aus `PROMPT-SZENEN.md` neu gebaut oder bestätigt.
+
+- **„Das erste Blut“** (`spiel/erstesblut.js`): 60 statt 95 Sekunden, 14 Sätze. Bild, das bleibt: Ott hält dem Helden seinen Schal hin, und die Hand nimmt nicht den Schal. Stirbt er, sieht man ihn von oben. Lebt er, sagt er denselben Satz noch einmal und sucht seinen Schal. `S.f.schal`: 0 tot, 1 der Held hat den Schal, 2 zurückgegeben (später auf dem Friedhof, `EB.zurueck`, einmal, Mensch +4).
+- **„Das Wiedersehen“** (`spiel/wiedersehen.js`): 35 statt rund 50 Sätze. Bild, das bleibt: Mitten im Moor steht eine Tür ohne Haus, diesmal klopft der Held, und ihre zwei Hände halten den Riegel zu. Regel: Wer „Bitte“ sagt, dem machen ihre Hände auf. Verzeiht er ihr, öffnet sie von selbst und kommt heraus. Danach bleibt die Tür offen im Moor stehen (`WS.raum`).
+- **Eine Tür für drei Szenen:** `letzteTuer(x, z, { um, luke })` in `klopfen.js` baut sie frei stehend, in beide Richtungen und mit Spalt in den Brettern. `T.haende(f)` ist der Blick auf die Hände, bei dem kein Ärmel im Weg ist. Das Finale benutzt ihn jetzt auch.
+- **Kamera nach einem Schnitt:** Figuren stehen erst im nächsten Bild am neuen Ort. `erstesblut.js` setzt die Kamera darum kurz danach noch einmal an, `wiedersehen.js` stellt die Figur sofort (`da`).
+- **Tests:** `node tests/schluesselszene.js blut|wiedersehen [ab] [bis] [Ausgang] [dicht]` spielt durch, misst Länge und Sätze und macht nur im Zeitfenster Bilder (ohne Fenster 10 Sekunden). `tests/werkbank/standbild.js` hält eine Szene an und zeigt mehrere Blickwinkel nebeneinander.
+- **Nicht geprüft:** echtes Handy, echter Ton.
 
 ### Neu in Fassung 35 (Schritt E, „Die hohle Alte“; noch nicht online)
 
@@ -297,10 +309,10 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 29.12.2026, nachts. Online ist **Fassung 34 „Die Szene, die bleibt“**. **Fassung 35 „Die hohle Alte“ ist fertig in `quelle`** und wartet auf Isis Ja für die Webseite, danach ist 36 dran. Für alle Szenen gilt `PROMPT-SZENEN.md` (Isi, 28.12.2026: kürzer, klarer, beeindruckender; Qualität vor Länge), für die Reihenfolge der Bauschritte `PROMPT-ANGST.md`.
+Letzter Stand: 29.12.2026, nachts. Online ist **Fassung 34 „Die Szene, die bleibt“**. **Fassung 35 „Die hohle Alte“ und Fassung 36 (zwei Schlüsselszenen) sind fertig in `quelle`** und warten auf Isis Ja für die Webseite. Danach kommt der große Wald. Für alle Szenen gilt `PROMPT-SZENEN.md` (Isi, 28.12.2026: kürzer, klarer, beeindruckender; Qualität vor Länge), für die Reihenfolge der Bauschritte `PROMPT-ANGST.md`.
 
 1. Rückmeldungen von Isi gehen immer vor.
 2. **Fertig in Fassung 34:** neuer Gang (`gangMass`, `fuss`, `grund` in `koerper.js`), Vorspann um die Hausecke, „Die Schwelle“ (`klopfen.js`, 125 s, 27 Sätze), das eigene Haus (`geschichte.js` `schwelle`, `omaRede`), die Gruft (`inGruft`), die Enthüllung (122 s) mit der Rückblende `wein`, die letzte Tür (`wahrheit.js` `G.letzteTuer`). Überall dieselbe Nebelwand: `G.ersteNacht.tuer.wand(tür)`, im Finale `letzteTuer(x, z)`.
 3. **Alle Tests liefen auf Fassung 34 fehlerfrei durch** (28.12.2026: Geschichte 0 bis 18, alte Stände, Türen, Anfang mit echten Fingern, Nacht, Kerker, Jagd, Angst). Szenenbilder immer mit mindestens 480x860 ansehen: In kleinen Bildern fallen Fehler wie der fleckige Umriss nicht auf. Vor jedem Hochladen Isi neu fragen. Szene filmen: `python3 tests/werkbank/film.py tuer|haus|gruft|letztetuer|enthuellung [--quer]` (dauert 1 bis 5 Minuten).
-   Wer Zeit hat: „Das erste Blut“ (6) nach Kapitel 7 ansehen. Das Wiedersehen (8) hat jetzt höchstens drei Fragen auf einmal, ist aber noch nicht neu gefilmt.
-4. Danach `PROMPT-ANGST.md`, Schritt C Rest und F bis I (E ist gebaut).
+   Alle neun Schlüsselszenen aus Kapitel 7 sind seit Fassung 36 fertig.
+4. Als Nächstes `PROMPT-ANGST.md`, Schritt C Rest und F bis I (E ist gebaut).

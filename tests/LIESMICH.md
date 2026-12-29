@@ -8,7 +8,7 @@ Ergebnisse landen in `ausgabe/`.
 
 | Befehl | Was er prüft | Dauer |
 | --- | --- | --- |
-| `node tuercheck.js` | Baut alle 79 Räume und meldet Türen, vor denen etwas steht | Sekunden |
+| `node tuercheck.js` | Baut alle 83 Räume und meldet Türen, vor denen etwas steht | Sekunden |
 | `node einstellungstest.js [android iphone computer]` | Einstellungen und Vollbild auf drei nachgestellten Geräten, mit Bildern | 1 Minute |
 | `node speichertest.js` | Speichern, Laden, drei Plätze, Code für ein anderes Gerät | unter 1 Minute |
 | `node alte-staende.js [2 3 5 …]` | Lädt 17 Stände aus Version 5. Wartet je Stand auf alle Figuren, darum am besten auf drei gleichzeitige Läufe verteilen | bis 10 Minuten |
@@ -30,6 +30,8 @@ Ergebnisse landen in `ausgabe/`.
 | `node tuerbilder.js /tmp/seite [390 760]` | Geht durch jede Tür der Welt und meldet schwarze Bilder. Hochkant und quer laufen lassen | 1 bis 2 Minuten |
 | `node kampfprobe.js "knecht;ghul,ghul" 3 .7` | Kampf gegen einzelne Gegner: Gruppen, Läufe, Können von 0 bis 1 | Sekunden |
 | `node szenen.js <name> szenen/<datei>.js [breite höhe]` | Spielt eine Szene und legt einen Bilderbogen nach `ausgabe/<name>_0.jpg` | unter 1 Minute |
+| `node schluesselszene.js blut\|wiedersehen [ab] [bis] [Ausgang] [dicht]` | Spielt eine der beiden Schlüsselszenen durch, misst Sekunden, Sätze und Wörter und meldet Hänger. Bilder nur zwischen `ab` und `bis`, danach `python3 werkbank/bogenszene.py ziel.jpg wiedersehen_` | 10 Sekunden, mit Bildern 1 Minute |
+| `node werkbank/standbild.js anfang.js bis.js blicke.js name` | Hält eine Szene an einer Stelle an und macht dort Bilder aus mehreren Blickwinkeln | 1 Minute |
 | `node nachschlagewerk.js` | Schreibt `wissen/nachschlagewerk.md` neu | Sekunden |
 
 **Gut zu wissen**

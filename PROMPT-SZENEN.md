@@ -159,7 +159,7 @@ Schuhe im Türspalt, tippender Finger, die Kutsche, das lange Gespräch durch di
 
 ## 7. Die übrigen Schlüsselszenen
 
-**Stand 28.12.2026, Fassung 34:** 1, 2, 3, 5, 7 und 9 sind gebaut und gefilmt. 4 ist angesehen und so geblieben. Offen sind 6 und 8.
+**Stand 29.12.2026, Fassung 36:** Alle neun sind fertig. 1, 2, 3, 5, 7 und 9 kamen mit Fassung 34, 6 und 8 mit Fassung 36. 4 ist angesehen und so geblieben.
 
 Reihenfolge der Arbeit. Je Szene zuerst filmen, dann das Szenenblatt (Kapitel 8) ausfüllen, dann bauen.
 
@@ -169,9 +169,9 @@ Reihenfolge der Arbeit. Je Szene zuerst filmen, dann das Szenenblatt (Kapitel 8)
 | 3 | Die Gruft | `geschichte.js` `inGruft`, `verwandlung.js` | Bekommt er sie zurück? | Der eine Tropfen, der nicht fallen will | 2:30 | Er sagt in einem Satz, was er mit dem Helden vorhat |
 | 4 | Aufwachen im Sarg | `geschichte.js` `begraben`, `erwachen` | Bin ich tot? | Der Lichtschlitz im Deckel | 60 s | Beerdigung nur hören, höchstens vier Sätze |
 | 5 | Das eigene Haus | `geschichte.js` `schwelle`, `prall` | Warum komme ich nicht hinein? | **Seine Hand drückt eine flache Stelle in den Nebel**, genau wie damals die andere | 45 s | Wiederkehr aus Szene 1. Hier begreift man die Regel |
-| 6 | Das erste Blut | `geschichte.js` `ottSzene` | Tut er es? | Die Hände, die loslassen wollen | 90 s | Nur ansehen und kürzen, wo es sich wiederholt |
+| 6 | Das erste Blut | `erstesblut.js` | Tut er es? | Ott hält seinen Schal hin, und die Hand nimmt nicht den Schal | 90 s (jetzt 60) | Fertig. Der Schal kehrt später auf dem Friedhof wieder |
 | 7 | Die Enthüllung | `wahrheit.js` `brautKommt` | Wer ist Mira? | Der Spiegel aus Szene 1, noch einmal | 2:30 | Beweise zeigen, nicht aufzählen. Höchstens drei, der Rest ins Buch |
-| 8 | Das Wiedersehen | `wahrheit.js` | Verzeiht er ihr? | Zwei Hände am Riegel | 2:30 | Höchstens drei Fragen auf einmal |
+| 8 | Das Wiedersehen | `wiedersehen.js` | Verzeiht er ihr? | Eine Tür ohne Haus, dahinter zwei Hände am Riegel | 2:30 (jetzt 1:30) | Fertig. Diesmal klopft er, und sie öffnet zum ersten Mal ungebeten |
 | 9 | Der Thronsaal | `geschichte.js`, `finale.js` | Lädt sie ihn wieder ein? | Mira sagt den Satz nicht | 2:30 | Der Satz „Bitte. Treten Sie ein.“ kehrt wieder |
 
 **Der rote Faden:** Der Satz „Bitte. Treten Sie ein.“ und der stehende Nebel ziehen sich durch das ganze Spiel. Erst passiert es dem Helden. Dann hält es ihn selbst auf. Dann benutzt er es. Am Ende entscheidet jemand, ihn nicht zu sagen.

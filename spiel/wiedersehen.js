@@ -22,7 +22,7 @@ window.baueWiedersehen = function (A, G, H) {
   // Durch den Spalt: von draußen ihre Augen, von drinnen seine
   const da = (x, z, sicht = true) => { const e = n.e; e.x = x; e.z = z; e.ry = 0; const g = e.fig.g; g.position.set(x, 0, z); g.rotation.y = 0; g.visible = sicht; };
   const ihre = (f = 24, o) => { da(T.lx + .01, T.F - .25); cam([T.lx + .07, LY + .012, T.F + .56], [T.lx, LY, T.F - .08], f, { ich: 1, ...o }); }, seine = (f = 27, o) => { da(T.lx + .01, T.F - .25, false); cam([T.lx - .05, LY - .07, T.F - .62], [T.lx + .01, LY + .012, T.F + .1], f, o); };
-  const haende = (f = 32, o) => { da(T.x - .42, T.z - .86); /* von der Angel her, über den Unterarmen: so verdeckt kein Ärmel die Hände */ cam([T.x - .05, 1.84, T.z - .46], [T.x - .41, 1.41, T.z - .34], f * (hoch() ? 1.2 : 1.7), o); };
+  const haende = (f = 32, o) => { da(T.x - .42, T.z - .86); T.haende(f, o); };
   const anSpalt = () => { n.held = [T.lx + .02, T.F + .62]; P.ry = Math.PI; W.sk.miene?.(n.e.fig, { schreck: .25, lider: 0 }); };
 
   // ---------- 1: Die Tür ohne Haus ----------

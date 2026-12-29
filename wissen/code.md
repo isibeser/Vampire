@@ -34,6 +34,7 @@
 | `wahrheit.js` | Miras Geheimnis: Hinweise, Enthüllung, Wiedersehen, letzte Tür |
 | `leute.js`, `beute.js`, `grauen.js`, `fenster.js` | Nächtliche Jagd, siehe eigener Abschnitt unten |
 | `angst.js` | Angstregisseur: Druck, kleine Vorzeichen, wiederkehrende Hiebe, große Schrecken, Humorsperre |
+| `erstesblut.js`, `wiedersehen.js` | Zwei Schlüsselszenen. Beide bekommen ihre Hilfen von `geschichte.js`, geben ihre Schritte einzeln zurück und laufen über `schritt(dt, t)`. Die Tür im Moor kommt aus `klopfen.js` (`letzteTuer` mit `um` und `luke`) |
 | `einlass.js` | Nachts an fremden Haustüren klopfen und hineingebeten werden. Nutzt Tür, Riegel und Kerze aus `klopfen.js` |
 | `muster.js`, `moritat.js`, `fahndung.js`, `ermittlerin.js` | Was das Dorf glaubt, siehe eigener Abschnitt unten |
 | `puls.js`, `werbetexte.js`, `werben.js` | Nähe, siehe eigener Abschnitt unten |

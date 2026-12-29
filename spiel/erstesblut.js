@@ -128,7 +128,10 @@ window.baueErstesBlut = function (A, G, H) {
     if (n.liegt) n.liegt.fig.anim(dt, 0, t);
     if (n.g && P.fig.haende) { const F = P.fig.finger, z = {}; for (const k in n.g) z[k] = F[k] + (n.g[k] - F[k]) * Math.min(1, dt * (n.gs || 9)); P.fig.haende(z); }
   }
-  // Später im Dorf: Der Schal kommt zurück. Einmal
-  function zurueck(e) { const s = S(), OT = x => ({ w: 'Ott', an: e, t: x }); s.f.schal = 2; szene([du('Ihr Schal, Ott. Er lag im Gras.'), OT('War der nicht einmal weiß?'), { ...ged('Er bindet ihn um. Genau über die zwei Punkte.'), f: () => { umlegen(e, u => clamp(.8 - Math.min(u, 1 - u) * 4, 0, .8)); K.husch(e); } }], () => { A.mk(4); A.speichern(); }); }
+  // Später auf dem Friedhof: Der Schal kommt zurück. Einmal
+  function zurueck(e) {
+    const s = S(), a = Math.atan2(e.x - P.x, e.z - P.z), ding = [e.fig.waffe, e.fig.fackel].filter(q => q?.visible), fest = e.fest; s.f.schal = 2; G.fest = true; G.ohneKasimir = true; A.stickAus(); e.ziel = null; e.fest = 1; n = { e, a, v: [Math.sin(a), Math.cos(a)], r: [-Math.cos(a), Math.sin(a)], gr: O().gr }; stelle(1.05); e.ry = a + Math.PI; e.blick = P; e.fig.los(); for (const w of ding) w.visible = false;
+    szene([du('Ihr Schal, Ott. Er lag im Gras.', ich), OTT('War der nicht einmal weiß?', () => er(36)), ged('Er bindet ihn um. Genau über die zwei Punkte.', () => { umlegen(e, u => clamp(.42 + .35 * Math.sin(u * 29), 0, .8)); K.husch(e); er(44); })], () => { for (const w of ding) w.visible = true; e.fest = fest; raeumen(); G.ohneKasimir = false; kamera(); G.fest = false; A.mk(4); A.speichern(); });
+  }
   return { schritt, weggehen, blut, beissen, nach, umlegen, zurueck };
 };
