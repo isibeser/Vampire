@@ -1,0 +1,185 @@
+// Der tiefe Wald, westlich vom Krähenwald. Der Grundriss kommt aus werkzeug/waldkarte.py, das Aussehen aus werkzeug/stil_wald.py. Hier steht, was dort geschieht.
+// Der Ast: Der Held hängt kopfüber über der Straße und wartet, genau wie jemand einmal vor seinem Fenster hing. Das Bild, das bleibt: Im Licht der fremden Laterne hängt neben ihm noch einer.
+// Dazu fünf Orte mit je einem Bild und fast ohne Worte: Meiler, Köhlerhütte, Galgen, Glockenbäume, Hochsitz.
+// Stand in S.tw: { da, ast: erste Nacht am Ast, tag, zahl: Reisende in dieser Nacht, huete: [[Baum, Farbe], …], meiler, koehler, galgen, glocken, sitz }
+window.baueTiefwald = function (A, G, H) {
+  const { THREE, W, K, P, cv, rnd, pick, clamp, denkt } = A, { szene, ged, KAS, kamera, folge, spaeter, fig, weg, teil, mk, wahl } = H, { ringe } = W.bauzeug, O = () => A.ort, S = () => A.S, TW = () => S().tw ||= {};
+  const AST_Y = 4.86, SEIL_Y = 4.86, GLOCKE = [[.4, 1.5], [2.6, 1.35], [4.5, 1.6]], hoch = () => innerHeight > innerWidth, glatt = k => (k = clamp(k, 0, 1), k * k * (3 - 2 * k)), misch = (a, b, k) => a + (b - a) * k, weit = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+  const da = () => O().rid === 'tiefwald' && O().id === 'welt', miene = (f, q, v) => W.sk.miene?.(f, q, v), tat = (l, f, rot) => A.tat(l, f, rot);
+  let n = {}, t = 0;
+
+  // ---------- Bauteile ----------
+  const HUT = [0x0c0b10, 0x3a2a1c, 0x2b3230, 0x4a3b2a, 0x23242c];
+  const hutBau = c => b => { b.k(1).add(ringe([[0, .20, .19, 0], [.014, .205, .195, 0], [.024, .13, .12, 0]], 24), c, 0, .01, 0).add(new THREE.CylinderGeometry(.095, .125, .15, 22), c, 0, .09, 0).add(new THREE.CylinderGeometry(.127, .129, .035, 22), 0x17110e, 0, .04, 0); };
+  const laterneBau = b => { b.k(8).add(new THREE.CylinderGeometry(.055, .065, .02, 12), 0x3b352c, 0, 0, 0).add(new THREE.CylinderGeometry(.035, .065, .05, 12), 0x3b352c, 0, .19, 0).add(new THREE.TorusGeometry(.04, .006, 6, 14), 0x3b352c, 0, .25, 0); for (let i = 0; i < 4; i++) b.box(0x3b352c, Math.cos(i * 1.571) * .052, .095, Math.sin(i * 1.571) * .052, .008, .17, .008); };
+  // Dieselbe Regel wie ast_ziel in stil_wald.py: das nächste Wegfeld, bei Gleichstand zuerst oben, dann links
+  function astZiel(o) { const m = KARTEN.welt.raeume.tiefwald.m; let b = null; m.forEach((r, j) => [...r].forEach((c, i) => { const d = (i - o.i) ** 2 + (j - o.j) ** 2; if (c === ',' && d >= 2 && d <= 30 && (!b || d < b[0])) b = [d, i, j]; })); return b ? [b[1], b[2]] : [o.i + 1, o.j]; }
+  // Der Weg unter dem Ast hindurch: von weit her bis weit fort, als Liste von Punkten. m ist die Stelle unter dem Ast
+  function strecke(i0, j0) {
+    const m = KARTEN.welt.raeume.tiefwald.m, k = (i, j) => i + j * 100, von = { [k(i0, j0)]: null }, l = [[i0, j0, 0]]; for (let q = 0; q < l.length; q++) { const [i, j, d] = l[q]; if (d >= 13) continue; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) if (m[j + b]?.[i + a] === ',' && !(k(i + a, j + b) in von)) { von[k(i + a, j + b)] = [i, j]; l.push([i + a, j + b, d + 1]); } }
+    const lauf = q => { const r = []; for (let p = [q[0], q[1]]; p; p = von[k(p[0], p[1])]) r.push(p); return r; }, a = l.reduce((p, q) => q[2] > p[2] ? q : p), wa = Math.atan2(a[0] - i0, a[1] - j0), b = l.filter(q => q[2] >= Math.min(8, a[2])).sort((p, q) => Math.cos(Math.atan2(p[0] - i0, p[1] - j0) - wa) - Math.cos(Math.atan2(q[0] - i0, q[1] - j0) - wa))[0] || a;
+    const hin = lauf(a), her = lauf(b).reverse(), r = [...hin, ...her.slice(1)].map(([i, j]) => [O().X(i), O().Zz(j)]), w = r.map((p, i) => [0, 1].map(c => (r[Math.max(0, i - 1)][c] + p[c] * 2 + r[Math.min(r.length - 1, i + 1)][c]) / 4)); w[hin.length - 1] = r[hin.length - 1]; const s = [0]; for (let i = 1; i < w.length; i++) s.push(s[i - 1] + Math.hypot(w[i][0] - w[i - 1][0], w[i][1] - w[i - 1][1]));
+    return { w, s, mitte: s[hin.length - 1], ende: s.at(-1), bei(q) { let i = 1; while (i < s.length - 1 && s[i] < q) i++; const k_ = clamp((q - s[i - 1]) / (s[i] - s[i - 1] || 1), 0, 1), [ax, az] = w[i - 1], [bx, bz] = w[i]; return { x: misch(ax, bx, k_), z: misch(az, bz, k_), ry: Math.atan2(bx - ax, bz - az) }; } };
+  }
+
+  // ---------- Ein Reisender mit Laterne ----------
+  const REISE = [['m', 2, 'er'], ['m', 5, 'er'], ['w', 4, 'sie'], ['m', 7, 'er'], ['w', 6, 'sie']];
+  function reisender(st, tempo = 1.35) {
+    const [typ, i, wer] = pick(REISE), p = st.bei(0), e = fig(typ, 0, 0, { i, geist: 1 }); e.x = p.x; e.z = p.z; e.ry = p.ry; O().stelle(e); W.sk.haende?.(e.fig, { detail: .7 }); e.fig.haende?.({ griffR: 1 }); const g = O().mesh(laterneBau, p.x, .8, p.z), gl = O().glut(0, 0, 0, 0xffb45a, .75, .95), l = O().lampe(p.x, 1.1, p.z, 0xffa860, 15, 9); l.wichtig = 9; const hut = wer === 'er' ? pick(HUT.slice(1)) : 0; let h = null; if (hut) { h = O().mesh(hutBau(hut), 0, 0, 0); } A.lichtNeu();
+    e.reise = { st, s: 0, v: tempo, g, gl, l, hut, h, wer, T: 0, halt: 0, boden: 0 }; return e;
+  }
+  function reise(e, dt) {
+    const r = e.reise; if (!r) return; if (!r.fest) { if (r.halt > 0) { r.halt -= dt; e.v = 0; } else { r.s += r.v * dt; e.v = r.v; const p = r.st.bei(r.s); e.x = p.x; e.z = p.z; e.ry += A.wd(p.ry, e.ry) * Math.min(1, dt * 5); if ((r.T -= dt) < 0) { r.T = .62; K.step(.7, 'erde', e); } } }
+    if (r.h && !r.hutLos) { const k = teil(e.fig, 4, 0, .115, -.01); r.h.position.set(...k); r.h.rotation.y = e.ry; }
+    if (!r.boden) { const k = teil(e.fig, 7, 0, -.09, 0), w = Math.sin(t * 4.1) * .07; r.g.position.set(k[0], k[1] - .24, k[2]); r.g.rotation.set(w, e.ry, w * .6); } const q = r.g.position; r.gl.position.set(q.x, q.y + .10, q.z); r.l.x = q.x + Math.sin(e.ry) * .3; r.l.y = q.y + .25; r.l.z = q.z + Math.cos(e.ry) * .3; if (!r.aus) r.l.int = 15 + Math.sin(t * 13) * 1.1;
+  }
+  function reiseWeg(e) { const r = e?.reise; if (!r) return; e.reise = null; for (const q of [r.g, r.gl, r.hutLos === 2 ? null : r.h]) q?.parent?.remove(q); r.l.int = 0; r.l.aus = 1; A.lichtNeu(); weg(e); }
+
+  // ---------- Der Ast ----------
+  // Kopfüber am Ast über der Mitte des Wegs. Der Kopf hängt in 3,1 m Höhe, das Gesicht zeigt dem entgegen, der kommt
+  function hinauf(o) {
+    const s = S(), tw = TW(); if (tw.tag !== s.tag) { tw.tag = s.tag; tw.zahl = 0; } const [zi, zj] = astZiel(o), x = O().X(zi), z = O().Zz(zj), st = strecke(zi, zj), ein = st.bei(st.mitte - 6), dir = Math.atan2(ein.x - x, ein.z - z), L = Math.hypot(x - o.x, z - o.z) || 1;
+    G.fest = true; A.stickAus?.(); tat(); A.finster(1); K.husch(); G.ohneKasimir = true;
+    spaeter(.42, () => { if (!da()) return; P.x = x; P.z = z; P.ry = dir; P.v = 0; P.py = AST_Y; P.kopf = 1; P.fig.spiel('kopfunter', { neu: 1 }); miene(P.fig, { laecheln: 0, lider: .1 }, 20); K.creak(P); O().begleiterWeg?.();
+      n.w = { o, x, z, dir, st, bx: (x - o.x) / L, bz: (z - o.z) / L, t: 0, wart: 2.5, e: null, z: '', erst: !tw.ast }; n.licht = O().lampe(x + Math.sin(dir) * 1.5, 3.7, z + Math.cos(dir) * 1.5, 0x9cb8e8, 5, 4.5); n.licht.wichtig = 9; A.lichtNeu();
+      // Erst sein Gesicht, aufrecht wie immer. Dann dreht sich die Welt, und man sieht, dass er es ist, der falsch herum hängt
+      const f = [Math.sin(dir), Math.cos(dir)]; kamera({ p: () => [x + f[0] * 1.05, 3.16, z + f[1] * 1.05], z: () => teil(P.fig, 4, 0, .02, 0), f: hoch() ? 40 : 32, r: Math.PI, atem: .004 }); A.finster(0);
+      folge([1.3, () => { kamera({ p: () => [x + f[0] * 1.75, 3.3, z + f[1] * 1.75], z: () => teil(P.fig, 4, 0, -.12, 0), f: hoch() ? 46 : 36, r: 0, weich: 2.1, atem: .004 }); }], [2.1, () => { if (n.w) n.w.erst ? ersteNacht() : warten(); }]); });
+  }
+  const quer = w => [Math.cos(w.dir), -Math.sin(w.dir)];
+  // Über seine Schulter die Straße entlang
+  function warteBild() { const w = n.w, f = [Math.sin(w.dir), Math.cos(w.dir)], q = quer(w), s = -(Math.sign(q[0] * w.bx + q[1] * w.bz) || 1), a = w.st.bei(w.st.mitte - 9); kamera({ p: () => [w.x - f[0] * 1.55 + q[0] * s * .62, 3.55, w.z - f[1] * 1.55 + q[1] * s * .62], z: () => [misch(w.x, a.x, .8), 1.5, misch(w.z, a.z, .8)], f: hoch() ? 58 : 46, atem: .010, weich: 3 }); }
+  function warten() { const w = n.w; w.z = 'warten'; w.wart = rnd(2, 4); warteBild(); }
+  function runter(sag_) {
+    const w = n.w; if (!w) return; tat(); w.z = 'runter'; A.finsterJetzt(1); K.husch(); spaeter(.25, () => { boden(); const p = w.st.bei(w.st.mitte + 1.2); P.x = p.x; P.z = p.z; P.ry = w.dir; K.thud(P); A.finster(0); kamera(); cv.yaw = P.ry + Math.PI; G.fest = false; if (sag_) denkt(sag_, 3); A.speichern(); });
+  }
+  // Alles, was am Ast hängt, geht hier wieder los. Läuft auch bei jedem Raumwechsel
+  function boden() { if (P.kopf) { P.kopf = 0; P.py = 0; P.fig.los('kopfunter'); miene(P.fig, { laecheln: 0, lider: 0 }, 20); G.ohneKasimir = false; } if (n.licht) { n.licht.int = 0; n.licht.aus = 1; n.licht = null; } reiseWeg(n.w?.e); if (n.neben) { n.neben.weg(); n.neben = null; } n.w = null; tat(); A.lichtNeu(); }
+
+  // Beim ersten Mal ist man dort oben nicht allein
+  function ersteNacht() {
+    const w = n.w, f = [Math.sin(w.dir), Math.cos(w.dir)], e = w.e = reisender(w.st, 1.5); e.reise.s = Math.max(0, w.st.mitte - 15); w.z = 'szene'; warteBild(); K.stille(1);
+    // Er hängt weiter außen am selben Ast, dem Helden zugewandt
+    const nb = n.neben = W.sk.grausig(W.neu(S().q >= 18 ? 'bleiche' : 'fremder'), { licht: [.012, .010, .008], schwarz: .2 }), nx = w.x + w.bx * .92, nz = w.z + w.bz * .92; nb.tuchAn = false; if (nb.tuch) nb.tuch.m.visible = false; nb.spiel('kopfunter', { neu: 1 }); nb.g.rotation.set(0, w.dir, Math.PI); nb.g.position.set(nx, AST_Y, nz); miene(nb, { lider: 1, laecheln: .9 }, 30); nb.g.visible = false; W.scene.add(nb.g);
+    const mx = w.x + w.bx * .46, mz = w.z + w.bz * .46, zwei = (a, y = 3.25) => kamera({ p: () => [mx + f[0] * a, y, mz + f[1] * a], z: () => [mx, 3.22, mz], f: hoch() ? 44 : 33, atem: .003 });
+    folge([4.2, () => { K.stille(0); n.licht.int = 1.6; nb.g.visible = true; zwei(hoch() ? 2.5 : 2.2); }],
+      // Die Laterne kommt hinter der Kamera näher. Ihr Licht steigt an beiden hoch
+      [2.6, () => { K.heart(.7); w.hell = 1; }], [1.5, () => { K.stich(.35); K.heart(1); }], [1.4, () => { miene(nb, { lider: 0 }, 2.2); w.dreh = 1; }], [1.3, () => { K.traube(66, 3, .3); miene(nb, { laecheln: 1.5 }, 1.2); P.fig.blick = 0; }],
+      // Von oben: Der Mensch bleibt stehen, hebt die Laterne und sieht überall hin. Nur nicht nach oben
+      [1.7, () => { const r = e.reise; r.s = w.st.mitte - .2; r.halt = 2.6; kamera({ p: () => [mx - f[0] * .5, 4.6, mz - f[1] * .5], z: () => [e.x, .9, e.z], f: hoch() ? 52 : 40, atem: .004 }); K.gasp(); }], [2.9, () => { w.hell = 0; K.step(1, 'erde', e); }],
+      [1.6, () => { e.reise.s += 7; A.finster(1); }], [.5, () => { nb.g.visible = false; n.licht.int = 6; warteBild(); A.finster(0); }], [1.1, () => { kamera({ p: () => [nx + f[0] * .85, AST_Y + .35, nz + f[1] * .85], z: () => [mx + w.bx * .2, AST_Y + .06, mz + w.bz * .2], f: hoch() ? 50 : 38, atem: .004 }); blank(w); }],
+      [1.0, () => szene([ged('Zwei Stellen am Ast sind blank gerieben.'), ged('Ich hänge zum ersten Mal hier.')], () => { K.stille(1); TW().ast = 1; reiseWeg(w.e); w.e = null; tat('Hinunter', () => runter()); })]);
+  }
+  function blank(w) { for (const k of [0, .92]) for (const s of [-.085, .085]) { const m = O().mesh(b => b.k(3).add(new THREE.CylinderGeometry(.128, .128, .11, 16, 1, true), 0x9a7a52, 0, 0, 0, 0, 0, Math.PI / 2), w.x + w.bx * (k + s), AST_Y + .115, w.z + w.bz * (k + s)); m.rotation.y = Math.atan2(-w.bz, w.bx); } }
+
+  function wartSchritt(dt) {
+    const w = n.w; w.t += dt; P.v = 0; if (w.e) reise(w.e, dt); if (n.neben) { n.neben.anim?.(dt, 0, t); if (w.dreh) n.neben.blick = clamp((n.neben.blick || 0) + dt * .9, 0, .75) * 1; }
+    if (w.hell) { const e = w.e; n.licht.color = 0xffa860; n.licht.x = e.x; n.licht.y = 2.5; n.licht.z = e.z; n.licht.range = 7; n.licht.int = 26 * glatt(1 - (weit(e, w) - 1) / 5.5); }
+    if (w.z !== 'warten') return; const e = w.e;
+    if (!e) { if ((w.wart -= dt) < 0) { const tw = TW(); if ((tw.zahl || 0) >= 3) { w.z = 'leer'; return runter('Heute kommt niemand mehr.'); } tw.zahl = (tw.zahl || 0) + 1; w.e = reisender(w.st); w.e.reise.s = Math.max(0, w.st.mitte - 19); w.e.reise.schaut = Math.random() < .4; } knopf(w, 'Hinunter', () => runter()); return; }
+    const r = e.reise, d = r.s - w.st.mitte; if (r.schaut && d > -.35) { r.schaut = 0; r.halt = rnd(1.4, 2.4); K.gasp(); } if (d > 9 || r.s >= w.st.ende - .2) { reiseWeg(e); w.e = null; w.wart = rnd(4, 8); return; }
+    if (Math.abs(d) < 1.15) knopf(w, 'Zugreifen', () => greifen(true), true); else if (d < 0 && d > -4.2) knopf(w, 'Zugreifen', () => greifen(false), true); else knopf(w, d < 0 ? '' : 'Hinunter', () => runter());
+  }
+  function knopf(w, l, f, rot) { const k = l + (rot ? f.toString().includes('true') : ''); if (w.kn === k) return; w.kn = k; l ? tat(l, () => { w.kn = ''; f(); }, rot) : tat(); }
+
+  // ---------- Zugreifen ----------
+  const SATZ = { er: ['Meine Mutter hat gesagt: Sieh nie nach oben.', 'Ich habe nur Kohle dabei. Bitte.', 'Du bist kein Ast.'], sie: ['Ich dachte, das tropft vom Baum.', 'Ich werde zu Hause erwartet. Um acht.', 'Du hast ja ganz saubere Hände.'] };
+  function greifen(gut) {
+    const w = n.w, e = w.e, r = e.reise, f = [Math.sin(w.dir), Math.cos(w.dir)], q = quer(w); tat(); w.z = 'griff'; K.stille(0); r.fest = 1; e.v = 0;
+    if (!gut) { // Zu früh: Die Hand greift ins Leere, und jetzt sieht er doch nach oben
+      K.husch(); e.ry = Math.atan2(w.x - e.x, w.z - e.z); e.fig.spiel('schreck', { neu: 1 }); miene(e.fig, { schreck: 1, kiefer: .8 }, 20); kamera({ p: () => [w.x - f[0] * .3, 3.9, w.z - f[1] * .3], z: () => teil(e.fig, 4), f: hoch() ? 40 : 30, atem: .01 }); K.scream('mensch'); A.verdacht(5); A.ruettel(.3);
+      return folge([1.3, () => { K.stille(1); runter('Zu früh. Er erzählt es jetzt überall.'.replace('Er ', r.wer === 'er' ? 'Er ' : 'Sie ')); }]);
+    }
+    // Von unten gesehen: Die Laterne fällt, die Füße gehen nach oben aus dem Bild. Dann kommt nur der Hut zurück
+    e.x = w.x; e.z = w.z; const lx = w.x + f[0] * .75 + q[0] * .2, lz = w.z + f[1] * .75 + q[1] * .2; r.boden = 1; w.zieh = 0; w.fall = { y: .8, v: 0, x: lx, z: lz }; e.fig.spiel('schreck', { neu: 1 }); K.gasp(); K.husch(); A.ruettel(.25);
+    kamera({ p: () => [w.x + f[0] * 2.5 - q[0] * .5, .32, w.z + f[1] * 2.5 - q[1] * .5], z: () => [w.x, 1.35, w.z], f: hoch() ? 62 : 48, atem: .003 });
+    folge([1.25, () => { if (r.h) { r.hutLos = 1; w.hutf = { y: 3.6, v: 0 }; } else K.tropf(P); }], [1.5, () => { K.heart(1); nah(e); }]);
+  }
+  // Kopf an Kopf. Seiner steht richtig herum, meiner nicht
+  function nah(e) {
+    const w = n.w, r = e.reise, f = [Math.sin(w.dir), Math.cos(w.dir)], q = quer(w), er = r.wer === 'er'; e.x = w.x + f[0] * .40; e.z = w.z + f[1] * .40; e.ry = w.dir + Math.PI; w.zieh = 9; const ky = teil(P.fig, 4)[1]; e.y = ky - 1.60; e.fig.los('schreck'); miene(e.fig, { schreck: .8, kiefer: .15 }, 20); O().stelle(e); n.licht.color = 0xffa860; n.licht.x = w.x + f[0] * .25 + q[0] * 1.3; n.licht.z = w.z + f[1] * .25 + q[1] * 1.3; n.licht.y = 2.7; n.licht.int = 9; n.licht.range = 4;
+    kamera({ p: () => [w.x + f[0] * .20 + q[0] * 1.45, ky + .02, w.z + f[1] * .20 + q[1] * 1.45], z: () => [w.x + f[0] * .20, ky, w.z + f[1] * .20], f: hoch() ? 40 : 30, atem: .004 });
+    szene([{ w: er ? 'Der Reisende' : 'Die Reisende', t: pick(SATZ[r.wer]) }], () => wahl(er ? 'Er hängt an deiner Hand.' : 'Sie hängt an deiner Hand.', '', [['Trinken', er ? 'Er wacht am Wegrand auf.' : 'Sie wacht am Wegrand auf.'], ['Nichts übrig lassen', er ? 'Sein Hut bleibt hier.' : 'Ihre Laterne bleibt hier.', 'red'], ['Absetzen', '', 'quiet']], k => ende(e, k)));
+  }
+  function ende(e, k) {
+    const w = n.w, s = S(), tw = TW(), r = e.reise, er = r.wer === 'er';
+    if (k === 2) { mk(2); return runter(er ? 'Er läuft. Er sieht jetzt immer nach oben.' : 'Sie läuft. Sie sieht jetzt immer nach oben.'); }
+    K.bite(); P.fig.haende?.({ griffR: 1 }); miene(e.fig, { lider: .8, schreck: 0 }, 2); A.zustand?.('adern', .6, 1); folge([.6, () => K.schluck()], [.7, () => K.schluck()], [.7, () => { if (k) { K.schluck(); K.heart(.4); } }], [k ? 1.1 : .3, () => {
+      A.zustand?.('adern', 0, 1); s.blut = Math.min(s.maxBlut, s.blut + (k ? 50 : 24)); if (k) { mk(-4); s.stat.tote++; A.verdacht(2); (tw.huete ||= []).push([w.o.key || w.o.i, r.hut || 0]); r.hutLos = r.hutLos ? 1 : 0; } else mk(-1); A.hud(); runter(k ? er ? 'Den Hut hänge ich an den Ast. Er findet ihn sonst nicht wieder.' : 'Die Laterne brennt noch. Ich hänge sie an den Ast.' : er ? 'Er schnarcht. Morgen tut ihm der Nacken weh.' : 'Sie schläft. Morgen glaubt sie, es war der Weg.'); spaeter(.6, () => da() && trophaeen()); }]);
+  }
+  // Wer hier alles ausgetrunken hat, sieht es dem Baum an
+  function trophaeen() {
+    if (n.tro) for (const m of n.tro) m.parent?.remove(m); n.tro = []; const je = {}; for (const [b, c] of TW().huete || []) { const o = O().ob.find(q => q.art === 'ast' && (q.key || q.i) === b); if (!o) continue; const k = je[b] = (je[b] || 0) + 1, [zi, zj] = astZiel(o), zx = O().X(zi), zz = O().Zz(zj), L = Math.hypot(zx - o.x, zz - o.z), d = L * .42 + (k - 1) * .34; if (d > L - .5) continue; const x = o.x + (zx - o.x) / L * d, z = o.z + (zz - o.z) / L * d;
+      const s = O().mesh(q => q.k(3).box(0x6a5a40, 0, 0, 0, .012, .34, .012), x, AST_Y - .28, z), m = c ? O().mesh(hutBau(c), x, AST_Y - .60, z) : O().mesh(laterneBau, x, AST_Y - .72, z); m.rotation.y = k * 1.9; n.tro.push(s, m); if (!c) { const g = O().glut(x, AST_Y - .62, z, 0xffb45a, .5, .8); n.tro.push(g); } }
+  }
+
+  // ---------- Fünf Orte ----------
+  const an = (o, a, r, y) => [o.x + Math.sin(a) * r, y, o.z + Math.cos(a) * r];
+  function szeneAn() { G.fest = true; A.stickAus?.(); tat(); K.stille(0); G.ernst = true; G.ohneKasimir = true; }
+  function szeneAus(ry) { kamera(); if (ry != null) cv.yaw = ry; K.stille(1); G.ernst = false; G.ohneKasimir = false; G.fest = false; A.speichern(); }
+  // Im Meiler glüht Holz. Es klopft trotzdem jemand
+  function meiler(o) {
+    szeneAn(); const a = Math.atan2(P.x - o.x, P.z - o.z), l = O().ob.filter(q => q.art === 'meiler' && q !== o).sort((p, q) => weit(p, o) - weit(q, o))[0] || o; P.x = o.x + Math.sin(a) * 2.75; P.z = o.z + Math.cos(a) * 2.75; P.ry = a + Math.PI; TW().meiler = 1;
+    const li = O().lampe(...an(o, a + .5, 2.6, .9), 0xff7a30, 9, 4); li.wichtig = 9; A.lichtNeu(); kamera({ p: () => an(o, a + .42, 3.5, 1.5), z: () => teil(P.fig, 4, 0, -.04, .1), f: hoch() ? 40 : 32, atem: .004 });
+    folge([1.6, () => K.knock(1, o)], [1.2, () => K.knock(1, o)], [1.2, () => { K.knock(1, o); K.heart(.6); }], [1.3, () => tat('Zurückklopfen', () => { tat(); K.knock(3, P); P.fig.spiel('geste1', { neu: 1 });
+      folge([2.9, () => { li.int = 0; li.aus = 1; const b = Math.atan2(l.x - P.x, l.z - P.z), g = O().lampe(l.x, 2.2, l.z, 0xff6a20, 0, 9); g.wichtig = 9; A.lichtNeu(); kamera({ p: () => [P.x - Math.sin(b) * 1.5 + Math.cos(b) * .45, 1.75, P.z - Math.cos(b) * 1.5 - Math.sin(b) * .45], z: () => [l.x, 1.1, l.z], f: hoch() ? 50 : 38, atem: .006 }); P.ry = b; spaeter(1.0, () => { for (let i = 0; i < 3; i++) spaeter(i * 1.2, () => { K.knock(1, l); g.int = 60; spaeter(.3, () => { g.int = 14; }); }); }); spaeter(5.2, () => { g.int = 0; g.aus = 1; A.lichtNeu(); }); }], [4.8, () => szene([ged('Das kam aus dem anderen.')], () => szeneAus(P.ry + Math.PI))]); })]);
+  }
+  // An der Köhlerhütte antwortet jemand, den der Held kennt
+  function koehler(o) {
+    szeneAn(); TW().koehler = 1; const T = [o.x + Math.sin(.4) * 2.6, o.z + Math.cos(.4) * 2.6]; P.x = o.x + Math.sin(.4) * 3.25; P.z = o.z + Math.cos(.4) * 3.25; P.ry = .4 + Math.PI; K.knock(3, { x: T[0], z: T[1] }); P.fig.spiel('geste1', { neu: 1 });
+    kamera({ p: () => [P.x + Math.sin(.4) * 1.5 + Math.cos(.4) * .7, 1.72, P.z + Math.cos(.4) * 1.5 - Math.sin(.4) * .7], z: () => [T[0], 1.25, T[1]], f: hoch() ? 50 : 38, atem: .006 });
+    folge([2.6, () => szene([{ w: S().name || 'Du', t: 'Herein.' }], () => { K.heart(.9); kamera({ p: () => [T[0], 1.35, T[1]], z: () => teil(P.fig, 4, 0, -.02, 0), f: hoch() ? 36 : 28, atem: .003 }); const l = O().lampe(T[0] - .4, 1.9, T[1] + .4, 0x9cb8e8, 6, 4); l.wichtig = 9; A.lichtNeu(); n.weg_ = () => { l.int = 0; l.aus = 1; };
+      szene([ged('Das war meine Stimme.')], () => { for (const q of W.lampen) if (q.kul && Math.hypot(q.x - o.x, q.z - o.z) < 4) { q.aus = 1; } K.hauch(o); A.lichtNeu(); folge([1.9, () => { K.ohr(1, 1); }], [.7, () => szene([{ w: 'Hinter dir', t: 'Herein.' }], () => { K.stich(.6); const b = .4; P.ry = b; kamera({ p: () => [P.x - Math.sin(b) * 1.3 + Math.cos(b) * .4, 1.7, P.z - Math.cos(b) * 1.3 - Math.sin(b) * .4], z: () => [P.x + Math.sin(b) * 6, 1.1, P.z + Math.cos(b) * 6], f: hoch() ? 52 : 40, atem: .008, weich: 9 }); folge([2.3, () => { n.weg_?.(); n.weg_ = null; szeneAus(P.ry + Math.PI); }]); })]); }); })]);
+  }
+  // Drei Seile. Hält man eines an, schwingen die anderen
+  function galgenBau(o) {
+    n.seile = []; const e = [0, 2.094, 4.189].map(a => [Math.sin(a) * 2.5, Math.cos(a) * 2.5]); for (let k = 0; k < 4; k++) { const [a, b] = [e[k % 3], e[(k + 1) % 3]], u = k === 3 ? .27 : .5, g = new THREE.Group(); g.position.set(o.x + misch(a[0], b[0], u), SEIL_Y, o.z + misch(a[1], b[1], u)); g.rotation.y = Math.atan2(b[0] - a[0], b[1] - a[1]);
+      const m = O().mesh(q => { q.k(3); for (let i = 0; i < 12; i++) q.add(new THREE.CylinderGeometry(.017, .017, .175, 7), i % 2 ? 0x8a7450 : 0x7a6644, 0, -.085 - i * .168, 0, 0, 0, i % 2 ? .05 : -.05); for (let i = 0; i < 6; i++) q.add(new THREE.TorusGeometry(.028, .013, 6, 12), 0x8a7450, 0, -2.06 - i * .026, 0, Math.PI / 2, 0, 0); q.add(new THREE.TorusGeometry(.13, .016, 7, 26), 0x7a6644, 0, -2.36, 0, 0, Math.PI / 2, 0, 1, 1.25, 1); }, 0, 0, 0); m.removeFromParent(); g.add(m); g.visible = k < 3 || !!TW().galgen; O().gr.add(g); n.seile.push({ g, a: 0, z: k === 1 ? .20 : 0, ph: k * 1.3 }); }
+  }
+  function galgen(o) {
+    szeneAn(); TW().galgen = 1; const s = n.seile[1], q = s.g.position, a = Math.atan2(q.x - o.x, q.z - o.z); P.x = q.x + Math.sin(a) * .8; P.z = q.z + Math.cos(a) * .8; P.ry = a + Math.PI; kamera({ p: () => [q.x + Math.sin(a + .7) * 2.3, 1.35, q.z + Math.cos(a + .7) * 2.3], z: () => [q.x, 2.35, q.z], f: hoch() ? 50 : 40, atem: .004 });
+    folge([1.8, () => { s.z = 0; s.a = 0; K.creak(q); }], [1.7, () => { n.seile[0].z = n.seile[2].z = .30; K.knarren(o); kamera({ p: () => an(o, a, 6.4, 1.0), z: () => [o.x, 2.9, o.z], f: hoch() ? 60 : 44, atem: .004 }); }], [2.6, () => tat('Loslassen', () => { tat(); for (const k of n.seile) k.z = 0; for (const k of n.seile) k.a = 0; K.thud(o); A.finsterJetzt(1); n.seile[3].g.visible = true;
+      folge([.7, () => { kamera({ p: () => an(o, a, 6.4, 1.0), z: () => [o.x, 2.9, o.z], f: hoch() ? 60 : 44, atem: .004 }); A.finster(0); }], [3.0, () => szeneAus(P.ry + Math.PI)]); })]);
+  }
+  // Achtzehn Glocken, siebzehn davon ausgestopft
+  function glockenBau() {
+    n.glocken = []; const l = O().ob.filter(o => o.art === 'glockenbaum'); l.forEach((o, b) => GLOCKE.forEach(([a, d], k) => { a += o.i * .7 + o.j; const g = new THREE.Group(), frei = b === Math.min(2, l.length - 1) && k === 1, gr = .8 + ((b * 3 + k) % 4) * .11; g.position.set(o.x + Math.sin(a) * d, 3.80, o.z + Math.cos(a) * d); g.rotation.y = a;
+      const m = O().mesh(q => { q.k(8).add(ringe([[0, .165, .165, 0], [.02, .160, .160, 0], [.10, .115, .115, 0], [.20, .095, .095, 0], [.25, .06, .06, 0], [.27, .012, .012, 0]], 22), 0x7a5a2c, 0, -.62, 0).box(0x4a3a24, 0, -.17, 0, .02, .36, .02); if (frei) q.add(new THREE.SphereGeometry(.03, 10, 8), 0x2a241c, 0, -.66, 0); else { q.k(1).add(new THREE.SphereGeometry(.125, 12, 8), 0x1c100c, 0, -.60, 0, 0, 0, 0, 1, .55, 1); for (let i = 0; i < 9; i++) q.box([0x2a1712, 0x1a0f0c, 0x3a2016][i % 3], Math.cos(i * 2.4) * .06, -.73 - (i % 3) * .03, Math.sin(i * 2.4) * .06, .010, .20, .010, Math.sin(i) * .25, 0, Math.cos(i * 1.7) * .25); } }, 0, 0, 0); m.removeFromParent(); m.scale.setScalar(gr); g.add(m); O().gr.add(g); const e = { g, m, o, frei, a: 0, z: 0, ph: b * .9 + k * 2.1 }; n.glocken.push(e); if (frei) n.frei = e; }));
+  }
+  function glocken() {
+    szeneAn(); TW().glocken = 1; const e = n.frei, q = e.g.position, a = Math.atan2(P.x - q.x, P.z - q.z), mx = n.glocken.reduce((s, k) => s + k.g.position.x, 0) / n.glocken.length, mz = n.glocken.reduce((s, k) => s + k.g.position.z, 0) / n.glocken.length, w = Math.atan2(mx - q.x, mz - q.z); P.x = q.x + Math.sin(a) * .35; P.z = q.z + Math.cos(a) * .35; P.ry = a + Math.PI; const l = O().lampe(q.x + Math.sin(a) * 1.2, 2.6, q.z + Math.cos(a) * 1.2, 0xb8c8f0, 10, 6); l.wichtig = 9; A.lichtNeu(); const nb = n.glocken.find(k => k.o === e.o && k !== e).g.position;
+    kamera({ p: () => [nb.x + Math.sin(a) * .5, 2.15, nb.z + Math.cos(a) * .5], z: () => [nb.x, 3.2, nb.z], f: hoch() ? 40 : 32, atem: .003 });
+    folge([1.4, () => szene([ged('Siebzehn sind ausgestopft. Mit Haar.')], () => { kamera({ p: () => [q.x - Math.sin(w) * 3.4, 1.0, q.z - Math.cos(w) * 3.4], z: () => [q.x + Math.sin(w) * 5, 3.6, q.z + Math.cos(w) * 5], f: hoch() ? 66 : 52, atem: .004 });
+      folge([1.5, () => { for (const k of n.glocken) if (!k.frei) k.z = .62; K.hauch(P); }], [.8, () => K.thud(P)], [.9, () => K.thud(P)], [.9, () => { K.thud(P); K.heart(1); }], [.9, () => { for (const k of n.glocken) { k.z = 0; k.a = 0; } K.stich(.3); }], [1.7, () => { e.z = .5; K.bell(1, e.g.position); }], [2.6, () => { e.z = 0; l.int = 0; l.aus = 1; A.lichtNeu(); szeneAus(P.ry + Math.PI); }]); })]);
+  }
+  // Der Hochsitz zeigt nicht auf Wild. Und wer hier saß, ist noch in der Nähe
+  function sitz(o) {
+    szeneAn(); TW().sitz = 1; A.finsterJetzt(1); K.creak(o); const vor = [P.x, P.z], H_ = 4.2, x = o.x, z = o.z, st = [x + 1.10, H_ + 1.12, z + 1.0], fe = O().mesh(b => { b.k(3).box(0x1a120c, 0, 0, 0, .1, 1.9, 1.5); b.k(6); for (const a of [-.32, .32]) for (const c of [-.4, .4]) b.box(0xffb45a, -.06, c, a, .03, .68, .52); }, x + 27, 4.4, z + 1.2), gl = O().glut(x + 26.6, 4.4, z + 1.2, 0xffa850, 4.6, .8), l = O().lampe(x + .3, H_ + 1.9, z - .3, 0xa8c0f0, 7, 4), ra = O().glut(...st, 0xff7a30, .10, 1), hut = O().mesh(hutBau(HUT[0]), x + .05, H_ - .5, z - 1.32); l.wichtig = 9; hut.scale.set(1.15, 1.7, 1.15); A.lichtNeu(); G.pWeg = true;
+    spaeter(.8, () => { A.finster(0); kamera({ p: () => [x - .30, H_ + 1.48, z - .05], z: () => [x + 6, H_ + 1.22, z + .25], f: hoch() ? 62 : 48, atem: .004 }); });
+    n.sitz = () => { ra.material.opacity = .6 + .3 * Math.sin(t * 7); };
+    folge([2.8, () => szene([ged('Elf Kerzen. Ein Stuhl. Und dahinten mein Fenster.')], () => { kamera({ p: () => [x + .55, H_ + 1.42, z + .55], z: () => st, f: hoch() ? 34 : 28, atem: .002, weich: 2.5 }); szene([ged('Die letzte glüht noch.')], () => {
+      folge([.9, () => K.creak(o)], [1.1, () => { K.creak(o); kamera({ p: () => [x + .10, H_ + 1.30, z + .75], z: () => [x + .02, H_ + .30, z - 1.3], f: hoch() ? 52 : 42, atem: .003, weich: 3 }); }], [1.2, () => { K.creak(o); K.heart(1); }], [1.0, () => { n.hut = { m: hut, y0: H_ - .5, y1: H_ + .06, t: 0 }; K.knarren(o); }], [2.6, () => { K.stich(.7); A.finsterJetzt(1); n.hut = null; for (const m of [fe, gl, ra]) m.parent?.remove(m); l.int = 0; l.aus = 1; n.sitz = null; hut.position.set(x + .1, 0, z - 3.1); hut.scale.set(1.15, 1.7, 1.15); hut.rotation.y = 1; }], [.9, () => { G.pWeg = false; [P.x, P.z] = vor; P.ry = Math.PI; A.lichtNeu(); A.finster(0); szeneAus(0); }]); }); })]);
+  }
+
+  // ---------- Anschluss an das Spiel ----------
+  function bauen() {
+    const o = O(), s = S(); n = {}; const nacht = () => A.nacht() && !G.hell && !G.fest; galgenBau(o.ob.find(q => q.art === 'galgen')); glockenBau(); trophaeen(); if (s.mensch) return;
+    const st = (q, l, f, w, wenn, dx = 0, dz = 0) => { const p = G.stelle(0, 0, l, () => f(q), { rid: 'tiefwald', w, wenn }); p.x = q.x + dx; p.z = q.z + dz; return p; };
+    for (const q of o.ob.filter(q => q.art === 'ast')) { const [i, j] = astZiel(q); st(q, 'Hinaufspringen', hinauf, 2.1, nacht, o.X(i) - q.x, o.Zz(j) - q.z); }
+    for (const q of o.ob.filter(q => q.art === 'meiler')) st(q, 'Am Meiler horchen', meiler, 3.5, () => nacht() && !TW().meiler);
+    for (const q of o.ob.filter(q => q.art === 'koehler')) st(q, 'Anklopfen', koehler, 2.0, () => nacht() && !TW().koehler, Math.sin(.4) * 3.2, Math.cos(.4) * 3.2);
+    { const q = o.ob.find(q => q.art === 'galgen'); if (q) st(q, 'Das Seil anhalten', galgen, 3.4, () => nacht() && !TW().galgen); }
+    if (n.frei) { const p = n.frei.g.position; st({ x: p.x, z: p.z }, 'Die eine Glocke festhalten', glocken, 2.0, () => nacht() && !TW().glocken); }
+    { const q = o.ob.find(q => q.art === 'hochsitz'); if (q) st(q, 'Hinaufsteigen', sitz, 1.9, () => nacht() && !TW().sitz, 0, -2.7); }
+  }
+  { const a = G.bevoelkern; G.bevoelkern = r => { if (P.kopf) boden(); a?.(r); if (O().rid !== r) return; if (r === 'tiefwald') bauen(); else n = {}; }; }
+  { const a = G.raum; G.raum = (id, k) => { a?.(id, k); if (id !== 'welt' || k !== 'tiefwald' || S().mensch || TW().da) return; TW().da = 1; spaeter(2.4, () => da() && !G.fest && szene([KAS('Hier war ich noch nie. Das heißt etwas. Ich war überall.')])); }; }
+  { const a = G.schritt; G.schritt = dt => { a(dt); if (!da()) return; t += dt; if (n.w) wartSchritt(dt);
+    if (n.w?.zieh != null && n.w.zieh < 9 && n.w.e) { const w = n.w, e = w.e, r = e.reise; w.zieh += dt; e.y = 5.2 * glatt(w.zieh / .42); O().stelle(e); if (w.fall) { const q = w.fall; q.v += 9.8 * dt; q.y = Math.max(.07, q.y - q.v * dt); if (q.y <= .07 && !q.da) { q.da = 1; K.clank(q); } r.g.position.set(q.x, q.y, q.z); r.g.rotation.set(q.da ? 1.45 : .4, .6, 0); } if (w.hutf) { const q = w.hutf; q.v = Math.min(2.6, q.v + 9.8 * dt); q.y = Math.max(.02, q.y - q.v * dt); r.h.position.set(w.x + .2 + Math.sin(q.y * 3) * .12, q.y, w.z + .1); r.h.rotation.set(Math.sin(q.y * 4) * .3 * Math.min(1, q.y), q.y * 2, 0); } }
+    if (n.seile) for (const q of n.seile) { if (q.z || q.a > .001) q.a += (q.z - q.a) * Math.min(1, dt * 1.6); q.g.rotation.x = Math.sin(t * 2.05 + q.ph) * q.a; }
+    if (n.glocken) for (const q of n.glocken) { if (q.z || q.a > .001) q.a += (q.z - q.a) * Math.min(1, dt * 3); q.m.rotation.x = Math.sin(t * 4.2 + q.ph * .3) * q.a; }
+    n.sitz?.(); if (n.hut) { n.hut.t += dt; n.hut.m.position.y = misch(n.hut.y0, n.hut.y1, glatt(n.hut.t / 1.9)); } }; }
+  { const a = G.wegZu; G.wegZu = d => { const s = S(), k = O().rid; if (!s.mensch) { if (d.zu === 'tiefwald' && k === 'wald' && s.q < 9) return 'Dort hinten brennt kein einziges Licht. Nicht heute.'; if (d.zu === 'tiefwald' && k === 'heimweg' && s.dh?.st === 5) return 'Nicht wieder tiefer hinein. Nach Hause.'; if (d.zu === 'dornhag' && k === 'heimweg' && s.dh?.st !== 5 && s.dh?.st !== 6) return 'Das Tor ist zu. Hier bittet mich niemand herein.'; } return a(d); }; }
+  { const a = G.aufgaben; G.aufgaben = x => { const l = a(x), s = S(), tw = s.tw; if (s.mensch || !tw?.da) return l; const z = ['ast', 'meiler', 'koehler', 'galgen', 'glocken', 'sitz'].filter(k => tw[k]).length; l.push(['Der tiefe Wald', z < 6 ? `Westlich vom Krähenwald. Nachts hast du dort ${['noch nichts', 'eines', 'zwei', 'drei', 'vier', 'fünf'][z]} von sechs Dingen gefunden.` : 'Du hast alles gefunden, was dort auf dich gewartet hat. Von den Ästen über der Straße kannst du weiter jagen.', z === 6]); return l; }; }
+  G.tiefwald = { get n() { return n; }, hinauf, astZiel, strecke, greifen, nah, boden, warten, meiler, koehler, galgen, glocken, sitz, TW };
+};
