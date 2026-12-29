@@ -171,6 +171,10 @@ window.baueKoerper = function (THREE, Z) {
   // Er steht ganz gerade. Dann beugt er sich vor, langsam, und nur das Gesicht kommt ins Licht
   def('insLicht', 3.0, { ein: .3, aus: 1.4, halt: 1 }, [0, 0, { W: [0, 0, 0], X: [0, 0, 0], C: [0, 0, 0], B: [0, 0, 0], K: [0, 0, 0] }], [.3, 0, { K: [.04, 0, 0] }], [2.8, 1, { W: [0, -.03, -.05], X: [.15, 0, 0], C: [.38, 0, 0], B: [.22, 0, 0], K: [-.60, 0, .10] }], [3.0, 0, { K: [-.60, 0, .10] }]);
   def('kopfunter', 9, { ein: .01, halt: 1 }, [0, 0, { C: [.10, 0, 0], K: [-.34, 0, .10], R: [-.34, .26, .20], L: [.34, .26, .20], Rp: [-1, .1, -.5], Lp: [1, .1, -.5], Rd: [0, 0, 0] }]);
+  // Wartet kopfüber wie eine Fledermaus, die Arme vor der Brust gekreuzt. Danach greift er nach unten, und zuletzt hält er jemanden vor sich
+  def('fledermaus', 9, { ein: .5, halt: 1, atem: .5 }, [0, 0, { C: [.08, 0, 0], B: [.04, 0, 0], K: [-.30, 0, .08], R: [.27, -.20, .20], L: [-.27, -.24, .16], Rp: [-.7, -.8, .5], Lp: [.7, -.8, .5], Rd: [.5, .6, .2] }]);
+  def('hinabgreifen', 9, { ein: .16, halt: 1 }, [0, 0, { C: [.16, 0, 0], K: [-.55, 0, .14], R: [.02, .52, .22], L: [-.02, .52, .22], Rp: [-1, .3, -.2], Lp: [1, .3, -.2], Rd: [0, 1, 0] }]);
+  def('festhalten', 9, { ein: .01, halt: 1, atem: .4 }, [0, 0, { C: [.10, 0, 0], K: [-.16, 0, .08], R: [.03, .40, .36], L: [-.03, .40, .36], Rp: [-1, .1, -.1], Lp: [1, .1, -.1], Rd: [0, 1, 0] }]);
   def('beugen', 9, { ein: .5, halt: 1, atem: 1 }, [0, 0, { W: [0, -.04, -.1], X: [.18, 0, 0], C: [.42, 0, 0], B: [.22, 0, 0], K: [-.22, 0, .1], R: [-.1, -.4, -.2], L: [.1, -.4, -.2], Rd: [0, 0, 0], f: [-.12, 0, .06, 0], l: [.13, 0, -.14, .2] }]);
   // Tief über jemanden geneigt, der vor ihm auf einem Stein liegt
   def('neigt', 9, { ein: .6, halt: 1, atem: .6 }, [0, 0, { W: [0, -.06, -.10], X: [.34, 0, 0], C: [.44, 0, 0], B: [.34, 0, 0], K: [-.16, 0, .10], R: [-.14, -.42, .10], L: [.14, -.42, .10], Rd: [0, 0, 0], f: [-.13, 0, .06, 0], l: [.14, 0, -.16, .2] }]);
