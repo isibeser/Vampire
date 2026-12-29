@@ -64,7 +64,7 @@ window.baueTiefwald = function (A, G, H) {
   function ersteNacht() {
     const w = n.w, f = [Math.sin(w.dir), Math.cos(w.dir)], e = w.e = reisender(w.st, 1.5); e.reise.s = Math.max(0, w.st.mitte - 15); w.wie = 'szene'; warteBild(); K.stille(1);
     // Er hängt weiter außen am selben Ast, dem Helden zugewandt
-    const nb = n.neben = W.sk.grausig(W.neu(S().q >= 18 ? 'bleiche' : 'fremder'), { licht: [.012, .010, .008], schwarz: .2 }), nx = w.x + w.bx * .92, nz = w.z + w.bz * .92; nb.tuchAn = false; if (nb.tuch) nb.tuch.m.visible = false; nb.spiel('kopfunter', { neu: 1 }); nb.g.rotation.set(0, w.dir, Math.PI); nb.g.position.set(nx, AST_Y, nz); miene(nb, { lider: 1, laecheln: .9 }, 30); nb.g.visible = false; W.scene.add(nb.g);
+    const nb = n.neben = W.sk.grausig(W.neu(S().q >= 18 ? 'bleichedunkel' : 'fremder'), { licht: [.012, .010, .008], schwarz: .2 }), nx = w.x + w.bx * .92, nz = w.z + w.bz * .92; nb.tuchAn = false; if (nb.tuch) nb.tuch.m.visible = false; nb.spiel('kopfunter', { neu: 1 }); nb.g.rotation.set(0, w.dir, Math.PI); nb.g.position.set(nx, AST_Y, nz); miene(nb, { lider: 1, laecheln: .9 }, 30); nb.g.visible = false; W.scene.add(nb.g);
     const mx = w.x + w.bx * .46, mz = w.z + w.bz * .46, zwei = (a, y = 3.25) => kamera({ p: () => [mx + f[0] * a, y, mz + f[1] * a], z: () => [mx, 3.22, mz], f: hoch() ? 44 : 33, atem: .003 });
     folge([4.2, () => { K.stille(0); P.fig.spiel('kopfunter', { neu: 1 }); lichtAn(mx + f[0] * 1.5, 3.7, mz + f[1] * 1.5, 0x9cb8e8, 1.8, 4.5); nb.g.visible = true; zwei(hoch() ? 2.5 : 2.2); }],
       // Die Laterne kommt hinter der Kamera näher. Ihr Licht steigt an beiden hoch
