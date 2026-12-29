@@ -9,6 +9,7 @@ Ergebnisse landen in `ausgabe/`.
 | Befehl | Was er prüft | Dauer |
 | --- | --- | --- |
 | `node tuercheck.js` | Baut alle 83 Räume und meldet Türen, vor denen etwas steht | Sekunden |
+| `node namencheck.js` | Findet Namen im Code, die es nicht gibt (Fassung 36: `nachtigall` hielt die Geschichte beim Bürgermeister an). Nach jedem Umbau laufen lassen | 10 Sekunden |
 | `node einstellungstest.js [android iphone computer]` | Einstellungen und Vollbild auf drei nachgestellten Geräten, mit Bildern | 1 Minute |
 | `node speichertest.js` | Speichern, Laden, drei Plätze, Code für ein anderes Gerät | unter 1 Minute |
 | `node alte-staende.js [2 3 5 …]` | Lädt 17 Stände aus Version 5. Wartet je Stand auf alle Figuren, darum am besten auf drei gleichzeitige Läufe verteilen | bis 10 Minuten |
