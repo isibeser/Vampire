@@ -39,8 +39,8 @@ window.baueTiefwald = function (A, G, H) {
   // Kopfüber am Ast über der Mitte des Wegs. Der Kopf hängt in 3,1 m Höhe, das Gesicht zeigt dem entgegen, der kommt
   function hinauf(o) {
     const s = S(), tw = TW(); if (tw.tag !== s.tag) { tw.tag = s.tag; tw.zahl = 0; } const [zi, zj] = astZiel(o), x = O().X(zi), z = O().Zz(zj), st = strecke(zi, zj), ein = st.bei(st.mitte - 6), dir = Math.atan2(ein.x - x, ein.z - z), L = Math.hypot(x - o.x, z - o.z) || 1;
-    G.fest = true; A.stickAus?.(); tat(); A.finster(1); K.husch(); G.ohneKasimir = true;
-    spaeter(.42, () => { if (!da()) return; P.x = x; P.z = z; P.ry = dir; P.v = 0; P.py = AST_Y; P.kopf = Math.PI; if (P.fig.waffe) P.fig.waffe.visible = false; P.fig.spiel('kopfunter', { neu: 1 }); miene(P.fig, { laecheln: 0, lider: .1 }, 20); K.creak(P); O().begleiterWeg?.();
+    n.sz = 1; G.fest = true; A.stickAus?.(); tat(); A.finster(1); K.husch(); G.ohneKasimir = true;
+    ruhe(true); spaeter(.42, () => { if (!da()) return; P.x = x; P.z = z; P.ry = dir; P.v = 0; P.py = AST_Y; P.kopf = Math.PI; if (P.fig.waffe) P.fig.waffe.visible = false; P.fig.spiel('kopfunter', { neu: 1 }); miene(P.fig, { laecheln: 0, lider: .1 }, 20); K.creak(P); O().begleiterWeg?.();
       n.w = { o, x, z, dir, st, bx: (x - o.x) / L, bz: (z - o.z) / L, t: 0, sicht: Math.sign(Math.cos(dir) * (x - o.x) - Math.sin(dir) * (z - o.z)) || 1, wart: 2.5, e: null, wie: '', erst: !tw.ast }; n.licht = O().lampe(x + Math.sin(dir) * 1.5, 3.7, z + Math.cos(dir) * 1.5, 0x9cb8e8, 5, 4.5); n.licht.wichtig = 9; A.lichtNeu();
       // Erst sein Gesicht, aufrecht wie immer. Dann dreht sich die Welt, und man sieht, dass er es ist, der falsch herum hängt
       const f = [Math.sin(dir), Math.cos(dir)]; spaeter(.2, () => { if (!n.w) return; kamera({ p: () => [x + f[0] * 1.05, 3.16, z + f[1] * 1.05], z: () => teil(P.fig, 4, 0, .02, 0), f: hoch() ? 40 : 32, r: Math.PI, atem: .004 }); A.finsterJetzt(1); A.finster(0); });
@@ -55,10 +55,10 @@ window.baueTiefwald = function (A, G, H) {
   function lichtAn(x, y, z, c, int, r) { const l = n.licht; if (!l) return; l.x = x; l.y = y; l.z = z; l.color = c; l.int = int; l.range = r; A.lichtNeu(); }
   function warten() { const w = n.w; w.wie = 'warten'; w.wart = rnd(2, 4); warteBild(); }
   function runter(sag_) {
-    const w = n.w; if (!w) return; tat(); w.wie = 'runter'; A.finsterJetzt(1); K.husch(); spaeter(.25, () => { boden(); const p = w.st.bei(w.st.mitte + 1.2); P.x = p.x; P.z = p.z; P.ry = w.dir; K.thud(P); A.finster(0); kamera(); cv.yaw = P.ry + Math.PI; G.fest = false; if (sag_) denkt(sag_, 3); A.speichern(); });
+    const w = n.w; if (!w) return; tat(); w.wie = 'runter'; A.finsterJetzt(1); K.husch(); spaeter(.25, () => { boden(); n.sz = 0; const p = w.st.bei(w.st.mitte + 1.2); P.x = p.x; P.z = p.z; P.ry = w.dir; K.thud(P); A.finster(0); kamera(); cv.yaw = P.ry + Math.PI; G.fest = false; if (sag_) denkt(sag_, 3); A.speichern(); });
   }
   // Alles, was am Ast hängt, geht hier wieder los. Läuft auch bei jedem Raumwechsel
-  function boden() { if (P.kopf) { P.kopf = 0; if (P.fig.waffe) P.fig.waffe.visible = true; P.py = 0; for (const k of ['kopfunter', 'fledermaus', 'hinabgreifen', 'festhalten']) P.fig.los(k); miene(P.fig, { laecheln: 0, lider: 0 }, 20); G.ohneKasimir = G.pWeg = false; } if (n.licht) { n.licht.int = 0; n.licht.aus = 1; n.licht = null; } reiseWeg(n.w?.e); if (n.neben) { n.neben.weg(); n.neben = null; } n.w = null; tat(); A.lichtNeu(); }
+  function boden() { if (P.kopf) { P.kopf = 0; if (P.fig.waffe) P.fig.waffe.visible = true; P.py = 0; for (const k of ['kopfunter', 'fledermaus', 'hinabgreifen', 'festhalten']) P.fig.los(k); miene(P.fig, { laecheln: 0, lider: 0 }, 20); G.ohneKasimir = G.pWeg = false; ruhe(false); } if (n.licht) { n.licht.int = 0; n.licht.aus = 1; n.licht = null; } reiseWeg(n.w?.e); if (n.neben) { n.neben.weg(); n.neben = null; } n.w = null; tat(); A.lichtNeu(); }
 
   // Beim ersten Mal ist man dort oben nicht allein
   function ersteNacht() {
@@ -118,8 +118,12 @@ window.baueTiefwald = function (A, G, H) {
 
   // ---------- Fünf Orte ----------
   const an = (o, a, r, y) => [o.x + Math.sin(a) * r, y, o.z + Math.cos(a) * r];
-  function szeneAn() { G.fest = true; A.stickAus?.(); tat(); K.stille(0); G.ernst = true; G.ohneKasimir = true; }
-  function szeneAus(ry) { kamera(); if (ry != null) cv.yaw = ry; K.stille(1); G.ernst = false; G.ohneKasimir = false; G.fest = false; A.speichern(); }
+  // Während einer Szene bleibt jedes Tier stehen, und keines steht im Bild
+  function ruhe(an_) { if (an_) { n.still = O().fe.filter(e => e.hp > 0 && !e.tot); for (const e of n.still) { e.z_ = 'opfer'; if (weit(e, P) < 15) e.fig.g.visible = false; } } else { for (const e of n.still || []) { e.z_ = 'warte'; e.t = 1; e.fig.g.visible = true; } n.still = null; } }
+  // Laden oder Raumwechsel mitten in einer Szene
+  function abbruch() { if (P.kopf) boden(); if (n.sz) { P.fig.los(); if (P.fig.waffe) P.fig.waffe.visible = true; A.buehne({}, 9, true); kamera(); G.ernst = G.ohneKasimir = G.pWeg = G.fest = false; } n = {}; }
+  function szeneAn() { n.sz = 1; ruhe(true); G.fest = true; A.stickAus?.(); tat(); K.stille(0); G.ernst = true; G.ohneKasimir = true; }
+  function szeneAus(ry) { n.sz = 0; ruhe(false); kamera(); if (ry != null) cv.yaw = ry; K.stille(1); G.ernst = false; G.ohneKasimir = false; G.fest = false; A.speichern(); }
   // Im Meiler glüht Holz. Es klopft trotzdem jemand
   function meiler(o) {
     szeneAn(); const a = Math.atan2(P.x - o.x, P.z - o.z), l = O().ob.filter(q => q.art === 'meiler' && q !== o).sort((p, q) => weit(p, o) - weit(q, o))[0] || o; P.x = o.x + Math.sin(a) * 2.62; P.z = o.z + Math.cos(a) * 2.62; P.ry = a + Math.PI - .9; TW().meiler = 1; P.fig.spiel('beugt', { neu: 1 });
@@ -180,9 +184,9 @@ window.baueTiefwald = function (A, G, H) {
     if (n.frei) { const p = n.frei.g.position; st({ x: p.x, z: p.z }, 'Die eine Glocke festhalten', glocken, 2.0, () => nacht() && !TW().glocken); }
     { const q = o.ob.find(q => q.art === 'hochsitz'); if (q) st(q, 'Hinaufsteigen', sitz, 1.9, () => nacht() && !TW().sitz, 0, -2.7); }
   }
-  { const a = G.bevoelkern; G.bevoelkern = r => { if (P.kopf) boden(); a?.(r); if (O().rid !== r) return; if (r === 'tiefwald') bauen(); else n = {}; }; }
+  { const a = G.bevoelkern; G.bevoelkern = r => { if (P.kopf || n.sz) abbruch(); a?.(r); if (O().rid !== r) return; if (r === 'tiefwald') bauen(); else n = {}; }; }
   { const a = G.raum; G.raum = (id, k) => { a?.(id, k); if (id !== 'welt' || k !== 'tiefwald' || S().mensch || TW().da) return; TW().da = 1; spaeter(2.4, () => da() && !G.fest && szene([KAS('Hier war ich noch nie. Das heißt etwas. Ich war überall.')])); }; }
-  { const a = G.schritt; G.schritt = dt => { a(dt); if (!da()) return; t += dt; if (n.w) wartSchritt(dt);
+  { const a = G.schritt; G.schritt = dt => { a(dt); if (!da()) return; t += dt; if (n.w || n.sz) P.schutz = Math.max(P.schutz, .5); if (n.w) wartSchritt(dt);
     if (n.w?.zieh != null && n.w.zieh < 9 && n.w.e) { const w = n.w, e = w.e, r = e.reise; w.zieh += dt; e.y = 5.2 * Math.max(0, w.zieh / .8) ** 1.6; O().stelle(e); if (w.fall && w.zieh > 0) { const q = w.fall; q.v += 9.8 * dt; q.y = Math.max(.07, q.y - q.v * dt); if (q.y <= .07 && !q.da) { q.da = 1; K.clank(q); } r.g.position.set(q.x, q.y, q.z); r.g.rotation.set(q.da ? 1.45 : .4, .6, 0); } if (w.hutf) { const q = w.hutf; q.v = Math.min(2.6, q.v + 9.8 * dt); q.y = Math.max(.02, q.y - q.v * dt); r.h.position.set(w.x + .2 + Math.sin(q.y * 3) * .12, q.y, w.z + .1); r.h.rotation.set(Math.sin(q.y * 4) * .3 * Math.min(1, q.y), q.y * 2, 0); } }
     if (n.seile) for (const q of n.seile) { if (q.z || q.a > .001) q.a += (q.z - q.a) * Math.min(1, dt * 1.6); q.g.rotation.x = Math.sin(t * 2.05 + q.ph) * q.a; }
     if (n.glocken) for (const q of n.glocken) { if (q.z || q.a > .001) q.a += (q.z - q.a) * Math.min(1, dt * 3); q.m.rotation.x = Math.sin(t * 4.2 + q.ph * .3) * q.a; }
