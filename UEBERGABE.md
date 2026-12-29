@@ -98,7 +98,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 
 ## Stand der Arbeit
 
-- **Online ist Fassung 34** (28.12.2026, `main` Commit `5f1e7cc`). Fassung 35 (Commit `4ce36df`) und Fassung 36 liegen fertig in `quelle` und warten auf Isis Ja. Reihenfolge und Einzelheiten stehen in `PROMPT.md` und `PROMPT-ANGST.md`.
+- **Online ist Fassung 36** (29.12.2026, `main` Commit `7542cff`), Fassung 35 steckt mit drin. Die nächste ist 37 (Zweig `fassung-37`, in Arbeit: der tiefe Wald). Reihenfolge und Einzelheiten stehen in `PROMPT.md` und `PROMPT-ANGST.md`.
 - Vor jedem Hochladen auf `main` wird Isi gefragt, ein Ja gilt nur für die genannten Fassungen. Vor der nächsten Fassung `FASSUNG` erhöhen.
 - **In 26 steckt auch die Reparatur des Spielanfangs** (Isi, 28.12.2026: kam nicht aus dem Haus, zu dunkel, Start blieb scheinbar stehen):
   - `handlungen()` in `spiel.js`: Eine Stelle aus `G.stelle` verschwindet nie mehr hinter Schrank, Uhr oder Person. Sie bekommt den zweiten Knopf, mit `erst: 1` den einzigen.
@@ -110,7 +110,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 - **Vor jedem Push `git fetch`.** Es kann gleichzeitig jemand anderes am Repo bauen. Nie mit Gewalt schieben.
 - Die Nummern in `PROMPT.md` sind um eins verschoben, weil die hellere Verwandlung als eigene Fassung 22 online ging.
 
-### Neu in Fassung 36 (zwei Schlüsselszenen; noch nicht online)
+### Neu in Fassung 36 (zwei Schlüsselszenen; online seit 29.12.2026)
 
 Damit sind alle neun Schlüsselszenen aus `PROMPT-SZENEN.md` neu gebaut oder bestätigt.
 
@@ -121,7 +121,7 @@ Damit sind alle neun Schlüsselszenen aus `PROMPT-SZENEN.md` neu gebaut oder bes
 - **Tests:** `node tests/schluesselszene.js blut|wiedersehen [ab] [bis] [Ausgang] [dicht]` spielt durch, misst Länge und Sätze und macht nur im Zeitfenster Bilder (ohne Fenster 10 Sekunden). `tests/werkbank/standbild.js` hält eine Szene an und zeigt mehrere Blickwinkel nebeneinander.
 - **Nicht geprüft:** echtes Handy, echter Ton.
 
-### Neu in Fassung 35 (Schritt E, „Die hohle Alte“; noch nicht online)
+### Neu in Fassung 35 (Schritt E, „Die hohle Alte“; online seit 29.12.2026 mit Fassung 36)
 
 Das Verlies in der Eiche ist von Anfang bis Ende spielbar. Eingang: Krähenwald, im Osten, hinter Dornen (Feuer nötig). Vier neue Räume: `decke`, `nest`, `krone`, `herz`. Alles Neue steht in `spiel/hohl.js` (`G.hohl`), die Kulissen in `werkzeug/stil_wurzel.py` und `werkzeug/stil_krone.py`.
 
@@ -309,7 +309,7 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 29.12.2026, nachts. Online ist **Fassung 34 „Die Szene, die bleibt“**. **Fassung 35 „Die hohle Alte“ und Fassung 36 (zwei Schlüsselszenen) sind fertig in `quelle`** und warten auf Isis Ja für die Webseite. Danach kommt der große Wald. Für alle Szenen gilt `PROMPT-SZENEN.md` (Isi, 28.12.2026: kürzer, klarer, beeindruckender; Qualität vor Länge), für die Reihenfolge der Bauschritte `PROMPT-ANGST.md`.
+Letzter Stand: 29.12.2026, nachts. Online ist **Fassung 36** (mit 35 „Die hohle Alte“). Als Nächstes kommt der große Wald, Fassung 37 auf dem Zweig `fassung-37`. **Vor dem Weiterbauen `quelle` in `fassung-37` holen:** In `geschichte.js` hielt ein fehlender Name (`nachtigall`) die Geschichte beim Bürgermeister an, behoben in `quelle`. Nach jedem Umbau `node tests/namencheck.js` und alle Abschnitte von `spieltest.js` laufen lassen, auch `12 13`. Für alle Szenen gilt `PROMPT-SZENEN.md` (Isi, 28.12.2026: kürzer, klarer, beeindruckender; Qualität vor Länge), für die Reihenfolge der Bauschritte `PROMPT-ANGST.md`.
 
 1. Rückmeldungen von Isi gehen immer vor.
 2. **Fertig in Fassung 34:** neuer Gang (`gangMass`, `fuss`, `grund` in `koerper.js`), Vorspann um die Hausecke, „Die Schwelle“ (`klopfen.js`, 125 s, 27 Sätze), das eigene Haus (`geschichte.js` `schwelle`, `omaRede`), die Gruft (`inGruft`), die Enthüllung (122 s) mit der Rückblende `wein`, die letzte Tür (`wahrheit.js` `G.letzteTuer`). Überall dieselbe Nebelwand: `G.ersteNacht.tuer.wand(tür)`, im Finale `letzteTuer(x, z)`.
