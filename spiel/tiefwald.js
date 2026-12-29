@@ -41,7 +41,7 @@ window.baueTiefwald = function (A, G, H) {
     const s = S(), tw = TW(); if (tw.tag !== s.tag) { tw.tag = s.tag; tw.zahl = 0; } const [zi, zj] = astZiel(o), x = O().X(zi), z = O().Zz(zj), st = strecke(zi, zj), ein = st.bei(st.mitte - 6), dir = Math.atan2(ein.x - x, ein.z - z), L = Math.hypot(x - o.x, z - o.z) || 1;
     G.fest = true; A.stickAus?.(); tat(); A.finster(1); K.husch(); G.ohneKasimir = true;
     spaeter(.42, () => { if (!da()) return; P.x = x; P.z = z; P.ry = dir; P.v = 0; P.py = AST_Y; P.kopf = 1; P.fig.spiel('kopfunter', { neu: 1 }); miene(P.fig, { laecheln: 0, lider: .1 }, 20); K.creak(P); O().begleiterWeg?.();
-      n.w = { o, x, z, dir, st, bx: (x - o.x) / L, bz: (z - o.z) / L, t: 0, wart: 2.5, e: null, z: '', erst: !tw.ast }; n.licht = O().lampe(x + Math.sin(dir) * 1.5, 3.7, z + Math.cos(dir) * 1.5, 0x9cb8e8, 5, 4.5); n.licht.wichtig = 9; A.lichtNeu();
+      n.w = { o, x, z, dir, st, bx: (x - o.x) / L, bz: (z - o.z) / L, t: 0, wart: 2.5, e: null, wie: '', erst: !tw.ast }; n.licht = O().lampe(x + Math.sin(dir) * 1.5, 3.7, z + Math.cos(dir) * 1.5, 0x9cb8e8, 5, 4.5); n.licht.wichtig = 9; A.lichtNeu();
       // Erst sein Gesicht, aufrecht wie immer. Dann dreht sich die Welt, und man sieht, dass er es ist, der falsch herum hängt
       const f = [Math.sin(dir), Math.cos(dir)]; kamera({ p: () => [x + f[0] * 1.05, 3.16, z + f[1] * 1.05], z: () => teil(P.fig, 4, 0, .02, 0), f: hoch() ? 40 : 32, r: Math.PI, atem: .004 }); A.finster(0);
       folge([1.3, () => { kamera({ p: () => [x + f[0] * 1.75, 3.3, z + f[1] * 1.75], z: () => teil(P.fig, 4, 0, -.12, 0), f: hoch() ? 46 : 36, r: 0, weich: 2.1, atem: .004 }); }], [2.1, () => { if (n.w) n.w.erst ? ersteNacht() : warten(); }]); });
@@ -49,16 +49,16 @@ window.baueTiefwald = function (A, G, H) {
   const quer = w => [Math.cos(w.dir), -Math.sin(w.dir)];
   // Über seine Schulter die Straße entlang
   function warteBild() { const w = n.w, f = [Math.sin(w.dir), Math.cos(w.dir)], q = quer(w), s = -(Math.sign(q[0] * w.bx + q[1] * w.bz) || 1), a = w.st.bei(w.st.mitte - 9); kamera({ p: () => [w.x - f[0] * 1.55 + q[0] * s * .62, 3.55, w.z - f[1] * 1.55 + q[1] * s * .62], z: () => [misch(w.x, a.x, .8), 1.5, misch(w.z, a.z, .8)], f: hoch() ? 58 : 46, atem: .010, weich: 3 }); }
-  function warten() { const w = n.w; w.z = 'warten'; w.wart = rnd(2, 4); warteBild(); }
+  function warten() { const w = n.w; w.wie = 'warten'; w.wart = rnd(2, 4); warteBild(); }
   function runter(sag_) {
-    const w = n.w; if (!w) return; tat(); w.z = 'runter'; A.finsterJetzt(1); K.husch(); spaeter(.25, () => { boden(); const p = w.st.bei(w.st.mitte + 1.2); P.x = p.x; P.z = p.z; P.ry = w.dir; K.thud(P); A.finster(0); kamera(); cv.yaw = P.ry + Math.PI; G.fest = false; if (sag_) denkt(sag_, 3); A.speichern(); });
+    const w = n.w; if (!w) return; tat(); w.wie = 'runter'; A.finsterJetzt(1); K.husch(); spaeter(.25, () => { boden(); const p = w.st.bei(w.st.mitte + 1.2); P.x = p.x; P.z = p.z; P.ry = w.dir; K.thud(P); A.finster(0); kamera(); cv.yaw = P.ry + Math.PI; G.fest = false; if (sag_) denkt(sag_, 3); A.speichern(); });
   }
   // Alles, was am Ast hängt, geht hier wieder los. Läuft auch bei jedem Raumwechsel
   function boden() { if (P.kopf) { P.kopf = 0; P.py = 0; P.fig.los('kopfunter'); miene(P.fig, { laecheln: 0, lider: 0 }, 20); G.ohneKasimir = false; } if (n.licht) { n.licht.int = 0; n.licht.aus = 1; n.licht = null; } reiseWeg(n.w?.e); if (n.neben) { n.neben.weg(); n.neben = null; } n.w = null; tat(); A.lichtNeu(); }
 
   // Beim ersten Mal ist man dort oben nicht allein
   function ersteNacht() {
-    const w = n.w, f = [Math.sin(w.dir), Math.cos(w.dir)], e = w.e = reisender(w.st, 1.5); e.reise.s = Math.max(0, w.st.mitte - 15); w.z = 'szene'; warteBild(); K.stille(1);
+    const w = n.w, f = [Math.sin(w.dir), Math.cos(w.dir)], e = w.e = reisender(w.st, 1.5); e.reise.s = Math.max(0, w.st.mitte - 15); w.wie = 'szene'; warteBild(); K.stille(1);
     // Er hängt weiter außen am selben Ast, dem Helden zugewandt
     const nb = n.neben = W.sk.grausig(W.neu(S().q >= 18 ? 'bleiche' : 'fremder'), { licht: [.012, .010, .008], schwarz: .2 }), nx = w.x + w.bx * .92, nz = w.z + w.bz * .92; nb.tuchAn = false; if (nb.tuch) nb.tuch.m.visible = false; nb.spiel('kopfunter', { neu: 1 }); nb.g.rotation.set(0, w.dir, Math.PI); nb.g.position.set(nx, AST_Y, nz); miene(nb, { lider: 1, laecheln: .9 }, 30); nb.g.visible = false; W.scene.add(nb.g);
     const mx = w.x + w.bx * .46, mz = w.z + w.bz * .46, zwei = (a, y = 3.25) => kamera({ p: () => [mx + f[0] * a, y, mz + f[1] * a], z: () => [mx, 3.22, mz], f: hoch() ? 44 : 33, atem: .003 });
@@ -75,8 +75,8 @@ window.baueTiefwald = function (A, G, H) {
   function wartSchritt(dt) {
     const w = n.w; w.t += dt; P.v = 0; if (w.e) reise(w.e, dt); if (n.neben) { n.neben.anim?.(dt, 0, t); if (w.dreh) n.neben.blick = clamp((n.neben.blick || 0) + dt * .9, 0, .75) * 1; }
     if (w.hell) { const e = w.e; n.licht.color = 0xffa860; n.licht.x = e.x; n.licht.y = 2.5; n.licht.z = e.z; n.licht.range = 7; n.licht.int = 26 * glatt(1 - (weit(e, w) - 1) / 5.5); }
-    if (w.z !== 'warten') return; const e = w.e;
-    if (!e) { if ((w.wart -= dt) < 0) { const tw = TW(); if ((tw.zahl || 0) >= 3) { w.z = 'leer'; return runter('Heute kommt niemand mehr.'); } tw.zahl = (tw.zahl || 0) + 1; w.e = reisender(w.st); w.e.reise.s = Math.max(0, w.st.mitte - 19); w.e.reise.schaut = Math.random() < .4; } knopf(w, 'Hinunter', () => runter()); return; }
+    if (w.wie !== 'warten') return; const e = w.e;
+    if (!e) { if ((w.wart -= dt) < 0) { const tw = TW(); if ((tw.zahl || 0) >= 3) { w.wie = 'leer'; return runter('Heute kommt niemand mehr.'); } tw.zahl = (tw.zahl || 0) + 1; w.e = reisender(w.st); w.e.reise.s = Math.max(0, w.st.mitte - 19); w.e.reise.schaut = Math.random() < .4; } knopf(w, 'Hinunter', () => runter()); return; }
     const r = e.reise, d = r.s - w.st.mitte; if (r.schaut && d > -.35) { r.schaut = 0; r.halt = rnd(1.4, 2.4); K.gasp(); } if (d > 9 || r.s >= w.st.ende - .2) { reiseWeg(e); w.e = null; w.wart = rnd(4, 8); return; }
     if (Math.abs(d) < 1.15) knopf(w, 'Zugreifen', () => greifen(true), true); else if (d < 0 && d > -4.2) knopf(w, 'Zugreifen', () => greifen(false), true); else knopf(w, d < 0 ? '' : 'Hinunter', () => runter());
   }
@@ -85,7 +85,7 @@ window.baueTiefwald = function (A, G, H) {
   // ---------- Zugreifen ----------
   const SATZ = { er: ['Meine Mutter hat gesagt: Sieh nie nach oben.', 'Ich habe nur Kohle dabei. Bitte.', 'Du bist kein Ast.'], sie: ['Ich dachte, das tropft vom Baum.', 'Ich werde zu Hause erwartet. Um acht.', 'Du hast ja ganz saubere Hände.'] };
   function greifen(gut) {
-    const w = n.w, e = w.e, r = e.reise, f = [Math.sin(w.dir), Math.cos(w.dir)], q = quer(w); tat(); w.z = 'griff'; K.stille(0); r.fest = 1; e.v = 0;
+    const w = n.w, e = w.e, r = e.reise, f = [Math.sin(w.dir), Math.cos(w.dir)], q = quer(w); tat(); w.wie = 'griff'; K.stille(0); r.fest = 1; e.v = 0;
     if (!gut) { // Zu früh: Die Hand greift ins Leere, und jetzt sieht er doch nach oben
       K.husch(); e.ry = Math.atan2(w.x - e.x, w.z - e.z); e.fig.spiel('schreck', { neu: 1 }); miene(e.fig, { schreck: 1, kiefer: .8 }, 20); kamera({ p: () => [w.x - f[0] * .3, 3.9, w.z - f[1] * .3], z: () => teil(e.fig, 4), f: hoch() ? 40 : 30, atem: .01 }); K.scream('mensch'); A.verdacht(5); A.ruettel(.3);
       return folge([1.3, () => { K.stille(1); runter('Zu früh. Er erzählt es jetzt überall.'.replace('Er ', r.wer === 'er' ? 'Er ' : 'Sie ')); }]);

@@ -326,6 +326,7 @@ window.baueGeschichte = function (A) {
   window.baueJagd(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueMahl(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
   window.baueFinale(A, G, { szene, ged, du, KAS, kamera, fundBlatt, spaeter, wahl, weg, mk, pos });
+  window.baueTiefwald(A, G, { szene, ged, KAS, kamera, spaeter, folge, wahl, fig, weg, mk, teil });
   G.angst = window.baueAngst(A, G, { szene, ged, kamera, spaeter, folge, fig, weg, teil });
   G.leben = window.baueLeute(A, G, { szene, ged, du, KAS });
   G.muster = window.baueMuster(A, G, { szene, ged, du, KAS, kamera, spaeter, wahl, mk, teil });
