@@ -35,5 +35,7 @@ Zusammengefasst, nicht im Wortlaut. Bei Widersprüchen gilt immer der neuere Ein
 | 27.12. 12:44 | immer wieder sichern, damit eine andere KI weitermachen kann | Zweig `quelle` |
 | 27.12. 13:41 | Gefangene, Verhör, eigene Vampire in Gefangenschaft, Verführung, freie Jagd nach eigenem Geschmack, Serienmörder-Theorie im Dorf, böser Weg, Freiheit wie in Zelda und GTA. Die Vision übertreffen | `PROMPT.md`, „Die große Vision“, Fassungen 26 bis 30 |
 | 27.12. 15:05 | Einstellungen mit den gängigen Möglichkeiten, Vollbild für iOS und Android | `einstellungen.js` (Fassung 21) |
+| 31.12. 14:59 | Jeden Dialog von Vampires Dawn II und III prüfen, die Gespräche müssen genau diese Qualität haben. Der Beginn, in dem Valnar von Asgar verwandelt wird, sei „einfach nur hervorragend“. Im Kerker muss hinter einem eine Leiter sein statt einer Tür. Der Raum mit dem Stein und dem Graben soll besser werden | `PROMPT-DIALOGE.md`, Fassung 38 |
+| 31.12. 15:06 | Effekte und Animationen „ganz dringend“ schöner: Schläge, Ausweichen, Laufen, Springen, Fähigkeiten. Dazu einen ausführlichen Prompt schreiben und umsetzen | `PROMPT-EFFEKTE.md`, Fassung 38 |
 
 Noch offen: Der Titel „Nachtsiegel“ wurde nie ausdrücklich bestätigt. Ein Urteil zu den Fassungen 12 bis 20 gibt es noch nicht. Auf einem echten iPhone hat noch niemand getestet, der es gemeldet hat.

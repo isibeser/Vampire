@@ -18,10 +18,12 @@ vec3 matt(vec3 p){vec3 D=vec3(0.);if(kAn<.5)return vec3(.5,.52,.6)*bHell;for(int
 `;
   const bHell = { value: 1 }, uni = o => ({ ...U.kUni, bHell, ...o });
   const quad = new THREE.PlaneGeometry(1, 1), scheibe = new THREE.CircleGeometry(.5, hand ? 14 : 20);
+  // Beim ersten Einsatz müsste ein Effekt erst übersetzt werden, das ruckelt. warm: ein paar Bilder lang sind alle Schwärme leer dabei
+  const alle = []; let warm = false; function waermen(an) { warm = an; for (const m of alle) m.visible = an || m.geometry.instanceCount > 0; }
   function schar(n, attr, mat, reihe, form = quad) {
     const g = new THREE.InstancedBufferGeometry(); g.index = form.index; g.setAttribute('position', form.attributes.position); if (form.attributes.normal) g.setAttribute('normal', form.attributes.normal); const a = {}; for (const k in attr) { a[k] = new THREE.InstancedBufferAttribute(new Float32Array(n * attr[k]), attr[k]).setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a[k]); }
     g.instanceCount = 0; const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = reihe; m.visible = false; scene.add(m); tinte(m);
-    return { m, a, n, setze(z) { g.instanceCount = z; m.visible = z > 0; if (!z) return; for (const k in a) { a[k].clearUpdateRanges(); a[k].addUpdateRange(0, z * attr[k]); a[k].needsUpdate = true; } } };
+    alle.push(m); return { m, a, n, setze(z) { g.instanceCount = z; m.visible = z > 0 || warm; if (!z) return; for (const k in a) { a[k].clearUpdateRanges(); a[k].addUpdateRange(0, z * attr[k]); a[k].needsUpdate = true; } } };
   }
 
   // ---------- Tropfen und Krümel ----------
@@ -210,5 +212,5 @@ void main(){if(vS.y>zeig)discard;float u=vS.x,w=max(fwidth(u),.02),al=${haut ? '
     { const { iP, iV, iC } = gl.a; let i = 0; for (const q of funkenL) { const k = 1 - q.t / q.l; iP.setXYZW(i, q.x, q.y, q.z, q.r * (.4 + .6 * k)); iV.setXYZW(i, q.vx, q.vy, q.vz, 1); iC.setXYZ(i, q.c[0] * k * 1.3, q.c[1] * k * k * 1.3, q.c[2] * k * k * 1.3); i++; } gl.setze(i); }
     { const { iP, iX, iY, iA, iC } = fl.a; let i = 0; for (const q of flecken) { if (!q || q.t > q.lebt) continue; const w = clamp(q.t / q.wachs, 0, 1); iP.setXYZ(i, q.p.x, q.p.y, q.p.z); iX.setXYZ(i, q.X.x, q.X.y, q.X.z); iY.setXYZ(i, q.Y.x, q.Y.y, q.Y.z); iA.setXYZW(i, q.art, lerp(q.von, 1, 1 - (1 - w) * (1 - w)), clamp(Math.max(q.alt, (q.t - 6) / 45), 0, 1), clamp((q.lebt - q.t) / 6, 0, 1)); iC.setXYZ(i, ...q.c.slice(0, 3)); i++; } fl.setze(i); } }
   function leer() { teil.length = wolken.length = funkenL.length = flecken.length = tropfer.length = 0; flN = 0; for (const s of straenge) s.tot = 1; for (const s of straenge.splice(0)) { s.m.parent?.remove(s.m); s.m.geometry.dispose(); s.m.material.dispose(); } zeichne(); }
-  return { werk: { schar, NASS, uni }, raum, ROT, spritz, schwall, nebel, staub, wolke, kruemel, funken, tropfen, fleckAn, lache, faden, reift, tropft, rinnsal, stelle, biss, ortVon, schritt, leer, get zahl() { return [teil.length, wolken.length, funkenL.length, flecken.length, straenge.length]; } };
+  return { waermen, werk: { schar, NASS, uni }, raum, ROT, spritz, schwall, nebel, staub, wolke, kruemel, funken, tropfen, fleckAn, lache, faden, reift, tropft, rinnsal, stelle, biss, ortVon, schritt, leer, get zahl() { return [teil.length, wolken.length, funkenL.length, flecken.length, straenge.length]; } };
 };

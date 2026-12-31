@@ -152,7 +152,11 @@ void main(){vec3 e=cameraPosition-vP;float d=length(e);float nv=abs(dot(normaliz
   }
   function leer() { spaetL.length = 0; fahnen.length = boeden.length = luft.length = eise.length = 0; for (const q of [fa, bo, lu, ei]) q.setze(0); for (const s of schatten) { s.t = 1; for (const h of s.n) h.visible = false; if (s.tuch) s.tuch.visible = false; } gestAn = 0; }
   // Vor dem ersten Kampf einmal übersetzen, damit der erste Hieb nicht ruckelt
-  function waerme(ren, cam, f) { spurProbe ||= spur([.7, .02, .03], [1, .4, .3], .1); const l = [fa.m, bo.m, lu.m, ei.m, spurProbe.m], an = l.map(m => m.visible); l.forEach(m => m.visible = true); if (f?.modell) { schatten.forEach(s => kleide(s, f)); schatten[0].n.forEach(h => h.visible = true); if (schatten[0].tuch) schatten[0].tuch.visible = true; } try { ren.compile(scene, cam); } catch (e) { console.warn('Wirkung', e); } l.forEach((m, i) => m.visible = an[i]); schatten[0].n.forEach(h => h.visible = false); if (schatten[0].tuch) schatten[0].tuch.visible = false; }
+  // Gezählt werden gemalte Bilder, nicht Rechenschritte: Auf langsamen Geräten laufen mehrere Schritte je Bild
+  let warmN = 0;
+  function waerme(an, f) {
+    warmN = an ? 2 : 0; if (an) lu.m.onAfterRender = () => { if (warmN && !--warmN) queueMicrotask(() => waerme(false)); }; B.waermen(an); const s = schatten[0]; if (an) { spurProbe ||= spur([.7, .02, .03], [1, .4, .3], .1); spurProbe.m.frustumCulled = false; if (f?.modell && !gestAn) { kleide(s, f); s.m.uniforms.k.value = 0; } }
+    if (spurProbe) spurProbe.m.visible = an; if (s.t >= 1 || an) { for (const h of s.n) h.visible = an; if (s.tuch) s.tuch.visible = an; } }
   let spurProbe = null;
   return { spur, fahne, boden, schwebe, flamme, schleier, eis, schattenbild, gestalt, zauberhand, landung, explosion, sauge, frost, eismantel, schlaf, traum, seelen, totenruf, schritt, leer, waerme, RAUSCH, durch, zeit, get zahl() { return [fahnen.length, boeden.length, luft.length, eise.length]; } };
 };

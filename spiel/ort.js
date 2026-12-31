@@ -72,9 +72,10 @@ window.baueOrt = function (THREE, A) {
     if (r.falle && !geloest) { zu = 1; } if (r.boss && !Z.tot) zu = 1; A.bevoelkern(k); A.G.hohl?.betreten(k, r, gr); W.tinte(gr);
   }
   // Die Dateien der Kulisse kommen nach. Solange bleibt das Bild schwarz (spiel.js), fehlt etwas, wird der Raum auf die alte Art gebaut
+  let gewaermt = 0;   // einmal, solange das Bild noch schwarz ist: Die Effekte sind dann schon übersetzt, und der erste Hieb ruckelt nicht
   function kulisseHolen(k) {
     const g = gr, e = kul; e.wart = 1; for (const [x, z, fest] of e.hind) ob.push({ art: 'saeule', x, z, i: I(x), j: J(z), fest, key: 'hind', q: {}, t: 0 });
-    W.kulisse.lade(id + '_' + k).then(q => { e.wart = 0; if (gr === g) { W.kulisse.zeige(q, g, P); cv.neu = 1; } }).catch(f => { console.warn('Kulisse fehlt', k, f); e.wart = 0; e.kaputt = 1; if (gr === g) { const p = { x: P.x, z: P.z, ry: P.ry }; baue(k); Object.assign(P, p); } });
+    W.kulisse.lade(id + '_' + k).then(q => { e.wart = 0; if (gr === g) { W.kulisse.zeige(q, g, P); cv.neu = 1; if (!gewaermt && P.fig && A.modus !== 'titel') { gewaermt = 1; W.wirkung.waerme(true, P.fig); } } }).catch(f => { console.warn('Kulisse fehlt', k, f); e.wart = 0; e.kaputt = 1; if (gr === g) { const p = { x: P.x, z: P.z, ry: P.ry }; baue(k); Object.assign(P, p); } });
     for (const d of Object.values(D.tueren)) if (d[0] === k || d[1] === k) { const n = id + '_' + (d[0] === k ? d[1] : d[0]); if (W.kulisse.da(n) && !W.kulisse.da(n).kaputt) A.spaeter(1.5, () => { if (gr === g) W.kulisse.lade(n).catch(() => 0); }); }
   }
   // Decke, Wandpfeiler, Kerzengruppen und ein kalter Mondstrahl. Nur Zierde: nichts davon hält auf oder leuchtet in Rätsel hinein.
@@ -475,7 +476,7 @@ window.baueOrt = function (THREE, A) {
       const v = lerp(.56, 1, Math.min(1, q / .42)), nah_ = clamp((-y - .5) / .94, 0, 1); o.x = lerp(a.x0, a.x1, v); o.z = lerp(a.z0, a.z1, v); o.m.position.set(o.x, Math.max(-1.44, y), o.z); o.m.rotation.set(a.dz * w * (1 - nah_), 0, -a.dx * w * (1 - nah_));
       if (y <= -1.44) { a.unten = a.t; o.m.position.set(X(o.i), -1.44, Zz(o.j)); o.m.rotation.set(0, 0, 0); aufschlag(o); }
     } else if (loch) {   // er federt einmal nach und liegt
-      const q = a.t - a.unten, b = q < .16 ? Math.sin(q / .16 * Math.PI) * .05 : 0; o.m.position.y = -1.44 + b; if (dabei && q > .30) schubEnde(o); if (q > .62) { o.anim = null; ob.splice(ob.indexOf(o), 1); (Z.fu[rid] = Z.fu[rid] || []).push([o.i, o.j]); feld[o.j][o.i] = 5; Z.bl[o.key] = 'weg'; o.m.position.y = -1.44; K.geloest(); A.speichern(); }
+      const q = a.t - a.unten, b = q < .16 ? Math.sin(q / .16 * Math.PI) * .05 : 0; o.m.position.y = -1.44 + b; if (dabei && q > .30) schubEnde(o); if (q > .62) { o.anim = null; ob.splice(ob.indexOf(o), 1); (Z.fu[rid] = Z.fu[rid] || []).push([o.i, o.j]); feld[o.j][o.i] = 5; Z.bl[o.key] = 'weg'; o.m.position.y = -1.44; K.geloest(); A.speichern(); A.G.steinLiegt?.(id, rid); }
     } else { o.anim = null; o.x = a.x1; o.z = a.z1; o.m.position.set(o.x, 0, o.z); K.thud(o); A.ruettel(.07); staubKante(o, a.dx * a.s, a.dz * a.s, 7); if (dabei) schubEnde(o); }
     if (dabei && schub === o && a.t < a.d) { const h = Math.min(1, a.t / .16), sx = a.dx ? 0 : a.seit * (1 - .5 * h), sz = a.dx ? a.seit * (1 - .5 * h) : 0; P.x = lerp(a.px, o.x - a.dx * a.weg + sx, h); P.z = lerp(a.pz, o.z - a.dz * a.weg + sz, h); P.ry = Math.atan2(a.dx, a.dz); P.vx = P.vz = 0; P.fig.spiel(a.s < 0 ? 'zerren' : 'stemmen'); }
   }

@@ -100,6 +100,11 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 ## Stand der Arbeit
 
 - **Online ist Fassung 37** (29.12.2026, `main` Commit `59b4cd7`). Die nächste ist 38 (Rabenfurt wird groß). Reihenfolge und Einzelheiten stehen in `PROMPT.md` und `PROMPT-ANGST.md`. Die zweite KI arbeitet nicht mehr mit (Isi, 29.12.2026), es gibt nur noch den Zweig `quelle`.
+- **Fassung 38 ist gebaut und liegt auf dem Zweig `fassung-38`** (31.12.2026). Sie geht erst nach Isis Ja auf `main` und danach nach `quelle`. Rabenfurt wird groß verschiebt sich auf 39. Neu in 38:
+  - **Effekte** (`PROMPT-EFFEKTE.md`): `wirkung.js` (Klingenspur, Fahnen, Bodenwirkung, Schleier, Eis, Schattenbild). `W.wirkung.waerme(true, P.fig)` malt beim ersten Raum zwei Bilder lang alle Schwärme leer mit, damit der erste Hieb nicht ruckelt. `ren.compile` hilft dafür nicht, die Farbräume passen nicht.
+  - **Leiter** (`karten.js` Türart `'leiter'`): kein Durchgang, Ausgang nach oben. `klettere` und `steige` in `ort.js`, gebaut in `raumbau.py` (`leiter`).
+  - **Der Abgrund** (`stil_stein.py` `steg`): eingestürzter Steg mit Lager im Graben, Bordstein, Schienen. Der Block hat `nur: [6, 3]`, das einzige Feld ohne Bordstein. Schieben: `schiebe` und `blockZeit` in `ort.js`, man geht mit, der Stein kippt und fällt. Ist vorn kein Platz, heißt der Knopf „Ziehen“. Lampen unter y = -4 zählen nur beim Ausrechnen, nicht für bewegliche Dinge (`kulisse.py`).
+  - **Gespräche** (`PROMPT-DIALOGE.md`): Anfang, Verwandlung und die späteren Schlüsselszenen als echte Streitgespräche. Liste in `wissen/dialogpruefung.md`.
 - Vor jedem Hochladen auf `main` wird Isi gefragt, ein Ja gilt nur für die genannten Fassungen. Vor der nächsten Fassung `FASSUNG` erhöhen.
 - **In 26 steckt auch die Reparatur des Spielanfangs** (Isi, 28.12.2026: kam nicht aus dem Haus, zu dunkel, Start blieb scheinbar stehen):
   - `handlungen()` in `spiel.js`: Eine Stelle aus `G.stelle` verschwindet nie mehr hinter Schrank, Uhr oder Person. Sie bekommt den zweiten Knopf, mit `erst: 1` den einzigen.
