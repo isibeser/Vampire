@@ -10,7 +10,8 @@ exports.CHROME = CHROME;
 exports.hier = n => path.join(__dirname, n);
 exports.aus = n => path.join(AUS, n);
 // Spielstand suchen: zuerst einen selbst erspielten in ausgabe/, sonst den mitgelieferten in staende/
-exports.stand = n => fs.readFileSync([path.join(AUS, n), path.join(STAENDE, n)].find(f => fs.existsSync(f)) || path.join(STAENDE, n), 'utf8');
+// Prüfungen einzelner Mechaniken brauchen alles offen, deshalb steht im Stand lp.alles (siehe spiel/lehre.js). Mit roh = 1 kommt der Stand, wie er ist, und die Möglichkeiten öffnen sich nacheinander
+exports.stand = (n, roh) => { const x = fs.readFileSync([path.join(AUS, n), path.join(STAENDE, n)].find(f => fs.existsSync(f)) || path.join(STAENDE, n), 'utf8'); if (roh) return x; const s = JSON.parse(x); s.lp ??= { da: {}, probiert: {}, tag: -1, alles: 1 }; return JSON.stringify(s); };
 // mehr: weitere Angaben für den Browser, etwa { userAgent }. vorher: läuft vor dem Spiel, etwa um eine Fähigkeit des Browsers wegzunehmen
 exports.open = async (vp = { width: 390, height: 760 }, dpr = 1, mehr = {}, vorher) => {
   const srv = http.createServer((q, r) => {

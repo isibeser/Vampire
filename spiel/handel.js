@@ -11,7 +11,7 @@ window.baueHandel = function (A, G, H) {
   const VOR = { f: {}, vorrat: 0, stufe: 0, st: 1, goldRest: 0, blei: 0, bleiBis: 0, blutF: 1, durst: 0, eigen: -9, fest: -9, dieb: -9, wein: 0, abend: null, schl: 0, verdient: 0 };
   // Jeder Wert hat eine Vorgabe, damit alte Stände weiterlaufen
   const h = () => { const s = S(); for (const k of ['muenzen', 'gold', 'silber']) if (!(s[k] >= 0)) s[k] = 0; const q = s.handel = s.handel || {}; for (const k in VOR) if (q[k] === undefined) q[k] = k === 'f' ? {} : VOR[k]; for (const w in WARE) if (!(q.f[w] > 0)) q.f[w] = 1; return q; };
-  const stufe = v => STUFE.reduce((a, n, i) => v >= n ? i : a, 0), offen = () => { const s = S(); return !s.mensch && s.q >= MARKT; }, mz = n => n + (n === 1 ? ' Münze' : ' Münzen');
+  const stufe = v => STUFE.reduce((a, n, i) => v >= n ? i : a, 0), offen = () => { const s = S(); return !s.mensch && s.q >= MARKT && G.lehre.frei('markt'); }, mz = n => n + (n === 1 ? ' Münze' : ' Münzen');
 
   // ---------- Preise ----------
   const preis = w => Math.max(1, Math.round(WARE[w][1] * h().f[w])), kaufpreis = w => Math.max(2, Math.round(WARE[w][1] * h().f[w] * AUF));

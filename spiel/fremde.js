@@ -21,7 +21,7 @@ window.baueFremde = function (A, G, H) {
   const wesen = k => { const [o, i] = teile(k), q = LEUTE[o]?.[i]; if (!q) return null; return { von: q[7], nach: o === 'moor' ? [4 + i * 5 % 14, 16] : o === 'salz' ? 'П' : ['ц', 'ж', 'ц', 'и', 'ж', 'ц', 'и', 'ж'][i], warum: q[3], wunsch: q[4], furcht: q[5], mut: q[6], geheim: q[8], freunde: freunde(k), art: 'neugierig', angst: o === 'dornhag' ? `„Heute ziehen wir ${ZW[zeichen()]}. Dann ist alles gut.“` : o === 'salz' ? 'Zweimal hat der Kantor sich heute schon umgedreht.' : 'Lieber ein falsches Licht als keins.' }; };
   const ZW = { 2: 'zweimal', 3: 'dreimal', 4: 'viermal' }, zeichen = () => 2 + S().tag * 7 % 3;
   // Wo wird gejagt? Dornhag nur, wenn dort noch jemand wohnt
-  function offen(o) { const s = S(); if (!NAME[o] || !L.offen() || JG?.n?.jagd || G.verloren?.(o)) return false; if (o === 'dornhag') return s.dh?.st === 6 && (RKO(o)?.l || 0) > 0; if (o === 'salz') return !!s.burgen.kraehenfels; return s.q >= 14 && !(s.q === 16) && !G.kerker?.n?.lager; }
+  function offen(o) { const s = S(); if (!NAME[o] || !L.offen() || !G.lehre.frei('fremde') || JG?.n?.jagd || G.verloren?.(o)) return false; if (o === 'dornhag') return s.dh?.st === 6 && (RKO(o)?.l || 0) > 0; if (o === 'salz') return !!s.burgen.kraehenfels; return s.q >= 14 && !(s.q === 16) && !G.kerker?.n?.lager; }
   const lebend = o => dorf(o).l.filter(d => d.lebt && !(d.schwach > 1)).map(d => `fd_${o}_${d.id}`);
   function heute() {
     const o = O().rid, d = dorf(o), s = S(); if (d.tag !== s.tag) { d.tag = s.tag; d.fort = []; for (const q of d.l) { if (q.schwach > 0) q.schwach--; if (!q.lebt && q.neuAb && s.tag >= q.neuAb) { q.lebt = 1; } } } const l = lebend(o).filter(k => !d.fort.includes(k) && L.merk(k).furcht < 80);

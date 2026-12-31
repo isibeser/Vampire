@@ -26,7 +26,7 @@ window.baueUhr = function (A, G, H) {
     G.stelle(23, 5.7, () => n.wache ? 'An der Wache vorbei' : 'Zur Turmuhr hinauf', hinauf, { rid: 'dorf', w: 1.7, wenn: kann }); if (UH().waechter === S().tag) waechter();
   }
   const stelleZeiger = m => { const t = m + 480; n.zg[1].rotation.z = -(t % 60) / 60 * 6.2832; n.zg[0].rotation.z = -(t % 720) / 720 * 6.2832; };
-  const kann = () => n.da && L.offen() && A.nacht() && !G.fest && !A.sz && A.modus === 'spiel' && !G.gast && !(FA?.n.jagd > 0) && !heute() && !n.wache;
+  const kann = () => n.da && L.offen() && G.lehre.frei('uhr') && A.nacht() && !G.fest && !A.sz && A.modus === 'spiel' && !G.gast && !(FA?.n.jagd > 0) && !heute() && !n.wache;
   // Wer zu oft dreht, findet unten jemanden, der aufpasst. Er schläft gern
   function waechter() { const e = FA.einer?.(0, n.x + .9, n.z + 2.1, null, ['wache', 'Turmwächter']); if (!e) return; e.h.pf = []; e.h.steht = 1; n.wache = e; e.ry = 0; }
 

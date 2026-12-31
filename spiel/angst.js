@@ -158,7 +158,7 @@ window.baueAngst = function (A, G, H) {
 
   // ---------- Schritt ----------
   function wechsel() { raum = O().rid + O().id; laeuft = null; gross = null; pfad = []; for (const f of dinge) try { f(); } catch (e) { } dinge = []; if (still > 0) { still = 0; K.stille(1); } G.kasStill = 0;
-    if (O().rid === 'dorf' && O().id === 'welt' && !AN().g.loch) { const d = O().tu.find(q => q.c === 'Г'); if (d) { const st = G.stelle(0, 0, 'Durch das Schlüsselloch sehen', q => schluesselloch(q), { rid: 'dorf', w: 1.9, wenn: () => A.nacht() && S().q >= 9 && AN().ruhe <= 0 && !beschaeftigt() && !kampf() }); st.x = d.x - d.dx * .9; st.z = d.z - d.dz * .9; } } }
+    if (O().rid === 'dorf' && O().id === 'welt' && !AN().g.loch) { const d = O().tu.find(q => q.c === 'Г'); if (d) { const st = G.stelle(0, 0, 'Durch das Schlüsselloch sehen', q => schluesselloch(q), { rid: 'dorf', w: 1.9, wenn: () => A.nacht() && S().q >= 9 && G.lehre.frei('klopfen') && AN().ruhe <= 0 && !beschaeftigt() && !kampf() }); st.x = d.x - d.dx * .9; st.z = d.z - d.dz * .9; } } }
   function schritt(dt) {
     const s = S(); if (!s || !O()?.raum) return; n.loch?.(dt); const a = AN(); seit += dt; a.ruhe = Math.max(0, a.ruhe - dt); if (raum !== O().rid + O().id) wechsel();
     a.hieb ??= 170; if (nachtOrt() && !beschaeftigt()) a.hieb -= dt;

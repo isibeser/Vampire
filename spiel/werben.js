@@ -6,7 +6,7 @@ window.baueWerben = function (A, G, H) {
   const n = { gang: null, tanz: null, tisch: null, blick: null, lauf: null, warten: [], e: null }, pos = (i, j) => [O().X(i), O().Zz(j)], weit = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), hoch = () => innerHeight > innerWidth, imDorf = () => O().id === 'welt' && O().rid === 'dorf';
   const FEST = ['barbara', 'veit', 'korbinian', 'adelheid', 'rupert'], ART = ['liebt', 'verkauft', 'jagt', 'will', 'flieht'], PAAR = { konrad: 'hanne', hanne: 'konrad' };
   const WB = () => { const w = S().wb ||= {}; if (!w.abs) { const l = [...ART]; w.abs = {}; for (const k of FEST) w.abs[k] = l.splice(Math.random() * l.length | 0, 1)[0]; } w.p ??= {}; w.gef ??= ''; w.tanz ??= 0; w.gerissen ??= 0; w.eifer ??= 0; w.mira ??= 0; w.post ??= []; return w; };
-  const darf = k => !!k && (FEST.includes(k) || k in PAAR || k.startsWith('neu')) && L.lebt(k), offen = () => L.offen();
+  const darf = k => !!k && (FEST.includes(k) || k in PAAR || k.startsWith('neu')) && L.lebt(k), offen = () => L.offen() && G.lehre.frei('naehe');
   const absicht = k => { const w = WB(); return k in PAAR ? 'gebunden' : w.abs[k] ||= pick(ART); };
   const Q = k => { const q = WB().p[k] ||= {}; q.st ??= 0; q.ver ??= 0; q.tag ??= -1; q.ton ??= 0; q.spur ??= 0; q.glaubt ??= 0; q.hat ??= {}; q.geheim ??= ''; q.treff ??= null; q.aus ??= ''; return q; };
   const frau = k => L.frau(k), er = k => frau(k) ? 'sie' : 'er', Er = k => frau(k) ? 'Sie' : 'Er', ihr = k => frau(k) ? 'ihr' : 'ihm', ihre = k => frau(k) ? 'ihre' : 'seine', name = k => L.name(k), nam = k => name(k).split(' ').at(-1), pw = k => X.P[k] || X.P.neu;
