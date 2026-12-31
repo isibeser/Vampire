@@ -99,8 +99,8 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 
 ## Stand der Arbeit
 
-- **Online ist Fassung 37** (29.12.2026, `main` Commit `59b4cd7`). Die nächste ist 38 (Rabenfurt wird groß). Reihenfolge und Einzelheiten stehen in `PROMPT.md` und `PROMPT-ANGST.md`. Die zweite KI arbeitet nicht mehr mit (Isi, 29.12.2026), es gibt nur noch den Zweig `quelle`.
-- **Fassung 38 ist gebaut und liegt auf dem Zweig `fassung-38`** (31.12.2026). Sie geht erst nach Isis Ja auf `main` und danach nach `quelle`. Rabenfurt wird groß verschiebt sich auf 39. Neu in 38:
+- **Online ist Fassung 38** (31.12.2026, `main` Commit `d725d87`, Isis Ja vom selben Tag). Die nächste ist 39 (Rabenfurt wird groß). Reihenfolge und Einzelheiten stehen in `PROMPT.md` und `PROMPT-ANGST.md`. Die zweite KI arbeitet nicht mehr mit (Isi, 29.12.2026), es gibt nur noch den Zweig `quelle`.
+- **Neu in Fassung 38** (31.12.2026):
   - **Effekte** (`PROMPT-EFFEKTE.md`): `wirkung.js` (Klingenspur, Fahnen, Bodenwirkung, Schleier, Eis, Schattenbild). `W.wirkung.waerme(true, P.fig)` malt beim ersten Raum zwei Bilder lang alle Schwärme leer mit, damit der erste Hieb nicht ruckelt. `ren.compile` hilft dafür nicht, die Farbräume passen nicht.
   - **Leiter** (`karten.js` Türart `'leiter'`): kein Durchgang, Ausgang nach oben. `klettere` und `steige` in `ort.js`, gebaut in `raumbau.py` (`leiter`).
   - **Der Abgrund** (`stil_stein.py` `steg`): eingestürzter Steg mit Lager im Graben, Bordstein, Schienen. Der Block hat `nur: [6, 3]`, das einzige Feld ohne Bordstein. Schieben: `schiebe` und `blockZeit` in `ort.js`, man geht mit, der Stein kippt und fällt. Ist vorn kein Platz, heißt der Knopf „Ziehen“. Lampen unter y = -4 zählen nur beim Ausrechnen, nicht für bewegliche Dinge (`kulisse.py`).
@@ -330,7 +330,7 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 29.12.2026, morgens. Online ist **Fassung 37** („Der tiefe Wald“). Als Nächstes kommt Schritt G aus `PROMPT-ANGST.md`: Rabenfurt wird groß, Fassung 38, auf dem Zweig `quelle`. Nach jedem Umbau `node tests/namencheck.js` und alle Abschnitte von `spieltest.js` laufen lassen, auch `12 13`. Für alle Szenen gilt `PROMPT-SZENEN.md` (Isi, 28.12.2026: kürzer, klarer, beeindruckender; Qualität vor Länge), für die Reihenfolge der Bauschritte `PROMPT-ANGST.md`.
+Letzter Stand: 31.12.2026, nachmittags. Online ist **Fassung 38**. Zuerst Isis Rückmeldung dazu abwarten. Danach Schritt G aus `PROMPT-ANGST.md`: Rabenfurt wird groß, Fassung 39, auf dem Zweig `quelle`. Nach jedem Umbau `node tests/namencheck.js` und alle Abschnitte von `spieltest.js` laufen lassen, auch `12 13`. Für alle Szenen gilt `PROMPT-SZENEN.md` (Isi, 28.12.2026: kürzer, klarer, beeindruckender; Qualität vor Länge), für die Reihenfolge der Bauschritte `PROMPT-ANGST.md`.
 
 1. Rückmeldungen von Isi gehen immer vor.
 2. **Fertig in Fassung 34:** neuer Gang (`gangMass`, `fuss`, `grund` in `koerper.js`), Vorspann um die Hausecke, „Die Schwelle“ (`klopfen.js`, 125 s, 27 Sätze), das eigene Haus (`geschichte.js` `schwelle`, `omaRede`), die Gruft (`inGruft`), die Enthüllung (122 s) mit der Rückblende `wein`, die letzte Tür (`wahrheit.js` `G.letzteTuer`). Überall dieselbe Nebelwand: `G.ersteNacht.tuer.wand(tür)`, im Finale `letzteTuer(x, z)`.
