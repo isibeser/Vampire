@@ -178,16 +178,16 @@ class Raum:
         for g in (-1, 1):
             N.f(lambda u_, v: f(-b + 2 * b * u_, y1 - .1 + v * (yo - y1 + .1), .70 + g * b), 6, 8, 'wand', kachel=2.0, rauh=.02, zu=('r', -g * w['nx'], 0, -g * w['nz']), licht=1); N.f(lambda u_, v: f(g * b, y1 - .1 + v * (yo - y1 + .1), .70 - b + 2 * b * u_), 6, 8, 'wand', kachel=2.0, rauh=.02, zu=('r', -g * w['dx'], 0, -g * w['dz']), licht=1)
         N.f(lambda u_, v: f(-b + 2 * b * u_, yo, .70 - b + 2 * b * v), 4, 4, 'balken' if art == 'holz' else 'dunkel', zu=('r', 0, -1, 0), licht=.8)
-        N.lampen.append([*f(.12, yo - .42, .78), 210 if art == 'holz' else 170, 0 if art == 'holz' else 1])
+        N.lampen.append([*f(.12, yo - .42, .78), 210 if art == 'holz' else 170, 0 if art == 'holz' else 1]); N.lampen.append([*f(0, y0 - .10, .92), 95 if art == 'holz' else 70, 0 if art == 'holz' else 1])   # der Schein, der durch die Luke auf die Sprossen fällt
         if art == 'eisen':   # Bügel in der Wand, dazu ein Seil in der Mitte
             for k in range(int((yo - .2) / .34)): y = .42 + k * .34; e = .13 if k % 7 != 4 else .07; N.rohr([f(-.21, y, -.02), f(-.21, y + .01, e), f(0, y - .012, e + .015), f(.21, y + .01, e), f(.21, y, -.02)], .016, 'metall', 6, licht=.6)
             N.rohr([f(.02 + .03 * math.sin(k * .8), yo - k * (yo - .5) / 16, .70 + .02 * math.sin(k * 1.3)) for k in range(17)], .022, 'faden', 6, licht=.6); p = f(.02, .06, .74); N.dreh(*p, [(.15, 0), (.17, .02), (.20, .30), (.205, .31), (.19, .30), (.14, .04)], 'holz', 14, licht=.9)
             for h in (.07, .24): N.dreh(p[0], p[1] + h, p[2], [(.172 + h * .1, 0), (.182 + h * .1, .005), (.182 + h * .1, .035), (.172 + h * .1, .04)], 'metall', 14, licht=.5)
             return
         top = yo - .25; e = lambda y: 1.42 - 1.02 * y / top   # die Leiter lehnt am oberen Rand
-        for g in (-1, 1): N.balken(f(g * .27, -.02, e(0)), f(g * .25, top, e(top)), .085, .055, 'balken', seed=3 + g, krumm=.012, licht=1.2)
+        for g in (-1, 1): N.balken(f(g * .27, -.02, e(0)), f(g * .25, top, e(top)), .105, .070, 'holz', seed=3 + g, krumm=.012, licht=1.4)
         for k in range(int((top - .15) / .31)):
-            y = .32 + k * .31; k_ = .012 * math.sin(k * 2.3); N.rohr([f(-.29, y - k_, e(y)), f(0, y - .008, e(y) + .004), f(.29, y + k_, e(y))], .024, 'balken', 7, licht=.9)
+            y = .32 + k * .31; k_ = .012 * math.sin(k * 2.3); N.rohr([f(-.29, y - k_, e(y)), f(0, y - .008, e(y) + .004), f(.29, y + k_, e(y))], .030, 'holz', 7, licht=1.0)
             if k in (3, 4, 9):   # geflickt, mit Strick umwickelt
                 for g in (-1, 1):
                     for j in range(3): N.dreh(*f(g * .262, y - .035 + j * .022, e(y)), [(.052, 0), (.062, .011), (.052, .022)], 'faden', 9, licht=.4)

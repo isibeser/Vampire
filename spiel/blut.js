@@ -19,7 +19,7 @@ vec3 matt(vec3 p){vec3 D=vec3(0.);if(kAn<.5)return vec3(.5,.52,.6)*bHell;for(int
   const bHell = { value: 1 }, uni = o => ({ ...U.kUni, bHell, ...o });
   const quad = new THREE.PlaneGeometry(1, 1), scheibe = new THREE.CircleGeometry(.5, hand ? 14 : 20);
   function schar(n, attr, mat, reihe, form = quad) {
-    const g = new THREE.InstancedBufferGeometry(); g.index = form.index; g.setAttribute('position', form.attributes.position); const a = {}; for (const k in attr) { a[k] = new THREE.InstancedBufferAttribute(new Float32Array(n * attr[k]), attr[k]).setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a[k]); }
+    const g = new THREE.InstancedBufferGeometry(); g.index = form.index; g.setAttribute('position', form.attributes.position); if (form.attributes.normal) g.setAttribute('normal', form.attributes.normal); const a = {}; for (const k in attr) { a[k] = new THREE.InstancedBufferAttribute(new Float32Array(n * attr[k]), attr[k]).setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a[k]); }
     g.instanceCount = 0; const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = reihe; m.visible = false; scene.add(m); tinte(m);
     return { m, a, n, setze(z) { g.instanceCount = z; m.visible = z > 0; if (!z) return; for (const k in a) { a[k].clearUpdateRanges(); a[k].addUpdateRange(0, z * attr[k]); a[k].needsUpdate = true; } } };
   }

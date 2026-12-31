@@ -55,7 +55,7 @@ def baue(R, o):
             if t['art'] == 'leiter':   # kein Durchgang: Man kommt von oben (siehe leiter)
                 if ab < .3 and 0 < q < w['L']:
                     R.leitern.append((w, q))
-                    if o.get('zugemauert', True): w['offen'].append(dict(q=q, b=.93, u=0, k=1.95, h=1.0, t=.30, art='zu', hinten='fels', rund=o.get('rund')))
+                    if o.get('zugemauert', False): w['offen'].append(dict(q=q, b=.93, u=0, k=1.95, h=1.0, t=.30, art='zu', hinten='fels', rund=o.get('rund')))
                 continue
             if ab < .3 and 0 < q < w['L']: w['offen'].append(dict(q=q, b=.93, u=0, k=1.95, h=1.0, t=1.5, art='tuer', hinten='dunkel', rund=o.get('rund'), trug=t['art'] == 'trug') if t['art'] != 'haus' else dict(q=q, b=.74, u=0, k=2.5, h=.5, t=1.5, art='tuer', hinten='dunkel', rund=True))
         g = gx if w['dx'] else gz; w['joche'] = [(p, q) for p, q in zip(g, g[1:]) if p >= a0 - .1 and q <= a0 + w['L'] + .1]

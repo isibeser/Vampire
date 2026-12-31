@@ -378,10 +378,10 @@ window.KARTEN = {
       feld: { n: 'Schlachtfeld', stil: 'feld', k: [9, 9], leer: 1, m: ['###############', ...Array.from({ length: 24 }, (_, j) => j % 6 === 3 ? '#T.,.L.,.L.,.T#' : j % 6 === 0 ? '#..,.".,.".,..#' : j % 6 === 5 ? '#T.,...,...,.T#' : '#..,...,...,..#'), '###############'], o: {} }
     } },
   gruft: { name: 'Die Siegelgruft', stil: 'gruft', start: 'treppe', boss: 'kuester',
-    tueren: { 0: ['treppe', null, 'offen'], 1: ['treppe', 'halle', 'offen'], 2: ['halle', 'buch', 'gitter'], 3: ['halle', 'abgrund', 'schloss'], 4: ['halle', 'kerzen', 'offen'], 5: ['kerzen', 'geheim', 'offen'], 6: ['abgrund', 'ritter', 'offen'], 7: ['buch', 'thron', 'siegel'], 8: ['treppe', 'grab', 'offen'] },
+    tueren: { 0: ['treppe', null, 'leiter'], 1: ['treppe', 'halle', 'offen'], 2: ['halle', 'buch', 'gitter'], 3: ['halle', 'abgrund', 'schloss'], 4: ['halle', 'kerzen', 'offen'], 5: ['kerzen', 'geheim', 'offen'], 6: ['abgrund', 'ritter', 'offen'], 7: ['buch', 'thron', 'siegel'], 8: ['treppe', 'grab', 'offen'] },
     raeume: {
       grab: { n: 'Die Kammer der Vergessenen', k: [0, 4], m: ['#########', '#u..W..u#', '#.......#', '#...S...8', '#.......#', '#k.....u#', '#########'], o: { W: ['waechter'], S: ['grabsarg'] }, tipp: 'Der Leibwächter an der Nordwand hat etwas, das du brauchst.' },
-      treppe: { n: 'Die Treppe', k: [1, 4], m: ['####1####', '#k.....k#', '#.......#', '8..t....#', '#u.....u#', '#k.....k#', '#u.....u#', '####0####'],
+      treppe: { n: 'Am Fuß der Leiter', k: [1, 4], m: ['####1####', '#k.....k#', '#.......#', '8..t....#', '#u.....u#', '#k.....k#', '#u.....u#', '####0####'],
         o: { t: ['tafel', { t: 'Hier ruht, was Rabenfurt vergessen wollte. Geh nur weiter, wenn du nichts mehr zu verlieren hast.' }] }, tipp: 'Zerschlag die Krüge. In manchen ist noch Blut.' },
       halle: { n: 'Die Halle der Namenlosen', k: [1, 3], m: ['#####2#####', '#u...x...u#', '#.s.....s.#', '#.........#', '#....w....#', '3.........4', '#.........#', '#....c....#', '#.s.....s.#', '#u.......u#', '#####1#####'],
         o: { x: ['schalter', { auf: '2', hoch: 1 }], w: ['knecht'], c: ['truhe', { was: 'karte' }] }, tipp: 'Das steinerne Auge über der Nordtür ist zu hoch für deine Klinge. Merk dir den Ort.' },
@@ -439,7 +439,7 @@ window.KARTEN = {
         o: { X: ['boss'], S: ['saeule'] }, tipp: 'Wenn sie losstürmt, werde zu Nebel. Steckt sie fest, reiß an dem Ring in ihrem Rücken.' } } },
 
   brunnen: { name: 'Unter dem Brunnen', stil: 'brunnen', start: 'schacht', boss: 'spiegelbild',
-    tueren: { 0: ['schacht', null, 'offen'], 1: ['schacht', 'kreuzgang', 'offen'], 2: ['kreuzgang', 'uhren', 'offen'], 3: ['kreuzgang', 'beterinnen', 'schloss'], 4: ['kreuzgang', 'mond', 'gitter'], 5: ['beterinnen', 'puppen', 'gitter'], 6: ['mond', 'spiegel', 'siegel'], 7: ['uhren', 'kelch', 'trug'] },
+    tueren: { 0: ['schacht', null, 'leiter'], 1: ['schacht', 'kreuzgang', 'offen'], 2: ['kreuzgang', 'uhren', 'offen'], 3: ['kreuzgang', 'beterinnen', 'schloss'], 4: ['kreuzgang', 'mond', 'gitter'], 5: ['beterinnen', 'puppen', 'gitter'], 6: ['mond', 'spiegel', 'siegel'], 7: ['uhren', 'kelch', 'trug'] },
     raeume: {
       schacht: { n: 'Der Schacht', k: [1, 4], m: ['#####1#####', '#.........#', 'L.........#', '#.........#', '#....B....#', '#.........#', '#..t.....u#', '#####0#####'],
         o: { L: ['licht', { d: 'o' }], B: ['block'], t: ['tafel', { t: 'Durch die Ritzen fällt Sonnenlicht, das Sidonie hier unten gefangen hat. Es sollte jemanden fernhalten.' }] }, tipp: 'Gefangene Sonne. Stell dem Licht etwas in den Weg.' },

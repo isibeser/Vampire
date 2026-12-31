@@ -12,7 +12,7 @@ window.baueKampf = function (THREE, A) {
   let akt = null, puffer = 0, folge = 0, folgeT = 0, halten = 0, ladeT = 0, rausch = null, rauschT = 0, rauschZ = null, zl = 1, zlT = 0, biss = null, ziehT = 0, knopf = false, nachRoll = 0, gluehen = 0;
 
   // ---------- Klingenspur (wirkung.js): das nasse Blatt hinter der Schneide, beim Gegner stumpfer Stahl ----------
-  const WI = W.wirkung, spuren = Array.from({ length: 3 }, () => WI.spur([.44, .007, .015], [.95, .23, .16], .20, { tropft: 1 })); let spN = 0, spur = spuren[0]; const strich = () => { spur.ruht(); spur = spuren[spN = (spN + 1) % 3]; spur.leer(); }, spurG = Array.from({ length: 3 }, () => ({ s: WI.spur([.17, .18, .20], [.62, .64, .68], .17, { von: 4, voll: 12, tief: .12 }), e: null }));
+  const WI = W.wirkung, spuren = Array.from({ length: 3 }, () => WI.spur([.44, .007, .015], [.80, .16, .11], .17, { tropft: 1 })); let spN = 0, spur = spuren[0]; const strich = () => { spur.ruht(); spur = spuren[spN = (spN + 1) % 3]; spur.leer(); }, spurG = Array.from({ length: 3 }, () => ({ s: WI.spur([.17, .18, .20], [.62, .64, .68], .15, { von: 4, voll: 12, tief: .12 }), e: null }));
 
   // ---------- Schnitte. Blut, Staub, Funken und Flecken macht blut.js ----------
   const eb = new THREE.PlaneGeometry(1, 1), pool = (n, f) => { const l = Array.from({ length: n }, (_, i) => { const m = f(i); m.visible = false; scene.add(m); return { m, t: 9, d: 1 }; }); let i = 0; return { l, nimm() { i = (i + 1) % n; l[i].t = 0; l[i].m.visible = true; return l[i]; } }; };
