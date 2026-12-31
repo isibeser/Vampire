@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
+if(window.FIGURFASSUNG!=='?v=40'&&location.search!=='?neu=40')location.replace(location.pathname+'?neu=40');
 // Kampf: Blutklinge, Schlagfolgen, Ausweichen im letzten Augenblick, Blutrausch, Todesbiss. Dazu alle Kampfeffekte.
 window.baueKampf = function (THREE, A) {
   const { W, K, P, cv, rnd, clamp, lerp, dist, wd } = A, { scene, cam } = W, S = () => A.S, O = () => A.ort, FM = W.bauzeug.FM, V = () => new THREE.Vector3();

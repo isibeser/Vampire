@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
+if(window.FIGURFASSUNG!=='?v=40'&&location.search!=='?neu=40')location.replace(location.pathname+'?neu=40');
 // Die Geschichte: Hauptaufgaben in Reihenfolge (SCHRITT), Szenen, Nebenaufgaben und Ausnahmen von den Regeln.
 window.baueGeschichte = function (A) {
   const { THREE, W, K, P, cv, szene, sag, denkt, erz, spaeter, kasimir, wahl, fundBlatt, mk, blut } = A, T = TEXTE, D = 'Du', S = () => A.S, O = () => A.ort, nacht = A.nacht;

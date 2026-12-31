@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
+if(window.FIGURFASSUNG!=='?v=40'&&location.search!=='?neu=40')location.replace(location.pathname+'?neu=40');
 // Kapitel 9, das Wiedersehen. Gebaut nach PROMPT-SZENEN.md, Szene 8.
 // Frage: Verzeiht er ihr? Er will die Wahrheit. Sie will einmal nicht gehorchen.
 // Das Bild, das bleibt: Mitten im Moor steht eine Tür ohne Haus. Diesmal klopft er, und ihre zwei Hände halten den Riegel zu.

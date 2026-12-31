@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
+if(window.FIGURFASSUNG!=='?v=40'&&location.search!=='?neu=40')location.replace(location.pathname+'?neu=40');
 // Orte: baut jeden Raum und jede Gegend aus karten.js, dazu Rätsel, Gegner, Bosse, Menschen und Zauber.
 window.baueOrt = function (THREE, A) {
   const { W, K, P, cv, BT } = A, T_ = BT.T, { Bau, BOX, SPH, CON, CYL, cyl, ringe, FM, LM, KOPF } = W.bauzeug, Q = 2.2, X0 = 0, HO = 4.6, BODEN = 1, LOCH = 2, GITTER = 3, UNS = 4, WASSER = 6, EIS = 7;

@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
+if(window.FIGURFASSUNG!=='?v=40'&&location.search!=='?neu=40')location.replace(location.pathname+'?neu=40');
 // Die Burg: Gebäude, Diener, Fähigkeiten, Ertrag. Und die Schlachten auf drei Bahnen, in denen man selbst mitkämpft.
 window.baueBurg = function (A) {
   const { W, K, P, cv, sag, spaeter, szene, blatt, opt, zu, wahl, fundBlatt, kasimir, clamp, lerp, rnd, dist, wd } = A, S = () => A.S, O = () => A.ort, THREE = A.THREE;

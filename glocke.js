@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
+if(window.FIGURFASSUNG!=='?v=40'&&location.search!=='?neu=40')location.replace(location.pathname+'?neu=40');
 // Was einer weiß, kann man ihn fragen. Man vertraut seinen Vampiren Geheimnisse an, und eines Nachts sitzt einer unter der Glocke.
 // Drei Nächte, drei Kerzen. Jede Nacht geht ein Geheimnis verloren, das leichteste zuerst, in den eigenen Worten des Spielers.
 // Stand: d.weiss am Vampir (was er weiß), d.zur (wie er zurückkam), S.ke.weg (wer fort ist: { d, wer, n, max, tag, bild, falle, heim }), S.ke.raub, S.ke.heilt.

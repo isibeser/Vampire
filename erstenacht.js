@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
+if(window.FIGURFASSUNG!=='?v=40'&&location.search!=='?neu=40')location.replace(location.pathname+'?neu=40');
 // Die erste Nacht: Abendessen, das Fenster, drei Funken. Ab dem Klopfen geht es in klopfen.js weiter.
 // Regel: Jeder Schreck hat eine Aufgabe, einen falschen Alarm und eine Stille vor sich, und das Schlimmste sieht man nicht kommen.
 window.baueErsteNacht = function (A, G, H) {

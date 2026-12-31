@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
+if(window.FIGURFASSUNG!=='?v=40'&&location.search!=='?neu=40')location.replace(location.pathname+'?neu=40');
 // Schreckgesichter: echte Figuren aus modell.js, verzerrt und auf einer eigenen schwarzen Bühne tief unter der Welt.
 // W.skK[art] sagt, welche es gibt. W.sk.warm(art) bereitet eines vor, W.sk.bild(q, soft) stellt das Bild ein, W.sk.zeichne() malt es.
 // W.sk.grausig(fig, o) verzerrt jede Figur: längerer Kiefer, hohle Wangen, zu viele Zähne, schwarze Augen.

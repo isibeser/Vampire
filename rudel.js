@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
+if(window.FIGURFASSUNG!=='?v=40'&&location.search!=='?neu=40')location.replace(location.pathname+'?neu=40');
 // Die Grauwintersippe: Runas Rudel, der Silberwagen im Krähenwald und der Stempel, den niemand sehen sollte.
 // Stand in S.ru: st 0 nichts, 1 gemeldet, 2 vorbei. freund 1 oder -1. dieb = Name dessen, der das Silber verkauft.
 window.baueRudel = function (A, G, H) {

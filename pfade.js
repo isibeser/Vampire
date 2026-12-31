@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
+if(window.FIGURFASSUNG!=='?v=40'&&location.search!=='?neu=40')location.replace(location.pathname+'?neu=40');
 // Vier Arten, ein Vampir zu sein: Bestie, Schatten, Hirte, König. Es gibt keinen Baum und keine Punkte auf dem Bildschirm.
 // In der Halle hängt ein Bild vom Helden. Es malt sich selbst weiter, je nachdem, was er nachts wirklich tut. Wird es eindeutig, lernt er daraus eine Kunst.
 // Gezählt wird im Morgengrauen aus S.mu.taten, Burgen, Dienern und Menschlichkeit. Stand in S.pf { z: {…}, weg, neu, snap: {…} }.

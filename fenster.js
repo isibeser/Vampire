@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
+if(window.FIGURFASSUNG!=='?v=40'&&location.search!=='?neu=40')location.replace(location.pathname+'?neu=40');
 // Am Fenster: Wer nach Hause entkommt, ist noch nicht entkommen. Was der Gast in der ersten Nacht mit Mira gemacht hat, macht jetzt der Spieler.
 // Man steht draußen und sieht hinein. Ziel ist, dass jemand von selbst ans Glas kommt und öffnet. Straße und Ausgänge stehen in beute.js.
 window.baueFenster = function (A, G, H) {

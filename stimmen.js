@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
+if(window.FIGURFASSUNG!=='?v=40'&&location.search!=='?neu=40')location.replace(location.pathname+'?neu=40');
 // Das Blut erinnert sich: Blut trägt, was ein Mensch zuletzt gefühlt hat. Fünf Stimmen im Herzschlag, Gläser, Elixiere,
 // die getränkte Klinge und was eine Stimme aus einem neuen Vampir macht. Alles steht in S.bs, jeder Wert hat eine Vorgabe.
 window.baueStimmen = function (A, G, H) {
@@ -63,19 +63,20 @@ window.baueStimmen = function (A, G, H) {
     K.atem?.(.8); zeichne(b);
   }
   function beruhigen(b) {
-    const { e, l } = b; if (S().blut < 4) { K.falsch(); return sag('Zu wenig Blut für einen ruhigen Blick.', 2); } A.blut(-4); K.hum?.(e); const g = grund(l, e.p), z = ['zorn', 'angst'].includes(stimme(l, e.p)); setze(l, z && ['zorn', 'angst'].includes(g) ? 'trauer' : g); b.ruhe = 1; b.lo = Math.max(.4, b.lo - .05); $('bissGold').style.bottom = b.lo * 100 + '%'; $('bissGold').style.height = (b.hi - b.lo) * 100 + '%';
+    const { e, l } = b; if (S().blut < 4) { K.falsch(); return sag('Zu wenig Blut für einen ruhigen Blick.', 2); } A.blut(-4); K.hum?.(e); const g = grund(l, e.p), z = ['zorn', 'angst'].includes(stimme(l, e.p)); setze(l, z && ['zorn', 'angst'].includes(g) ? 'trauer' : g); b.ruhe = 1; b.lo = Math.max(.4, b.lo - .05); goldfeld(b);
     b.text = z ? 'Du summst elf Töne. Darunter kommt etwas anderes hervor.' : 'Du summst elf Töne. Die Schultern sinken.'; zeichne(b);
   }
 
   // ---------- Im Biss: Farbe des Herzens, drei Knöpfe, ein Glas ----------
   const frei = b => da() && !G.m?.ottBiss && !!b;
+  function goldfeld(b) { const s = $('bissGold').style; s.left = b.lo * 100 + '%'; s.width = (b.hi - b.lo) * 100 + '%'; }
   function zeichne(b) {
     const h = $('bissHerz').firstElementChild, w = $('bissTon'); if (!frei(b)) { w.hidden = true; h.setAttribute('fill', '#d8233c'); $('bissFuell').style.background = ''; return; }
     const k = stimme(b.l, b.e.p), q = ST[k], voll = zahl() >= platz(); b.st = k; h.setAttribute('fill', q.f); $('bissHerz').style.filter = `drop-shadow(0 0 16px ${q.f})`; $('bissFuell').style.background = q.f; if (b.text) $('bissText').textContent = b.text; w.hidden = false; w.style.visibility = '';
     const zu = b.l.zu === S().tag + S().phase || !ZU[b.e.p] && !b.e.l; w.innerHTML = `<b style="color:${q.f}">${q.n}</b><button data-t="ruhe" ${b.ruhe ? 'disabled' : ''}>${b.e.liegt ? 'Wiegen' : 'Beruhigen'}</button><button data-t="angst" ${b.schreck > 1 ? 'disabled' : ''}>${b.e.liegt ? 'Albtraum' : 'Erschrecken'}</button><button data-t="zu" ${zu ? 'disabled' : ''}>Zuhören</button><button data-t="glas" class="${b.glas ? 'an' : ''}" ${voll && !b.glas ? 'disabled' : ''}>Ins Glas<small>${zahl()} / ${platz()}</small></button>`;
     w.querySelectorAll('button').forEach(o => o.onclick = () => { if (b.los || b.pause) return; K.click(); const t = o.dataset.t; if (t === 'glas') { b.glas = !b.glas; return zeichne(b); } if (t === 'angst') { b.schreck = (b.schreck || 0) + 1; return erschrecken(b); } if (t === 'ruhe') return beruhigen(b); zuhoeren(b); });
   }
-  G.bissAuf = b => { if (frei(b)) { b.text = pick(ST[stimme(b.l, b.e.p)].hoert); if (im('angst')) { b.lo += .03; b.hi -= .05; } } $('bissGold').style.bottom = b.lo * 100 + '%'; $('bissGold').style.height = (b.hi - b.lo) * 100 + '%'; zeichne(b); };
+  G.bissAuf = b => { if (frei(b)) { b.text = pick(ST[stimme(b.l, b.e.p)].hoert); if (im('angst')) { b.lo += .03; b.hi -= .05; } } goldfeld(b); zeichne(b); };
   G.bissLos = () => { $('bissTon').style.visibility = 'hidden'; };
   // Vor dem ersten freien Biss erklärt Kasimir in zwei Sätzen, was die Farbe heißt
   G.bissVorher = weiter => { const s = S(); if (!da() || s.f.stimmen || G.m?.ottBiss) return false; s.f.stimmen = 1; szene([KAS('Halt. Sieh dir das Herz an, nicht den Hals.'), KAS('Es hat eine Farbe. Was sie zuletzt gefühlt haben, trinkst du mit.')], weiter); return true; };

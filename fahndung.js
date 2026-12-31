@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
+if(window.FIGURFASSUNG!=='?v=40'&&location.search!=='?neu=40')location.replace(location.pathname+'?neu=40');
 // Die Fahndung: „Gesucht“ mit fünf kleinen Fackeln am Bildrand. Wer dich sieht und heimkommt, zündet eine an. Je mehr brennen, desto mehr Leute suchen dich nachts im Dorf.
 // Entkommen heißt: aus dem Blick, dann unauffällig werden. Stand in S.fa. Wie weit es geht, bestimmt auch, was das Dorf glaubt (muster.js).
 window.baueFahndung = function (A, G, H) {
