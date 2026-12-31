@@ -32,6 +32,8 @@
 | `rueckblick.js` | Miras Geheimnis als Film (`G.rueckblick`): `kueche`, `daheim`, `wein`, `handspiegel(x, y, z, ry)`. `gemaelde(ganz, fertig)` malt aus vier Figuren ein Ölbild, mit zerkratztem Gesicht oder heil |
 | `rabenfurt.js` | Kapitel 5, Nachtbericht, Dorfbrett, Hunde und Fieber |
 | `wahrheit.js` | Miras Geheimnis: Hinweise, Enthüllung, Wiedersehen, letzte Tür |
+| `blick.js` | Ducken, Lichtkegel, Auge, Grund jeder Entdeckung. `wache(e, dt, {...})` für Wachen auf Runde, `auge(e, dt, {...})` für alle anderen |
+| `lehre.js` | Reihenfolge der Möglichkeiten in Rabenfurt, `frei(was)`, goldenes Zeichen, Seite im Buch |
 | `leute.js`, `beute.js`, `grauen.js`, `fenster.js` | Nächtliche Jagd, siehe eigener Abschnitt unten |
 | `angst.js` | Angstregisseur: Druck, kleine Vorzeichen, wiederkehrende Hiebe, große Schrecken, Humorsperre |
 | `erstesblut.js`, `wiedersehen.js` | Zwei Schlüsselszenen. Beide bekommen ihre Hilfen von `geschichte.js`, geben ihre Schritte einzeln zurück und laufen über `schritt(dt, t)`. Die Tür im Moor kommt aus `klopfen.js` (`letzteTuer` mit `um` und `luke`) |

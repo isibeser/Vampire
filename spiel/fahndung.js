@@ -1,4 +1,4 @@
-// Die Fahndung: fünf Laternen am Bildrand. Wer dich sieht und heimkommt, zündet eine an. Je mehr brennen, desto mehr Leute suchen dich nachts im Dorf.
+// Die Fahndung: „Gesucht“ mit fünf kleinen Fackeln am Bildrand. Wer dich sieht und heimkommt, zündet eine an. Je mehr brennen, desto mehr Leute suchen dich nachts im Dorf.
 // Entkommen heißt: aus dem Blick, dann unauffällig werden. Stand in S.fa. Wie weit es geht, bestimmt auch, was das Dorf glaubt (muster.js).
 window.baueFahndung = function (A, G, H) {
   const { szene, ged, du, KAS, kamera, spaeter, wahl } = H, { THREE, W, K, P, cv, rnd, pick, clamp, wd, sag, kasimir, sofort: erz } = A, L = G.leben, S = () => A.S, O = () => A.ort, FX = () => A.fx;
@@ -20,7 +20,7 @@ window.baueFahndung = function (A, G, H) {
   function laeuten() { K.bell(5); n.glocke = 26; A.banner('Die Glocke', 'Sie suchen bis zum Morgengrauen'); }
   { const a = G.phaseNeu; G.phaseNeu = () => { a?.(); if (!offen() || S().phase !== 'tag') return; const f = FA(), s = S(); begrenze(); f.mantel = 0; f.bild = Math.max(0, f.bild - .06); if (!f.stufe) return; if (f.tag >= s.tag - 1) { if (f.stufe === 5) f.stufe = 4; return; } f.ruhe++; if (f.stufe < 4) f.stufe--; else if (f.ruhe >= 3) { f.stufe = 3; f.ruhe = 0; } }; }
 
-  // ---------- Fünf Laternen am Rand ----------
+  // ---------- „Gesucht“ am Rand ----------
   const el = document.getElementById('fahndung'); let bild = ''; const LAT = an => `<svg viewBox="0 0 16 24" class="${an ? 'an' : ''}"><path d="M6.6 23l.6-11h1.6l.6 11z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>${an ? '<path d="M8 12C3.6 10 4.6 5.4 8 1c3.4 4.4 4.4 9 0 11z" fill="currentColor"/>' : ''}</svg>`;
   function zeige(neu) { const s = S(), st = offen() && O().id === 'welt' ? FA().stufe : 0, k = st + (verkleidet() ? 'm' : '') + (n.jagd > 0 ? n.l.some(e => e.h.z === 'jagt') ? 'j' : 's' : ''); if (!neu && k === bild) return; bild = k; el.hidden = !st || !s; if (st) el.innerHTML = `<b>${n.jagd > 0 ? n.l.some(e => e.h.z === 'jagt') ? 'Sie jagen dich' : 'Sie suchen noch' : 'Gesucht'}</b>` + [1, 2, 3, 4, 5].map(i => LAT(i <= st)).join('') + (verkleidet() ? '<i>im Mantel</i>' : ''); el.classList.toggle('jagd', n.jagd > 0); if (neu === 1) { el.classList.remove('neu'); void el.offsetWidth; el.classList.add('neu'); } }
 

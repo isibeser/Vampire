@@ -89,6 +89,8 @@ Auf der Titelseite gibt es Knöpfe für Kostproben (`probe` bis `probe9`), die d
 | muster.js, moritat.js, fahndung.js, ermittlerin.js | „Was das Dorf glaubt“: Erklärung, Lied, Häscher, Henrike Vogt | `S.mu`, `S.fa` |
 | puls.js, werbetexte.js, werben.js | „Nähe“: Umwerben, Puls, Tanz, Verrat, Gefährten | `S.wb` |
 | kerker.js, kerkertexte.js, glocke.js | „Hinter Gittern“: Verhör, Tafel, Geheimnisse, Glockenturm, Rückkehr | `S.ke`, `d.weiss`, `d.zur` |
+| blick.js | Ducken, Lichtkegel, das Auge über dem Kopf, der Grund jeder Entdeckung (`G.blick`) | `S.f.ducken`, `S.bf` |
+| lehre.js | was wann dazukommt: `G.lehre.frei('markt')`, goldenes Zeichen, „Was ich kann“ im Buch | `S.lp` |
 | musse.js, theater.js, uhr.js, chemie.js, pfade.js, fremde.js | „Die offene Nacht“: Karten, Gräber, Beichte, Theater, Turmuhr, Nachtchemie, vier Wege, Jagd in drei weiteren Dörfern | `S.ms`, `S.ch`, `S.pf`, `S.fd` |
 | erstesblut.js, wiedersehen.js | Schlüsselszenen 6 und 8 aus `PROMPT-SZENEN.md`: Ott und der Schal, die Tür im Moor (`G.wieder`) | `S.f.schal`, `S.f.moorwort`, `S.f.verz` |
 | hohl.js | Verlies „Die hohle Alte“: Hand, Weinende, Krone, Wurzelmutter, alle Szenen dort | `S.f.hohlDa`, `S.f.hedwig`, `S.f.herzholz` |
@@ -99,7 +101,13 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 
 ## Stand der Arbeit
 
-- **Online ist Fassung 38** (31.12.2026, `main` Commit `d725d87`, Isis Ja vom selben Tag). Die nächste ist 39 (Rabenfurt wird groß). Reihenfolge und Einzelheiten stehen in `PROMPT.md` und `PROMPT-ANGST.md`. Die zweite KI arbeitet nicht mehr mit (Isi, 29.12.2026), es gibt nur noch den Zweig `quelle`.
+- **Online ist Fassung 38** (31.12.2026, `main` Commit `d725d87`, Isis Ja vom selben Tag). Fassung 39 (Schritt für Schritt ins Spiel) ist fertig gebaut und wartet auf Isis Ja. Danach kommt 40 (Rabenfurt wird groß). Reihenfolge und Einzelheiten stehen in `PROMPT.md` und `PROMPT-ANGST.md`. Die zweite KI arbeitet nicht mehr mit (Isi, 29.12.2026), es gibt nur noch den Zweig `quelle`.
+- **Neu in Fassung 39** (31.12.2026, `PROMPT-EINFUEHRUNG.md`; Isi: Dornhag nicht verstanden, ständig entdeckt, alles soll Stück für Stück kommen):
+  - **`blick.js`**: Knopf „Ducken“ (Taste V). Wachen haben einen sichtbaren Lichtkegel, das Auge füllt sich mindestens eine Sekunde lang, danach sagt ein Satz, warum man entdeckt wurde. Der Kegel besteht aus zwei Netzen mit eigener Mischung, darum `material.userData.t = 1`, sonst überschreibt `W.tinte` sie. `G.leuchte = 'a1' | 'duck' | 'rat' | 'hit'` lässt einen Knopf golden pulsen.
+  - **Dornhag in vier Teilen** (`dornhag.js`): `S.dh.teil` 1 Lene, 2 Cord, 3 die Wahl, 4 der Rest; `S.dh.weg` ist `vergessen`, `angst`, `feuer` oder `rausch`. Das Ziel zeigt immer nur diesen Weg. Gruppen vergessen gemeinsam. Alte Stände ohne `teil` fangen bei 4 an.
+  - **`lehre.js`**: je Nacht höchstens eine neue Möglichkeit (ab Aufgabe 14 zwei), ab Aufgabe 16 alles. Wer eine neue Mechanik baut, trägt sie in `LISTE` ein und fragt `G.lehre.frei(...)`.
+  - **Erste Jagd** (`beute.js`, `erste()`): Das Ziel nennt genau den nächsten Schritt. Am Anfang gibt es nur Flüstern und Auslöschen.
+  - **Anzeige**: „Gesucht“ mit fünf Fackeln statt Laternen. Vorräte stehen nur noch in Halle und Hof dauerhaft da, draußen sechs Sekunden lang, wenn sich etwas ändert. In Dornhag fehlen Dorf- und Burgzahlen ganz.
 - **Neu in Fassung 38** (31.12.2026):
   - **Effekte** (`PROMPT-EFFEKTE.md`): `wirkung.js` (Klingenspur, Fahnen, Bodenwirkung, Schleier, Eis, Schattenbild). `W.wirkung.waerme(true, P.fig)` malt beim ersten Raum zwei Bilder lang alle Schwärme leer mit, damit der erste Hieb nicht ruckelt. `ren.compile` hilft dafür nicht, die Farbräume passen nicht.
   - **Leiter** (`karten.js` Türart `'leiter'`): kein Durchgang, Ausgang nach oben. `klettere` und `steige` in `ort.js`, gebaut in `raumbau.py` (`leiter`).
@@ -330,7 +338,7 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 31.12.2026, nachmittags. Online ist **Fassung 38**. Zuerst Isis Rückmeldung dazu abwarten. Danach Schritt G aus `PROMPT-ANGST.md`: Rabenfurt wird groß, Fassung 39, auf dem Zweig `quelle`. Nach jedem Umbau `node tests/namencheck.js` und alle Abschnitte von `spieltest.js` laufen lassen, auch `12 13`. Für alle Szenen gilt `PROMPT-SZENEN.md` (Isi, 28.12.2026: kürzer, klarer, beeindruckender; Qualität vor Länge), für die Reihenfolge der Bauschritte `PROMPT-ANGST.md`.
+Letzter Stand: 31.12.2026, abends. Online ist **Fassung 38**, Fassung 39 liegt fertig auf `quelle` und braucht Isis Ja für `main`. Danach Schritt G aus `PROMPT-ANGST.md`: Rabenfurt wird groß, Fassung 40. Nach jedem Umbau `node tests/namencheck.js` und alle Abschnitte von `spieltest.js` laufen lassen, auch `12 13`. Für alle Szenen gilt `PROMPT-SZENEN.md` (Isi, 28.12.2026: kürzer, klarer, beeindruckender; Qualität vor Länge), für die Reihenfolge der Bauschritte `PROMPT-ANGST.md`.
 
 1. Rückmeldungen von Isi gehen immer vor.
 2. **Fertig in Fassung 34:** neuer Gang (`gangMass`, `fuss`, `grund` in `koerper.js`), Vorspann um die Hausecke, „Die Schwelle“ (`klopfen.js`, 125 s, 27 Sätze), das eigene Haus (`geschichte.js` `schwelle`, `omaRede`), die Gruft (`inGruft`), die Enthüllung (122 s) mit der Rückblende `wein`, die letzte Tür (`wahrheit.js` `G.letzteTuer`). Überall dieselbe Nebelwand: `G.ersteNacht.tuer.wand(tür)`, im Finale `letzteTuer(x, z)`.

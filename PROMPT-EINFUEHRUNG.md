@@ -149,7 +149,7 @@ Die Geschichte bleibt: Das Tor ist zu, alle haben das Gesicht gesehen. Neu ist, 
 
 ### Teil 3: Die Wahl (wenden)
 
-Erst jetzt, mit zwei sicheren Fertigkeiten, kommt die Entscheidung. Nicht als Zettel, sondern als Frage: „Zwölf Köpfe tragen noch mein Gesicht. Wie endet diese Nacht?“
+Erst jetzt, mit zwei sicheren Fertigkeiten, kommt die Entscheidung. Nicht als Zettel, sondern als Frage: „Wie soll diese Nacht enden? Elf Köpfe tragen noch mein Gesicht.“
 
 | Antwort | Was | Wo | Wozu |
 | --- | --- | --- | --- |
@@ -159,13 +159,14 @@ Erst jetzt, mit zwei sicheren Fertigkeiten, kommt die Entscheidung. Nicht als Ze
 | Niemand bleibt übrig | Mit der Klinge | Pfeil zum nächsten Menschen | Sein Blut stärkt einen, die Menschlichkeit sinkt |
 
 - Das Ziel oben zeigt danach **nur noch diesen Weg**, mit Zähler und Pfeil.
-- Umentscheiden geht jederzeit: Wer etwas anderes tut, ist auf dem anderen Weg.
+- Umentscheiden geht jederzeit über einen eigenen Knopf. Ist der Schulze fort, ohne dass er sich gebeugt hat, kommt die Frage von selbst noch einmal.
 - Wer das Feuer wählt, sieht zuerst eine kurze Fahrt zum nächsten Kohlenhügel: „Ein Hügel aus Erde. Darunter glüht Holz.“
 
 ### Teil 4: Die Nacht (beenden)
 
 - Drei Wachen statt vier, jede mit eigenem Weg. Sie rufen sich nicht über das ganze Dorf zu.
 - Die Menschen hocken in fünf Gruppen. **Ein Blick wirkt auf alle, die beieinander hocken.** So bleibt die Zahl der Geschichte, aber nicht die Zahl der Wiederholungen.
+- Ein aufgerissener Kohlenhügel zieht die Wachen an. Wer dort stehen bleibt, wird gefunden, wer weitergeht, hat freie Bahn.
 - Lärm zählt erst ab hier. Er steht als Wort im Ziel: leise, unruhig, gleich läutet die Glocke.
 - Läutet die Glocke, kommen zwei Männer statt drei, und auch sie kann man abschütteln.
 
@@ -177,20 +178,21 @@ Jede Möglichkeit hat einen Platz in der Reihe. Beim Einbruch der Nacht kommt h�
 
 | Platz | Was | Voraussetzung | Erste, sichere Übung |
 | --- | --- | --- | --- |
-| 1 | Jagd: folgen, zuhören, zupacken | erste Nacht in Rabenfurt | Eine Beute, drei Schritte im Ziel, keine Häscher |
+| 1 | Jagd: folgen, zuhören, zupacken | erste Nacht in Rabenfurt | Eine Beute, vier Schritte im Ziel, keine Häscher |
 | 2 | Klopfen an Haustüren | eine Jagd beendet | Die Tür mit dem Zeichen |
 | 3 | Nachtmarkt | Aufgabe 10 | Etwas verkaufen |
-| 4 | Zuschlagen und Schritte | zwei Jagden | im Ring neu markiert |
-| 5 | Am Fenster | jemand ist nach Hause entkommen | das Fenster mit dem Zeichen |
-| 6 | Was das Dorf glaubt (Moritat) | vier Taten | dem Lied zuhören |
-| 7 | Kerker | Aufgabe 11 | die Klappe in der Halle |
-| 8 | Dastehen und Stille | vier Jagden | im Ring neu markiert |
-| 9 | Turmuhr | Aufgabe 11 | hinauf zur Uhr |
-| 10 | Nähe (Umwerben) | Aufgabe 12 | ein erstes Gespräch |
-| 11 | Karten, Beichte, Gräber | Aufgabe 12 | der Kartentisch im Krug |
-| 12 | Theater | Aufgabe 12 | die Bühne am Platz |
-| 13 | Fremde Dörfer | Aufgabe 13 | Abflug vom Dach |
-| 14 | Dein Bildnis (vier Pfade) | Aufgabe 13 | das Bild in der Halle |
+| 4 | Türen und Schritte (zwei neue Künste) | eine Jagd beendet | im Ring auf dem roten Knopf |
+| 5 | Am Fenster | jemand ist nach Hause entkommen | sein Fenster in derselben Nacht |
+| 6 | Das Lied vom Markt | drei Taten | der Sängerin zuhören |
+| 7 | Die Klappe (Kerker) | Aufgabe 11 oder vier Jagden | die Klappe in der Halle |
+| 8 | Gestalt, Stille, Stimme (drei letzte Künste) | drei Jagden oder Aufgabe 12 | im Ring auf dem roten Knopf |
+| 9 | Nähe | Aufgabe 11 | jemanden lange ansehen |
+| 10 | Turmuhr | Aufgabe 11 | hinauf zur Uhr |
+| 11 | Dein Reich | Aufgabe 11 | die Karte auf dem Kriegstisch |
+| 12 | Karten, Beichte, Gräber | Aufgabe 12 | der Kartentisch im Krug |
+| 13 | Theater | Aufgabe 12 | die Bühne am Platz |
+| 14 | Andere Dörfer | Aufgabe 12 | Abflug vom Dach |
+| 15 | Dein Bildnis (vier Pfade) | Aufgabe 13 | das Bild in der Halle |
 
 - **Alte Spielstände:** Ab Aufgabe 12 ist alles frei. Davor ist frei, was der Spieler schon benutzt hat.
 - Ab Aufgabe 16 ist alles frei, damit nichts verloren geht.
@@ -200,9 +202,9 @@ Jede Möglichkeit hat einen Platz in der Reihe. Beim Einbruch der Nacht kommt h�
 
 Das Ziel oben zeigt während der ersten Jagd, was gerade zu tun ist, und sonst nichts:
 
-1. „Folge der Fackel. Geduckt.“
-2. „Bleib nah und hör zu (1 von 3).“ Drei Punkte am Herzen füllen sich sichtbar.
-3. „Tippe auf Flüstern. Lock ihn ins Dunkle.“
+1. „Folge der Fackel, aber duck dich.“
+2. „Bleib nah und hör zu (1 von 3).“ Die Zahl steigt mit jedem Geheimnis.
+3. „Tippe auf „Flüstern“. Lock dein Opfer ins Dunkle.“ oder „Tippe auf „Auslöschen“. Nimm deinem Opfer das Licht.“ Der Satz nennt immer genau das Wort, das auf dem leuchtenden Knopf steht.
 4. „Komm von hinten heran und pack zu.“
 
 Dabei gibt es nur zwei Mittel: Flüstern und Auslöschen. Wird man dabei gesehen, passiert nichts Schlimmes, und Kasimir sagt genau das.
@@ -244,7 +246,21 @@ Neuer fester Test: `node tests/neulingstest.js dornhag` und `rabenfurt`.
 
 ---
 
-## 11. Quellen
+## 11. Was herauskam (Fassung 39, gemessen am 31.12.2026)
+
+| Prüfung | Fassung 38 | Fassung 39 |
+| --- | --- | --- |
+| Neuling geht aufrecht, zuerst entdeckt | nach 11,7 s ohne Warnung | nach 24 s, das Auge war vorher 8 s lang zu sehen |
+| Neuling duckt sich | nach 34,8 s entdeckt, 85 s Kampf | nie entdeckt, Nacht nach 80 s geschafft |
+| Neuling rennt | nach 3,6 s entdeckt, 116 von 120 s Kampf | nach 23 s entdeckt, 8 s Kampf, Nacht geschafft |
+| Handlungen im nächtlichen Rabenfurt bei Aufgabe 10 | 16 | 11, neu sind nur das Jagen und das Dorfbrett |
+| Erste Jagd | ohne Führung | nicht entdeckt, nicht gesucht |
+
+Die Zahlen stammen von einem Testspieler, der stur zum Pfeil läuft und den angebotenen Knopf drückt. Auf einem echten iPhone ist die Fassung noch nicht geprüft.
+
+---
+
+## 12. Quellen
 
 - Mark of the Ninja: https://gamedeveloper.com/design/-i-mark-of-the-ninja-i-s-five-stealth-design-rules
 - Splinter Cell Blacklist: https://gamedeveloper.com/design/bringing-balance-to-stealth-ai-in-splinter-cell-blacklist
