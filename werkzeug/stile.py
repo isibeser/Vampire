@@ -9,7 +9,7 @@ def fuer(R):
         if raum == 'rudel': o.update(zwinger=1, stollen=0)
         return 'stil_mine', o
     if s == 'brunnen':   # kühl, nass, Algen, Mondblau
-        o.update(pfeiler='rund', rund=1, abgrund='wasser', nischenart=['brunnen', 'kerzen', 'brunnen', 'statue'], wurzeln=raum in ('kreuzgang', 'schacht', 'mond'), nacht=2.9, nachtfarbe=(.34, .62, 1), radwatt=.75, stoffe={'alle': dict(ton=[.80, .95, 1.04], nass=.95, alge=.85), 'wasser': dict(ton=[.8, 1, 1.15])})
+        o.update(pfeiler='rund', rund=1, abgrund='wasser', nischenart=['brunnen', 'kerzen', 'brunnen', 'statue'], wurzeln=raum in ('kreuzgang', 'schacht', 'mond'), leiter='eisen', zugemauert=False, nacht=2.9, nachtfarbe=(.34, .62, 1), radwatt=.75, stoffe={'alle': dict(ton=[.80, .95, 1.04], nass=.95, alge=.85), 'wasser': dict(ton=[.8, 1, 1.15])})
         if raum == 'spiegel': o.update(joch=4.4, nischen=5)
         if raum in ('beterinnen', 'puppen'): o.update(nischenart=['statue', 'statue', 'brunnen'], nischen=5 if raum == 'beterinnen' else 3)
         return 'stil_stein', o

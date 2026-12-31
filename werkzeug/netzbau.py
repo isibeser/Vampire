@@ -8,7 +8,7 @@ def rausch(p, seed=0):   # weiches Rauschen aus Sinuswellen, je Punkt ein Vektor
         q = p + a[k]; r.append((np.sin(q[..., 0] * 1.31 + 2.1 * np.sin(q[..., 1] * .83 + q[..., 2] * .57)) + np.sin(q[..., 1] * 1.73 + 1.7 * np.sin(q[..., 2] * 1.09 - q[..., 0] * .61)) + np.sin(q[..., 2] * 1.49 + 1.9 * np.sin(q[..., 0] * .97 + q[..., 1] * .71))) / 3)
     return np.stack(r, -1)
 class Netz:
-    def __init__(s): s.teile = []; s.flammen = []; s.lampen = []; s.dinge = []; s.verzug = None; s.marke = 0   # marke 1: Trugwand, verschwindet im Spiel mit dem Mondspiegel
+    def __init__(s): s.teile = []; s.flammen = []; s.lampen = []; s.dinge = []; s.verzug = None; s.schnitt = None; s.marke = 0   # marke 1: Trugwand, verschwindet im Spiel mit dem Mondspiegel
     def gitter(s, P, mat, uv, zu=None, rohr=None, glatt=True, licht=1.0):
         """P: (nv+1, nu+1, 3). zu: Punkt oder Richtung (('r', x, y, z)), zu dem die Fläche zeigt. rohr: Achsenpunkte (nv+1 oder nu+1), Fläche zeigt weg"""
         P = np.asarray(P, 'f8'); a = P[:-1, :-1]; b = P[:-1, 1:]; c = P[1:, 1:]; d = P[1:, :-1]; n = np.cross(c - a, d - b); m = (a + b + c + d) / 4
@@ -21,6 +21,7 @@ class Netz:
         N = np.zeros_like(P); N[:-1, :-1] += n; N[:-1, 1:] += n; N[1:, 1:] += n; N[1:, :-1] += n; l = np.linalg.norm(N, axis=-1, keepdims=True); N = N / np.maximum(l, 1e-9)
         lu = np.linalg.norm(np.diff(P, axis=1), axis=-1).sum(1).max(); lv = np.linalg.norm(np.diff(P, axis=0), axis=-1).sum(0).max()
         s.teile.append(dict(P=P, N=N, uv=np.asarray(uv, 'f8'), m=M[mat] + 100 * s.marke, lu=lu * licht, lv=lv * licht))
+        if s.schnitt is not None: s.teile[-1]['weg'] = s.schnitt((P[:-1, :-1] + P[:-1, 1:] + P[1:, 1:] + P[1:, :-1]) / 4)   # Löcher: Kästchen, deren Mitte darin liegt, fallen weg
     def f(s, fn, nu, nv, mat, kachel=2., uv=None, rauh=0, **k):
         u, v = np.meshgrid(np.linspace(0, 1, nu + 1), np.linspace(0, 1, nv + 1)); P = np.array([[fn(a, b) for a, b in zip(x, y)] for x, y in zip(u, v)], 'f8')
         if s.verzug and mat in s.verzug[0]: P = s.verzug[1](P)   # roher Fels: alle Flächen gemeinsam verformt, darum bleiben die Kanten dicht
@@ -83,7 +84,7 @@ class Netz:
     def alles(s):
         P, N, U, L, A, I = [], [], [], [], [], []; o = 0
         for t in s.teile:
-            nv, nu = t['P'].shape[:2]; k = np.arange(nv * nu).reshape(nv, nu) + o; o += nv * nu; P.append(t['P'].reshape(-1, 3)); N.append(t['N'].reshape(-1, 3)); U.append(t['uv'].reshape(-1, 2)); L.append(t['l'].reshape(-1, 2)); A.append(np.full(nv * nu, t['m'])); a, b, c, d = k[:-1, :-1], k[:-1, 1:], k[1:, 1:], k[1:, :-1]; I.append(np.stack([a, b, c, a, c, d], -1).reshape(-1, 3))
+            nv, nu = t['P'].shape[:2]; k = np.arange(nv * nu).reshape(nv, nu) + o; o += nv * nu; P.append(t['P'].reshape(-1, 3)); N.append(t['N'].reshape(-1, 3)); U.append(t['uv'].reshape(-1, 2)); L.append(t['l'].reshape(-1, 2)); A.append(np.full(nv * nu, t['m'])); a, b, c, d = k[:-1, :-1], k[:-1, 1:], k[1:, 1:], k[1:, :-1]; q = np.stack([a, b, c, a, c, d], -1); I.append((q if t.get('weg') is None else q[~t['weg']]).reshape(-1, 3))
         P, N, U, L, A, I = map(np.concatenate, (P, N, U, L, A, I)); e1 = P[I[:, 1]] - P[I[:, 0]]; e2 = P[I[:, 2]] - P[I[:, 0]]; I = I[np.linalg.norm(np.cross(e1, e2), axis=1) > 1e-7]   # entartete Dreiecke weg
         return P, N, U, L, A, I
 def schreibe(datei, P, N, U, L, A, I, kopf):

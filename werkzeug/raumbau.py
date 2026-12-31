@@ -167,3 +167,27 @@ class Raum:
         for i in range(n + 1):
             u = i / n * (len(P) - 1); k = min(len(P) - 2, int(u)); f = u - k; a, b, c, d = P[max(0, k - 1)], P[k], P[k + 1], P[min(len(P) - 1, k + 2)]; q = .5 * ((2 * b) + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (3 * b - a - 3 * c + d) * f ** 3); pt.append(q + rausch(q * 2.3, seed) * .06)
         s.N.rohr(pt, dicke, 'rinde', seiten, kachel=.7, zacken=.14, seed=seed); return pt
+    def leiter(s, w, q, l, b, H, art='holz'):
+        """Luke im Gewölbe mit Schacht nach oben, Licht darin, davor eine Leiter (holz) oder Steigeisen in der Wand (eisen)"""
+        N = s.N; u = lambda x, z: H(min(max(x, s.x0 + .02), s.x1 - .02), min(max(z, s.z0 + .02), s.z1 - .02)); hoehen = [u(l[0] + a * b, l[2] + c * b) for a in (-1, 0, 1) for c in (-1, 0, 1)]; y0, y1 = min(hoehen) - .10, max(hoehen) + .06; yo = y1 + 1.35; f = lambda t, y, e: s.ort(w, q + t, y, e); m = lambda a, c: (a, c) if w['dx'] else (c, a)
+        # Rahmen aus vier Balken oder Steinen, verdeckt die Schnittkante
+        stoff, d = ('balken', .17) if art == 'holz' else ('stein', .20)
+        for g in (-1, 1):
+            a, c = m(2 * b + 2 * d, d); N.quader(*f(0, y0, .70 + g * (b + d / 2 - .02)), a, y1 - y0, c, stoff, fase=.02, licht=1); a, c = m(d, 2 * b); N.quader(*f(g * (b + d / 2 - .02), y0, .70), a, y1 - y0, c, stoff, fase=.02, licht=1)
+        # Schacht
+        for g in (-1, 1):
+            N.f(lambda u_, v: f(-b + 2 * b * u_, y1 - .1 + v * (yo - y1 + .1), .70 + g * b), 6, 8, 'wand', kachel=2.0, rauh=.02, zu=('r', -g * w['nx'], 0, -g * w['nz']), licht=1); N.f(lambda u_, v: f(g * b, y1 - .1 + v * (yo - y1 + .1), .70 - b + 2 * b * u_), 6, 8, 'wand', kachel=2.0, rauh=.02, zu=('r', -g * w['dx'], 0, -g * w['dz']), licht=1)
+        N.f(lambda u_, v: f(-b + 2 * b * u_, yo, .70 - b + 2 * b * v), 4, 4, 'balken' if art == 'holz' else 'dunkel', zu=('r', 0, -1, 0), licht=.8)
+        N.lampen.append([*f(.12, yo - .42, .78), 210 if art == 'holz' else 170, 0 if art == 'holz' else 1])
+        if art == 'eisen':   # Bügel in der Wand, dazu ein Seil in der Mitte
+            for k in range(int((yo - .2) / .34)): y = .42 + k * .34; e = .13 if k % 7 != 4 else .07; N.rohr([f(-.21, y, -.02), f(-.21, y + .01, e), f(0, y - .012, e + .015), f(.21, y + .01, e), f(.21, y, -.02)], .016, 'metall', 6, licht=.6)
+            N.rohr([f(.02 + .03 * math.sin(k * .8), yo - k * (yo - .5) / 16, .70 + .02 * math.sin(k * 1.3)) for k in range(17)], .022, 'faden', 6, licht=.6); p = f(.02, .06, .74); N.dreh(*p, [(.15, 0), (.17, .02), (.20, .30), (.205, .31), (.19, .30), (.14, .04)], 'holz', 14, licht=.9)
+            for h in (.07, .24): N.dreh(p[0], p[1] + h, p[2], [(.172 + h * .1, 0), (.182 + h * .1, .005), (.182 + h * .1, .035), (.172 + h * .1, .04)], 'metall', 14, licht=.5)
+            return
+        top = yo - .25; e = lambda y: 1.42 - 1.02 * y / top   # die Leiter lehnt am oberen Rand
+        for g in (-1, 1): N.balken(f(g * .27, -.02, e(0)), f(g * .25, top, e(top)), .085, .055, 'balken', seed=3 + g, krumm=.012, licht=1.2)
+        for k in range(int((top - .15) / .31)):
+            y = .32 + k * .31; k_ = .012 * math.sin(k * 2.3); N.rohr([f(-.29, y - k_, e(y)), f(0, y - .008, e(y) + .004), f(.29, y + k_, e(y))], .024, 'balken', 7, licht=.9)
+            if k in (3, 4, 9):   # geflickt, mit Strick umwickelt
+                for g in (-1, 1):
+                    for j in range(3): N.dreh(*f(g * .262, y - .035 + j * .022, e(y)), [(.052, 0), (.062, .011), (.052, .022)], 'faden', 9, licht=.4)

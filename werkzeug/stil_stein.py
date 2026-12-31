@@ -46,11 +46,17 @@ def baue(R, o):
         N.f(lambda u, v: R.ort(w, u * w['L'], -.6 + v * .6, 0), max(2, round(w['L'] / .6)), 2, 'stein', kachel=1.3, zu=('r', w['nx'], 0, w['nz']), licht=.5); i, j = w['zellen'][0]
         if R.F(i - w['nx'], j - w['nz']): N.f(lambda u, v: R.ort(w, u * w['L'], .03 - .06 * v ** 2, .05 - .42 * (1 - v)), max(2, round(w['L'] / .4)), 3, 'stein', kachel=1.3, rauh=.012, zu=('r', w['nx'] * .4, 1, w['nz'] * .4))
     # Wände mit Türen, Mondfenster, Nischen
+    R.leitern = []
     zuege = R.zuege(); fens = None; kand = []
     for w in zuege:
         w['offen'] = []; a0 = (w['x'] if w['dx'] else w['z']); w['a0'] = a0
         for t in R.tueren:
             q = (t['x'] - w['x']) * w['dx'] + (t['z'] - w['z']) * w['dz']; ab = abs((t['x'] - w['x']) * w['nx'] + (t['z'] - w['z']) * w['nz'])
+            if t['art'] == 'leiter':   # kein Durchgang: Man kommt von oben (siehe leiter)
+                if ab < .3 and 0 < q < w['L']:
+                    R.leitern.append((w, q))
+                    if o.get('zugemauert', True): w['offen'].append(dict(q=q, b=.93, u=0, k=1.95, h=1.0, t=.30, art='zu', hinten='fels', rund=o.get('rund')))
+                continue
             if ab < .3 and 0 < q < w['L']: w['offen'].append(dict(q=q, b=.93, u=0, k=1.95, h=1.0, t=1.5, art='tuer', hinten='dunkel', rund=o.get('rund'), trug=t['art'] == 'trug') if t['art'] != 'haus' else dict(q=q, b=.74, u=0, k=2.5, h=.5, t=1.5, art='tuer', hinten='dunkel', rund=True))
         g = gx if w['dx'] else gz; w['joche'] = [(p, q) for p, q in zip(g, g[1:]) if p >= a0 - .1 and q <= a0 + w['L'] + .1]
         wd = lambda p: any(q['art'] in ('licht', 'auge', 'ring', 'schalter', 'uhr') and math.hypot(q['x'] - p[0], q['z'] - p[2]) < 1.7 for q in R.dinge)
@@ -96,17 +102,21 @@ def baue(R, o):
                 for y in (u + (k - u) * .48, k): p = R.ort(w, e['q'], y, -.3); N.quader(p[0], y - .035, p[2], 2 * b if w['dx'] else .07, .07, .07 if w['dx'] else 2 * b, 'stein')
                 p = R.ort(w, e['q'], u, .02); N.quader(p[0], u - .14, p[2], 2 * b + .4 if w['dx'] else .34, .14, .34 if w['dx'] else 2 * b + .4, 'stein')
     if mitte: R.thron(mitte[0], mitte[1], mitte[3], mitte[2])
+    luken = [R.ort(w, q, 0, .70) for w, q in R.leitern]; LB = .56   # Mitte und halbe Breite der Luke im Gewölbe
+    N.schnitt = (lambda c: np.any([np.maximum(abs(c[..., 0] - l[0]), abs(c[..., 2] - l[2])) < LB for l in luken], 0)) if luken else None
     # Gewölbe je Joch, Grate genau auf den Rippen
     for a, b in zip(gx, gx[1:]):
         for c, e in zip(gz, gz[1:]):
-            mx, mz, hx, hz = (a + b) / 2, (c + e) / 2, (b - a) / 2, (e - c) / 2; n = 9
+            mx, mz, hx, hz = (a + b) / 2, (c + e) / 2, (b - a) / 2, (e - c) / 2; fein = any(a - .6 < l[0] < b + .6 and c - .6 < l[2] < e + .6 for l in luken); n = 64 if fein else 9
             for k in range(4):   # vier Kappen, jede ein Dreieck als Fächer
                 w_ = k * math.pi / 2; ca, sa = round(math.cos(w_)), round(math.sin(w_))
                 def kap(u, v): r = math.sin(v * math.pi / 2) if v < 1 else 1; t = (2 * u - 1) * r; x, z = r * ca - t * sa, r * sa + t * ca; return (mx + hx * x, S + HB * pf(t / 1.), mz + hz * z)
                 # Kappe: Scheitel folgt dem Schildbogen, darum hängt die Höhe nur von t ab
-                N.f(kap, 12, n, 'wand', uv=lambda p: (p[0], p[2]), kachel=2.6, rauh=.045, zu=(mx, S - .5, mz), licht=.75)
+                N.f(kap, 80 if fein else 12, n, 'wand', uv=lambda p: (p[0], p[2]), kachel=2.6, rauh=.045, zu=(mx, S - .5, mz), licht=.75)
             for s in (1, -1): N.rohr([(mx + hx * t, S + HB * pf(t) - .05, mz + s * hz * t) for t in np.sin(np.linspace(-1, 1, 25) * math.pi / 2)], .085, 'stein', 7)
             N.dreh(mx, S + HB - .27, mz, [(.02, 0), (.13, .02), (.21, .09), (.22, .16), (.14, .26)], 'stein', 12)
+    N.schnitt = None
+    for (w, q), l in zip(R.leitern, luken): R.leiter(w, q, l, LB, H, o.get('leiter', 'holz'))
     # Gurtbögen, Schildbögen
     for x in gx:
         r = .07 if x in (x0, x1) else .125; ein = .06 if x == x0 else -.06 if x == x1 else 0
