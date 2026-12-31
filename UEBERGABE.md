@@ -108,6 +108,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
   - Nur der Finger, der den Knopf hält, beendet den Biss (`bissId`). Nimmt das Handy ihn weg (`pointercancel`, `blur`), wartet der Biss (`bissPause`).
   - Bei großem Durst (unter 15 Blut) trinkt er eine halbe Sekunde weiter. Wer im Gold loslässt, bleibt jetzt im Gold.
   - Beim Beißen steht die Figur auf, auch wenn man geduckt war.
+  - Die Kamera beim Beißen und Verwandeln sucht sich einen freien Winkel (`sicht` in `spiel.js`). Vorher stand sie fest 2,3 bis 3 m entfernt: Im Krug lag sie bei 15 von 104 Stellungen hinter der Wand, an Betten oft hinter einem Balken. Quer rücken beide Figuren nach links, weil rechts die Anzeige liegt. Die alte Nahkamera in `grauen.js` war beim Beißen nie zu sehen (`spiel.js` nimmt `G.kam` dann nicht) und ist weg, nur ihr Bildwinkel `G.fov` gilt noch.
   - Test: `node tests/bisstest.js krug|jagd|wald|finger`.
 - **Neu in Fassung 39** (31.12.2026, `PROMPT-EINFUEHRUNG.md`; Isi: Dornhag nicht verstanden, ständig entdeckt, alles soll Stück für Stück kommen):
   - **`blick.js`**: Knopf „Ducken“ (Taste V). Wachen haben einen sichtbaren Lichtkegel, das Auge füllt sich mindestens eine Sekunde lang, danach sagt ein Satz, warum man entdeckt wurde. Der Kegel besteht aus zwei Netzen mit eigener Mischung, darum `material.userData.t = 1`, sonst überschreibt `W.tinte` sie. `G.leuchte = 'a1' | 'duck' | 'rat' | 'hit'` lässt einen Knopf golden pulsen.
