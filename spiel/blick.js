@@ -87,7 +87,7 @@ window.baueBlick = function (A, G) {
   // ---------- Jeder Augenblick ----------
   function schritt(dt) {
     if (O().gr !== gr) { gr = O().gr; for (const b of alle.values()) fort(b); alle.clear(); if (!duckOrt()) ducke(false); }
-    if (P.duckAn && (P.roll > 0 || P.nebel > 0 || !duckOrt())) ducke(false); P.duck = lerp(P.duck, P.duckAn && !A.sz && !G.fest ? 1 : 0, Math.min(1, dt * 9)); if (P.duck < .004) P.duck = 0; P.fig.duck = P.duck;
+    if (P.duckAn && (P.roll > 0 || P.nebel > 0 || !duckOrt())) ducke(false); P.duck = lerp(P.duck, P.duckAn && !A.sz && !G.fest && !A.biss ? 1 : 0, Math.min(1, dt * 9)); if (P.duck < .004) P.duck = 0; P.fig.duck = P.duck;
     for (const l of [O().npcs, O().fe]) for (const e of l) if (e.bl && !alle.has(e)) alle.set(e, e.bl);
     for (const [e, b] of alle) { if (!O().npcs.includes(e)) { fort(b); alle.delete(e); continue; } b.an = A.zeit - (b.t ?? -9) < .3 && !e.liegt; if (b.kegel && (b.an || b.a > .01) && weit(e, P) < 34) faecher(e, b, dt); else if (b.m) b.m.visible = b.m2.visible = false; }
   }
