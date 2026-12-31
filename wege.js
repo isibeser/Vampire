@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
+if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
 // Zwei Wege: Auf Stufe drei muss sich jedes Haus der Burg entscheiden. Was man wählt, steht im Hof und verändert Diener, Dorf und Blut.
 // Der Weg steht am Haus selbst: S.hof[p].weg ist 'a' oder 'b'. Fehlt er, gilt keiner von beiden.
 window.baueWege = function (A, G, H) {

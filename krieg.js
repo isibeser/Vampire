@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
+if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
 // Der Heilige Krieg: eine Uhr mit zwölf Schlägen, die durch die Taten des Spielers vor- und zurückgeht. Prediger, Lager der Weißen Glocke,
 // Streifen, Angriffe, ein letzter Brief und der zwölfte Schlag mit drei Fronten. Stand in S.kg.
 window.baueKrieg = function (A, G, H) {

@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
+if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
 // Die Turmuhr von Rabenfurt. Der Held war Uhrmacher, und das ganze Dorf richtet sich nach diesem einen Zifferblatt.
 // Man klettert nachts hinauf und dreht den Zeiger mit dem Finger. Vor: Alle gehen heim, die Wache löst ab. Zurück: Alle bleiben draußen.
 // Angehalten: Niemand weiß später, wann etwas geschah. Dreizehn Schläge: Panik. Stand in S.ms.uhr { tag, wie, mal, seit, t, waechter, stand }.

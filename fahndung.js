@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
+if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
 // Die Fahndung: fünf Laternen am Bildrand. Wer dich sieht und heimkommt, zündet eine an. Je mehr brennen, desto mehr Leute suchen dich nachts im Dorf.
 // Entkommen heißt: aus dem Blick, dann unauffällig werden. Stand in S.fa. Wie weit es geht, bestimmt auch, was das Dorf glaubt (muster.js).
 window.baueFahndung = function (A, G, H) {

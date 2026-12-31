@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
+if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
 // Der Kerker unter der Halle: Gefangene machen, heimbringen, verhören. Eine Aussage allein ist nichts wert.
 // Man vergleicht zwei Köpfe, eine Karte und eine Uhr, streicht, was nicht sein kann, und schlägt dann zu.
 // Stand in S.ke: auf, st (Stufe 1 bis 3), z (Zellen), fall, karten (Aussagen), strich, wort (gehalten minus gebrochen), kerze, losung, kette, weg (siehe glocke.js).

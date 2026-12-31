@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
+if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
 // An der Haustür: In der ersten Nacht stand der Fremde draußen, und drinnen lag eine Hand auf dem Riegel. Jetzt steht der Spieler draußen.
 // Man sieht alles von innen, mit denselben Bildern wie damals, und hört sich selbst durch das Holz. Kein Text weist darauf hin.
 // Ablauf: klopfen, lauschen, was hinter der Tür gemurmelt wird, zweimal das Richtige sagen, im richtigen Atemzug „Bitte.“, fragen, eintreten.

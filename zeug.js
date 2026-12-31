@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
+if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
 // Werkzeugkasten: Bauhelfer, Figuren, Himmel, Schreckgesicht, Lichter. Die Orte selbst baut ort.js aus karten.js.
 window.baueZeug = function (THREE, canvas) {
   let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + R() * (b - a);

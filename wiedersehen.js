@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
+if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
 // Kapitel 9, das Wiedersehen. Gebaut nach PROMPT-SZENEN.md, Szene 8.
 // Frage: Verzeiht er ihr? Er will die Wahrheit. Sie will einmal nicht gehorchen.
 // Das Bild, das bleibt: Mitten im Moor steht eine Tür ohne Haus. Diesmal klopft er, und ihre zwei Hände halten den Riegel zu.
@@ -61,15 +61,15 @@ window.baueWiedersehen = function (A, G, H) {
     const f = P.fig; anSpalt(); licht('warm', T.lx + .28, 1.75, T.F - .55, 0xffb070, 5, 2); licht('kalt', T.lx + .7, 1.9, T.F + .9, 0xa9c4ea, 9, 4); ihre(27);
     const sp = [T.lx - .005, LY + .005, T.F + .20], h = n.sp = G.rueckblick.handspiegel(...sp, Math.PI), hp = [sp[0] - .02, sp[1] - .255, sp[2] + .10]; h.g.visible = false; h.z = 0;
     folge([1.0, () => { n.held = [T.lx - .16, T.F + .66]; h.g.visible = true; f.hin = { R: { o: hp, fi: [0, .10, -1], ha: [-1, 0, 0], el: [.6, -.8, .1], elle: .5 } }; f.haende?.({ griffR: .85 }); seine(30, { p: () => [T.lx - .03, LY + .006, T.F - .60], z: () => sp }); h.z = 1; K.metall(null, .5); K.leier(null, 5, .6, 1); }],
-      [1.9, () => szene([ged('Im Spalt steht jetzt eine Magd. 1612.'), MI('Er war ganz nass. Ich dachte: der arme Mann.', () => { h.g.visible = false; ihre(23); }), MI('Mehr habe ich nicht gedacht.', () => { h.g.visible = true; seine(24, { p: () => [T.lx - .03, LY + .006, T.F - .60], z: () => sp }); })], () => { h.weg(); n.sp = null; f.hin = null; f.haende?.({ griffR: 0 }); anSpalt(); fragen(); })]);
+      [1.9, () => szene([ged('Im Spalt steht jetzt eine Magd. 1612.'), du('Das bist du. Damals.'), MI('Es hat geregnet. Er war ganz nass. Ich dachte: der arme Mann.', () => { h.g.visible = false; ihre(23); }), MI('Mehr habe ich nicht gedacht.', () => { h.g.visible = true; seine(24, { p: () => [T.lx - .03, LY + .006, T.F - .60], z: () => sp }); })], () => { h.weg(); n.sp = null; f.hin = null; f.haende?.({ griffR: 0 }); anSpalt(); fragen(); })]);
   }
 
   // ---------- 5: Fragen, bis er genug hat ----------
   function fragen() {
     const s = S(), offen = [
-      ['„Und ich?“', () => [du('Und ich?', () => seine(27)), MI('Du warst eine Adresse.', () => { ihre(22); A.stich(.6); K.thud(P); }), ged('Das passt genau zwischen zwei Rippen.', () => seine(23)), MI('Nach dem ersten Winter warst du du.', () => ihre(22))]],
-      ['„Warum hast du ihm geöffnet?“', () => [MI('Er hat Bitte gesagt.', () => ihre(23)), MI('Ich habe den Riegel zugehalten. Mit beiden Händen.', () => haende(28)), MI('Sie gehören ihm. Seit 1612.')]],
-      ['„Was stand in dem Brief?“', () => [MI('Dein Name. Ich habe den Brief verbrannt.', () => { ihre(23); K.phon(277, 4, .05); }), MI('Da kamen elf Paar Schuhe. Aus Moorbach.', () => { K.metall(null, .8); A.weh(.4); }), MI('Alle geputzt.', () => ihre(19))]]];
+      ['„Und ich?“', () => [du('Und ich?', () => seine(27)), MI('Du warst eine Adresse.', () => { ihre(22); A.stich(.6); K.thud(P); }), ged('Das passt genau zwischen zwei Rippen.', () => seine(23)), du('Sieben Jahre, Mira. War irgendetwas davon echt?', () => seine(21)), MI('Am Anfang nicht. Du hast geschnarcht und nach Öl gerochen.', () => ihre(23)), MI('Dann bist du im Winter krank geworden. Und ich hatte Angst um dich.', () => ihre(21)), MI('Das war nicht ausgemacht.', () => ihre(19, { weich: .6 }))]],
+      ['„Warum hast du ihm geöffnet?“', () => [MI('Er hat Bitte gesagt.', () => ihre(23)), du('Das ist alles? Ein Wort?', () => seine(24)), MI('Bei mir reicht es. Ich habe den Riegel zugehalten. Mit beiden Händen.', () => haende(28)), du('Sieben Sekunden. Ich habe mitgezählt.', () => seine(24)), MI('Du hast es gesehen?', () => ihre(21)), du('Ich habe gedacht, du hast Angst vor ihm.'), MI('Hatte ich. Um dich.', () => ihre(19))]],
+      ['„Was stand in dem Brief?“', () => [MI('Dein Name. Mehr schreibt er nie.', () => { ihre(23); K.phon(277, 4, .05); }), du('Und du hast mir nichts gesagt.', () => seine(24)), MI('Ich habe ihn verbrannt. Da kamen elf Paar Schuhe. Aus Moorbach.', () => { ihre(23); K.metall(null, .8); A.weh(.4); }), MI('Alle geputzt. Er wollte mir zeigen, dass er noch zählen kann.', () => ihre(19))]]];
     if (s.f.band === 1) offen.splice(2, 0, ['Ihr das rote Band geben', () => { s.f.band = 2; return [ged('Ich schiebe das rote Band durch den Spalt.', () => seine(27)), MI('Er hat es mir zurückgebracht. In jener Nacht.', () => ihre(22)), ged('Sie hält es fest wie ein Geländer.')]; }]);
     // Höchstens drei auf einmal, die nächste rückt nach
     const runde = () => { ihre(25); const l = offen.slice(0, 3); spaeter(.25, () => wahl('Mira', 'Zwischen den Brettern siehst du ihr Gesicht.', [...l.map(q => [q[0]]), ['„Genug.“', '', 'quiet']], k => { if (k >= l.length) return urteil(); const q = offen.splice(k, 1)[0]; szene(q[1](), offen.length ? runde : urteil); })); }; runde();
@@ -78,9 +78,9 @@ window.baueWiedersehen = function (A, G, H) {
   // ---------- 6: Was er damit macht ----------
   function urteil() {
     const s = S(), e = n.e, bernd = s.diener?.some(d => d.name === 'Bernd');
-    szene([MI('Ich wollte es dir sagen. Jeden Abend.', () => ihre(23)), MI('Aber du hast so ruhig geschlafen.', () => ihre(20, { weich: .6 }))], () => { haende(34); spaeter(.5, () => wahl('Mira', 'Zwischen euch ist nur noch ein Riegel.', [['„Komm nach Hause.“'], ['„Sag mir ihre Namen.“'], ['„Du bist frei. Von mir auch.“'], ['Schweigen und gehen', '', 'red']], k => {
+    szene([MI('Ich wollte es dir sagen. Jeden Abend.', () => ihre(23)), du('Und warum hast du es nicht getan?', () => seine(24)), MI('Du hast so ruhig geschlafen. Das wollte ich noch einen Abend länger haben.', () => ihre(20, { weich: .6 })), du('Zweitausendfünfhundert Abende, Mira.', () => seine(22)), MI('Ja. Es wurde jeden Abend schwerer.', () => ihre(20))], () => { haende(34); spaeter(.5, () => wahl('Mira', 'Zwischen euch ist nur noch ein Riegel.', [['„Komm nach Hause.“'], ['„Sag mir ihre Namen.“'], ['„Du bist frei. Von mir auch.“'], ['Schweigen und gehen', '', 'red']], k => {
       s.f.verz = 'abcd'[k]; s.f.mira = k < 3 ? 1 : 0; mk([8, 3, 4, -6][k]); if (k === 3) return gehen();
-      szene([[du('Komm nach Hause.', () => seine(24)), MI('Das kannst du nicht wollen.', () => ihre(22)), du('Die Decke bekommst du auch.', () => seine(22))], [MI('Veit hat beim Rasieren gesungen. Immer falsch.', () => ihre(23)), MI('Lorenz hatte Angst vor Gänsen.'), MI('Bernd ließ mir jeden Abend eine Kerze brennen.', () => { ihre(20); K.leier(null, 3, .6); }), bernd ? du('Bernd räumt meinen Burghof auf.', () => seine(23)) : null].filter(Boolean), [du('Du bist frei. Von mir auch.', () => seine(24)), MI('Frei. Wo fängt man da an?', () => ihre(21))]][k], oeffnen);
+      szene([[du('Komm nach Hause.', () => seine(24)), MI('Das kannst du nicht wollen. Du bist meinetwegen tot.', () => ihre(22)), du('Ich weiß. Ich bin trotzdem hier.', () => seine(23)), MI('Und wenn er wieder klopft?', () => ihre(21)), du('Dann machen wir beide nicht auf.', () => seine(21))], [MI('Veit hat beim Rasieren gesungen. Immer falsch.', () => ihre(23)), MI('Lorenz hatte Angst vor Gänsen.'), MI('Bernd ließ mir jeden Abend eine Kerze brennen.', () => { ihre(20); K.leier(null, 3, .6); }), bernd ? du('Bernd räumt meinen Burghof auf.', () => seine(23)) : null].filter(Boolean), [du('Du bist frei. Von mir auch.', () => seine(24)), MI('Sag das nicht, wenn du es nicht so meinst.', () => ihre(22)), du('Ich meine es so. Du schuldest mir nichts.', () => seine(22)), MI('Frei. Wo fängt man da an?', () => ihre(20))]][k], oeffnen);
     })); });
   }
 
@@ -103,8 +103,8 @@ window.baueWiedersehen = function (A, G, H) {
   // ---------- 8: Er ruft sie. Und der Held bringt ihr ein Wort bei ----------
   function ruf() {
     const e = n.e; K.stille(0); K.leier(null, 11, .5, 1); A.zustand('bleich', .5, .8); W.sk.miene?.(e.fig, { laecheln: 0, schreck: .6 });
-    folge([1.0, () => szene([MI('Er ruft. Meine Hände wissen es schon.', () => sie(24)), MI('Bald bittet er mich. Und ich mache ihm auf.', () => sie(21, { weich: .6 }))], () => { er(24); A.tat('„NEIN!“', () => { A.tat(); K.stich?.(.5); A.stich(1.2); A.blitz(1); K.macht(); A.ruettel(.5); A.zustand('bleich', 0, 3); W.sk.miene?.(P.fig, { zorn: .5, kiefer: .35 });
-      szene([du('Nein.', () => er(20)), MI('Wie macht man das?', () => { W.sk.miene?.(P.fig, { zorn: 0, kiefer: 0 }); W.sk.miene?.(e.fig, { schreck: .2 }); sie(22); }), du('Man holt Luft. Dann ist es ganz kurz.', () => er(22))], fort); }); })]);
+    folge([1.0, () => szene([MI('Er ruft. Meine Hände wissen es schon.', () => sie(24)), du('Dann geh nicht hin.', () => er(24)), MI('Das ist keine Frage von Wollen. Er sagt Bitte, und ich mache auf.', () => sie(21, { weich: .6 }))], () => { er(24); A.tat('„NEIN!“', () => { A.tat(); K.stich?.(.5); A.stich(1.2); A.blitz(1); K.macht(); A.ruettel(.5); A.zustand('bleich', 0, 3); W.sk.miene?.(P.fig, { zorn: .5, kiefer: .35 });
+      szene([du('Nein.', () => er(20)), MI('Wie macht man das?', () => { W.sk.miene?.(P.fig, { zorn: 0, kiefer: 0 }); W.sk.miene?.(e.fig, { schreck: .2 }); sie(22); }), du('Man holt Luft. Dann ist es ganz kurz.', () => er(22)), MI('Und wenn er böse wird?', () => sie(21)), du('Dann hast du es richtig gesagt.', () => er(21))], fort); }); })]);
   }
   // Ihre Füße gehen rückwärts, zurück durch die Tür. Ihr Gesicht bleibt bei ihm
   function fort() {

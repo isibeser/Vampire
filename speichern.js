@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
+if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
 // Spielstände: ein automatischer und drei eigene Plätze. Dazu ein Code, mit dem man auf ein anderes Gerät umziehen kann.
 window.baueStand = function (neuesSpiel) {
   const KEY = 'nachtsiegel-5-', PLAETZE = ['auto', '1', '2', '3']; let speicher = null, not = {};

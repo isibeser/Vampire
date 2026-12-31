@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
+if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
 // Der tiefe Wald, westlich vom Krähenwald. Der Grundriss kommt aus werkzeug/waldkarte.py, das Aussehen aus werkzeug/stil_wald.py. Hier steht, was dort geschieht.
 // Der Ast: Der Held hängt kopfüber über der Straße und wartet, genau wie jemand einmal vor seinem Fenster hing. Das Bild, das bleibt: Im Licht der fremden Laterne hängt neben ihm noch einer.
 // Dazu fünf Orte mit je einem Bild und fast ohne Worte: Meiler, Köhlerhütte, Galgen, Glockenbäume, Hochsitz.

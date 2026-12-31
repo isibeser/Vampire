@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=37'&&location.search!=='?neu=37')location.replace(location.pathname+'?neu=37');
+if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
 // Alle Orte als Karten. Ein Zeichen ist ein Feld von 2,2 Metern.
 // Feste Zeichen innen: # Wand, . Boden, o Abgrund, G Gitter (nur Nebel kommt durch), i unsichtbarer Weg.
 // Feste Zeichen draußen: # Wald oder Fels, . Wiese, , Weg, : Pflaster, ~ Wasser (mit Frost begehbar), H Gebäude, F Fels, M Mauer, Z Zaun, T Tanne, t toter Baum, " Gestrüpp, * Dornen (brennen), g Grab, L Laterne, f Fass, b Bank, K Wegkreuz.
@@ -379,10 +379,10 @@ window.KARTEN = {
       feld: { n: 'Schlachtfeld', stil: 'feld', k: [9, 9], leer: 1, m: ['###############', ...Array.from({ length: 24 }, (_, j) => j % 6 === 3 ? '#T.,.L.,.L.,.T#' : j % 6 === 0 ? '#..,.".,.".,..#' : j % 6 === 5 ? '#T.,...,...,.T#' : '#..,...,...,..#'), '###############'], o: {} }
     } },
   gruft: { name: 'Die Siegelgruft', stil: 'gruft', start: 'treppe', boss: 'kuester',
-    tueren: { 0: ['treppe', null, 'offen'], 1: ['treppe', 'halle', 'offen'], 2: ['halle', 'buch', 'gitter'], 3: ['halle', 'abgrund', 'schloss'], 4: ['halle', 'kerzen', 'offen'], 5: ['kerzen', 'geheim', 'offen'], 6: ['abgrund', 'ritter', 'offen'], 7: ['buch', 'thron', 'siegel'], 8: ['treppe', 'grab', 'offen'] },
+    tueren: { 0: ['treppe', null, 'leiter'], 1: ['treppe', 'halle', 'offen'], 2: ['halle', 'buch', 'gitter'], 3: ['halle', 'abgrund', 'schloss'], 4: ['halle', 'kerzen', 'offen'], 5: ['kerzen', 'geheim', 'offen'], 6: ['abgrund', 'ritter', 'offen'], 7: ['buch', 'thron', 'siegel'], 8: ['treppe', 'grab', 'offen'] },
     raeume: {
       grab: { n: 'Die Kammer der Vergessenen', k: [0, 4], m: ['#########', '#u..W..u#', '#.......#', '#...S...8', '#.......#', '#k.....u#', '#########'], o: { W: ['waechter'], S: ['grabsarg'] }, tipp: 'Der Leibwächter an der Nordwand hat etwas, das du brauchst.' },
-      treppe: { n: 'Die Treppe', k: [1, 4], m: ['####1####', '#k.....k#', '#.......#', '8..t....#', '#u.....u#', '#k.....k#', '#u.....u#', '####0####'],
+      treppe: { n: 'Am Fuß der Leiter', k: [1, 4], m: ['####1####', '#k.....k#', '#.......#', '8..t....#', '#u.....u#', '#k.....k#', '#u.....u#', '####0####'],
         o: { t: ['tafel', { t: 'Hier ruht, was Rabenfurt vergessen wollte. Geh nur weiter, wenn du nichts mehr zu verlieren hast.' }] }, tipp: 'Zerschlag die Krüge. In manchen ist noch Blut.' },
       halle: { n: 'Die Halle der Namenlosen', k: [1, 3], m: ['#####2#####', '#u...x...u#', '#.s.....s.#', '#.........#', '#....w....#', '3.........4', '#.........#', '#....c....#', '#.s.....s.#', '#u.......u#', '#####1#####'],
         o: { x: ['schalter', { auf: '2', hoch: 1 }], w: ['knecht'], c: ['truhe', { was: 'karte' }] }, tipp: 'Das steinerne Auge über der Nordtür ist zu hoch für deine Klinge. Merk dir den Ort.' },
@@ -390,7 +390,7 @@ window.KARTEN = {
         regel: 'reihe', o: { d: ['kerze', { n: 1 }], a: ['kerze', { n: 2 }], e: ['kerze', { n: 3 }], b: ['kerze', { n: 4 }], c: ['truhe', { was: 'schluessel', zu: 1 }], t: ['tafel', { t: 'Die Kleinste geht zuerst schlafen. Die Größte macht das Licht aus.' }], r: ['ring'], R: ['ring', { wand: 1 }] }, ziel: ['kerzen'], zieltext: 'Vier Kerzen brennen. Sie kennen eine Reihenfolge.', zeig: 1, tipp: 'Sieh dir an, wie weit sie heruntergebrannt sind. Und lies, was auf dem Stein steht. Ich lese ungern vor.' },
       geheim: { n: 'Die vergessene Nische', k: [3, 3], m: ['#######', '#k...k#', '5..c..#', '#u...u#', '#######'], o: { c: ['truhe', { was: 'scherbe' }] } },
       abgrund: { n: 'Der Abgrund', k: [0, 3], m: ['#####6#####', '#coo......#', 'R.oo......#', '#ooooooooo#', '#...r.....#', '#.#..B....3', '#....#....#', '#t.......u#', '###########'],
-        o: { c: ['truhe', { was: 'scherbe' }], B: ['block'], t: ['tafel', { t: 'Was im Weg steht, kann auch ein Weg sein.' }], R: ['ring', { wand: 1 }], r: ['ring'] }, tipp: 'Die Grabplatte lässt sich schieben. Und der Abgrund ist nur so tief, wie er leer ist.' },
+        o: { c: ['truhe', { was: 'scherbe' }], B: ['block', { nur: [6, 3] }], t: ['tafel', { t: 'Was im Weg steht, kann auch ein Weg sein.' }], R: ['ring', { wand: 1 }], r: ['ring'] }, tipp: 'Hier lag mal ein Steg. Der Stein da passt genau in die Lücke. Die Schienen zeigen dir, wo er lang will.' },
       ritter: { n: 'Die Kammer der Wächter', k: [0, 2], m: ['###########', '#k.......k#', '#....c....#', '#.........#', '#..w...w..#', '#.........#', '#.........#', '#u.......u#', '#####6#####'],
         o: { w: ['knecht'], c: ['truhe', { was: 'runen1', zu: 1 }] }, ziel: ['feinde'], zeig: 1, falle: 1, tipp: 'Sie heben den Schild, bis sie zuschlagen. Weich aus und schlag zu, solange die Klinge im Boden steckt.' },
       buch: { n: 'Die Buchkammer', k: [1, 2], m: ['#####7#####', '#.........#', '#....c....#', '#.........#', '#ooo...ooo#', '#oao...oao#', '#ooo...ooo#', '#.........#', '#u..t.a..u#', '#####2#####'],
@@ -440,7 +440,7 @@ window.KARTEN = {
         o: { X: ['boss'], S: ['saeule'] }, tipp: 'Wenn sie losstürmt, werde zu Nebel. Steckt sie fest, reiß an dem Ring in ihrem Rücken.' } } },
 
   brunnen: { name: 'Unter dem Brunnen', stil: 'brunnen', start: 'schacht', boss: 'spiegelbild',
-    tueren: { 0: ['schacht', null, 'offen'], 1: ['schacht', 'kreuzgang', 'offen'], 2: ['kreuzgang', 'uhren', 'offen'], 3: ['kreuzgang', 'beterinnen', 'schloss'], 4: ['kreuzgang', 'mond', 'gitter'], 5: ['beterinnen', 'puppen', 'gitter'], 6: ['mond', 'spiegel', 'siegel'], 7: ['uhren', 'kelch', 'trug'] },
+    tueren: { 0: ['schacht', null, 'leiter'], 1: ['schacht', 'kreuzgang', 'offen'], 2: ['kreuzgang', 'uhren', 'offen'], 3: ['kreuzgang', 'beterinnen', 'schloss'], 4: ['kreuzgang', 'mond', 'gitter'], 5: ['beterinnen', 'puppen', 'gitter'], 6: ['mond', 'spiegel', 'siegel'], 7: ['uhren', 'kelch', 'trug'] },
     raeume: {
       schacht: { n: 'Der Schacht', k: [1, 4], m: ['#####1#####', '#.........#', 'L.........#', '#.........#', '#....B....#', '#.........#', '#..t.....u#', '#####0#####'],
         o: { L: ['licht', { d: 'o' }], B: ['block'], t: ['tafel', { t: 'Durch die Ritzen fällt Sonnenlicht, das Sidonie hier unten gefangen hat. Es sollte jemanden fernhalten.' }] }, tipp: 'Gefangene Sonne. Stell dem Licht etwas in den Weg.' },
