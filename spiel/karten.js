@@ -429,7 +429,7 @@ window.KARTEN = {
       rudel: { n: 'Der Zwinger', k: [0, 3], m: ['###########', '#c.oo.....#', '#..oo...h.#', 'R..oo.....2', '#..oo...h.#', '#..oo.r...#', '#u.oo.....#', '###########'],
         o: { h: ['hund'], c: ['truhe', { was: 'schluessel' }], R: ['ring', { wand: 1 }], r: ['ring'] }, tipp: 'Die Hunde ducken sich, bevor sie springen. Der Eisenring trägt dein Gewicht.' },
       schmiede: { n: 'Die Schmiede des Vorarbeiters', k: [2, 3], m: ['###########', '#k.......k#', '#.........#', '3....V..c.#', '#.........#', '#k.......k#', '###########'],
-        o: { V: ['vorarbeiter'], c: ['truhe', { was: 'runen4', zu: 1 }] }, ziel: ['feinde'], zeig: 1, falle: 1, tipp: 'Er holt weit aus. Nach dem dritten Schlag muss er Luft holen. Ganz ohne Lunge.' },
+        o: { V: ['vorarbeiter'], c: ['truhe', { was: 'runen4', zu: 1 }] }, ziel: ['feinde'], zeig: 1, falle: 1, tipp: 'Schlägt er auf den Boden, kommt eine rote Welle. Weich aus, kurz bevor sie bei dir ist. Dann holt er Luft. Ganz ohne Lunge.' },
       spalten: { n: 'Die Spalten', k: [1, 2], m: ['#####5#####', '#.........#', '#GGGGGGGGG#', '6.........#', '#ooooooooo#', '#ooooooooo#', '#....l....#', '#.........#', '#u..t....u#', '#####4#####'],
         o: { l: ['lore'], t: ['tafel', { t: 'Nebel fällt nicht.' }] }, tipp: 'Als Nebel trägt dich die Luft. Aber nur kurz.' },
       ader: { n: 'Die Eisenader', k: [0, 2], m: ['#########', '#e..t..e#', '#...c...6', '#e.....e#', '#########'], o: { c: ['truhe', { was: 'scherbe' }], e: ['erz'], t: ['tafel', { t: 'Mit Kohle gekritzelt: Wenn der Berg uns behält: Der Lohn liegt unter dem Wegkreuz. Sagt es meiner Frau.' }] } },
