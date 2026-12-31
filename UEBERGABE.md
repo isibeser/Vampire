@@ -101,7 +101,7 @@ Szenen setzen am Anfang `G.fest = true` und müssen es am Ende wieder auf `false
 
 ## Stand der Arbeit
 
-- **Online ist Fassung 38** (31.12.2026, `main` Commit `d725d87`, Isis Ja vom selben Tag). Fassung 39 (Schritt für Schritt ins Spiel) ist fertig gebaut und wartet auf Isis Ja. Danach kommt 40 (Rabenfurt wird groß). Reihenfolge und Einzelheiten stehen in `PROMPT.md` und `PROMPT-ANGST.md`. Die zweite KI arbeitet nicht mehr mit (Isi, 29.12.2026), es gibt nur noch den Zweig `quelle`.
+- **Online ist Fassung 39** (31.12.2026, `main` Commit `1ec0237`, Isis Ja vom selben Abend). Als Nächstes kommt 40 (Rabenfurt wird groß). Reihenfolge und Einzelheiten stehen in `PROMPT.md` und `PROMPT-ANGST.md`. Die zweite KI arbeitet nicht mehr mit (Isi, 29.12.2026), es gibt nur noch den Zweig `quelle`.
 - **Neu in Fassung 39** (31.12.2026, `PROMPT-EINFUEHRUNG.md`; Isi: Dornhag nicht verstanden, ständig entdeckt, alles soll Stück für Stück kommen):
   - **`blick.js`**: Knopf „Ducken“ (Taste V). Wachen haben einen sichtbaren Lichtkegel, das Auge füllt sich mindestens eine Sekunde lang, danach sagt ein Satz, warum man entdeckt wurde. Der Kegel besteht aus zwei Netzen mit eigener Mischung, darum `material.userData.t = 1`, sonst überschreibt `W.tinte` sie. `G.leuchte = 'a1' | 'duck' | 'rat' | 'hit'` lässt einen Knopf golden pulsen.
   - **Dornhag in vier Teilen** (`dornhag.js`): `S.dh.teil` 1 Lene, 2 Cord, 3 die Wahl, 4 der Rest; `S.dh.weg` ist `vergessen`, `angst`, `feuer` oder `rausch`. Das Ziel zeigt immer nur diesen Weg. Gruppen vergessen gemeinsam. Alte Stände ohne `teil` fangen bei 4 an.
@@ -339,7 +339,7 @@ Ab Aufgabe 10 gehört dem Spieler jede Nacht in Rabenfurt. Es zwingt ihn niemand
 
 ### Hier genau weitermachen
 
-Letzter Stand: 31.12.2026, abends. Online ist **Fassung 38**, Fassung 39 liegt fertig auf `quelle` und braucht Isis Ja für `main`. Danach Schritt G aus `PROMPT-ANGST.md`: Rabenfurt wird groß, Fassung 40. Nach jedem Umbau `node tests/namencheck.js` und alle Abschnitte von `spieltest.js` laufen lassen, auch `12 13`. Für alle Szenen gilt `PROMPT-SZENEN.md` (Isi, 28.12.2026: kürzer, klarer, beeindruckender; Qualität vor Länge), für die Reihenfolge der Bauschritte `PROMPT-ANGST.md`.
+Letzter Stand: 31.12.2026, abends. Online ist **Fassung 39**. Zuerst Isis Rückmeldung dazu abwarten. Danach Schritt G aus `PROMPT-ANGST.md`: Rabenfurt wird groß, Fassung 40. Nach jedem Umbau `node tests/namencheck.js` und alle Abschnitte von `spieltest.js` laufen lassen, auch `12 13`. Für alle Szenen gilt `PROMPT-SZENEN.md` (Isi, 28.12.2026: kürzer, klarer, beeindruckender; Qualität vor Länge), für die Reihenfolge der Bauschritte `PROMPT-ANGST.md`.
 
 1. Rückmeldungen von Isi gehen immer vor.
 2. **Fertig in Fassung 34:** neuer Gang (`gangMass`, `fuss`, `grund` in `koerper.js`), Vorspann um die Hausecke, „Die Schwelle“ (`klopfen.js`, 125 s, 27 Sätze), das eigene Haus (`geschichte.js` `schwelle`, `omaRede`), die Gruft (`inGruft`), die Enthüllung (122 s) mit der Rückblende `wein`, die letzte Tür (`wahrheit.js` `G.letzteTuer`). Überall dieselbe Nebelwand: `G.ersteNacht.tuer.wand(tür)`, im Finale `letzteTuer(x, z)`.
