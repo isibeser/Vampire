@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
+if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
 // Dein Reich: eine Karte des Tals mit vier Dörfern, vier Minen und vier Burgen. Vier Arten zu herrschen, Burgherren aus deinem eigenen Blut,
 // Krähenfels als zweiter Sitz. Stand in S.rk: o = Dörfer, b = Ausbau der Burgen, ev = wartende Ereignisse.
 window.baueReich = function (A, G, H) {
@@ -28,7 +28,7 @@ window.baueReich = function (A, G, H) {
     klug: ['Weiß vorher, was passiert. Angriffe treffen seltener.', { geld: 1.15, g: 1 }, 'Sie planen etwas. Ich plane es mit. So bleibt es klein.'], wehmut: ['Merkt sich jeden Namen. Mehr Leute ziehen her.', { geld: 1, g: 2, l: 1 }, 'Ich mache jeden Abend die Fensterläden zu. Von außen. Sie wissen, dass ich es bin.'] };
 
   const RK = () => { const s = S(), k = s.rk ||= {}; k.o ||= {}; k.b ||= {}; k.ev ||= []; k.tag ??= 0; s.salz ??= 0; for (const o in DORF) if (!k.o[o] && DORF[o].da(s)) k.o[o] = { art: '', arb: 0, rest: 0, bann: 0, ...DORF[o].start(s) }; return k; };
-  const herrVon = o => vam().find(d => d.rolle === 'herr' && d.ort === o), weg_ = o => !!G.verloren?.(o), mein = o => { const q = RK().o[o]; return !!(q && q.art && !weg_(o)); }, offen = () => { const s = S(); return !s.mensch && s.q >= 10 && !(s.dh && s.dh.st < 6); };
+  const herrVon = o => vam().find(d => d.rolle === 'herr' && d.ort === o), weg_ = o => !!G.verloren?.(o), mein = o => { const q = RK().o[o]; return !!(q && q.art && !weg_(o)); }, offen = () => { const s = S(); return !s.mensch && s.q >= 10 && !(s.dh && s.dh.st < 6) && G.lehre.frei('reich'); };
   const angst = (q, x) => { q.a = clamp(q.a + x, 0, 100); }, gunst = (q, x) => { q.g = clamp(q.g + x, 0, 100); };
   function absetzen(d) { if (d.rolle !== 'herr') return; d.rolle = 'heer'; d.ort = null; }
   function einsetzen(d, o) { const alt = herrVon(o); if (alt && alt !== d) { absetzen(alt); BR().treu(alt, alt.w === 'stolz' ? -14 : -6); } d.rolle = 'herr'; d.ort = o; d.seit = S().tag; d.ge = S().tag; if (!d.amt) d.amt = 1; BR().treu(d, d.w === 'stolz' ? 18 : d.w === 'wild' ? 4 : 10); }

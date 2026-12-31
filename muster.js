@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
+if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
 // Was das Dorf glaubt: Aus deinen Taten wird eine Erklärung, aus der Erklärung ein Lied, und beides verändert, wie sich Rabenfurt verhält.
 // Stand in S.mu: taten (schreibt beute.js), theorie, name, seit, lenk (vom Spieler gelegte Fährte), stumm, lied, vogt (ermittlerin.js).
 window.baueMuster = function (A, G, H) {
@@ -172,7 +172,7 @@ window.baueMuster = function (A, G, H) {
   const uhrzeit = () => { const m = Math.round((G.turmuhr ? G.turmuhr.zeigt() : clamp(S().t / NACHT, 0, 1) * 540) / 5) * 5 + 1200; return [(m % 1440) / 60 | 0, m % 60]; };
 
   // ---------- Haken ----------
-  { const a = G.bevoelkern; G.bevoelkern = r => { a(r); n.fallen = []; n.rauch = []; n.saengerin = n.tafel = n.brett = n.thekla = null; n.sing = null; if (n.chor > 0) { n.chor = 0; K.stille(1); } if (!offen() || O().id !== 'welt') return; if (r === 'dorf') { zeichen(); buehne_(); } if (r === 'krug') haengen(); }; }
+  { const a = G.bevoelkern; G.bevoelkern = r => { a(r); n.fallen = []; n.rauch = []; n.saengerin = n.tafel = n.brett = n.thekla = null; n.sing = null; if (n.chor > 0) { n.chor = 0; K.stille(1); } if (!offen() || O().id !== 'welt') return; if (r === 'dorf') { zeichen(); if (G.lehre.frei('lied')) buehne_(); } if (r === 'krug') haengen(); }; }
   { const a = G.schritt; G.schritt = dt => { a(dt); if (!S()) return; if (n.lied) { if (!imDorf()) liedAus(1); else return liedSchritt(dt); } if (!imDorf() || !offen()) return; schrittDorf(dt); chor(dt); }; }
   { const a = G.lade; G.lade = () => { if (n.lied) { n.lied = null; G.pWeg = 0; el.hidden = true; G.fest = false; } n.chor = 0; a?.(); MU(); }; }
   return { MU, M, n, spuren, merkmal, werte, deute, morgen, th, betrifft, kennt, wieviele, koederNacht, lied, singen, liedAus, weiterLied, karteAuf, karte, danach, zeugen, platz, feld, uhrzeit, lenke, gross, WORT, NAMEN };

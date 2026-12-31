@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
+if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
 // Wirkung: alles, was ein Hieb, ein Ausweichen oder ein Zauber an Stoff in die Welt wirft. Bauauftrag: PROMPT-EFFEKTE.md
 // Klingenspur, Blutfahnen, Zeichen und Spuren am Boden, Flammen, Nebelschleier, Seelen, Eis und die Schatten der eigenen Gestalt.
 // Regeln: keine nackte Grundform, jede Kante reißt mit Rauschen auf, nichts wird einfach nur durchsichtig. Feste Vorräte, im Kampf wird nichts neu gebaut.

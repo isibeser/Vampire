@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
+if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
 // Der Kerker unter der Halle: Gefangene machen, heimbringen, verhören. Eine Aussage allein ist nichts wert.
 // Man vergleicht zwei Köpfe, eine Karte und eine Uhr, streicht, was nicht sein kann, und schlägt dann zu.
 // Stand in S.ke: auf, st (Stufe 1 bis 3), z (Zellen), fall, karten (Aussagen), strich, wort (gehalten minus gebrochen), kerze, losung, kette, weg (siehe glocke.js).
@@ -7,7 +7,7 @@ window.baueKerker = function (A, G, H) {
   let n = { gr: null }; // gilt nur, solange der Raum steht
   const hoch = () => innerHeight > innerWidth, weit = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), mische = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; };
   const KE = () => { const k = S().ke ||= {}; k.auf ??= 0; k.st ??= 1; k.z ??= []; k.nr ??= 0; k.fall ??= null; k.faelle ??= 0; k.karten ??= []; k.strich ??= {}; k.wort ??= 0; k.kerze ??= { tag: -1, n: 0 }; k.losung ??= ''; k.kennt ??= 0; k.kette ??= null; k.kommt ??= null; k.lager ??= -1; k.wand ??= -1; k.post ??= []; k.rock ??= 0; k.dran ??= []; k.falsch ??= 0; k.doppel ??= null; k.waerter ??= ''; k.weg ??= null; return k; };
-  const offen = () => { const s = S(); return !!s && !s.mensch && s.q >= 10 && !!s.f.trinken && O().id === 'welt'; }, PLATZ = [0, 2, 3, 3], frei = () => KE().z.filter(z => z.art !== 'hof').length < PLATZ[KE().st], spiegelFrei = () => KE().st > 2 && !KE().z.some(z => z.art === 'hof');
+  const offen = () => { const s = S(); return !!s && !s.mensch && s.q >= 10 && !!s.f.trinken && O().id === 'welt' && (!!s.ke?.auf || G.lehre.frei('kerker')); }, PLATZ = [0, 2, 3, 3], frei = () => KE().z.filter(z => z.art !== 'hof').length < PLATZ[KE().st], spiegelFrei = () => KE().st > 2 && !KE().z.some(z => z.art === 'hof');
   const frau = z => z.k ? L.frau(z.k) : !!z.frau, fuer = (z, t) => { const w = frau(z); return t.replaceAll('{Er}', w ? 'Sie' : 'Er').replaceAll('{er}', w ? 'sie' : 'er').replaceAll('{ihm}', w ? 'ihr' : 'ihm').replaceAll('{ihn}', w ? 'sie' : 'ihn').replaceAll('{seine}', w ? 'ihre' : 'seine').replaceAll('{haupt}', KE().haupt || X.HAUPT[0]).replaceAll('{ort}', z.ort || 'Rabenfurt'); };
   const J = z => (t, f) => ({ w: z.n, an: z.e, t: fuer(z, t), f }), g_ = (z, t, f) => ged(fuer(z, t), f), kerzen = () => { const k = KE(); if (k.kerze.tag !== S().tag) k.kerze = { tag: S().tag, n: 3 + (k.st > 1 ? 1 : 0) + (k.waerter ? 1 : 0) }; return k.kerze.n; };
 

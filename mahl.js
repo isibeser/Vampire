@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
+if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
 // Das Festmahl: Einer am Tisch hat dem Orden den Torschlüssel gegeben. Anstoßen, hinsehen, anklagen, und dann wird die Burg Raum für Raum gehalten.
 // Stand in S.ml: st 0 nichts, 1 läuft, 2 vorbei. tag. art 'bitter' (schlecht behandelt) | 'treu' (hat den Orden mit dem falschen Schlüssel hereingelegt) | 'raban'. wer: Name. recht: 1 richtig beschuldigt. ende.
 window.baueMahl = function (A, G, H) {

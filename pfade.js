@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
+if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
 // Vier Arten, ein Vampir zu sein: Bestie, Schatten, Hirte, König. Es gibt keinen Baum und keine Punkte auf dem Bildschirm.
 // In der Halle hängt ein Bild vom Helden. Es malt sich selbst weiter, je nachdem, was er nachts wirklich tut. Wird es eindeutig, lernt er daraus eine Kunst.
 // Gezählt wird im Morgengrauen aus S.mu.taten, Burgen, Dienern und Menschlichkeit. Stand in S.pf { z: {…}, weg, neu, snap: {…} }.
@@ -95,7 +95,7 @@ vec2 e=min(u,1.-u);c*=smoothstep(0.,.12,min(e.x,e.y))*.55+.45;gl_FragColor=vec4(
   }
   function hell() { n.dunkel = 0; FA.n.dunkel = 0; A.buehne(); for (const l of A.W.lampen) if (l.nr_) { l.int = l.nr_; delete l.nr_; } A.lichtNeu(); }
   { const a = G.schritt; G.schritt = dt => { a(dt); if (S()) schritt(dt); }; }
-  { const a = G.bevoelkern; G.bevoelkern = r => { if (n.dunkel > 0) hell(); n.li = n.faeden = n.m = null; a(r); if (S() && O().id === 'welt' && r === 'halle' && offen()) haengen(); }; }
-  { const a = G.phaseNeu; G.phaseNeu = () => { a?.(); if (!S() || S().phase !== 'tag' || !offen()) return; zaehle(); morgen(); if (PF().neu === 1 && !G.fest) { PF().neu = 2; spaeter(9, () => { if (!A.sz && !G.fest && A.modus === 'spiel' && PF().neu) kasimir('In der Halle riecht es nach frischer Farbe. Ich habe nicht gemalt.'); }); } }; }
+  { const a = G.bevoelkern; G.bevoelkern = r => { if (n.dunkel > 0) hell(); n.li = n.faeden = n.m = null; a(r); if (S() && O().id === 'welt' && r === 'halle' && offen() && G.lehre.frei('pfade')) haengen(); }; }
+  { const a = G.phaseNeu; G.phaseNeu = () => { a?.(); if (!S() || S().phase !== 'tag' || !offen()) return; zaehle(); morgen(); if (PF().neu === 1 && !G.fest && G.lehre.frei('pfade')) { PF().neu = 2; spaeter(9, () => { if (!A.sz && !G.fest && A.modus === 'spiel' && PF().neu) kasimir('In der Halle riecht es nach frischer Farbe. Ich habe nicht gemalt.'); }); } }; }
   return { n, WEG, PF, zaehle, tust, malen, ansehen, lernen, haengen, art, hell };
 };

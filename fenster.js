@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
+if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
 // Am Fenster: Wer nach Hause entkommt, ist noch nicht entkommen. Was der Gast in der ersten Nacht mit Mira gemacht hat, macht jetzt der Spieler.
 // Man steht draußen und sieht hinein. Ziel ist, dass jemand von selbst ans Glas kommt und öffnet. Straße und Ausgänge stehen in beute.js.
 window.baueFenster = function (A, G, H) {
@@ -10,7 +10,7 @@ window.baueFenster = function (A, G, H) {
   // ---------- Vor der Tür ----------
   const heim = k => { const w = L.wesen(k); return w && HAUS[w.von] ? w.von : null; };
   // Wer heute Nacht geflohen ist und noch wach liegt
-  const wach = k => { const m = S().lt?.p?.[k]; return m && m.flucht === S().tag && m.fenster !== S().tag && L.lebt(k) && heim(k); };
+  const wach = k => { const m = S().lt?.p?.[k]; return m && G.lehre.frei('fenster') && m.flucht === S().tag && m.fenster !== S().tag && L.lebt(k) && heim(k); };
   function vorTuer() { if (n || !L.offen() || !A.nacht() || O().rid !== 'dorf' || G.fest || A.sz || A.modus !== 'spiel') return null; const p = S().lt?.p; if (!p) return null; for (const k in p) if (wach(k)) { const t = O().tu.find(t => t.c === heim(k)); if (t && Math.hypot(t.x - t.dx * 1.2 - P.x, t.z - t.dz * 1.2 - P.z) < 2.6) return k; } return null; }
   { const a = G.vorrang; G.vorrang = () => { const g = a?.(); if (g) return g; const k = vorTuer(); if (!k) return null; const q = O().aktion(), std = Array.isArray(q?.[0]) ? q[0] : q; return [['Ans Fenster', () => beginne(k)], std || null]; }; }
 

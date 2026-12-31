@@ -1,4 +1,4 @@
-if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
+if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
 // Die Turmuhr von Rabenfurt. Der Held war Uhrmacher, und das ganze Dorf richtet sich nach diesem einen Zifferblatt.
 // Man klettert nachts hinauf und dreht den Zeiger mit dem Finger. Vor: Alle gehen heim, die Wache löst ab. Zurück: Alle bleiben draußen.
 // Angehalten: Niemand weiß später, wann etwas geschah. Dreizehn Schläge: Panik. Stand in S.ms.uhr { tag, wie, mal, seit, t, waechter, stand }.
@@ -27,7 +27,7 @@ window.baueUhr = function (A, G, H) {
     G.stelle(23, 5.7, () => n.wache ? 'An der Wache vorbei' : 'Zur Turmuhr hinauf', hinauf, { rid: 'dorf', w: 1.7, wenn: kann }); if (UH().waechter === S().tag) waechter();
   }
   const stelleZeiger = m => { const t = m + 480; n.zg[1].rotation.z = -(t % 60) / 60 * 6.2832; n.zg[0].rotation.z = -(t % 720) / 720 * 6.2832; };
-  const kann = () => n.da && L.offen() && A.nacht() && !G.fest && !A.sz && A.modus === 'spiel' && !G.gast && !(FA?.n.jagd > 0) && !heute() && !n.wache;
+  const kann = () => n.da && L.offen() && G.lehre.frei('uhr') && A.nacht() && !G.fest && !A.sz && A.modus === 'spiel' && !G.gast && !(FA?.n.jagd > 0) && !heute() && !n.wache;
   // Wer zu oft dreht, findet unten jemanden, der aufpasst. Er schläft gern
   function waechter() { const e = FA.einer?.(0, n.x + .9, n.z + 2.1, null, ['wache', 'Turmwächter']); if (!e) return; e.h.pf = []; e.h.steht = 1; n.wache = e; e.ry = 0; }
 

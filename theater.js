@@ -1,11 +1,11 @@
-if(window.FIGURFASSUNG!=='?v=38'&&location.search!=='?neu=38')location.replace(location.pathname+'?neu=38');
+if(window.FIGURFASSUNG!=='?v=39'&&location.search!=='?neu=39')location.replace(location.pathname+'?neu=39');
 // Das Wandertheater Sperling. Jede sechste Nacht steht ein Wagen am Markt und spielt, was in Rabenfurt geschehen ist, also das, was der Spieler getan hat.
 // Der Darsteller des Uhrmachers trägt den Steckbrief als Maske, auch den selbst bemalten. Wer auf die Bühne geht, verändert das Stück fürs nächste Mal.
 // Stand in S.ms.th: { n (gesehene Vorstellungen), tag, wie ('', 'text', 'wahr', 'zaehne') }
 window.baueTheater = function (A, G, H) {
   const { szene, ged, du, kamera, spaeter, folge, wahl, mk, teil, pos } = H, { THREE, K, P, cv, rnd, pick, clamp, sag, kasimir } = A, L = G.leben, S = () => A.S, O = () => A.ort, n = {};
   const hoch = () => innerHeight > innerWidth, TH = () => { const m = S().ms ||= {}; return m.th ??= { n: 0, tag: -9, wie: '' }; }, J = e => (t, f) => ({ w: e.n, an: e, t, f }), HO = .72, B = 1.34;
-  const heute = () => L.offen() && A.nacht() && S().tag % 6 === 2 && !(G.fahndung?.FA().stufe > 4);
+  const heute = () => L.offen() && G.lehre.frei('theater') && A.nacht() && S().tag % 6 === 2 && !(G.fahndung?.FA().stufe > 4);
   const kann = () => O().rid === 'dorf' && n.da && !G.fest && !A.sz && A.modus === 'spiel' && !G.gast && !(G.fahndung?.n.jagd > 0) && TH().tag !== S().tag;
 
   // ---------- Gemalte Hintergründe, absichtlich schief ----------
@@ -107,6 +107,6 @@ window.baueTheater = function (A, G, H) {
   }
   { const a = G.schritt; G.schritt = dt => { a(dt); if (n.da && n.r === O().gr) schritt(dt); }; }
   { const a = G.bevoelkern; G.bevoelkern = r => { a(r); Object.assign(n, { r: O().gr, da: 0, ich: 0, zahn: 0, mas: null, uhr: null, spieler: [], leute: [] }); if (S() && r === 'dorf' && heute()) aufbauen(); }; }
-  { const a = G.dorfTag; G.dorfTag = b => { a?.(b); if (S() && S().tag % 6 === 2 && L.offen()) b.push('Ein Wagen steht am Markt. „Wandertheater Sperling“, liest jemand vor. „Heute Nacht: Der Uhrmacher“'); }; }
+  { const a = G.dorfTag; G.dorfTag = b => { a?.(b); if (S() && S().tag % 6 === 2 && L.offen() && G.lehre.frei('theater')) b.push('Ein Wagen steht am Markt. „Wandertheater Sperling“, liest jemand vor. „Heute Nacht: Der Uhrmacher“'); }; }
   return { n, TH, heute, kann, vorstellung, bild1, bild2, bild3, frage, buehne, text, wahr, zaehne, ende, aufbauen, maske, kulisse };
 };
