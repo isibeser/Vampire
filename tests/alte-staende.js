@@ -1,6 +1,8 @@
 // Spielstände aus Version 5 in Version 6 laden
 const t1=require('./umgebung.js'),fs=require('fs');(async()=>{const p=await t1.open({width:844,height:390});
-for(const q of process.argv.length>2?process.argv.slice(2):[2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20]){const s=t1.stand('st5_'+q+'.json',1);
+for(const q of process.argv.length>2?process.argv.slice(2):[2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,'dornhag']){let s=t1.stand('st5_'+(q==='dornhag'?9:q)+'.json',1);
+// Ein Stand aus Fassung 38, mitten in der Nacht von Dornhag: Dort gab es noch keine Teile, also muss jetzt die Wahl kommen
+if(q==='dornhag'){const x=JSON.parse(s);x.sub=1;x.phase='nacht';x.dh={st:3,leute:{gunda:'vergessen',veit:'tot'},meiler:1,laerm:20,sonne:120,f3:1};x.wo=['welt','dornhag',[12.5,12.6,3.14]];s=JSON.stringify(x)}
 await p.evaluate(s=>{localStorage.setItem('nachtsiegel-5-auto',JSON.stringify({v:5,zeit:Date.now(),info:{},S:JSON.parse(s)}));Storage.prototype.setItem=()=>{}},s);await p.reload();await p.waitForFunction(() => window.nachtsiegel && nachtsiegel.W.modelle.alle !== false, null, { timeout: 120000 });
 console.log(q,await p.evaluate(()=>{const n=nachtsiegel;n.stop();window.F=[];addEventListener('error',e=>F.push(e.message));const c=document.getElementById('cont');if(!c||c.hidden)return 'KEIN WEITER';c.click();let l='';try{for(let i=0;i<220;i++){n.schritt?n.schritt(.05):n.step(.05)}n.bild(.03);const z=n.V?.ziel?.()||n.ort?.ziel?.();l=[n.S.q+'.'+n.S.sub,n.ort.id+'/'+n.ort.rid,'modus '+n.modus,n.sz?'Szene':'',JSON.stringify((document.querySelector('#ziel,#auftrag,#quest')||{}).textContent||'')].join(' | ')}catch(e){l='FEHLER '+e.stack.slice(0,300)}return l+' '+F.join(';')}));}
 await p.fin()})().catch(e=>{console.log(e.message.slice(0,1200));process.exit(1)})
