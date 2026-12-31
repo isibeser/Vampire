@@ -10,6 +10,50 @@ def teile_auf(a, b, n0, meiden=(), soll=4.9, ungerade=False):
             g = np.array([mitte if abs(i - (m - 1) / 2) < .6 else 1. for i in range(m)]); c = a + np.concatenate([[0], np.cumsum(g)]) / g.sum() * L; e = sum(max(0, 1.75 - abs(q - x)) * 4 for x in c[1:-1] for q in meiden) + abs(L / m - soll) * .5 + abs(mitte - 1) * .2
             if best is None or e < best[0] - 1e-6: best = (e, c)
     return [float(x) for x in best[1]]
+def steg(R, i, j, zu):
+    """Der eingestürzte Steg im Abgrund: Lager im Graben, vier Pfosten mit Kettenresten, Bordstein überall sonst, eiserne Schienen vom Stein bis zur Lücke"""
+    N = R.N; x, z = R.X(i), R.Z(j); h = Q / 2; ez = 1 if R.F(i, j + 1) else -1
+    # Das Lager: ein gemauerter Pfeiler mit Kragsteinen. Oben genau so tief, dass der Stein bündig liegt
+    for k in range(9): b = 1.62 + .05 * math.sin(k * 2.3); N.quader(x + zu.uniform(-.03, .03), -6 + k * .5, z, b, .485, 1.72 + .05 * math.cos(k * 1.7), 'wand', kachel=2.2, fase=.03, dreh=zu.uniform(-.02, .02), licht=.6)
+    N.quader(x, -1.68, z, 2.04, .20, 2.12, 'stein', fase=.04, licht=1)
+    for a in (-1, 1):
+        for k, (t, y) in enumerate(((.16, -2.46), (.28, -2.16), (.42, -1.88))):
+            for s in (-1, 1): N.quader(x + a * .62, y, z + s * (h - t / 2 + .02), .42, .28, t + .04, 'stein', fase=.025, licht=.8)
+    # Bruchkanten: was vom alten Bogen noch in der Wand steckt
+    for s in (-1, 1):
+        for k in range(5): t = zu.uniform(.12, .34); N.quader(x - .84 + k * .42 + zu.uniform(-.04, .04), -.30 - zu.uniform(0, .10), z + s * (h - t / 2 + .03), .38, .20, t, 'stein', fase=.03, kipp=zu.uniform(-.12, .12), licht=1)
+    # Pfosten
+    hohe = [.96, .52, .96, .96]; n = 0; fuesse = []
+    for s in (1, -1):
+        for a in (-1, 1):
+            q = x + a * (h + .20), z + s * (h + .20); H_ = hohe[n]; n += 1; N.quader(q[0], 0, q[1], .40, .12, .40, 'stein', fase=.03, licht=1); N.quader(q[0], .12, q[1], .27, H_ - .12, .27, 'stein', fase=.03, licht=1, kipp=0 if H_ > .6 else .07)
+            if H_ > .6: N.quader(q[0], H_, q[1], .38, .09, .38, 'stein', fase=.03, licht=1); N.dreh(q[0], H_ + .08, q[1], [(.13, 0), (.10, .03), (.05, .05), (0, .06)], 'stein', 10); fuesse.append((q[0], H_ + .10, q[1], a, s))
+            else: N.quader(q[0] + .42, 0, q[1] + .22 * s, .26, .24, .34, 'stein', dreh=.7, fase=.04, licht=1); N.quader(q[0] + .30, 0, q[1] + .62 * s, .16, .12, .14, 'stein', dreh=.2, fase=.03, licht=1)
+            # Kettenrest: hängt vom Pfosten in den Graben
+            y = min(H_ - .16, .74); m = [(q[0], y, q[1] - s * .14), (q[0] - a * .02, y - .10, q[1] - s * .26), (q[0] - a * .03, y - .5, q[1] - s * .33), (q[0] - a * .02, -.6, q[1] - s * .35), (q[0], -1.25 - .3 * n % 1, q[1] - s * .34)]; N.rohr(m, .021, 'metall', 6, zacken=.5, licht=.5)
+            N.rohr([(q[0] + .15 * math.cos(b), y, q[1] + .15 * math.sin(b)) for b in np.linspace(0, 2 * math.pi, 13)], .018, 'metall', 6, licht=.5)
+    n0 = len(N.lampen)
+    for q in fuesse: R.kerzen(q[0], q[1] - .03, q[2], 2, .05, .05, watt=15)
+    post = N.lampen[n0:]; del N.lampen[n0:]
+    # Bordstein am ganzen Graben, nur an der Lücke nicht: Der Stein kann nur hier hinein
+    for w in R.zuege(lambda f: f in (LOCH, UNS), lambda f: f not in (LOCH, UNS, 0)):
+        c = .0
+        while c < w['L'] - .2:
+            l = min(zu.uniform(.8, 1.25), w['L'] - c); p = R.ort(w, c + l / 2, 0, -.15); c += l
+            if abs(p[0] - x) < h + .42 + l / 2 - .3 and abs(p[2] - z) < h + .4: continue
+            if zu.random() < .06: continue
+            N.quader(p[0], -.04, p[2], l - .03 if w['dx'] else .25, .17 + zu.uniform(-.015, .02), .25 if w['dx'] else l - .03, 'stein', fase=.03, dreh=zu.uniform(-.015, .015), licht=1)
+    # Schienen: vom Platz des Steins zur Ecke, von der Ecke zur Lücke
+    for q in R.dinge:
+        if q['art'] != 'block': continue
+        for s in (-1, 1):
+            b = s * .62
+            N.quader((q['x'] - .98 + x + .98) / 2, -.03, q['z'] + b, x - q['x'] + 1.96, .052, .17, 'stein', fase=.012, licht=1.4); N.quader(x + b, -.03, (q['z'] + .98 + z + h) / 2, .17, .056, q['z'] + .98 - z - h, 'stein', fase=.012, licht=1.4)
+            for t in (-.105, .105): N.quader((q['x'] - .98 + x + .98) / 2, -.03, q['z'] + b + t, x - q['x'] + 1.96, .040, .02, 'metall', fase=.004, licht=1); N.quader(x + b + t, -.03, (q['z'] + .98 + z + h) / 2, .02, .043, q['z'] + .98 - z - h, 'metall', fase=.004, licht=1)
+        R.spaeter = [[q['x'] + .7, 2.4, q['z'] + 1.9, 62, 0], [q['x'] - 1.9, 2.2, q['z'] - .6, 40, 0], [x + 1.6, 2.3, q['z'] - 1.2, 36, 0]]   # damit der Stein sich vom Boden löst
+    R.spaeter += post
+    # Kaltes Licht aus der Tiefe, damit man sieht, wie tief es ist
+    for a, b in ((-6.6, z), (-2.2, z), (2.2 - 1.6, z), (2.2 + 1.6, z), (7.4, z), (-5.5, z - 3.3)): R.spaeter.append([a, -4.4, b, 150, 1])
 def baue(R, o):
     N, zu, d = R.N, R.zuf, R.d; x0, x1, z0, z1 = R.x0, R.x1, R.z0, R.z1; LX, LZ = x1 - x0, z1 - z0
     # Joche: an den Säulen der Karte, sonst quer über die kurze Seite
@@ -41,6 +85,7 @@ def baue(R, o):
             x, z = R.X(i) - Q / 2, R.Z(j) - Q / 2; y = -4.6 if ab == 'glut' else -3.6; N.f(lambda u, v: (x + u * a * Q, y, z + v * b * Q), a * 3, b * 3, ab, zu=('r', 0, 1, 0), licht=.35)
             for k in range(m := max(1, round(a / 2))):
                 for l in range(n_ := max(1, round(b / 2))): N.lampen.append([x + (k + .5) * a * Q / m, y + 1.5, z + (l + .5) * b * Q / n_, 290 if ab == 'glut' else 170, 2 if ab == 'glut' else 1])
+    if o.get('steg'): steg(R, *o['steg'], zu)
     for i, j, a, b in R.rechtecke(lambda f, *_: f == WASSER): x, z = R.X(i) - Q / 2, R.Z(j) - Q / 2; N.f(lambda u, v: (x + u * a * Q, -.15, z + v * b * Q), a * 3, b * 3, 'wasser', zu=('r', 0, 1, 0), licht=.6)
     for w in R.zuege(lambda f: f == WASSER, lambda f: f != WASSER):
         N.f(lambda u, v: R.ort(w, u * w['L'], -.6 + v * .6, 0), max(2, round(w['L'] / .6)), 2, 'stein', kachel=1.3, zu=('r', w['nx'], 0, w['nz']), licht=.5); i, j = w['zellen'][0]
@@ -188,6 +233,7 @@ def baue(R, o):
                     for iz in range(nz):
                         mx, mz = a + (ix + .5) * (b - a) / nx, c + (iz + .5) * (e - c) / nz
                         if min(b - a, e - c) > 3.4 and min([math.hypot(mx - l[0], mz - l[2]) for l in N.lampen] + [9]) > (2.2 if min(b - a, e - c) > 4.2 else 3.6) and not any(q['art'] in ('schacht', 'last') and math.hypot(q['x'] - mx, q['z'] - mz) < 2 for q in R.dinge): R.radleuchter(mx, 3.05, mz, H(mx, mz) - .2, watt=(85 if eng < 12 else 120) * o.get('radwatt', 1), farbe=o.get('radfarbe', 0) if (iz + gx.index(a)) % 2 == 0 else 0)
+    N.lampen += getattr(R, 'spaeter', [])   # erst jetzt, sonst hielten die Radleuchter Abstand davon
     # Geröll und Wurzeln
     for _ in range(int(fl / 6)):
         w = zu.choice(zuege); t = zu.uniform(.3, w['L'] - .3); p = R.ort(w, t, 0, abs(zu.gauss(0, .5)) + .12); i, j = R.ij(p[0], p[2])
